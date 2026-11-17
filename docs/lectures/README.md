@@ -18,7 +18,6 @@ Auto-generated Panopto captions (errors possible). Raw files are in `transcripts
 | lecture11.txt | Graph visualization (also mentions project presentations that Wednesday) | Low relevance |
 | lecture12.txt | 3D visualization (hackathon sign-up mentioned) | Low relevance |
 | lecture13.txt | Visual analytics | Interaction speed thresholds, insight, project report deadline mention |
-| thesis-project-pitches.txt | Lecturer's thesis topics | Not relevant to the course project |
 
 Not in transcripts: the TA sessions (5 Design Sheets, industry customer, visualization critique catalog) and lecture03's critique hour (prerecorded on Brightspace).
 
