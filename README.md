@@ -22,7 +22,7 @@ What is decided and what is still open: `docs/decisions.md`.
 
 ## Structure
 ```
-docs/              brief, decisions, design, data
+docs/              brief, decisions, design, data, lecture transcripts (background)
 data/raw           original data (never edited)
 data/processed     cleaned data (produced by scripts)
 src/               the visualization

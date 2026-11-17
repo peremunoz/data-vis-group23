@@ -1,0 +1,1800 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture6
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+All right. Good morning. Good morning. So welcome to today's database lecture.
+0:00
+The plan for this week is as follows. We will be doing our quiz as always.
+0:08
+Then we'll talk for two hours about data pre-processing.
+0:15
+So that's the analysis step in the visualization pipeline basically.
+0:20
+Yeah. So for those among you who are data scientists, this will probably not be a lot of new information.
+0:27
+But for everyone else, it's good to at least have a broad overview of what's going on in this step of the visualization pipeline.
+0:34
+And then in the third hour. And that's why it says here, please sit in your project groups.
+0:43
+We are going to prepare the Black Hat exercise for the Ta session on Wednesday.
+0:47
+Yeah. So in your group you will be working on a visualization example that you'll be submitting, and there will be prizes and everything.
+0:54
+I will tell you everything in the third hour once we get there. So then without further ado, let's get started.
+1:04
+And let's, uh, start with our quiz here and start presentation.
+1:14
+Let's see. Okay, so the code is, uh, on the screen on the blackboard.
+1:25
+Uh, you can also find, as always, the link in the bright space to click.
+1:33
+If you want to join the quiz, I give you a few moments to do so.
+1:38
+All right. Anyone who wants to join. Then let's get going.
+2:17
+So first question or actually here come all our whopping 26 players.
+2:55
+All right. So let's get started. Which of the following task is unipolar?
+3:03
+Is it search select undo or add.
+3:14
+Okay. Yeah. So that was easy. So unipolar tasks are tasks that do not have a natural opposite.
+3:34
+Are select unselect undo redo add remove.
+3:43
+Right. So they all have a natural opposite. They are bipolar task.
+3:50
+But search. You cannot search something, right? I mean, you can lose something.
+3:53
+I guess in real life, but not really in, uh, data science, or so you.
+3:58
+You rarely lose stuff. So it you search for something and that's it.
+4:02
+There is no natural opposite to that. Most of you knew that.
+4:06
+Questions about this. Okay.
+4:10
+See? Okay then next question.
+4:18
+Question number two. Which of these is not a guiding visualization design principle.
+4:24
+Intuitive design, reactive design ethical design or deliberate design?
+4:36
+Okay. Are you guys ethical?
+4:58
+Is not part of it. Okay, let's go through it.
+5:02
+So we had four guiding design principles, right? The first one, the most important of them all is anyone.
+5:06
+It's not on the list here. The first guiding design principle is functional design.
+5:16
+So you first and foremost wants to build something that actually does the job,
+5:26
+that shows the data that supports the task, that actually solves the visualization problem.
+5:32
+And only once you have done that, then you start making it more beautiful.
+5:38
+You are looking for esthetic aspects and whatnot, but first and foremost it needs to work.
+5:43
+It needs to do the job. Yeah. So functional design. Form follows function.
+5:49
+That's the first one. The second one is then deliberate design.
+5:54
+Deliberate design means that each and every design decision, each and every feature of your visualization, has a reason to be there.
+6:01
+It fulfills a function. There is something you thought deep and hard about this.
+6:13
+The second one, Deliberate design. Everything is there for a reason.
+6:18
+So if in the exam I point to a particular aspect of your visualization a color scale, a label, an axis, etc., you say, yes,
+6:21
+I've chosen this deliberately for this and that reason because I know from the lecture,
+6:32
+from the literature, from first principles that this is the way to do it.
+6:37
+Or I have gone through the five design sheet method and looked at all the possible alternatives.
+6:42
+This is the one that came up as best because the others all have drawbacks,
+6:46
+etc. so you have thought about each aspect of the visualization long and hard and they are there for a reason.
+6:50
+Deliberate design? Yeah. Think of it. Think of yourself as a mechanical engineer who designs a gearbox for a car or something.
+6:57
+Every gear in that gearbox I point to should have a function.
+7:07
+I don't know why that's there. It just, you know, the the CAD software put that there on, on default or something.
+7:11
+I don't know, it's just there, you know, it's just this extra gear. I don't know what it's doing.
+7:19
+That's not something you want in a gearbox. And that's the same you don't want in your visualization.
+7:23
+There should not be a piece in the visualization that has not a function.
+7:29
+And yes, that function can be to entertain people to catch their eye or whatever it is.
+7:35
+Right. So good. That's deliberate design Then intuitive design not to build a visualization that is more complicated than the underlying data.
+7:40
+I sometimes see that in projects. Yeah, it's a pretty straightforward data.
+7:54
+And then they have this dashboard that is just blowing this completely out of proportion and ethical design.
+7:58
+Yeah, we follow the data wherever it leads. We are an advocate of the data.
+8:07
+And if that means to show an inconvenient truth to our customer, then so be it.
+8:12
+That's what they are paying us for. But we may need to make that clear upfront before they hire us.
+8:19
+By the way, you may not like what you are seeing in our visualizations because you will actually see how messy your data is.
+8:27
+Sorry. Yeah, good. And reactive design has nothing to do with all of these questions about this.
+8:33
+Okay. then let's take a look with the ten lucky ones.
+8:44
+Where? Good. Let's move on.
+8:52
+Question number three. How to create continuous data from point wise data through linear interpolation,
+9:00
+through inverse distance wading through sketchy rendering or through binning.
+9:11
+Yes. So inverse distance weighting or Sheppard's interpolation was what I showed you in the lecture.
+9:31
+We would take for a point for which we don't have a measurement.
+9:37
+It's k nearest neighbors and then we take their measurements and we form a weighted average of their measurements,
+9:40
+so that the measurements that are further away have a smaller influence than the measurements that have been taken closer by.
+9:48
+So inverse distance the further the distance. Yeah, the lower its weight.
+9:58
+There is a question. How is binning continuous data.
+10:03
+Yeah. If I had put there uh like a splitting.
+10:12
+Yeah. Having this uh Gaussian kernel then. Yeah. But I put binning there for a purpose.
+10:18
+Uh, exactly. So it's not, not continuous. Mhm.
+10:23
+Other questions. Good.
+10:28
+Question number four. So which task is shown in this figure?
+10:43
+There in this potato notation. Is it a comparison task.
+10:52
+A lookup task. A relation seeking task or an inverse comparison?
+10:56
+Yes. Very well done. Yes. So that is a relation seeking task.
+11:17
+Of course I have that relation S and I am seeking all values that adhere to s.
+11:21
+And then I want to find the references uh to these values.
+11:27
+Yeah. The example I gave you was uh, at which point, uh would I have to buy and sell an Apple stock to double my investment?
+11:32
+Yeah. So I'm looking for a particular relation, doubling my investment.
+11:45
+Which means I'm looking for a particular combination of values.
+11:49
+And then from these values I want to look up the dates when I would have to, uh, have bought and sold the stock.
+11:53
+Questions about this. The Adrienne connotation.
+12:03
+Yeah. Good. And let's take a look. Very happy that 20 of you knew that.
+12:08
+That's not an easy one. Good.
+12:15
+And last question. Let's see what we got here.
+12:22
+Which of these is not a step of the design activity framework.
+12:28
+The make the understand the evaluate or the ideate step.
+12:32
+So the first step of the design activity framework is the understand step.
+12:56
+We want to understand the domain situation. We want to find out what our visualization problem is.
+13:01
+We do our requirements engineering to yield a data and a task abstraction.
+13:06
+That's the first step. Once we have a data and a task abstraction, then comes the ideate step.
+13:14
+And this is where we try to find possible solutions to our visualization problem.
+13:19
+Think five design sheets method. Once we have a solution we think should work.
+13:25
+Then comes the make step. In the make step we have.
+13:32
+We kind of build a first hi fi prototype that we can then use to test on users.
+13:36
+And once we have concluded these tests successfully, then comes the deploy step.
+13:44
+For some reason, evaluate is not really part of this framework.
+13:52
+And it kind of makes sense because you have to evaluate actually after each step.
+13:56
+Yeah. So once you have your data and task abstraction, you should talk to people and say, did I get that right?
+14:03
+Is that really what you want? Once you have your first idea, you go to people.
+14:09
+You show them your sketches and say, you know, this is what I'm thinking. What do you think?
+14:14
+Would that work for you? Yeah. Once you have done this, you build the prototype again.
+14:18
+You go to your. So evaluation is kind of weaved in with all of these steps anyway.
+14:22
+So it is not a dedicated step in this framework. Questions about this and which kind of evaluation to use at which step.
+14:28
+That's what the Munster framework told you, whether a lab study or, uh, a benchmark or whatnot.
+14:40
+Yeah. Good. And let's see. Slaton.
+14:48
+Slaton in the room. Yes. Congratulations. Good.
+14:58
+So any other lingering questions regarding last week's lecture before we move on?
+15:06
+All right, then, let's come back to our lecture slides here.
+15:15
+So data pre-processing. We are actually close to the fall break.
+15:24
+Uh, so the last lecture before we do our recap next week.
+15:31
+And. The question is, why should we talk about pre-processing?
+15:36
+Pre-processing is important when you get a data set that you know nothing about.
+15:46
+You also do not know whether that data set is, uh, dirty or not.
+15:58
+Yeah. Whether it is well formed, all the values are there or what's going on.
+16:04
+What you see here is a parallel coordinates plot. Again, we're going to talk about parallel coordinates in the first lecture after the fall break.
+16:10
+You can, uh, imagine this as having one axis for each, uh, variable in your data set.
+16:20
+So each column in your data set becomes one axis in the parallel coordinates plot.
+16:32
+And then depending on whether in that particular data record, you have a high value here or you have a low value here, you connect them with lines.
+16:37
+Right. So you have here different values and you connect them with a polyline, etc..
+16:48
+And that allows you to kind of see how these values distribute.
+16:53
+Now what you see here is a data set that has been gathered by a, I guess, a ship that travels the Baltic Sea.
+16:59
+It always takes the same route, and along that route it takes measurements.
+17:10
+It looks at the salinity of the water. It looks at the water temperature, it looks at the oxygen levels in the water, etc..
+17:15
+And they do that, uh,
+17:22
+a couple of times a year so that they get kind of a profile of how the Baltic Sea is doing over the seasons and the water quality and whatnot.
+17:24
+So if you were given this data set by the domain experts, and you would just go ahead and visualize them without,
+17:35
+you know, first scrutinizing it without actually looking at it and seeing, okay, what's actually in this data set.
+17:44
+What is going on here?
+17:50
+Then you will run into issues because you will find that, for example, there are instances where we have 100% oxygen that can't really be right,
+17:52
+neither in the water nor even if you put the, uh, the sensor in the air.
+18:07
+We also don't have 100% oxygen there. So whatever is going on there, there is something off.
+18:12
+You will also find that there are records where we have 100% salinity.
+18:19
+So basically a solid block of salt again, something that is unlikely to happen in the middle of the Baltic Sea.
+18:24
+Boiling temperatures in the Baltic Sea.
+18:33
+Yeah. So when we saw this data, we went back to the domain experts and told them, you know, what's what's going on here with this data?
+18:39
+Oh yeah. Yeah, yeah, yeah. No worries. This is how we always mark, uh, when there is a data value missing.
+18:46
+I said, why not just mark it as missing then? Right. Or not a number or null or put anything in there, but in actual value.
+18:52
+But this is what domain experts do. Right. They are not computer scientists.
+19:00
+They are not data scientists. They just make something up.
+19:03
+So if you were just went ahead and visualized that data, maybe even pre-processed that data,
+19:07
+clustered the data that you would get complete garbage, uh, because you have these fake values in there that have not been measured.
+19:14
+Yeah. that are just placeholder values to tell the domain experts something is up with this data record,
+19:24
+so it makes good sense to take a good look at the data before you do anything with it.
+19:30
+Whether you use the parallel coordinates, whether you use scatter plots. Yeah.
+19:38
+Think of our data source that I showed you in the first lecture. Yeah.
+19:42
+So just to make sure that you are looking at actual data that is plausible, that is proper.
+19:46
+And if you don't understand the data, if it looks out of place first go back to the people who gave you the data and ask them, what's up with this?
+19:53
+Yeah, before you start building a visualization around it and then seeing, okay, this looks like [INAUDIBLE].
+20:02
+What's going on here? Yeah, it's the data. The second one is again, poor data quality.
+20:07
+Uh, and here is a nice example. Data entered by humans.
+20:15
+Human data entry is such a common problem that symptoms of it are mentioned in at least ten, or the other issues described here.
+20:23
+Give you the source of this later. There is no worse way to screw up data than to let a single human type it in without validation.
+20:30
+For example, I once acquired the complete dog licensing database for Cook County, Illinois.
+20:37
+Instead of requiring the person registering their dog to choose a breed from a list,
+20:42
+the creators of the system had simply given them a text field to type into,
+20:49
+and as a result, the database contained at least 250 spellings of Chihuahua.
+20:53
+Even with the best tools available data, this messy can't be saved.
+20:59
+There are. They are effectively meaningless. This is not that important with dog data, but you don't want it happening with wounded soldiers.
+21:04
+Stock tickers. Now beware human entered data. So the provenance of the data is also important to understand.
+21:12
+How did this data come about? Was that measured by a sensor?
+21:19
+How good was that sensor? Yeah, we already when we had the short lecture, I gave you that example about the Alibaba sensors.
+21:25
+Right. We had a certain range in which the measurement, uh, came out, uh, or was it human entered?
+21:32
+Yeah. Patient records are usually human entered. Uh, and you will find a lot of crazy things in patient records.
+21:41
+Yeah. So you really need to be careful, uh, with these kind of data.
+21:48
+And then you can have too many data here.
+21:56
+Uh, you see the full data set of crimes and Philadelphia on the left side and a sample down version on the right side.
+22:02
+And this is what we call a dot map.
+22:12
+We will be talking briefly about maps later when we talk about geospatial data and their visualization.
+22:17
+Basically, whenever there was a crime in Philadelphia, they placed a dot on a map.
+22:24
+Now, there is apparently so much crime, at least in 2006 to 2013, that the whole map clutters up.
+22:29
+Right. You all have complete black blobs there, and it's impossible to see any nuance between, uh, their densities,
+22:37
+etc. if you apply a sensible sampling and you need to sample in a clever way to make this work,
+22:46
+you can of course approximate it with something like a uniform random sampling.
+22:55
+But there are better samplings out there for for geospatial data. Then you see that they cut down these 700,000 data points to only 5300 data points.
+23:01
+And it gives you a much more nuanced picture of the crimes in Philadelphia.
+23:13
+Yeah. So you see that there is in particular this hotspot here.
+23:19
+And then along this road, I guess most of the crime happens.
+23:23
+And of course, then you have downtown and then you have, uh, other areas here where it's not as bad.
+23:27
+So reducing the data in a sensible way can help you to bring out its nuances.
+23:33
+So pre-processing is about all of this getting to know your data better.
+23:42
+Uh, dealing with data quality issues, but also dealing with issues where you know, you have too much data, etc., you need to reduce your data.
+23:46
+And here's the overview of how this is done and how we also will go through the lecture today.
+24:02
+There are three steps to this, uh, data pre-processing, the three stages, um, and the first stage is data profiling.
+24:07
+So data profiling is really finding out about your data.
+24:18
+What's what's up with it. Maybe also what's wrong with it if there is anything wrong with it.
+24:23
+Yeah. Once you have done that you do data wrangling.
+24:29
+And that is usually to fix the data where you can.
+24:35
+Uh, it might also be to fuze multiple data sources. Yeah.
+24:41
+Which can also be an attempt to fix data if you are missing in observation in one data source, but it's present in the other,
+24:46
+it might make good sense to actually fuze the two data sets with each other to fill in the blanks.
+24:54
+And then the third one is about data transformation data reduction.
+25:02
+So this would be sampling and aggregation.
+25:07
+But this is also something like normalization of the data to bring the data on par, so that you can even start putting them in the same visualization.
+25:10
+So let's go through these data profiling.
+25:22
+Data profiling is the process of diagnosing a new or otherwise unknown data set for its access modalities and data space characteristics.
+25:26
+So access modalities that is how often you can query the database,
+25:39
+how much you can get out with each query, how detailed the data can be that you retrieve.
+25:45
+Right. So there might may be GDPR constraints where it says we can only give you averages over groups of,
+25:53
+I don't know, at least ten patients or something like this.
+26:01
+So that you cannot de uh, anonymize them and actually find out individual patients Histories.
+26:04
+Um, so all of this is, of course, important to know if your course project intends to work.
+26:12
+For example, with Twitter data. You are already in the midst of that because, uh, the Twitter API, at least the free one, is heavily rate limited.
+26:20
+So you can only have this and that many queries a day. Uh, and with each query you can only get, I don't know, 200 tweets back or something like that.
+26:28
+I'm not sure whether it's the same thing still. Uh, but uh, you will have to find ways around this or how to deal with this.
+26:36
+Yeah. And then, of course, even if you get something back, you need to be aware of what it is, how to parse it.
+26:44
+There can be different character encodings. Yeah. One string comes back as an Ascii, the other one comes back UTF eight encoded.
+26:57
+The next one comes back in ISO 8859 The strings look the same on the outside,
+27:05
+but if you compare them, you will get a mismatch because the underlying encoding is different.
+27:12
+The actual bytes underneath aren't the same, and that's of course important information to know,
+27:17
+and possibly to bring them on par to normalize them so that they all use the same encoding.
+27:23
+They may use different number formats, different date formats, different time formats, different time zones.
+27:29
+Huge issue. I had a student project once.
+27:37
+They were visualizing a flight delays around the world, and uh, these times they were like completely out of whack because of the time zones, right?
+27:41
+They had planes that landed before they started, but that was just because they crossed the boundary to a time zone.
+27:52
+Yeah. So they had first to normalize everything, uh, to UTC, uh, before they could even start visualizing it.
+27:58
+Of course, that's important information you know are okay.
+28:05
+This data is related to the particular time zones, different coordinate formats for geospatial coordinates degrees,
+28:08
+minutes, seconds or there are others, um, UTM and whatnot.
+28:20
+So that's important to know how your data is actually coming across.
+28:25
+A number is not necessarily a number. You need to look deeply into it.
+28:31
+Okay. What is going on there. Which format is coming across.
+28:35
+Now, once you have done that, you look at the data space.
+28:41
+Uh, so you find out what you're looking at and whether it is plausible that includes the data formatting.
+28:45
+So if you expect an IP address, if you expect a license plate, if you expect a CPR number,
+28:56
+then you of course check against how these usually look like, uh, to see if there is a match or find the mismatches.
+29:04
+Value ranges. Yeah. Latitude, longitude.
+29:16
+If you got numbers that are out of bounds again something that should be flagged.
+29:21
+Units. Yeah. If something is given in Celsius you know that it cannot go below -273.15.
+29:29
+Yeah. Absolute zero. If it's given in Fahrenheit there is another absolute zero.
+29:40
+If it's a Kelvin value then again it should not go below zero.
+29:45
+You might want to check for placeholders. Yeah. So here for example C++ the uh maximum float.
+29:52
+Um that's sometimes being used as a placeholder and the same way as you saw before in that marine, uh, this Baltic Sea example, their consistency.
+30:01
+That's a particularly interesting one, right. So, uh, if you have a noisy sensor, so you have a sensor that, you know, gives you usually,
+30:11
+I don't know, six digits after the comma, but you know that you can only trust the first digits.
+30:23
+Everything else is just noise, right? The sensor is not that accurate.
+30:28
+But of course the sensor gives you some random noise as the, uh, remaining digits.
+30:32
+So you have this series of measurements that says, okay, 20.12783 centigrade is, uh, 23.57 and etc., setting rates.
+30:38
+And then suddenly you have a measurement that says 27 centigrade, you know, nothing after the comma, right?
+30:50
+That's very unlikely to happen with a noisy sensor that suddenly all the noise turns into zeros at the end.
+31:00
+So that could be something to flag.
+31:09
+Yeah, because that could be an indicator for a human data value where maybe the sensor was out or something like that.
+31:13
+Time running backwards. Also something that you will see.
+31:22
+Uh, so you have a time series data where for each timestamp you have a value, timestamp value, timestamp value,
+31:27
+and suddenly the timestamps no longer just increase, but they go backwards a little and then start increasing again.
+31:33
+Right. Fishy. Um, topology.
+31:39
+Yeah. So if you expect a tree structure, you should check whether that is actually a tree structure.
+31:47
+Yeah. So the easiest way is to just check whether you have one.
+31:54
+Uh, uh, one more note then you have edges. Or you can of course, also do, uh, a full simplicity check.
+31:59
+That would have saved me an hour, a week of my life.
+32:11
+Uh, back when I was working for, uh, IBM research, I was tasked to visualize the entire managerial hierarchy of IBM.
+32:14
+So it's a I know a couple hundred thousand people who work for IBM worldwide.
+32:23
+So you have a managerial hierarchy. You have the CEO at the top, and then all the way, uh, yeah, everyone has a manager and they have a manager, etc..
+32:28
+So you have this hierarchy. And I was taking in that data and I was foolishly assuming that, well, it's called a managerial hierarchy.
+32:36
+You know, it it will be a tree structure. Uh, no.
+32:46
+Uh, it turns out it had loops in it. So someone was the manager of someone and was a manager of someone.
+32:50
+Was it? Yeah. So for whatever reason, that is.
+32:56
+Yeah. And it took me ages. I was like, why is my visualization crashing?
+33:01
+Why is the data important not working, etc. I just couldn't it just didn't fit into my worldview that, you know,
+33:06
+a hierarchy could have cycles in them, but well, you know, life is messy, so you better check if your customer claims my data is such and such.
+33:12
+The first thing you do is you build a little checker that really tests.
+33:22
+Is it so? And if not, you don't even start visualizing it right,
+33:27
+saying here your data is you got to fix that first before it can even start visualizing anything.
+33:30
+You can also look for indicators of problems with the data as statistical indicators.
+33:38
+So there is a Benford's law that says if you take the first digit of the numbers, these digits have a particular, um, have a particular distribution.
+33:46
+So, uh, whatever it is, uh, some sensor readings, right?
+34:01
+If you take the first digits of all the sensor readings, uh, then they should roughly distribute like, like, uh, Benford's law shows here types.
+34:05
+Law is for textual data. Uh, that basically says that, uh, the that matches the frequency to the rank.
+34:16
+Yeah. So if you take the most frequent word which would be on rank one and you plot it against its frequency,
+34:26
+and then you take the second most frequent word and you plot it against its frequency and the third frequent word and plot it against its frequency,
+34:34
+etc. they should roughly line up to this, uh, to this, uh, line that you see here.
+34:41
+If they don't, something is wrong. Yeah. There's a question.
+34:47
+Um, it it's a variant of it, let's put it like that.
+34:56
+Um, so any human written text should have this property.
+35:02
+Uh, any proper data or most of the proper data should have the property of the Benford's law.
+35:08
+But of course, you need to know what you're doing. There are exceptions. So first of all, Benford's law has been used here.
+35:14
+For example, uh, to assess the quality of data by lightning locating systems.
+35:21
+Uh, you see here it has been used for, uh, pitches, uh, in, uh, sonatas, uh, Beethoven sonatas.
+35:28
+Uh, so they also distribute according to Benford's law.
+35:39
+But there are cases where this, uh, does not hold.
+35:43
+Uh, there is this, uh, nice YouTube video where, they are explaining, uh, so basically that was, uh, I think Biden versus Trump.
+35:48
+Uh, the election. And you see here that the election results from Trump, they follow pretty nicely.
+36:00
+The Benford's law were as Bidens do not.
+36:07
+And uh, in conspiracy circles, this has been used as a proof that, uh, Biden's, uh, I guess votes were tampered with.
+36:11
+Uh, whereas Trump's are like, as they should be.
+36:21
+And then this guy here who is a statistician says, well, uh,
+36:25
+that's not the case because Benford's law no longer holds over geospatial frames of reference.
+36:29
+Uh, here, it's actually more fishy that Trump's data looks like Benford's Law, where it really shouldn't in a geospatial frame of reference.
+36:36
+Right? So it's a well worth watching, uh, to see. Okay.
+36:48
+Yes, Benford's law can help you in many cases, but there are aspects where, uh, it it's not supposed to hold or it shouldn't hold.
+36:51
+My suggestion is to also make use of known value ranges.
+37:05
+So what would be a plausible value range to check for that so that you can detect bad data.
+37:10
+So if you have temperature data in a column it makes good sense to know okay, where does this temperature data come from.
+37:17
+What is it actually measuring. Is it body temperature. Then it would probably be quite safe to assume a value range between 10 and 50 centigrade.
+37:24
+Yeah, I looked that up on Wikipedia. The minimum record that someone survived was a body temperature of 14.2 centigrade, believe it or not.
+37:34
+And the maximum temperature that someone survived was, uh, 46.5 Grades.
+37:42
+So even if there is a new record holder, right, but putting it between 10 and 50 is a pretty safe bet.
+37:49
+Anything outside of these should raise a red flag if it's a room temperature.
+37:55
+You might want to maybe use 0 to 60 degrees, unless it's a sauna or a cold storage room or whatnot.
+38:01
+Right. If it's the surface temperature of the Earth.
+38:10
+So you have weather data, let's say, then, uh, the minimum record that was ever, uh, measured, where minus almost 90 centigrade is the maximum record.
+38:13
+And that depends a little on what you actually, uh, what you actually consider to be the surface temperature,
+38:24
+whether it's the temperature of the air above the surface or whether it's the temperature of the actual Earth,
+38:32
+of the surface of the rock that is exposed to the sun. Uh, so but regardless, yeah, if it's the air, then it's, uh, 56.7 there in Death Valley.
+38:38
+If it's the actual rock. The temperature of the rock, there would be 70 degrees.
+38:48
+But this if you say, okay, surface temperature -100 centigrade plus 100 centigrade is a safe bet.
+38:53
+Anything outside of this range is should be questioned.
+38:59
+Yeah. If you don't have any information where this temperature comes from, again,
+39:04
+you at least have absolute zero as one end of the scale where you say, okay, it cannot go below that.
+39:08
+It's physically impossible. So put these bounds in your knowledge that you have about the domain.
+39:16
+The more specific the better to find values that are out of whack.
+39:24
+Now the problem with standards. Many people say, well, you know, or customers in particular, they say, I don't worry about this.
+39:33
+Uh, our data follows the following standard, right. Our standard comes in in this, that or the other, um, format and it adheres to ISO, whatnot.
+39:41
+The issues with standards is the following. You have competing standards.
+39:55
+There is not just one single standard, but there are multiple standards, uh, that, uh, you know,
+40:01
+different people according to their needs, have standardized, you know, just think of, uh, your favorite, uh, office package.
+40:06
+Yeah. And the file formats it uses and how well, these standardized file formats can be imported into other office packages and whatnot,
+40:16
+even if they all adhere to the same standard. Usually standards have different versions.
+40:26
+Yeah. So standards get updated, new requirements come in and the standard gets new features get new things that they can express
+40:32
+that older versions may not yet have Often there is flexibility in interpreting the standard.
+40:40
+There are hilarious examples out there, in particular for the JavaScript standard,
+40:48
+where you can see how different browsers interpret the same piece of JavaScript code in different ways.
+40:52
+The same for C and C++. Yeah. So just because something is standardized doesn't mean it doesn't no longer give you room for interpretation.
+40:59
+Often standards are not fully implemented because they are just huge.
+41:09
+Right. I mean, if you have these standards, they can basically encapsulate anything, the whole knowledge of the wide world.
+41:16
+But if I build a software that is specifically for the life sciences or specifically for the earth sciences,
+41:22
+I only need a subset of what that standard can do.
+41:29
+And of course, I will not waste, uh, resources implementing, uh,
+41:32
+the life science parts of a scientific data standard into a git system or something like this, which is made for for for Earth science.
+41:37
+Yeah. So that can become a problem.
+41:48
+Even if the data is well standardized, that does not alleviate you from validating that it actually follows the standard.
+41:53
+You know, just because the customer says our data comes in this and that standard doesn't mean it actually does.
+42:06
+Yeah. So you still need to validate that it actually follows the standard.
+42:12
+And yes, often not all the information that you actually need is part of that standard.
+42:16
+So there may be you may need to parse comments and other things in the file format to get at these data bits and pieces that you need that,
+42:22
+uh, cannot be I guess, expressed in the particular standard format.
+42:36
+Yeah. That's uh, in particular an XML that is, uh, has always been the case where important data has then been encapsulated into common fields.
+42:41
+Uh, and you were still required to, I guess, parse these in order to get the full picture.
+42:50
+So a quick, uh, look at an example of these, uh, standardization before we go into the break.
+42:58
+What you see here, and you don't have to to fully understand the code or whatnot you have given or we have given a data set.
+43:07
+Uh, and this is a snow covered data set.
+43:16
+So there has been a simulation run, some climate simulation, and it has, uh, it has spit out this snow cover data for Europe.
+43:18
+Basically here you see color coded how much snow there is lying around in certain regions of Europe.
+43:32
+And this data is uh, is described with this.
+43:41
+Net CDF standard. And in this netCDF standard we have two parts.
+43:47
+The first part is up top where it basically says, okay, we have a uh, a time point.
+43:54
+We have latitude, longitude. And then we have, uh, a name here, thickness of surface amount, uh, unit and meters.
+44:00
+Um, we have a fill value that basically tells us if, you know, there is no snow there,
+44:09
+then please use that value for any data points that we that the data set may not include.
+44:16
+Um, and then it has this, uh, call of this, um function rotated pole.
+44:22
+And what this rotated pole does is basically that all the climate simulations to make the computation easier.
+44:28
+They run on a on a grid around the origin zero zero.
+44:36
+But Europe does not lie at zero zero latitude longitude.
+44:43
+So they have to move the simulation. They have to rotate it up so that the data actually is then positioned on top of Europe and not,
+44:49
+uh, not at the equator anymore, right where it would otherwise be placed on the map.
+44:58
+But the computation is otherwise done with the smaller numbers, just to make it easier on the, on the computation.
+45:04
+So that's what this rotated pole does. Now I have visualized the same data set in different softwares.
+45:10
+Here is a v. So first uh and a v.
+45:19
+So gives us the visualization you see there which part of the standard did a v.
+45:22
+So not correctly interpret. Any ideas?
+45:29
+What would you say? Yes, exactly.
+45:43
+Yeah. So, uh, because what you see here is that even for water surfaces where we don't have any values given in our data set,
+45:50
+because there can be any surface snow on water, uh, they still show it as zero as if it has been is a computed value, but there is nothing there.
+46:02
+Right? So it should actually be the fill value here. It should be transparent in this case wherever there is water.
+46:13
+Yeah. So they did not correctly interpret the fill value line here in this standard.
+46:20
+Here's the next one. This is open DH. Which aspect of the standard did open DH.
+46:27
+Disregard. So you see that the value worked here. Yeah. So where the bodies of water are we have now a transparent um kind of look.
+46:36
+But which other aspects. Yeah. Mhm.
+46:46
+Exactly. So we see clearly that Europe or the data that's supposed to be Europe is superimposed here on Africa.
+46:51
+Right. So it did not rotate it away from the zero zero grid to Europe but still put it in place there.
+46:58
+Ferit. Which aspect of the standard did ferret not properly.
+47:07
+Take care of? It's subtle, but visible.
+47:23
+Yeah, yeah. That happens.
+47:37
+I mean, that's, um, it's not a feature, but that's not a problem of parsing the standard.
+47:41
+Yeah, yeah. No.
+47:48
+Yes, exactly. It did not rotate away, even though there is Africa not shown in the background.
+47:59
+But you can see from the axis that we are still at zero zero.
+48:04
+Yeah. So again the rotating pole did not fully um did not get parsed.
+48:09
+And here is NCL. And NCL does everything right.
+48:18
+Which is in the same way as you know, Microsoft Office reading its own file formats.
+48:23
+NCL are the people behind the netCDF standard, so if any software should be able to parse it correctly,
+48:29
+it's of course theirs because they are the ones who who make that standard.
+48:36
+Right? And here you see how it should actually look. Apart from the colors and whatnot.
+48:40
+But but otherwise the, uh, the standard has been interpreted correctly.
+48:45
+So we have the same data just depending on different tools in which you load them in.
+48:50
+You get completely different visualizations. And with that we go into the break until, uh, 1022.
+48:54
+And then we'll talk about data wrangling 1022 back here.
+49:05
+All right then, let's get started again. So after the data profiling, we hopefully know what our data is about.
+49:11
+So how it should look like. And ideally we also have identified the instances.
+49:30
+Well, that's not the case where we need to actually work on the data to bring it up to a, uh, level that we can then visualize.
+49:39
+And, uh, that's what the data wrangling is all about.
+49:49
+So, uh, here we go.
+49:56
+Data wrangling is the process of making any raw data set useful by identifying
+50:00
+and treating missing values duplicate and possibly contradicting entries,
+50:07
+formatting issues, and other problems of data quality.
+50:12
+For missing values, we can then use either data imputation or amputation to Uh, deal with them for duplicate entries.
+50:16
+We can duplicate these duplicate entries by deleting or merging them.
+50:29
+Formatting issues. This is where we usually then look for format conversions and data quality.
+50:35
+There is not really much we can do about, uh, I guess, uncertainty or issues with the accuracy of the data,
+50:43
+but it's already very helpful to know that we have them because then we can make our mapping accordingly.
+50:50
+Yeah. Again remember that scatterplot where we plotted the little boxes instead of the points
+50:59
+to show that the data values are not as accurate as a singular point would express,
+51:05
+but that they are lying within a certain range. Yeah, there is a question.
+51:11
+Data cleaning is one part of it, but not necessarily is not necessarily all that is to data wrangling.
+51:19
+Yeah. So um, again uncertainty, accuracy.
+51:26
+There is nothing to clean. There is it's not really something you can. I mean, I guess we had this example for the line chart.
+51:31
+When you have a very noisy line chart, you can maybe do some transformation by computing this a moving average to kind of smooth it out a little.
+51:38
+Yeah. So that's certainly but that comes in the transformation stage.
+51:47
+That's not necessarily a wrangling stage, but finding out that there is issues with uh, the accuracy.
+51:50
+Yeah, that's already an important aspect. So.
+51:56
+Here is an example. Yeah. Missing data values.
+52:04
+This is the number of farm laborers in the US, uh, from the US census.
+52:09
+And there is an issue with the US census,
+52:16
+and that is that the data from the 1890 census is no longer available because there was a fire at some point and all the data burned up.
+52:19
+So we don't know what the number of farm laborers in the US was in that year.
+52:29
+If there is a placeholder in the data zero, you don't really know.
+52:36
+Yeah. I mean, it's unlikely that there are no more farm laborers in the US.
+52:44
+But, you know, it's a valid numerical value.
+52:50
+There's nothing there that says, you know, it can't be or um.
+52:55
+So in the same for visualizing it that way. Right.
+53:00
+It looks really awkward. What's going on there? Now, you can impute that missing data.
+53:03
+And that is you can kind of guesstimate what that value might have been by taking the census from whatever that is 1880 and 1900s,
+53:11
+and just interpolating linearly these two values to kind of say, well, you know, if where's my mouse here?
+53:23
+If the number of farm laborers was here, this number and was then there, this number,
+53:33
+at some point it must have crossed that number may not be exactly at 8090, but, you know, close enough.
+53:37
+The issue with that is that now it looks as if we actually have that data value, but we don't.
+53:46
+Right. It's a guesstimate. It's imputed. That's why we don't really like it to show it that way.
+53:51
+Another way is to just show the data as it is.
+53:58
+That's called imputation. You just remove that data point.
+54:02
+It's not there. And if it's not there, you cannot show. Yeah.
+54:06
+That's probably the most expressive way of showing it.
+54:10
+Yeah. Because it's truthful to the underlying data as much as you can be.
+54:15
+This year is probably the most effective way of doing it, because it still allows you to kind of gauge.
+54:20
+Oh, okay. This was the roundabout, the trend. Right? It gives you a bit of a, uh, an inclination there.
+54:25
+So to get the best of both worlds, what we often do is we make this data imputation,
+54:31
+but we explicitly encode that the data value there is not a measured data value, but is one that has been computed.
+54:37
+Yeah. So, uh, this gives you a truthful representation of the underlying data,
+54:46
+but it's still also useful effective in that it allows you to kind of gauge what the slope of this increase all the way until the what is that here,
+54:52
+1930s or something. Uh, has been. So how can we impute our data?
+55:04
+The easiest is to use a, uh, a method that's called last observation carried forward.
+55:15
+Basically, what you do is you say the last value is valid until I get a new value.
+55:23
+And if for a couple of time points I don't have new values, well then the last value is still my observation.
+55:32
+That is valid. Now that gives you this, uh, this stepped line chart that we have seen.
+55:39
+Yeah. Uh, that basically a value is valid until the next value comes in and then it's valid
+55:47
+until the next value comes in and it's valid until the next value comes in,
+55:53
+etc.. Then you can of course interpolate.
+55:57
+Yeah. So what's done here is linear interpolation. So you have a a mean value between the two points on either side of the missing value.
+56:03
+Um, you can also use the median uh or the mode.
+56:13
+And that is depending on the data type you have. Right.
+56:18
+So if you have continuous data we can average we can actually compute that mean if we have uh,
+56:22
+ordinal data or categorical data, we cannot do that for ordinal data.
+56:29
+We at least have an order. So we can just put all our data points in order and then just pick the middle ones.
+56:33
+For categorical data we can do that. There is no inherent order that we take the most frequent value for the mode.
+56:40
+So for example, back to uh, the the examples I gave for, for example, categorical data,
+56:48
+I color if for one in the audience here the value I color was missing,
+56:58
+then we would probably, in order to impute it,
+57:05
+take the eye color that is most commonly observed within the room saying, well, that's kind of roundabout, right?
+57:09
+Right. We the likelihood is high that that was actually that.
+57:17
+Eye color. Yes. They are all fabrications.
+57:20
+That comes with inventing the data. Right?
+57:55
+Uh, so I mean, that's when you want when you want to keep that record in the population.
+57:59
+You say it's important to keep that in. I cannot take that out.
+58:05
+Then you need to find a way to still do the computations that you want to do, and that could be one way of doing that.
+58:09
+Yeah. Another way could be to just impute the data and just remove that record for which that data value is missing.
+58:16
+Say, okay, I'm taking that out of my data set, uh, because I don't want to fabricate something.
+58:22
+And that's depends very much on the concrete scenario in which you're working.
+58:27
+Linear interpolation. Linear regression for quantitative values.
+58:35
+Right. So if you have, uh, a bunch of values, then you can compute a regression line.
+58:41
+And then whenever there is a value missing you just take the value from the regression line instead.
+58:47
+And if you don't have quantitative values but qualitative values you can also use logistic regression.
+58:54
+Uh, and then take the uh, I guess probabilities or the, the value that is uh, Um based on that logistic regression.
+59:01
+So again, different options that you have to impute a value.
+59:11
+Sometimes you don't want to impute. Yeah. You want to impute the value.
+59:21
+And there are different ways of removing values from your data set.
+59:26
+One is the row wise deletion right. That's what I just mentioned.
+59:31
+If a value is missing, uh, for one of the records, you might just remove the entire record and be done with it.
+59:35
+And that's. And these are rules of thumb.
+59:45
+Usually what you would want to do if that missing data occurs in less than 5% of the records of the data set.
+59:48
+Right. So, uh, if, uh, less than 5% of the observations a certain value is missing, I might just remove these less than 5% of the data.
+59:58
+I still have over 95% of the data set left.
+1:00:09
+That's good enough to still draw, I guess statistically significant observations from them.
+1:00:13
+Column wise deletion. This is if the missing data is larger than 40% of the data set.
+1:00:22
+So if a value is not present in over 40% of the records, I cannot remove all those records because that would not have my data set right.
+1:00:30
+That would be a quite a big operation there.
+1:00:42
+Um, but what I then could do is I could just remove that column in which I have so many missing values and say,
+1:00:46
+okay, I just not include that column in my analysis. I don't have enough observations across all the different records.
+1:00:51
+And then, of course, if the missing data is in between 5% and 40%.
+1:01:03
+This is where you might want to use imputation. Yeah.
+1:01:08
+So you can think of this that the number of missing values is too large to just remove the rows, but it's too small to discard the entire column.
+1:01:11
+What do you do then. You impute for example.
+1:01:25
+Or another option is to use what's called pairwise deletion.
+1:01:29
+And this is where you remove items only from the analysis that actually I guess run over these particular values.
+1:01:34
+So as long let's say if I had for 30% of the people in this room, I did not have any information of,
+1:01:45
+uh, of whatever they are signed up for a project group or not, for all the others I have.
+1:01:56
+Now, what I could do is, I could say screwed.
+1:02:05
+Uh, as long as I'm not doing any analysis over that particular column, I couldn't care less whether I have that information or not.
+1:02:10
+But at the moment, I actually do analysis over that column.
+1:02:18
+Then I remove the records for which I don't have that value and only computed over the ones that I have.
+1:02:21
+The issue with pairwise deletion is that it gives you different, um, I guess, cohorts across which you are computing.
+1:02:29
+So maybe for for sign up of the project groups, there is a certain number of people that don't have that information.
+1:02:41
+Okay, fine. But there is another I there's maybe the age of the student.
+1:02:52
+I also don't have that for all the students. So and then there is another one, whether the student is a smoker or not.
+1:02:57
+Yeah. So if I run analysis across these different columns, they will be these analyzes will be based on very different parts of the data set.
+1:03:04
+And they are no longer comparable. Yeah. Because maybe smokers and I don't know, uh, sign up for project groups is mutually exclusive.
+1:03:13
+And what I derive for that subset and the other subset has nothing to do with each other at all anymore.
+1:03:22
+And that's the issue with, um, pairwise deletion. And that's why it needs to be used carefully and with a lot of thought.
+1:03:29
+So here yes that's the problem analysis over different variables maybe based on different item sets.
+1:03:43
+Yeah. So why is this a rule of thumb.
+1:03:50
+This a 5% and 40%. And that is uh, There is a text missing here anyhow, because under some I'm not sure where this text is.
+1:03:53
+I see it here, am I? Anyhow, um, I hope you see it in your PDFs, right?
+1:04:07
+Um, so. The the example is here.
+1:04:15
+When would it be still possible to do column wise deletion?
+1:04:23
+Uh, if the missing data, uh, or what would I put here?
+1:04:30
+Give me a second here to enlarge this a bit.
+1:04:36
+So column wise deletion, we said column wise deletion is something that you do if missing data is larger than 40% of the data set.
+1:04:42
+But what I'm saying is that even if 90% of your data is missing.
+1:04:55
+So according to that rule of thumb, a clear candidate for column wise deletion,
+1:05:02
+you may still want to use row wise deletion because the remaining 10% is still useful.
+1:05:10
+And the I guess circumstances under which this data is useful is when, first of all, the data is missing randomly,
+1:05:21
+so that removing these 90% of the data where we are missing a data item is not introducing a bias,
+1:05:32
+but we can basically treat the remaining 10% as a sample of the overall data set.
+1:05:39
+Still, it's a random sample, as if I drew a random sample 10% out of that data set.
+1:05:46
+And of course,
+1:05:53
+if the data set is large enough so that doing such a sampling still gives me enough rows or data records left with which to actually do my analysis.
+1:05:55
+If there's only five rows left, that's not enough, right?
+1:06:08
+But if there are still 5000 50,000 rows left. Uh.
+1:06:11
+That's plenty. Yeah. So these are the conditions under which it might still be useful to do so.
+1:06:16
+Yeah. Good.
+1:06:24
+Then you can get visualization support for making these choices of what to impute, what to impute, etc..
+1:06:30
+And this visualization that helps you with that is the so-called missingness map.
+1:06:42
+And the missingness map works in a very simple way.
+1:06:48
+You see here that for each of the columns, each of the attributes we have, they are kind of lined up here on the x axis.
+1:06:52
+Yeah. So we have here the different attributes of our data set.
+1:07:01
+And then we have here the records from the first record all the way to almost 250 records.
+1:07:05
+And what we then do is for each column where we actually have a valid value,
+1:07:12
+we color that blue each or each cell here and each cell where we don't have a valid value, we color it orange.
+1:07:19
+And once we have done that, we are sorting our columns so that the columns with the most missing values are all the way to the right here.
+1:07:29
+The columns with the least missing values are all the way to the right, left and the rows.
+1:07:38
+The records with the most values missing are all the way to the top here,
+1:07:44
+and the ones with the least number of records missing are all the way at the bottom here.
+1:07:49
+And the beauty of this is that now we have a decision space and we can say, well,
+1:07:55
+you know, we have all these columns here where there is clearly a lot of data missing.
+1:08:02
+So these columns would be good candidates for column wise deletion.
+1:08:07
+You know, just remove these columns from the data set that you will.
+1:08:12
+You are unlikely to gain anything useful from them given that so many entries are missing.
+1:08:16
+The same goes here for the row wise deletion, right?
+1:08:24
+So you have here all the records that are good candidates for row voice deletion.
+1:08:28
+Remove these rows, remove these records because there's just too many values missing in them.
+1:08:33
+And then what remains the data set you actually analyze is this one here.
+1:08:40
+And then you have of course different options. You can use either imputation for the few missing values that are in here.
+1:08:45
+Or you can use pairwise deletion.
+1:08:53
+And yeah, only when the analysis touches a particular cell with a missing value only then you remove the record from the, uh, from the data set.
+1:08:55
+Otherwise it just stays in. That's the missingness map.
+1:09:07
+Good. Often, uh, it makes sense to include missing values explicitly in your visualization.
+1:09:15
+You see here bar graph a bar graph.
+1:09:27
+You see here a histogram where they made like this little extra bar that shows the number of items for which we don't have any information,
+1:09:29
+just so that we can kind of see, okay, how many are there for which we don't have that data?
+1:09:40
+You see here a scatter plot. There are two variables.
+1:09:46
+And whenever there is, uh, only a a y value, but the x value is missing, then we encode it here.
+1:09:50
+And if we only have an x value but no y value, then we encode it here as white dots on the axis.
+1:10:00
+And then in addition we still have like this little bar graph down here where we see particular.
+1:10:07
+This is important that we can for example select all the data items for which we have no x and y value.
+1:10:15
+Then we can click on this little box here. And it will select these data items that are not visible in this chart.
+1:10:23
+But maybe we want to see okay, maybe there is a rhyme to that reason right.
+1:10:30
+There is a we can actually click on it. And then we see in a multiple coordinated view setup think linking and brushing.
+1:10:35
+Oh they all light up in one corner of that other plot, the ones for which we don't have X and Y here.
+1:10:43
+Yeah, so that might make good sense to investigate.
+1:10:50
+Uh, why certain, I guess. Values might be missing.
+1:10:55
+Yeah. So that you give explicit interaction handles for these missing data values because they don't show up in here.
+1:11:01
+You could not select them in here. Data deduplication.
+1:11:07
+Yeah. So you might uh this is an example I took from Wikipedia.
+1:11:16
+You might have data that looks like this. And, uh, it's really messy.
+1:11:21
+And the question is, can we, uh, duplicate this?
+1:11:26
+Can we find out, uh, the duplicates in them, even though they use different formatting,
+1:11:29
+uh, different abbreviations of the names and have missing values and whatnot?
+1:11:36
+And the rule of thumb here is that. Of course, first and foremost you want to use unique identifiers where you have them.
+1:11:41
+So you see for example here that the Social security number of William J.
+1:11:49
+Smith and of Smith, comma J is the same.
+1:11:54
+So they are likely duplicates of each other.
+1:11:59
+So where you have a unique identifier like the Social Security number, you can then use that.
+1:12:03
+But you can also see that we have a build smith in here for which we don't have that number given.
+1:12:08
+And then you can use what's called a quasi identifier.
+1:12:14
+So you basically combine a bunch of different attributes.
+1:12:18
+And you say if these attributes all align with each other then we are likely it's likely that we deal in this case with the same person.
+1:12:22
+Right. So if they have a similar name, if they have the same date of birth, if they have the same sex, uh, we flag them as a duplicate.
+1:12:32
+Yeah. even though we may not have, uh, a unique identifier for them.
+1:12:42
+Now it gets, of course, tricky because, uh. Yeah. Think. Chihuahua.
+1:12:50
+Yeah. How do you deal with that?
+1:12:55
+Uh, so, uh, here is where we come, uh, to string matching algorithms, in particular algorithms that do not match strings based on the actual spelling,
+1:12:57
+but that match strings based on how they would sound if you read them out aloud.
+1:13:10
+Um, and there is, yeah, this phonetic matching, uh, there is an algorithm that's called the meta phone algorithm, uh, which looks like this.
+1:13:19
+That's the first version of it, which basically takes a string and transforms it into kind of a normal form.
+1:13:28
+And then it compares these normal forms with each other to say, okay, are these two strings?
+1:13:37
+Like if I spoke them out aloud. Would they sound similar?
+1:13:43
+So the original metaphor is, um, is on Wikipedia, the double metaphor is open source.
+1:13:48
+You can find that meta phone three is available.
+1:13:55
+We have a license. So if you need that for your project let me know.
+1:13:59
+And I'm happy to give you the metaphor three so that you can use that for your project if you run into these issues with your data.
+1:14:03
+But ideally, of course, you have data that's not that messy that you would need that.
+1:14:10
+Yeah. Um, there have been there are other alternatives Kiva phones, sound decks, uh, different versions of sound decks.
+1:14:14
+Uh, and what I found really interesting is there have been, uh,
+1:14:24
+ideas around where people try to make these phonetic matching algorithms more robust by instead of using a single of these algorithms,
+1:14:29
+they use them all, and then they have a vector of different scores.
+1:14:39
+And then based on this vector and this ensemble of algorithms that they run, they then compute the likelihood of the uh, string being the same or not.
+1:14:43
+Yeah. There was a question in the back, uh, earlier. Yeah.
+1:14:55
+Well, that's what you would use. But again, I don't think that sex is a good variable to use imputation for.
+1:15:26
+So I would I would probably shy away from that. Yeah.
+1:15:33
+So again, it is a case by case, uh, reasoning that you have to, to go through there and say, okay, does it make sense here or not?
+1:15:36
+Yeah. Alive or dead. I don't know. You know, it's kind of a Schrodinger, uh, imputation, right?
+1:15:45
+Uh, no. You I, I would not impute these values. Yeah.
+1:15:52
+Uh, but there are other values that are less important.
+1:15:56
+Age, maybe, or something like this where you could say, okay.
+1:16:03
+Yeah, that's what the, uh, the Taylor marketers do and, and, and the, uh, people putting, uh, ads in front of you.
+1:16:06
+Right. Inferring from all the different, uh, data points they have about you, your age.
+1:16:13
+And with that, what you might be likely to buy or which ad you want to see.
+1:16:19
+Right. So if they know your name, they have this long table, uh, with first names.
+1:16:24
+And which years, which first names were, I guess, on Vogue so that they can kind of infer, okay,
+1:16:29
+this seems to be someone who is born in the 60s or in the 70s or in the 80s or something like this, and then they can just infer from that.
+1:16:36
+And it doesn't matter if they make a wrong pick once in a while, it doesn't matter.
+1:16:43
+As long as I don't know, in 70% of the cases they are right, or even 50% right.
+1:16:48
+Uh, they will get more clicks than as if they did not personalize the ad.
+1:16:53
+So, um, again, it depends on the scenario in which you use that.
+1:16:57
+Good data quality. Just a quick, uh, I guess, uh, mention here, this is how data usually looks like.
+1:17:05
+So my wife, she is a geographer, and she spent many years of her life, uh,
+1:17:19
+running through the wilderness along, uh, little rivers and bodies of water.
+1:17:25
+And every 50m. She had to stop. Take a picture.
+1:17:31
+See what the sediment is. Is it sand? Is it clay?
+1:17:36
+Is it what not? How deep is the water? Is there a bridge? How much vegetation is there?
+1:17:41
+Uh, etc. I had to. Then she took another 50 steps and had to do the same thing over and over again.
+1:17:48
+And she came back with these field sheets, uh,
+1:17:53
+and then had to enter them into some software from the EU where they did this big monitoring of all the bodies of water in the EU and their quality.
+1:17:56
+And, uh, this is what you come home with, right? This is there are missing values because there was a fence you couldn't get access to.
+1:18:05
+This was private property. Uh, or there was a, a loose dog that was trying to chase you, and, uh,
+1:18:13
+you could just get out of there with your bare life, and you didn't care about the data, uh, anymore.
+1:18:20
+Right. So real life happens when you make these surveys when you start gathering data like this.
+1:18:25
+And, uh, this uncertainty is often hidden in the data set that you get.
+1:18:35
+Yeah, it looks crisp, but it really isn't right. There is a lot of where, uh, they just had to gauge or, uh, what?
+1:18:43
+Whatever happened there? Right. So, uh, there are many different causes for uncertain data.
+1:18:51
+Yeah. So measurement errors, biased measurements. You know, we already talked about, uh, the, the low quality sensors.
+1:18:59
+Um, but also the manual data collection. Uh, but even if you have a something like a climate simulation, right.
+1:19:07
+These climate simulations, um, they are stochastic processes, and you run them maybe 10,000 times to see.
+1:19:16
+Okay. And then you average across all the different runs that you have to kind of say, okay, this is probably where we are heading.
+1:19:25
+This is where the direction is going. Uncertainty, right?
+1:19:32
+I mean, there is nothing to say that that's actually the case.
+1:19:37
+It might be a little off on the either side of of that average or whatever it is.
+1:19:41
+Right. So, uh, this needs to be taken into account in the visualization as well.
+1:19:46
+Ideally be exposed. Finally data transformation.
+1:19:51
+So now we have we we have understood our data set.
+1:19:58
+What's how it should look like. Which aspects of it do not conform to this understanding of how the data should look like?
+1:20:03
+We have dealt with that. We have taken this raw data and we have kind of, uh, yeah,
+1:20:12
+wrangled it into a form that we can now use by either removing parts of the data or imputing part of the data,
+1:20:19
+duplicating parts of the data, etc. and now we still end up with a data set that might be too large or that is still not normalized.
+1:20:26
+And that's what then the data transformation does. So here we have uh, data reduction as one, uh, big aspect.
+1:20:35
+Random uniform sampling is, I guess, the most common data reduction method we have where you just pick randomly,
+1:20:49
+I don't know, 5%, 10% of the data set and run with that.
+1:20:58
+There are more sophisticated forms of sampling, stratified sampling for example.
+1:21:03
+Stratified sampling is also a random sampling, but it's done proportional across certain subgroups of the data.
+1:21:08
+Yeah. So for example, if I want to have a random sample of 1000 students from a U.
+1:21:17
+But I want among these thousand students. I want them to be exactly proportional to how large the faculties are.
+1:21:25
+Then what I would do is I would first look at the whole student population.
+1:21:35
+I would say, okay, uh, 30% of the student population studies at net 20% studies at health,
+1:21:38
+uh, 10% studies at uh, I don't know what BS or whatever it is.
+1:21:46
+Right. And then based on this distribution, I would also say, okay, let's draw a random sample of, uh, whatever.
+1:21:51
+20% of a thousand students would be 200 students.
+1:22:00
+So let's draw a random sample of 200 students from, uh, what did I say?
+1:22:04
+Uh, health. And let's draw a random sample of 300 students from.
+1:22:10
+Net. And let's draw a random sample of exactly 100 students from BS,
+1:22:14
+so that the composition of that sample is exactly as And representative of the big overall population of students.
+1:22:19
+If you did a random uniform sampling, you would also round about get into the same neighborhood, but maybe one has one more.
+1:22:29
+The other one has one less, etc. and if that sample is somehow important, there is maybe a political process, people have a vote,
+1:22:39
+etc. things become important that you actually sample really according to the proportions that you have there.
+1:22:46
+And then there is quota. Sampling quota. Sampling is nonrandom.
+1:22:56
+And this is where I put this here.
+1:23:00
+You want to sample 1000 EU students proportionally across faculties.
+1:23:04
+But you want to make sure that these 1000 EU students are 500 male 500 female.
+1:23:10
+Nuh um. So quota sampling ensures a particular quota and that is important.
+1:23:18
+Also, uh, if you, for example, do visualizations over, let's say, minorities, for example, you cannot do a visualization or data analysis,
+1:23:25
+even if you did a stratified sampling and said, well, you know, among the sample,
+1:23:39
+it makes total sense that there is only two people from Germany or whatever, right?
+1:23:45
+You cannot draw any statistically significant conclusion from that.
+1:23:49
+You need at least, I don't know, 5 or 10 people from each country of origin to make that possible.
+1:23:54
+So you can impose that minimum through such a quota and say, you know, yes,
+1:24:00
+I want to sample across them, but at least from each of them I need ten to make this work.
+1:24:05
+Otherwise my statistics break down. Yeah.
+1:24:11
+So that's quota sampling just to give you a couple options, uh, so that you don't, you know, have to do the, uh, naive random sampling every time.
+1:24:14
+And then I already mentioned it for geospatial data.
+1:24:27
+You will then, for example, use different kind of sampling, the same also for a time oriented data.
+1:24:30
+Right. You cannot just pick time points randomly.
+1:24:36
+You will, uh, use time points or sample time points in a in a different way than than you would sample.
+1:24:39
+Uh, I guess normal data, so to speak. Yeah.
+1:24:47
+And I'm not sure whether we actually will look into this.
+1:24:51
+Uh, so let me just, uh, introduce you to the, um, perceptually important points.
+1:24:56
+What perceptually important points are, is. So that would be for time series.
+1:25:03
+So if you have a time series that looks like this I don't know.
+1:25:09
+What perceptually important points is that you take the first time point and you take the second time point.
+1:25:18
+They are set. You connect these two time points with each other, and then you take the time point that has the largest deviation from that line.
+1:25:26
+That would be this guy here. So we add this guy to the mix.
+1:25:39
+And. Adding that to the mix gives us a new line.
+1:25:44
+It gives us this line. And then you do recursively the same.
+1:25:51
+So for each of the line segments we have, you look for the point that has the largest deviation from that line,
+1:25:56
+which would in this case be this guy here and probably this guy here.
+1:26:02
+And then you connect them.
+1:26:08
+So this is. Our ghost now and then you do recursively the same and so forth.
+1:26:12
+And you do this until you have as many points as you need.
+1:26:22
+Yeah. And these gathering these perceptually important points gives you a much better, uh, sampling of the underlying,
+1:26:26
+uh, time series and its fluctuation than if you would just use random points from here.
+1:26:36
+They would not generate something that is as representative in the end.
+1:26:42
+Yeah. So this is, uh, perceptually important points.
+1:26:46
+Perceptually important points.
+1:26:51
+Important points. And you can look up this algorithm on Wikipedia.
+1:26:59
+It's called the Douglas. Uh, poker.
+1:27:06
+Algorithm. Yeah, we will see this again.
+1:27:15
+This is not only used for time series. This is for example, also used for uh, complex shapes.
+1:27:23
+Like for example, if you have the outline of a country and it has all these little nooks and crannies.
+1:27:30
+Yeah. Yeah. That looks like France, doesn't it? So you have all these nooks and crannies and you say, okay, this is too complicated.
+1:27:37
+This is this is too messy for the visualization I have in mind. I need a simplified version of that.
+1:27:46
+Then they do very much the same. So they choose, I guess, four points or something like this.
+1:27:51
+Connect them and then find perceptually important points to add to the mix until you say okay, I have now a polygon of,
+1:27:58
+I don't know, 50 or 100 points that roughly approximates France and still, I guess, uh, discernible as France.
+1:28:08
+But it gives you a much more abstracted look than the UN, the actual underlying geography here.
+1:28:18
+That I do not know. I've never seen this for collision detection, but on the Douglas algorithm, there is a Wikipedia article.
+1:28:34
+Maybe, uh, it's, uh, listed there. Good sampling.
+1:28:40
+You've already seen the sampling lens? Yeah, I've showed you when we were talking about lenses.
+1:28:46
+So an interactive way. And you can adjust the sampling rate depending on, you know, whether it's still too much within the lens or not.
+1:28:53
+And you can then suddenly see patterns in this otherwise completely over plotted, uh, parallel coordinates plot here.
+1:29:02
+Aggregation. Yeah. Clustering. You could say so.
+1:29:12
+Instead of showing the individual points, we can aggregate them, uh, for example using rectangles or using, uh here these uh,
+1:29:16
+convex hulls so that we get a hierarchy of rectangles including rectangles,
+1:29:27
+including rectangles, including rectangles all the way to the individual data points.
+1:29:35
+How is that useful in visualization? I brought you an old video that shows this nicely.
+1:29:41
+So this is a come on play.
+1:29:47
+Play. So much for that.
+1:29:53
+I show you after the, um, doesn't play, I show you after the the break.
+1:29:58
+Good. And that brings us to the end reading recommendation.
+1:30:08
+There is this wonderful quartz guide to bad data from which I took the Chihuahuan story.
+1:30:15
+They have much more interesting aspects there about bad data.
+1:30:20
+Um, so, for example, what I didn't know is, uh, that in Excel, if you have January 1st, 1900 or 1904,
+1:30:25
+uh, these are, I guess the, um, yeah, the, the base dates from which Excel counts all dates.
+1:30:34
+And the interesting thing is that in, uh, most spreadsheet application, it's 1900 except Excel on Mac users, 1904 for some reason.
+1:30:43
+Uh, so if you know, you know, uh, or also about inflation, yeah.
+1:30:55
+Might be relevant to some of your projects if you are talking about cost.
+1:31:02
+You have a project about that. Then you might need to adjust the values for inflation.
+1:31:08
+Otherwise they are not comparable to each other. And uh, there are different I guess, uh, calculators and APIs to do that.
+1:31:14
+For next Monday we're going to do the recap lecture.
+1:31:27
+And it would really make a lot of sense if you were revisiting these models.
+1:31:31
+Again, if you haven't read this, because we will put them here big on the, uh, blackboard and discuss them in detail.
+1:31:38
+So if you already knew a little bit about them, that helps.
+1:31:44
+Uh, so that this is not completely, um, I guess new new ideas and new stuff, uh, being shown there to you.
+1:31:48
+There is a question. Yes. Ya.
+1:31:56
+Ya ya ya. I, um.
+1:32:27
+Ya. Mm.
+1:32:42
+Neither have I. Um. What you sometimes see is that data is being compiled from multiple sources that they then have.
+1:32:56
+Okay. These data points come from here, and those data points come from their etcetera, whatever.
+1:33:04
+Um, that they kind of say, okay, in order to create this, I guess, hold some data set that has actual values for all the observations we want to show,
+1:33:09
+we had to combine multiple data sets with each other, but in which way they combine these and what how they dealt with conflicts.
+1:33:19
+If one data set said so and the other one said otherwise, which ones did they believe more or did they average the values or whatever?
+1:33:27
+I've never seen, uh, it discussed at that level either.
+1:33:34
+No, no, but it should be. I, I, I fully agree, right.
+1:33:38
+Mhm. There should be some link to computational notebook or something like this.
+1:33:42
+Right. For those interests to say here click on this and it will take you to whatever Jupyter notebook or somewhere,
+1:33:47
+uh, a colab Google Colab notebook or something. Uh, that, um, that contains the code.
+1:33:53
+Yeah. Mhm. Good point. Good literature sources.
+1:33:59
+And then after the break, we will be talking about the preparations for the Tar session, which is our blackhead visualization exercise.
+1:34:06
+So your task after the break will be to prepare an intentionally misleading visualization.
+1:34:18
+Right. So for once in your life, do the unethical thing, get it all out of your system.
+1:34:25
+Be as mean as you can be. Lie as hard as you can.
+1:34:33
+Uh, this is your chance, and you can even win prizes after the break.
+1:34:38
+We'll meet back here at 1125. Then let's get going for the third hour real quick.
+1:34:42
+Uh, I promised you the video that wasn't playing before, and here it is.
+1:34:49
+So that's how Clustering is being used to show different levels of detail.
+1:34:57
+So here you can imagine using the scroll wheel on your mouse not to zoom in or to zoom out,
+1:35:04
+but instead to, uh, adjust how much information you actually see.
+1:35:12
+So in the end of this network, only three clusters remain.
+1:35:20
+And then we are kind of you could say zoom out again, uh, where we then get more and more and more information.
+1:35:24
+You see how the clusters peel apart from each other, uh, to form the, uh, underlying network.
+1:35:32
+Yeah. So this video is from 2004, so it's over 20 years old.
+1:35:39
+Uh, quality isn't that great, but it shows you what you can do.
+1:35:43
+Just imagine.
+1:35:47
+In the same way as you combine zooming and panning for smooth navigation, what you could do by combining this kind of interaction with zooming.
+1:35:48
+So you zoom a little and at the same time as you zoom. Also, more details come out and the moment you zoom out again.
+1:35:59
+Yes, you're also kind of reducing, uh, the, the view.
+1:36:05
+But at the same time you are also aggregating the data so that even though the view becomes smaller,
+1:36:10
+you are not cramming too much information onto the same or onto the smaller drawing space that you have available.
+1:36:16
+Yeah. What sometimes used to do this is called uh, screen entity budget.
+1:36:25
+So you assign a number how many data items can you show on your screen at any given time.
+1:36:30
+And then as you zoom in you will see, okay, there's too many. So you I have to aggregate.
+1:36:37
+Oh it's actually I'm below that threshold. I can actually unfold some of the data again.
+1:36:42
+Yeah. Um, so good. That was that video.
+1:36:47
+Go away. So blackhead visualization. That's a fun exercise we do every year.
+1:36:54
+Uh, I'm also going to show you some examples from, uh, what the last years, uh, people have done.
+1:37:02
+But of course, only on Wednesday after you have thought about this yourself, I don't want to spike the ball here.
+1:37:07
+The idea is to take four data sets. You can also just take one of them.
+1:37:13
+Uh, I just want to give you four data sets so that you have a bit of, I guess, data to work with.
+1:37:19
+These data are daily temperature and our yearly temperatures in Dallas, Denver, Oklahoma City and Seattle.
+1:37:27
+Uh, and you have the actual data and the ten year moving average given you can find the data on bright space in two days week, third hour.
+1:37:36
+The data set is there as a zip file. And your job is to visualize this data set?
+1:37:46
+Or any part of it? You don't have to go for all the four cities or whatnot.
+1:37:55
+You can just say, okay, I'm just visualizing Seattle or whatnot. Um, and to do so in a way that is as misleading as possible.
+1:38:00
+And what that means, I'm going to go into that in just a moment.
+1:38:09
+So some of the details. The data is on bright space.
+1:38:13
+Yeah. And the content first half of the semester, week 40.
+1:38:19
+The task is to create a misleading visualization of that data.
+1:38:23
+There is one rule. And that is you may not falsify data.
+1:38:29
+So it actually has to be a visualization of that data.
+1:38:35
+You cannot just invent data and say ha ha ha, I fooled you all. That's not even Seattle.
+1:38:39
+That's data from the moon or something like that. Right. Um.
+1:38:44
+The process, the tooling is completely up to you, so whatever you like to use, if you use, I don't know, Excel.
+1:38:48
+I personally like to use, uh, LibreOffice calc.
+1:38:57
+So the spreadsheet, uh, application there from LibreOffice because it allows for its, uh, diagrams to do an SVG export.
+1:39:01
+And then you can load that into Inkscape and have do some shenanigans in the post-processing there.
+1:39:10
+So that's something that. Yeah, but it's you can sketch it by hand.
+1:39:16
+You can use PowerPoint whatever. Right. This is not a, uh, competition about technical skills or anything, right.
+1:39:21
+It's about visualization skills. You hand in, uh, your submission as a PDF, PNG, or JPEG in your projects group discussion board.
+1:39:29
+So you are signed up to a project on bright space and under discussions you have a group discussion board that only you have access to,
+1:39:45
+and I can look into it and you just make a new thread there because I don't want to bombard it with 50 emails.
+1:39:54
+Right? You make a new thread there, say submission for the, um, black hat and you put your, uh, PDF, PNG or JPEG there.
+1:39:59
+Please don't send me any computational notebooks. I'm not going to open them.
+1:40:09
+Don't send me your, uh, whatever it is.
+1:40:14
+Excel spreadsheets. I'm not going to open them.
+1:40:19
+Yeah, make me a PDF, PNG, or JPEG that I can just screenshot and put on the slide for the presentation.
+1:40:21
+Then the deadline for that is tomorrow evening at 8 p.m..
+1:40:28
+Then I'm going into the discussion board, and I'm going to collect everything I can find there for our Ta session on Wednesday.
+1:40:33
+And then we're going to discuss the results during the Ta session on Wednesday.
+1:40:41
+There is a question. Yes. It in the past.
+1:40:49
+So there is again there is no rule. You can also have multiple submissions per group.
+1:40:57
+My suggestion if you want a chance to win, is to focus on one submission and make it really, really, really good.
+1:41:02
+Instead of having multiple mediocre submissions, that's at least in the past,
+1:41:10
+those groups that have had multiple submissions rarely made it to the end.
+1:41:17
+Also, what has often not worked is there were groups that try to compete in multiple categories at once,
+1:41:24
+so they want it to be the most misleading and the ugliest at the same time.
+1:41:33
+Also doesn't work. Yeah. Because you it's good to go all in on one goal and just do that.
+1:41:38
+That's my recommendation. But again, you can choose. Um, and here that brings us already to the evaluation category.
+1:41:46
+So there will be three categories. The first is what I call the longest.
+1:41:54
+So that's the group that manages to squeeze the most visualization mistakes into one shot.
+1:41:59
+And we count them during the Ta session.
+1:42:07
+The ugliest is the group that simply made the ugliest visualization that will be by popular vote and the most unethical.
+1:42:10
+That's the group whose visualization most convincingly conveys the exact opposite of what's in the data.
+1:42:19
+Yeah. Also by popular vote. So think of my mom, right?
+1:42:27
+If she saw your visualization in the newspaper and she would totally believe it,
+1:42:31
+then you have a good candidate there for the most unethical visualization, right?
+1:42:38
+That just flies under the radar.
+1:42:42
+And, uh, gives you false information with, uh, but in such a nice and polished way that it just looks totally believable.
+1:42:44
+Yeah. Yes.
+1:42:57
+So it brings us, of course, to the big question what counts as a visualization design mistake?
+1:43:08
+Well, first of all, everything you know, cut off X is for a bar graph.
+1:43:14
+Glass slippers, perspective distortion. Right?
+1:43:21
+Uh, a bad color scale. Abusing the gestalt principles.
+1:43:26
+What doesn't count? It doesn't count if there is a lot of other plotting in your visualization,
+1:43:33
+simply because you scaled it so that it's just a lot of data in a very small drawing space.
+1:43:39
+That's I mean, anyone can do that. That's, uh, that's not really a visualization design mistake using subpar channels, right?
+1:43:45
+Saying, oh, I didn't use position, but length.
+1:43:55
+I'm such a bad boy because I know it's not at the top of McKinley's schema.
+1:43:59
+No that's not. Yeah.
+1:44:03
+I mean, uh, we can of course, discuss using a magnitude channel for a categorical value or using an identity channel for a numerical value.
+1:44:04
+That would be a mistake. Yeah, but using a subpar channel is not a mistake.
+1:44:16
+It's just your choice. Also, mapping the data randomly, just assigning random positions is not.
+1:44:21
+Yeah, that goes in the direction of falsifying data, just inventing data.
+1:44:28
+If there are multiple effects due to a single design decision, we'll only count them as one.
+1:44:34
+So for example, if you make a design decision that your visualization is 3D.
+1:44:39
+Then occlusion. Perspective. Distortion.
+1:44:44
+All these issues that come with 3D, they don't count extra, but it's just one design decision that you made, namely 3D.
+1:44:48
+That will give you then one point. Yeah, that's just so that you have a rough idea of how we're going to count.
+1:44:55
+Yeah, there will be corner cases as always, as there was also for the 3075, uh, exercise.
+1:45:04
+Right where we give half a point here and half a point there. It just happens. Good.
+1:45:11
+And, uh, just so that you know what you're competing for.
+1:45:16
+Yeah. So I bought these three big bad boys.
+1:45:21
+And, uh, for each winner in, uh, the different categories, there will be one of those.
+1:45:25
+Yeah. So I hope that's motivation enough to to put everything you've got behind it and do your worst, uh, to to win this competition.
+1:45:32
+Yeah. Any questions? If you have questions.
+1:45:45
+So the idea is to use this time right now, the remaining minutes, I don't want you to spend too much time in your free time or whatever on this.
+1:45:52
+Right. But we need to have this ready for Wednesday. I cannot a lot time on Wednesday for that.
+1:45:59
+So start now. Finish it at home. Don't put too much effort in it.
+1:46:06
+Right. Uh, the main effort should still go into the cost project, of course, but use it, right?
+1:46:10
+In particular, if you had this itch to make a really bad visualization right after, now you know what a bad visualization.
+1:46:18
+I mean, in how many ways a visualization can be bad. Yeah.
+1:46:25
+Uh, now is the time to scratch that itch and to, uh, to get, uh, to do this.
+1:46:29
+All right then, uh, happy? Uh, yeah.
+1:46:36
+Whatever. Uh, misleading. Uh, and, uh, I look forward to all your submissions.
+1:46:39
+All right, you can continue on. We have five more minutes, but I just want to take the chance to say goodbye for today.
+1:46:46
+A little early, so that I can, in all patience, put together my gear here and don't have to hurry as much as I usually have to.
+1:46:53
+There will be office hours later today,
+1:47:02
+so come by the office if you want to discuss your course project or any of the course contents or this exercise,
+1:47:04
+whatever it is you have on your mind, I'll be there until two, 230 ish.
+1:47:11
+Uh, so yeah. And uh, yeah, if there are questions, feel free to still ask here while I'm around.
+1:47:16
+Um, otherwise, we'll see each other on Wednesday for a fun exercise and lots of chocolate, right?
+1:47:25
+So thanks for being here today. Thank you. Bye bye.
+1:47:33
+All right. Good morning. Good morning. So welcome to today's database lecture.

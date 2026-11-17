@@ -1,0 +1,1657 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture8
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Good morning everyone. So I see a few of you made it back from photos for you.
+0:00
+That's great. Uh, welcome to the second half of the show, so to speak.
+0:06
+Uh, we are going in this, uh, second half of the semester to look at more, I guess, complex visualizations.
+0:11
+Right? So, so far we have looked at the basics marks, channels, tasks, uh, data,
+0:21
+a little bit of pre-processing the data, uh, a little bit of doing designs, whatnot.
+0:31
+This was all fine and good, but now when you go out into the real world, you will encounter data that is more complex.
+0:37
+You will encounter data that is suddenly no longer, yeah, you know, just quantitative or qualitative,
+0:48
+but you suddenly have network relations that don't really fit that structure.
+0:58
+You suddenly have geospatial positions. You suddenly have timestamps.
+1:04
+None of these we have covered so far. Maybe you are asked to integrate data visualization with machine learning, like not as a pre-processing step,
+1:09
+and then just visualize the outcome, but really as a tight coupling between the two.
+1:21
+So this is what we are going to look at in this second half of this semester.
+1:26
+And these more complex settings that I guess are more realistic than what we have talked about so far,
+1:31
+and also what is not definitely not captured in the Excel charting Wizard, etc..
+1:39
+Right. So where you really need some good visualization knowhow.
+1:47
+The plan for this week is as follows. We will be talking about multivariate visualization for the first two hours today, there is no quiz.
+1:52
+It kind of seemed I mean, our last lecture was already kind of a recap lecture.
+2:03
+So doing another quiz like a recap of the recap seemed a little too meta for me, so I left that out.
+2:10
+We're going to start up the quizzes, then next week again. Then in the third hour today we will be doing two visualization critiquing critiques.
+2:17
+Yeah. And on Wednesday where we'll start a little later than usual.
+2:26
+So around 1230 because I have a meeting up until 12 and the main campus and it's a bit involved.
+2:31
+So anyhow, we start a little later, around about 15 minutes later on on Wednesday.
+2:40
+And on Wednesday we will be, uh, first discussing the mid-course evaluation a little bit,
+2:45
+and then we are going to revisit, uh, the, I guess, three models that we had on the blackboard last lecture.
+2:51
+Yeah. You remember Munster's nested model, the visualization pipeline, Fenwick's model of visualization.
+3:01
+And we are going to apply them to Jimmie's case, the ice cream truck.
+3:08
+Yeah. To kind of see how if we had known these models in the first to session,
+3:14
+how could it have helped us to answer or to ask better questions, uh, to maybe guide us towards better solutions also?
+3:19
+Yeah. So that they are not just left hanging there, but we try to, I guess, tag on to them.
+3:29
+Good. So that's the that's the overall plan.
+3:35
+Uh, one more quick service announcement. I'm, uh, Oswald, uh, from Group 31.
+3:40
+If you are hearing this, seeing this, if you are in the room, uh, please check your emails.
+3:48
+I need you to swap into a different, uh, The exams slot to.
+3:52
+It's just to compact the schedule, right? So please, uh, do that.
+3:56
+All right. Good. Then let's get started. We are here.
+4:02
+Yeah. Multivariate visualization is our topic today.
+4:07
+Why should we talk about multivariate visualization specifically?
+4:15
+I mean, we've already had our basic chart types. Uh, and I guess they can cope with a bunch of variables because we have a bunch of channels.
+4:19
+So if we have two attributes. Well, you know, I'm a stickler for I really like my scatter plots.
+4:29
+Right. Position position. It doesn't get any better than that. So just map them onto a scatter plot.
+4:36
+If they are quantitative you can add a third variable.
+4:43
+Then you have maybe the size to encode that third variable.
+4:48
+All right. So far so good. You maybe have a fourth variable that you want to add.
+4:52
+Well, you can add color. Still a channel that is available. Yeah.
+4:57
+Maybe you add then another categorical value. On top of that you can use shapes to do that.
+5:01
+Not only does this not scale. Yeah.
+5:10
+What if I want to add four more variables to this. Or ten.
+5:14
+Yeah I mean there is only so many channels to go around. But also it becomes very unwieldy to to read off.
+5:18
+If I asked you, you know, can you tell me what the is, whether there is some kind of correlation or pattern between,
+5:29
+uh, I don't know, color and size, I don't know, or shape and size or it's very hard to really draw these conclusions.
+5:38
+The more of these, uh, Channels you have.
+5:49
+And the reason is simple. You remember I showed you how we test for which channel is, I guess, a more pre attentive than another channel.
+5:53
+How a channel is more quick, how we are more quick to perceive a certain channel than the other,
+6:04
+is by encoding something into one channel and then using the other channel as kind of a distractor.
+6:10
+Uh, that is kind of sprinkled across that. Now imagine not just another channel as a distractor, but you have one channel you want to read,
+6:16
+and then you have five other channels serving as distractors.
+6:23
+You have form and you have color and you have size, and you have all kinds of things that you have in there.
+6:27
+It becomes really, really hard to read of that one channel that you are interested in.
+6:32
+Yeah. So this doesn't scale. Here is a real life example.
+6:37
+People still try uh, so apart from uh, of course, the botched color scale that you should have spotted like me when I put the the slide up.
+6:42
+How many channels do they use in this example that I found on the net?
+6:56
+Just count them real quick. So who has an idea how many channels are being used in this?
+7:04
+Yeah. Four. Do we have more?
+7:15
+Yeah. Five. So what are the five channels? Yeah, that's that's the attributes.
+7:22
+But but what's the the channels. Yes.
+7:32
+Positions. Exactly. Size, color.
+7:39
+Yes. And then they have the the label to indicate the geospatial location.
+7:45
+Yeah. So they have put five channels together here.
+7:51
+I would not recommend doing that. Oh good.
+7:56
+So we are going to look at how can we do better today.
+8:02
+And as a I guess a way to order the different ways in which you can do this.
+8:05
+We are looking at our different marks, using points, using lines, using areas through nesting.
+8:11
+Uh, and then we are looking also at uh, what I call others because they don't really fit into maybe pixel based could maybe be used for points.
+8:21
+But anyhow, it's it's kind of a different sort. You will see. All right.
+8:31
+So let's start with points. How can we use points to show multivariate data.
+8:36
+And one plot that I don't want to spend too much time on, but that it's important that you know it's out there is the ternary plot,
+8:42
+and the ternary plot is a special plot for three variables.
+8:50
+Ternary.
+8:57
+Yeah, but these three variables variables cannot just be any variables, but they have to add up to a given total of 1 or 100% or something like that.
+8:58
+And then you have this triangular coordinate system,
+9:11
+and you use points in the same way as you would use them in scatter plots to position, uh, a data point there.
+9:18
+So here, you see, it's very common in the earth sciences, in the,
+9:26
+in the geosciences when they take soil samples and then they measure the percentage
+9:31
+of silt and the percentage of clay and the percentage of sand in these samples.
+9:37
+And then these, of course, need to add up to 100%.
+9:43
+So we have three variables adding up. And uh, let's, uh, where are we here?
+9:48
+Here is my bubble. So let's take, uh let's take, uh, like this point here.
+9:56
+So this point is exactly on the what is this here on the no, on the 90% line here.
+10:01
+So it has 90% silt. Does that even make sense?
+10:12
+No. It has. Wait a second. I'm confusing myself here.
+10:16
+No, it's it's this line here. It's on the 70% line.
+10:21
+It's on the 70%, uh, I believe. And then we have 20%.
+10:25
+Yes. So 70% silt, 20% sand and 10% clay.
+10:31
+I think that's the way. Yeah. So it takes, you see, uh, even I because I don't use these kind of plots.
+10:38
+Right. They are they are a bit specific to certain domains, but you will encounter them in practice.
+10:46
+Uh, um, and these domains are very fond of these plots, and they work once you've gotten used to how to actually read them off.
+10:51
+Uh, they work well. Why do they work so well?
+11:00
+Because if you have a plot like this, what happens is that your drawing area can be subdivided into, I guess, regions of similarity.
+11:03
+So anything you see here that has over 55% clay and I guess.
+11:16
+What is that? Now I'm again confusing myself, I guess, uh, trying to make that out here.
+11:24
+Well, you see this this this top part basically that's just called Clay, right?
+11:32
+Uh, because it has a high amount of clay, no matter of whatever else, uh, is mixed in there.
+11:36
+And then you have the loam and you have the silty loam and you have the.
+11:41
+Whatever. Right. So you have these, these different categories of soil that kind of in which this, this space is subdivided.
+11:45
+And that's the nice thing about showing, I guess, a space of all possible combinations of these three variables.
+11:56
+Right. So this gives you the full, I guess we would call a design space of, uh, of, uh, soil.
+12:06
+Yeah. All possible combinations. And then you see what they are being called.
+12:14
+Uh, yeah. So it's a very common visualization in certain fields and you should know about it.
+12:19
+Not sure whether you should be using it. I've seen it only once in a student project.
+12:26
+They used it for basketball visualization. So they had three attributes.
+12:31
+Three player attributes. Like how good of a, I don't know, shooter and catcher and whatever.
+12:35
+They were right. Uh, and, uh, they kind of added up to, to an overall profile, whatnot.
+12:41
+Um, so yeah, they had, I guess overall 100% talent points.
+12:49
+And then they were kind of subdivided into these three different, uh, skills that a basketball player needs.
+12:53
+And then they had, I guess, all the whatever.
+13:00
+I'm not I have no idea about basketball. Right.
+13:05
+But they had all the, the people who, who go for the, the basket and they have all the ones who do defense and whatnot.
+13:07
+And it kind of separated nicely into these. So it, it kind of made sense.
+13:14
+And it's a little easier to read off once you add interaction with them.
+13:18
+Right. So at the moment I can actually hover over regions,
+13:24
+hover over points and get the readouts so that I don't have to painstakingly follow these crazy lines.
+13:27
+Uh, things become a little easier. All right.
+13:33
+Now, usually you have more than three. And this is what is interesting for us.
+13:37
+And again, you know, I like scatter plots. So why not scale up scatter plots?
+13:43
+Scatter plots are known for only showing two variables.
+13:50
+So here you see a scatter plot matrix of what is that?
+13:55
+Eight variables. And they show all pairwise combinations.
+14:00
+So I'm having a hard time reading this here. But maybe I yeah maybe maybe I can read it here.
+14:07
+So if we have take this guy down here.
+14:13
+Yeah. So that would be wind speed on the y axis and vapor pressure on the x axis.
+14:19
+Yeah. So you have all possible combinations in here.
+14:26
+And yes, you can of course not see the individual details and all the finer things, but you get the big picture right?
+14:31
+You see that there is a correlation, as it should be, between max temp, min temp,
+14:38
+and average temp, and that the temperatures are correlated with the vapor pressure, for example.
+14:43
+Right. So you have uh, can I get my where is that here.
+14:52
+Yeah. So so you have these guys here show the positive correlation.
+14:56
+And you show here the negative correlation between the temperatures. Yeah.
+15:00
+Also the soil temperature, uh, and the vapor pressure.
+15:04
+Yeah. So you see these patterns immediately.
+15:08
+And you can then select a scatter plot of this kind of set to investigate it in more detail and find outliers or whatever you're interested in.
+15:11
+Now, if you take a look at this, uh, matrix, you will see that the main diagonal is kind of unused.
+15:23
+So what you will also often see is that they use the main diagonal to just show histograms of the individual variables by themselves.
+15:34
+Yeah, so you cannot just see each variable against plotted against each other variable.
+15:45
+But you can also see how each variable by itself kind of distributes within its own value range.
+15:50
+So this is a nice addition to embed that there.
+15:58
+Now we still wasting space because all the panels above the main diagonal are just mirrored from the panels below the main diagonal.
+16:02
+And that's kind of I mean that's kind of an easy twist to do in your head.
+16:16
+So why waste that precious, uh, drawing space?
+16:22
+So what you will also sometimes see is so what you have here is above the main diagonal.
+16:26
+You have the original scatter plots. Then on the main diagonal here. It's not, um, a histogram, but.
+16:32
+Kind of a continuous, um, density function showing us the distribution of these variables.
+16:39
+You see that they are bimodal, the two down there, etc..
+16:47
+And then what they have below the main diagonal is kind of a contour map that shows you how many points there are in certain regions,
+16:51
+how dense the points are, because that's one issue that you have that you have up here.
+17:00
+You have no idea how many points there actually are over plotted here. Is that only ten?
+17:06
+Is that a hundred? What's what's going on here? Right. With the density map you can get a read on that.
+17:10
+You can see how many points are there. You can even in these I guess bigger, uh, clusters.
+17:16
+Yeah. You can see then, uh, here where, oh where is where am I?
+17:24
+Here. Yeah. This this the mirror? Uh, yes, exactly.
+17:30
+You can see that that here is where the meat lies. Uh, and this is, there's a lot of points, uh, being, I guess, than in this spot here.
+17:34
+Yeah. So scatterplot, um, matrix allows you for, you know, playful customizations.
+17:44
+You have these panels and you can use these panels to your advantage.
+17:56
+You don't have to fill them all with scatter plots. Yeah.
+18:02
+Scatter plots by the way often also just uh, abbreviated as plums as called for scatter plot matrix.
+18:06
+Yeah. Interaction and scatter plot matrices.
+18:14
+Uh, classic brushing and linking. Yeah.
+18:19
+So, uh, if I select points in one scatter plot, then this selection is passed on to all the other panels,
+18:22
+and I can then see where the points that I selected in that one panel are, where they lie in the other panel.
+18:33
+Yeah, that's kind of the if you want to have interaction within a scatterplot matrix, that's the one that you want.
+18:41
+Yeah I'm not sure why it says linking and brushing. It's brushing and linking.
+18:50
+But yeah so that's the scatterplot.
+18:53
+It's a very powerful technique to use if you don't know what else to do yet.
+18:58
+You're seeing the data set for the first time. You have no idea what might be a good way of showing it yet.
+19:05
+Well, start with the scatterplot matrix and see what it gives you.
+19:12
+And then you, uh, you go further down from there.
+19:16
+Another option is red vs in red vs each Attribute that you have in your data becomes an anchor point.
+19:21
+On a on the, I guess, circumference of a circular drawing space.
+19:35
+So we have the circular drawing space here. And then in this case they put a variable one variable two variable three variable four.
+19:42
+Here it's just anchor points just points for each variable. You put one of these points.
+19:52
+And then whenever you want to put a point into that drawing space.
+19:57
+You have a I guess the mental model would be to have a spring that connects that point to that anchor point, and the spring force.
+20:04
+Pulling that point towards that anchor point is proportional to the value.
+20:20
+So we have to normalize the values so that the higher the value,
+20:26
+then I guess the spring force becomes one, and the lower the value, the spring force becomes zero.
+20:31
+Yeah. So you see that this point is not at all pulled in this direction.
+20:36
+So I guess it's the lowest possible value for, uh, variable three here.
+20:41
+Yeah. But it's pulled quite a bit towards v4 and v1.
+20:46
+This this technique has an issue.
+20:56
+Can anyone think of the issue that we might run into when visualizing the points in this particular manner?
+21:03
+Um. Yeah, this is not for reading off.
+21:19
+Right. This is again in the same way as for the scatterplot matrix.
+21:32
+This is just to to get the big picture. Yeah. So so this is not about reading of individual points etc..
+21:36
+Um. But there's a principal issue with this visualization technique.
+21:44
+Yeah. Yeah.
+21:50
+You're getting close there. You're getting close. So the issue is correlation between variables.
+22:00
+So let's assume let's assume we have here our radial drawing space.
+22:10
+And I have here we what do we have here V3.
+22:18
+And I have here V1. Now if we one and v3 are correlated.
+22:22
+Meaning that if whenever we run has a high value, also v3 has a high value, they will cancel each other out.
+22:33
+And if v1 has a low value, then also v3 will have a low value.
+22:42
+They cancel each other out, which means that our points will be lying on like a very thin elliptical kind of a.
+22:46
+They will be lying somewhere here. Yeah, I mean they still distribute nicely between V2 and V4, but we we don't get to see anything from that.
+22:59
+Yeah. We are not using our drawing space nicely. So that's, that's the issue.
+23:10
+And this is where red vs Deluxe comes in.
+23:18
+Redfish Plus plus is similar, both similar ideas.
+23:27
+So what they do is you see here four variables and you see the original redfish.
+23:30
+And you see exactly that pattern that I just mentioned.
+23:36
+Yeah, we have this very strong linear, uh uh, yeah I guess pattern showing up mode of showing up here.
+23:38
+Um, that is an indication that some that in uh, the, the cobalt, I guess, and the iron here are somehow correlated with each other.
+23:48
+What Redfish Deluxe does for us is that it computes the pairwise correlation between these variables.
+24:00
+And then you see that here it does not only make sure to place those that are correlated side by side,
+24:09
+so they are no longer separated, uh, by another element here, but also it spaces them according to their correlation.
+24:17
+So the more they are correlated, the closer they are being placed on that circumference and the less they are correlated.
+24:25
+The further apart they are. And then you can see how nicely these three clusters that they have there, whatever that is, are suddenly visible.
+24:34
+Yeah. Which is completely botched together in the original radius.
+24:44
+Yeah. So if you want to use read this, uh, always use the deluxe or the red verse plus.
+24:49
+Plus, uh, there are other versions out there.
+24:55
+Uh, if if you dive into this field, um, it's of course, important to understand that you can no longer read off the individual position.
+24:59
+Yeah. This is a latent space. Yeah. Only the relative position from one point to another is meaningful.
+25:11
+But the absolute position of a point? Not so much.
+25:19
+I mean, yes, you can of course see in particular for those that are very close here to the.
+25:24
+Yeah, that I mean yes, we get some feeling but for those that, that, that are somewhere in the middle,
+25:29
+you don't know how the different forces have been kind of pulling them to the side in particular if you have more than four variables, right.
+25:36
+Let's say you have 8 or 12 there, it becomes very hard to kind of see how that in which direction they actually lean.
+25:44
+You can, in the same way as we had it for the scatterplot matrices.
+25:55
+You can also add histograms as they have done here.
+26:00
+Yeah. Here you see a bunch of different uh I don't know how many variables these are, but instead of having anchor points,
+26:04
+they have these regions where they actually show the histogram of how these distribute.
+26:12
+And you can also as you see here, over there on the right, have something of a density map underneath.
+26:16
+In case you have a lot of different points, you can then, uh, see where is the meet, where, where actually most of them.
+26:25
+So these are the point techniques.
+26:38
+Point techniques are very, um, a very prominent points are beautiful structures because they don't take away a lot of drawing space.
+26:41
+Yeah. This is we will revisit this idea when we get to the pixel based techniques later.
+26:52
+But, uh, they, they scale up quite nicely. So this is why there is much, much more out there, right?
+26:59
+I'm not going into, uh, the details of, of any of these.
+27:05
+Right. But people are trying point techniques for a bunch of different, uh, data.
+27:10
+Uh, the Piper diagram, by the way, is something of a generalization of this ternary plot that you saw before.
+27:16
+So if we want to have a ternary plot with more than three variables,
+27:23
+then they draw these, uh, Piper diagrams, which is even harder to read off, right?
+27:27
+I wouldn't know how to do that, but just to give you an indication that this can grow quite complex, quite, quite easily.
+27:34
+Good. So scatter plot matrices and and read this.
+27:43
+Now on to lines. So for lines what we do or the first technique I want to introduce you to here are parallel coordinate systems.
+27:51
+You have already seen in the first half of the semester a couple of parallel coordinate systems.
+28:03
+Now finally comes the proper introduction to them.
+28:09
+So let's take here a Cartesian coordinate system on the left, and then you see its parallel coordinate equivalent on the right.
+28:12
+You see three data points on that chart.
+28:23
+On the left you have the orange, the blue, and the green one. And you see also three lines on the left, because each data point now becomes a line.
+28:27
+And we are in Cartesian coordinate system. We have our coordinate axes standing orthogonally on top of each other.
+28:39
+You know we have them in parallel.
+28:48
+So meaning that when we have the green point which has a high value in x2 and the low value in x1, that's exactly what you're seeing here, right?
+28:52
+Low value in x1, high value in x2. And then it's being connected with this green line.
+29:00
+The orange point on the other hand, has a low value in X2 and a high value in x1.
+29:07
+So high value in x1 low value in x2. So this is how this, uh, system comes about.
+29:12
+You will need to start learning how to read the patterns in these coordinate systems.
+29:22
+Yeah. So one of the strongest patterns that you will see are correlations.
+29:32
+Because correlations and particular inverse correlations they give you the star shape pattern.
+29:37
+So this will of course be a perfect correlation here. This is a perfect line.
+29:42
+If the correlation is a little more noisy. You'll still see the star shaped pattern right.
+29:45
+And uh but it does not all cross through the same point in the middle.
+29:52
+And that makes a lot of sense, right? Because again we have inverse correlation means we have when we have high values here we have low values there.
+29:57
+And if we have low values here we have high values there. So so they must form this pattern.
+30:05
+Whereas when we have a positive correlation we have these.
+30:12
+Well, they are not really parallel, but they do not cross each other as much. Right.
+30:17
+So so they are going more over straight because we have high values here, high values there, low values here.
+30:21
+Low values there. Yeah.
+30:28
+If you have clusters like those here very nicely and well separated, you can also see them uh, like this uh, in the parallel coordinate system.
+30:32
+It's in a real life example usually not as easy to see, but you can still spot them,
+30:42
+uh, when there is like denser regions of lines in the parallel coordinate system.
+30:50
+Now, this all seems very elaborate. Why would we do this? Why would we turn points into lines?
+30:59
+Yeah. This is, uh, this is kind of counterintuitive.
+31:04
+And the reason for this is quite simple, because once we have parallel coordinates, we can have as many as we want.
+31:08
+So this is how you usually use them? Yeah. So you go from lines to poly lines.
+31:18
+So you have a data point and you connect that that data point with a line across all the different axes.
+31:23
+Yeah. And that works quite nicely if you have 20 if you have 30.
+31:34
+I have seen parallel coordinates for, for up to 40 and 50 axes.
+31:39
+You just put more side by side. And.
+31:43
+Everything that I've shown you before. Yeah. And you can see the classes I mean, here they are already color coded by, I guess,
+31:52
+this, uh, these categories here, but you can see how they nicely cluster, right?
+31:59
+How how this setosa species here has all a petal width that is down here, etc..
+32:03
+so. So you can see the patterns. Everything I've told you for the point based still works here as well.
+32:09
+Right. So we can have histograms if you want to see the distribution of the individual data items for one variable, you can put them on the axis.
+32:17
+I've also seen these histograms being used for interaction. Right.
+32:31
+So if you are interested uh in in this particular bin here,
+32:35
+you click that bin and it will highlight the lines that only pass through this particular region and gray out or D accentuate all the others.
+32:40
+Yeah. So here is a uh there comes a yeah, there comes a video of this in just a moment.
+32:50
+There is one principal limitation to parallel coordinates As opposed to let's say scatterplot matrices.
+33:00
+And what would that limitation be? Who can think of one.
+33:12
+The quite obvious. Yeah.
+33:32
+Exactly. Exactly. So in the scatterplot matrix we had all pairwise relations no longer only between the neighboring variables.
+33:43
+Huh. So that's why it is very important that there are two solutions to that one.
+33:56
+And that's the most common solution that you will find is that you can reorder the axes again,
+34:02
+being shown in the video in just a moment, so that you can bring those side by side that you are actually interested in.
+34:08
+The other one, if you want to see how all the different variables relate to one variable.
+34:15
+So you have one attribute, and you want to see how that kind of relates to all the others.
+34:23
+Instead of only two, it's two neighbors. No one is preventing you from adding these multiple times.
+34:29
+So you have multiple axes for the same for the same attribute that you intersperse once in a while,
+34:36
+so that it's always two different neighbors, two different neighbors, and in the middle is always the same axis.
+34:42
+Yeah. So each axis here does not just have to be there once, it can be added multiple times.
+34:47
+Yeah. Which is of course in particular if you want to use this in a static in a print out version,
+34:55
+then that's the way to go because you can no longer interactively reorder.
+35:00
+So but now in the video. So this here is a simple example. And it shows you the reordering.
+35:06
+And it also shows you the brushing. This um yeah you could call it cross filtering across different dimensions.
+35:11
+So here's the reordering. Yeah that's usually how it works.
+35:19
+And then the cross filtering. So I might only be interested in a particular year range.
+35:25
+And I'm only interested in a particular weight uh interval and mileage.
+35:29
+And then I have only a few poly lines left to investigate.
+35:36
+Right. And these are of course much easier than to investigate, maybe in a, um, I don't know, in a, in a different plot type, for example.
+35:41
+Yeah. So it's a very nice way. Again, for an overview, you will often see as, uh,
+35:53
+parallel coordinates being used in the same way as scatterplot matrices if you don't know what else to do,
+35:58
+just throw the data into parallel coordinates and just see what pops up, right?
+36:05
+Because it scales so nicely, it doesn't matter. You have. You have 50 variables.
+36:09
+Great. Put them out there. Some of the better parallel coordinates libraries.
+36:13
+They do something similar to read this and read this deluxe that.
+36:20
+They compute the pairwise correlation between the axes and actually put those axes side by side that are correlated.
+36:26
+So they reorder the axes based on that correlation so that it like already the
+36:34
+first glance without you having to rearrange everything and try every combination,
+36:40
+it already comes up with an initial view that brings out most of the interesting patterns, or at least correlations in in the data set.
+36:44
+Yeah. So so there are clever libraries that do that, that make your life with parallel coordinates easier.
+36:53
+They're a bit hard to get used to, but but they are actually quite useful. So unlike the ternary plot, I'm very supportive of this.
+37:03
+Maybe not for, you know, my mother wouldn't know what to do with those. Right.
+37:10
+So this is not something for the lay user.
+37:14
+Uh, but for you as a data analyst or, you know, again, getting a first look at the data plausibility checking.
+37:16
+Uh, this is this is quite perfect. Yeah. If you have a lot of data points.
+37:24
+Yeah. Now, each data point is no longer just a single point, which takes up only very little screen space.
+37:35
+But each data point becomes a line which takes up quite a bit of screen space.
+37:42
+Yeah. Uh, everything that we already discussed for line charts, of course, or for spaghetti plots, also holds here,
+37:46
+meaning that those lines that go straight, you want to draw those last and those lines that go up and down.
+37:57
+You want to draw those first, but you might still run into visual clutter like this.
+38:03
+So you might need to combine this, um, this drawing technique with some transparency to get the actual, uh, patterns out or the sampling lens.
+38:09
+You have seen the sampling lens already, and that was also something that was designed for the parallel coordinates.
+38:23
+If you remember that screenshot that I showed you in the lecture there.
+38:30
+Is another option that you have. And some libraries offer this.
+38:37
+For example, this parasol JS library here is bundling.
+38:41
+So what they do is if you have a lot of lines going in the general same direction,
+38:45
+they bundle them together into one bundle so that they are kind of tidied up the drawing space.
+38:52
+So it's a form of clustering, you could say. Yeah.
+39:01
+And you I mean you see that this is the original. This is the bundled version.
+39:05
+I'm not even sure whether it is necessary for this. I think the original is still quite, quite good to read.
+39:10
+Yeah. But the bundled version would look like this. Uh, you can easily spot here.
+39:17
+Yeah. The inverse correlation. So here we have our yeah, our star shape pattern.
+39:23
+Our cross shape pattern, uh, which is quite, quite nice to see.
+39:28
+Um, yeah. So this is parallel coordinates.
+39:33
+One issue with parallel coordinates is that they don't really work well for categorical data.
+39:41
+You have seen before that there were a couple of categories on the axis.
+39:49
+I would not do that. And if so there are techniques again That try to transform categorical variables into quantities first.
+39:52
+So, for example, uh, maybe I can go back here.
+40:02
+Where was that initial example that I showed you here? This one. Right. So you have these three species there.
+40:06
+And there is of course no high or low between them.
+40:12
+It doesn't really make sense to put them in an axis.
+40:17
+So what these techniques do is that they compute based on the other values we have for each data point.
+40:19
+They compute how I guess similar these categories are to each other,
+40:29
+and they use this similarity not only to order those that are more similar closer to each other,
+40:36
+but also to space them out unevenly,
+40:42
+so that if you have a category that is based on all the other attributes you see here very dissimilar from the others,
+40:45
+it will have a be further away from. Yeah.
+40:53
+So so so there are I guess there's a lot of cleverness that people have put into, uh, on how to show categorical data in, in parallel coordinates.
+40:55
+It works to a certain degree, but still not awfully well.
+41:09
+What you would do is if you have only categorical data.
+41:13
+Is you use a variant of parallel coordinates.
+41:20
+That's called parallel sets. In parallel sets, uh, they basically take the different categories you have and they count.
+41:24
+How many instances of data do we have in these categories.
+41:37
+So you see here that we have here the classic Titanic data set.
+41:42
+And we have the survived versus the perished uh passengers.
+41:46
+And you can see that. What is that? Maybe one third survived and two thirds perished.
+41:53
+Right. So they have subdivided that. And then the next, uh, axis here is female versus male.
+41:58
+And we again we have the split between. So we see maybe 1 or 25% female and 75% male.
+42:05
+And then we see through these ribbons that connect them how these two categories, uh, interrelate with each other.
+42:12
+How many, uh, women perished, how many, uh, men survived?
+42:22
+Yeah. Then we have the next one. Yeah. The age children versus adults.
+42:29
+And then the different classes down here. Yeah. This makes or this becomes very useful when you color code that based on the first axis.
+42:35
+And then you can kind of think about it as if like the color is trickling down into these different categories.
+42:49
+And if you would be interested in seeing more closely how, I guess the class they booked correlates with the survival,
+42:57
+then you would again move that axis up here so that you get an immediate yeah, you don't have to add up these orange ribbons here across all that.
+43:08
+That becomes a little finicky. Yeah. So this is how parallel sets work in principle.
+43:18
+Uh, it's not always top to bottom, even though I like it for the aspect ratio and also for this mental image of the data kind
+43:26
+of trickling down through different filters or sieves or whatever you want to call them.
+43:34
+Uh, but you can also find same data set here. Um, you can also find left to right versions.
+43:39
+And here you see that the ribbons are no longer just straight, but they have curved the ribbons a little.
+43:46
+You can also see, by the way, here. Yeah.
+43:53
+How do we call that? Anyone remembering?
+43:57
+We talked about this for the stacked area charts. That's the sign.
+44:10
+Illusion. Right where you. Where it appears as if it starts out wide.
+44:17
+And then it becomes thinner, and then it becomes wide again. Just because we are mapping to the height instead of through the width of this ribbon.
+44:22
+Yeah. So there are libraries out there that um, that correct for that.
+44:31
+So that at least from our perceptual standpoint, it looks equally wide,
+44:37
+but it just has a kind of a uses a, an enlarged height in the middle so that it becomes that way.
+44:41
+Yeah. Good.
+44:49
+Let me see. Here comes my. Yeah. We do the radar charts, and then we do our break.
+44:55
+Because I don't want to end on a high note. Radar charts are the worst things, uh, the humanity has ever invented.
+45:01
+And I hope I can convince you of that. Uh, so, that being said, yes, there are maybe a handful of scenarios where you could actually use real charts,
+45:12
+but in general, the radar charts are useless for what we are wanting to do.
+45:23
+And here is why. So radar charts are you could say, um, radial parallel coordinates.
+45:27
+Yeah. So instead of placing our coordinate axes in parallel, we put them all out here as this, uh, yeah.
+45:37
+In this star shaped manner. So we have them all, and then we connect them up.
+45:45
+So again, we can only see the connection from one to their neighbors, etc. so, so very much in the same way as we had that for parallel coordinates.
+45:49
+What's then usually done is instead of just keeping it a polyline, they color the area in between.
+45:59
+Not that that area matters in anything. It's not that this area is meaningful or whatnot, it's not.
+46:06
+But it helps you to distinguish the moment you have more than one data point.
+46:11
+So here you see an incredibly large data set of three data points.
+46:17
+And you can now compare these three data points with each other.
+46:23
+Yeah. Um, you can immediately see that this doesn't work.
+46:27
+It does neither work for actually showing actual data.
+46:34
+So if you have more than three data points, this is the garbage you get.
+46:38
+Yeah. So here they have 6060 data points.
+46:44
+Imagine that. Yeah, 60 different sports that they have kind of put in this radar chart to compare them with each other.
+46:47
+There is it's you cannot do anything with this chart. It's complete garbage.
+46:56
+Yeah. So it does not scale in terms of data points.
+47:01
+And also it does not scale in terms of axes.
+47:06
+So it still works kind of what what many people do is instead of overlaying them, they use them as small multiples.
+47:11
+So each data point becomes its own little radar chart. So here you see again a whopping data set of ten data points.
+47:18
+Yeah. And you can compare these ten data points with each other based on the shapes of these areas.
+47:26
+So you can kind of see okay, you have this Pac-Man shaped, uh, yeah.
+47:31
+With this, uh, little mouth hole here or whatever that is.
+47:36
+Right. And you see that there are a couple of at least three others that also have a similar shape.
+47:39
+Yeah. So you can kind of see they are.
+47:45
+I guess round about equal or. Yeah.
+47:48
+And here you have some uh, that are similar that have here this uh, this kind of hole or whatnot.
+47:52
+Right. Okay. Ten data points give you that.
+47:58
+The moment you have a few more axes, you can no longer do that because you no longer see.
+48:03
+Well, is it that axis or is it just the axis beside right.
+48:10
+Because the, the angle between them becomes just too acute to tell the axes apart from each other?
+48:13
+Yeah. So it does neither scale in terms of the number of data points, nor does it scale in terms of the number of axes.
+48:20
+Yeah. So I am not very much in favor of radar charts.
+48:30
+That doesn't mean you can use them in your project, but you can definitely expect a question from me during the exam.
+48:37
+and you better have a good answer why you use them? Yeah, because I have no idea what the person who invented radar charts thought.
+48:43
+It's a it's impossible. Right? So.
+48:53
+And just to give you a yes again, I told you there are a handful of use cases where it actually makes sense.
+48:57
+So for example, when, uh, uh, in the, um, in the school or in the kindergarten where our, our daughter was.
+49:02
+Right. What when, when we had this, uh, uh, this, uh, parent teacher conference or something.
+49:11
+Right. They ask you to fill some out so they have something like this.
+49:18
+So either you or the child has to fill this out, right?
+49:22
+And they have different categories. Uh, like, I don't know how.
+49:25
+I don't know what how well they think they can read and how well they think they can write and how well they think they can do math and whatnot.
+49:33
+Right. So And so the child fills this out. The parents fill this out, and the teacher fills this out.
+49:41
+Right. And then you have three side by side. Or maybe it's overlaid on top of each other.
+49:47
+And this gives you a conversation starter. I give you that for three data points.
+49:52
+Yeah. It kind of works. Yeah. But that's not a realistic data set that we talk about when we do data visualization.
+49:57
+Yeah. So yes, there are cases where this is actually a good idea, but I only yeah maybe a handful.
+50:05
+Yeah. So I hope I convinced you.
+50:13
+Yeah. So I put the radar chart and I'm very much alone on this.
+50:17
+I know many of my colleagues are very fond of radar charts, but I am not.
+50:22
+And in my personal opinion, it belongs in the same list as a, uh, rainbow color maps.
+50:25
+Yeah. 3D visualizations. Uh, like every all the bad things that I showed you basically so far.
+50:33
+Right. So again, if you think you have one of these handful of cases in your project where it actually makes sense, convince me I'm.
+50:40
+Yeah, that's that's absolutely fine.
+50:52
+If you put something like this in your project, you will already know in which direction the discussion in your exam will go.
+50:55
+Yeah. I mean, there is an upside to that. You can prepare extra slides.
+51:01
+Uh, but uh, yeah, again, you better have a good reason.
+51:06
+All right. So let's take our break until 1022.
+51:12
+And then we look at trellis displays, mosaic plots, glyphs and pixel based displays.
+51:17
+1022 back here. All right then let's get going again.
+51:25
+And, uh, yes. So the next option that we have for multivariate data is to use nesting.
+51:33
+And, uh, the I guess a very powerful technique here in terms of nesting is the so-called trellis displays.
+51:43
+You will see that in our recap lecture at the end of the semester.
+51:56
+Like the answer to every second questions I have for you will be trellis displays
+52:01
+because they are so versatile and they can be used in so many different ways.
+52:09
+So trellises are I didn't know that either.
+52:13
+Uh, but are apparently these, uh, structures that they use in gardening where you can have plants grow kind of, uh, you know, growing on.
+52:17
+So that's where the name comes from. So in our case, we use this grid like structure to subdivide our data set.
+52:26
+And you usually do this by a categorical value.
+52:38
+So here we have I have no idea what they have measured here.
+52:44
+Doesn't really matter. Just some figure that I stole from Google image search.
+52:48
+Uh, and uh, so we have one variable.
+52:53
+Sorry for the, uh, or to the color blind among you.
+52:58
+So the green one up top. Yeah. That says low and high.
+53:03
+That's where we have the first subdivision into two rows.
+53:08
+Yeah. So in the top row of this chart, we have only the data points where the value is low in the bottom of the chart in the bottom row.
+53:12
+We have only the data points where the value is high. And then we subdivide further by the next variable.
+53:25
+The next variable is this other category that we have here.
+53:34
+Hard, medium and soft. So the first column is all the hard data points.
+53:37
+Middle column all the medium data points. Or in the last column all the soft data points.
+53:45
+So that means that in this in this panel we have only the data points where this variable is low and this variable is hard.
+53:51
+And we can see how they distribute over these two.
+54:01
+Yeah. Then and then there is some embedded visualization here that they use.
+54:05
+In this case they have a bar chart there huh.
+54:09
+So this is the principal idea. And here is a more complex scenario.
+54:13
+So here you see the embedded visualization is a scatter plot. And this is some kind of a automobile data set.
+54:20
+So we have uh, basically where the, weather.
+54:30
+It's a front. Front Wheeler. This is the middle row here.
+54:35
+Whether the. It's the wheels in the back that are, uh, driven by the motor, uh, which are in the top row here.
+54:40
+And then we have the four wheel drive down here.
+54:49
+Yeah, in these rows. And then they have subdivided it in different columns.
+54:53
+We have the minivans, we have the pickups, the SUVs and so forth.
+54:58
+And then in each panel we have a scatterplot that plots the miles per gallon.
+55:02
+So the fuel efficiency against the weight of the car.
+55:11
+And then it has color coded the number of cylinders. So five different variables.
+55:17
+What's nice about this is that you can actually easily see that there are certain combinations for which we don't have any data points.
+55:26
+Right. So rear driven SUVs, front driven pickups,
+55:33
+etc. there are also a few combinations where we have only very few data points right rear driven minivans, pickups, four wheel minivans, etc..
+55:38
+Right. So you can make these observations also about the absence of data, which is quite nice.
+55:47
+So there are certain combinations of values for which we simply don't have any data.
+55:54
+That's hard to do with any other plot. Um.
+55:58
+Question for you. Could I use brushing and linking here?
+56:08
+And as we discussed for scatterplot matrices. Opinions ideas.
+56:15
+So if I want to add interaction? Yeah. Could I just do brushing and linking here?
+56:29
+Yeah. Exactly.
+56:34
+So each data point is only there once.
+56:40
+So if I select data points here, they don't appear in any of the other panels.
+56:43
+Yeah. Because it's it's only because these data points have, uh, a front driven sedan's.
+56:48
+And none of the other points are right.
+56:56
+So unlike the scatterplots that show the same points in all of the panels there, the brushing and linking makes sense here.
+56:58
+It doesn't because we're actually subdividing the data. Yeah.
+57:07
+Each panel shows different data items. Hmm.
+57:11
+So that's the basic idea of trellis displays. Now, I told you that usually what you do is you subdivide by categorical variables.
+57:17
+Or qualitative variables can also be ordinal. Yeah, like they did here.
+57:28
+You will find extensions that do this also for quantitative variables.
+57:33
+And this is where it gets really interesting. And here's a use case.
+57:39
+And I'm trying to I'm not an earthquake expert in any way.
+57:43
+But I'm just trying to tell you the story as best as I understand it.
+57:46
+So somewhere in the Tonga trench there are these earthquakes, right?
+57:50
+And, uh, when you plot these earthquakes and you color code the depth.
+57:55
+Yeah. You see here, yellow are the shallow ones and red are the deep earthquakes.
+58:01
+Then you get kind of this picture. Okay.
+58:06
+So what? Yeah. Um, it's pretty overcrowded or cluttered as well.
+58:10
+Yeah. But anyhow, what the researchers have then done and this is a little hard to read because first of all, it so it it goes from here to here.
+58:18
+So this is the most shallow earthquakes. Then come these, then these etc. all the way to the most to the deepest earthquakes up here.
+58:31
+Don't ask me why. The deep ones are top and the shallow ones at the bottom, and why they made these strange whatever, right?
+58:41
+These are geoscientists, not visualization experts.
+58:48
+So but what they have done here, and that's pretty cool, is they have taken this quantitative variable depth and they have subdivided it in quantiles.
+58:51
+In this case they have taken one eighth of the data set.
+59:01
+So the top one eighth, the top 12.5% of all data points in terms of depth are in this panel.
+59:06
+And then the next deepest 12.5% of all data points are in the next panel, and so forth, all the way to the deepest 12.5% of data points.
+59:16
+So they have subdivided in the same way as we discussed for the histogram equalized color scale.
+59:30
+They have done something similar here. They have used these quantiles.
+59:37
+And now what I guess and again I'm not an expert.
+59:42
+But what they found in this data set is that for the deepest earthquakes they get here, this what they call a fishhook pattern.
+59:49
+And that for some reason was like a huge revelation to them.
+59:58
+Uh, which again, that shows you it really makes a lot of sense if you have some, uh, domain knowledge.
+1:00:02
+Right. Because I wouldn't know that, but I, I know that this fishhook pattern is not visible here.
+1:00:09
+Yeah. So it only comes out by slicing the data along this, uh, this, this quantitative value range in equal slices and using that.
+1:00:16
+To in this trellis display to show these different subsets of the data sets individually and comparing them.
+1:00:28
+Yeah. So that's also a trick you can use.
+1:00:37
+And in a sense, if you think back to the first example I gave you, it was already used.
+1:00:41
+Not in a very nice way, but if you look here. Yeah. Low and high.
+1:00:47
+Yeah. I mean that could be a quantity behind that.
+1:00:52
+And we have some kind of middle value and say, okay, everything above that value is high, everything below that value is low.
+1:00:56
+And that's how we kind of subdivide into these two categories.
+1:01:05
+Yeah. So that's a trick to use.
+1:01:09
+And I strongly encourage you to use trellis displays. They they are extremely powerful.
+1:01:14
+You can as I said yeah we already I've already shown you two things.
+1:01:20
+The fishhook pattern that came out that no other visualization will show you,
+1:01:24
+and also for the car data set that you can identify value combinations for which you don't have any data.
+1:01:28
+And that's also interesting information. Also value combinations for which you have only few data versus others for which you have a lot of data.
+1:01:36
+So you can see these multivariate distributions that that that is otherwise very hard to come by.
+1:01:44
+And then the second one also this one is only for um that that's not well is it.
+1:01:54
+Now I'm so this yeah mostly you will see these mosaic plots also only for stative um qualitative attributes.
+1:02:06
+They are very much used in the, in the clinical sciences, medicine, life sciences as well.
+1:02:21
+What they do is they take the drawing space.
+1:02:29
+This is our quadratic drawing space here.
+1:02:33
+And then they do a an approach that is called slice and dice.
+1:02:38
+We will revisit slice and dice briefly when we talk about tree visualizations and tree maps,
+1:02:43
+because it's the same technique on what Slice and Dice does, is they look first of whether the patients that are shown here.
+1:02:48
+So this whole drawing space is all our patients that we have.
+1:02:58
+And then we start slicing them first by whether they are on antibiotics or not.
+1:03:04
+And we can see that it's pretty evenly split. So we have one column here for those who are not on antibiotics.
+1:03:10
+And we have another column here for those who are on antibiotics. Then the next one is about the risk factors.
+1:03:18
+Do the patients have risk factors or not. So slice and dice means first we sliced.
+1:03:28
+Now we turn it by 90 degrees. And now we dice. So that means the next subdivision is in this direction here.
+1:03:35
+And it always you can kind of see it from the.
+1:03:43
+The gap grows thinner and thinner. So this is the widest gap we have.
+1:03:47
+This is the first subdivision. This is then the second subdivision we have here horizontally right.
+1:03:51
+So you see for those who are not on antibiotics I guess, what is that.
+1:03:57
+Maybe one third don't have risk factors and two thirds have risk factors for those who have been given antibiotics.
+1:04:01
+Uh, most of them are have risk factors.
+1:04:11
+And I guess only a very few don't have risk factors.
+1:04:16
+Then comes the next variable and we again turn by 90 degrees.
+1:04:22
+Now we slice again. So that's now this subdivision here.
+1:04:26
+Yeah. Was the procedure planned or not. So we see that, uh, among those who do not have risk factors and are not given antibiotics, maybe.
+1:04:31
+What might that be? 20%, uh, did have a procedure that was not planned.
+1:04:44
+80% had a procedure that was planned. Yeah.
+1:04:50
+Here. It's maybe one third. Right. For those who had risk factors, one third, uh, had a procedure that was not planned.
+1:04:55
+Uh, and two thirds have a procedure that was planned, and then they turn it again.
+1:05:04
+Don't ask me why they have this, uh, infection type. And don't ask me why this is the same color.
+1:05:11
+I have no idea what they botched here. But again, you know, these are domain experts.
+1:05:16
+They need our help, right? Uh, but but but the picture is otherwise quite clear.
+1:05:19
+So they have then whether they have type one, type two or no infection or whatnot.
+1:05:25
+Right. So basically you subdivide your drawing space further and further and further and further in this way.
+1:05:29
+Yeah. So for example, you see that, uh, among those who don't have risk factors and.
+1:05:38
+Have been given antibiotics that's basically close to no infection.
+1:05:51
+There's only this one tiny red dot here, right between those who have no risk factors and were given no antibiotics.
+1:05:56
+Surprisingly, there is not a single infection. So the one with the infection here, the one with antibiotics, actually gets more infected than,
+1:06:03
+uh, not probably not statistically significant, but still interesting observation.
+1:06:10
+Yeah. So that's the, uh, mosaic plot.
+1:06:15
+There is a. Variant of the mosaic plot that works very much in the same way.
+1:06:20
+I should probably also include a slide on that for quantitative variables,
+1:06:27
+where they also take, uh, percentiles and show how the data distributes and they slice it up.
+1:06:33
+Then. And this chart is called a.
+1:06:39
+Marry Mecca. Marry Mecca chart.
+1:06:47
+You will sometimes see that people are not, uh.
+1:06:54
+How should I say not? Not very. Not very.
+1:07:00
+Um. Yeah. Consistent in the naming.
+1:07:06
+So you will also see that people call mosaic plots or charts, and you will see my macro charts that are called mosaic plots.
+1:07:11
+But once you actually do the research and look at where these charts come from and who invented them, etc.,
+1:07:19
+you will see that this is the actual idea that for the qualitative data, this is called a mosaic plot.
+1:07:26
+And for the quantitative data this is usually called a macro chart. The principle is the same with the slicing and dicing.
+1:07:35
+Oh, and while we are on charts, there was a good question I forgot to answer at the beginning of the.
+1:07:41
+There was a good question in the in the break that we should uh, just quickly.
+1:07:49
+So the question was on the not on this, on this, on the parallel sets.
+1:07:57
+Aren't these Sankey diagrams? Both of you knows or has seen a Sankey diagram before?
+1:08:07
+Yes, so a few. So I guess you could say they are a special case of Sankey diagram.
+1:08:19
+And the reason is if we go. Let me bring that up real quick.
+1:08:28
+Um. Give me a sack here.
+1:08:35
+So if we go and ask for Sankey diagram and, uh, so we go.
+1:08:41
+So you see that many of those look very much like a parallel sets.
+1:08:56
+But where is the here, this this would, for example, be an example.
+1:09:00
+This is also a Sankey diagram. So Sankey diagrams can have loops.
+1:09:06
+Yeah. Sanjay, diagrams can also have flows that end in nothing that just go out.
+1:09:12
+Uh, because Sankey diagrams are made for showing material flows.
+1:09:21
+Yeah. Here is the one that I just had. Do we have one that were just, uh, or energy flows.
+1:09:29
+Right. So here for example, that would also be a Sankey diagram. Yeah.
+1:09:36
+And uh, sometimes it then has an error that says, you know, loss energy loss or heat loss or whatever.
+1:09:40
+It doesn't end up in any other category on the side. It's just lost along the way because Sankey diagrams are really about flow.
+1:09:48
+Yeah. And flow can also be circular, whereas parallel sets is about the interrelation between categorical variables.
+1:09:56
+So yes they can look the same.
+1:10:05
+You could I guess, say that a parallel set chart is a special form of a Sankey diagram that doesn't have any loops and etc.,
+1:10:08
+but Sankey diagrams are much more generic and actually thought for different kind of problem and different kind of data.
+1:10:19
+So this is flow data. This is not not about how variables interrelate with each other.
+1:10:26
+Categorical variables interrelate with each other. Does that answer your question?
+1:10:32
+Yeah. Good. Good.
+1:10:35
+But it was a very good question. And since we're on the topic of, uh, chart names here, good.
+1:10:40
+Then I have prepared a little.
+1:10:49
+Let's move up again. Here. Nesting.
+1:10:55
+Yes, we had that. Yeah. I have prepared a little chart practice.
+1:10:59
+So first one. This is our Cars data set.
+1:11:05
+We have a parallel coordinates plot on the left, and we have a bubble chart on the right.
+1:11:12
+And I want you to tell me one thing that you can see in the parallel coordinates plot that's not visible in the bubble chart.
+1:11:24
+What would that be? Or what could that be? There's more than one thing, but one thing is good enough.
+1:11:46
+What can we see in the parallel coordinates that's not visible in the bubble chart?
+1:11:57
+Yeah. Yeah.
+1:12:11
+It's not just much clearer. It's it's I wouldn't I wouldn't be able to pick that up, at least not in a pre attentive way.
+1:12:20
+Like here. You take one long, you see me. Okay. These are inversely correlated right.
+1:12:26
+So the more horsepower I have, the fewer seconds it takes to, uh, accelerate to 100.
+1:12:30
+Yeah. So. And the fewer horsepower I have, the more seconds it takes to accelerate.
+1:12:36
+So these are clearly inversely correlated. That's not really visible here.
+1:12:42
+I, I would be hard pressed to read that off. So that's between the x axis and the size of the bubbles.
+1:12:48
+Meaning that you would have larger bubbles on the left side and smaller bubbles towards the right side.
+1:12:57
+I, I it's not something that jumps my eye. Yeah.
+1:13:04
+What can we see in the scatter plot that's not visible in the parallel coordinates chart?
+1:13:11
+Yeah. Exactly.
+1:13:24
+So here we see a an inverse correlation between horsepower and miles per gallon, which makes a lot of sense.
+1:13:31
+Yeah. And that is obviously not visible here because these two axes are not side by side.
+1:13:38
+Yeah. So you cannot see that relation in here. Mhm.
+1:13:44
+Next one a mosaic plot of the Titanic data set.
+1:13:51
+And a parallel sets visualization of the same data set.
+1:13:55
+My first question is What is shown in this, uh, square area.
+1:13:59
+The arrow points to on the left here. What kind of data does that represent?
+1:14:09
+What would you say? Yes.
+1:14:41
+So it is. Um, exactly. So we have.
+1:14:51
+Let's say it's the survivors. Right. That's our first subdivision here.
+1:14:56
+They. They diced first, so to speak.
+1:15:02
+So they subdivided, uh, in two, uh, I guess.
+1:15:05
+Yeah. They subdivided horizontally here. So the.
+1:15:10
+Yes. Row at the bottom, this is where we're in. So it's the ones that subdivide, uh, the, the ones that survived.
+1:15:13
+Then the next subdivision is about the passenger class.
+1:15:20
+And here you cannot just go straight up and say it's the third class, but you have to, of course,
+1:15:24
+count and say, okay, this is the second subdivision, and the second subdivision is the second class.
+1:15:29
+Yeah. So this here is the second subdivision.
+1:15:35
+Right. So it belongs to these here.
+1:15:40
+And then the next subdivision comes and that's gender here.
+1:15:45
+And you see that's the women. Yeah. So that's that.
+1:15:49
+Now the same exercise here. So what does this, uh, see on ribbon here represent?
+1:15:56
+Yeah, it's much easier to read off. Right. You just have to kind of trace the the ribbon from the, uh, top to the bottom in this case.
+1:16:16
+Mhm. Um. The next question is what can we see in the parallel sets that cannot be seen in the mosaic plot.
+1:16:26
+Yeah. Yeah.
+1:17:42
+Well, that's I guess, a gimmick they have added.
+1:17:48
+That's not really part of the parallel sets in its base version.
+1:17:52
+But but that's true. But that's not what I'm after.
+1:17:56
+So even if we remove that, there is one thing that you can see from the parallel sets that is not visible in the in the mosaic plot.
+1:17:59
+What would that be?
+1:18:10
+If I only showed you the mosaic plot and asked you to tell me what was the district, the gender distribution on board of the Titanic?
+1:18:30
+You would have a hard time answering that, because you would have to add up all these different awkward areas,
+1:18:45
+some of them very long, some of them more quadratic,
+1:18:52
+etc. and kind of in your head relate this plus this plus this plus this plus this plus this plus this plus this to this this this this and this,
+1:18:55
+this this and this. Impossible. Here.
+1:19:07
+You see that at one glance. Yeah. So that's because a parallel sets visualization has these stacked bar charts kind of built in.
+1:19:13
+Each axis is like a little stacked bar in itself that shows you the distribution within that one categorical attribute.
+1:19:26
+And yes, if you add a and a quantitative access to that.
+1:19:40
+Yeah, that of course becomes even more powerful. Yeah. But that's not part of the original parallel sets.
+1:19:48
+Good questions about any of these. Not for now.
+1:19:57
+Well, then, let's move on to other techniques for the remaining minutes.
+1:20:06
+And here I want to talk to you about glyphs first and glyphs here we have churn of faces and talking about
+1:20:11
+visualizations that belong on the same heap as rainbow color maps and 3D visualizations and radar charts.
+1:20:22
+That brings us to churn of faces. So churn of faces come with the idea that researchers thought, well, we as, um,
+1:20:31
+human beings have evolved to read faces when we meet a stranger, we need to make a split second decision.
+1:20:47
+Fight or flight. Friend or foe? So we are good at reading faces.
+1:20:57
+We are hardwired evolutionary to read faces. There is something pretty attentive about reading faces, so we should encode our data into faces.
+1:21:03
+And, uh, that's what they did here. So each phase is one data point small multiples again.
+1:21:14
+And each data point has different attributes with different values.
+1:21:21
+And depending on whether these values are low or high, we have large or small eyes or long and or short noses or whatever.
+1:21:25
+Right. So they have here different encodings on different aspects.
+1:21:37
+This has been disproven. Fortunately for us already in the year 2000.
+1:21:43
+Here is the paper. I put this for you.
+1:21:50
+So if anyone ever wants to force you to do churn of faces, you just point them to this paper and say, no, I refuse.
+1:21:51
+Yeah. Uh, you will find this technique.
+1:21:59
+You you you may laugh at this, but you will find here is one, uh, very recent, uh, from the web,
+1:22:03
+uh, that they used something about Australia, apparently, but that's all I can read off.
+1:22:09
+Um, so turn off faces are still being used, even though it is well known that they don't work.
+1:22:14
+Yeah. The reasoning was sound, but didn't hold up in practice.
+1:22:21
+So that churn of faces, that doesn't mean that glyphs don't work.
+1:22:30
+So we have other kind of glyphs that aren't faces that actually do work quite well.
+1:22:35
+The most common glyph that you might know are the wind barbs that you see sometimes on meteorological charts,
+1:22:43
+where you see the measurement point at which the wind was measured.
+1:22:50
+You see the direction in which the wind was blowing, based on the direction in which this barb is being oriented, and then the speed.
+1:22:57
+And that's interesting. I didn't know that, apparently.
+1:23:06
+Different countries have different standards on how to indicate the speed with these little flags or whatever they put here.
+1:23:10
+Right. So a wind barb here in Denmark would be different from a wind barb in the US, at least speed wise.
+1:23:20
+Of course, the idea with the direction is always the same. Yeah.
+1:23:27
+So these are very common ways, but there are others.
+1:23:31
+Data checks. Yeah. So here we have four different attributes.
+1:23:36
+And depending on how I guess long the different spikes are you have then high or low values.
+1:23:39
+Petroglyph. This star glyph, very common, is kind of a small radar chart.
+1:23:47
+If you think about it. Right. They don't draw out the axis.
+1:23:54
+So they here they have what is that. Eight different variables. And then the longer the line the higher the value.
+1:23:58
+And then they connect that. So you get these shapes. Yeah. And that actually works reasonably well because you use them as small multiples.
+1:24:05
+So each glyph is one data point that you show. There are basically no limits to the glyphs you can create.
+1:24:14
+Here is the corn glyph. Yeah.
+1:24:23
+So for Brazil they showed uh, I guess in order to grow corn there,
+1:24:27
+there are six different factors to how good a certain region is for growing corn in.
+1:24:34
+If it's, uh, you see here we have regions where all of these factors are given.
+1:24:42
+Uh, so the corn cob is fully yellow and beautiful as it should be.
+1:24:49
+There are other regions where one factor is missing. So this one here is all.
+1:24:55
+Yeah. Uh, brownish. And then there are other regions where there is completely brown and whatnot.
+1:25:00
+Yeah.
+1:25:06
+So I don't advocate this kind of I mean, this is a little too fancy for my personal taste, but, uh, yeah, it's, uh, that's what what what you can do.
+1:25:07
+Yeah. Still better than a churn of face. Um, glyphs are usually used in, in the way you see here that they are embedded into, into regions.
+1:25:19
+So you have already a base visualization that is, um, that that has little regions or areas in which you can then put the glyphs.
+1:25:29
+This can be, for example, a in matrix visualization or like it's almost like a spreadsheet kind of thing.
+1:25:41
+Right. So we have different cells here for all possible combinations.
+1:25:48
+You see there are some summary statistics here per column and per row.
+1:25:53
+And then within each cell we have this glyph that is explained here that shows us how two different.
+1:25:57
+Because here they wanted to put two different values into one cell and then code it there.
+1:26:05
+And this is how they did it with this glyph. Here they have used glyphs and embedded them into the states of the US.
+1:26:11
+Works quite well for the larger states. Gets a little iffy here.
+1:26:19
+Uh, but maybe you have an inset or something like this that enlarges this area.
+1:26:23
+Uh, so there are different ways to circumvent this here. They actually use this uh, uh, star glyph that I showed you, this little radar chart.
+1:26:29
+And you can see, okay, this one are spiky in this direction and other other states that are spiky in the same direction or not.
+1:26:37
+Yeah. So you can kind of, uh, look at these. What have they here?
+1:26:44
+Five different variables. So what they show in this one glyph.
+1:26:48
+Yeah. So that's something that you can. Yeah. Where the bivariate color scale that I showed you where you can encode two values into one color.
+1:26:53
+But again that only I already showed you that with tri variate color scales.
+1:27:02
+What? Some people tried it it breaks down. It doesn't work anymore. But with a glyph you can still pull something like this off.
+1:27:06
+Then finally. Pixel based techniques. Pixel based techniques follow the idea that if we have a lot of data,
+1:27:17
+we need to make our visualization in a way that it preserves space as much as possible.
+1:27:29
+And the way to do that to show as much data as possible in as little space as possible,
+1:27:38
+is to use the smallest possible mark that you can imagine, and that's the individual pixel.
+1:27:44
+You cannot do much with an individual pixel.
+1:27:53
+I mean, it, uh, you can use the position to a certain degree, but not freely, because you don't want any empty pixels.
+1:27:55
+Yeah. So all pixels should ideally be filled with some data.
+1:28:05
+And then you can color code here. You see, um, such a data set we have six different attributes.
+1:28:09
+We have what is this here. 18 different years each I guess.
+1:28:20
+What is that? Probably not day, but maybe each week or whatnot.
+1:28:26
+Uh, becomes a pixel with the average temperature, minimum temperature, max temperature, etc..
+1:28:30
+And this gives you an overview of how these data behaves across the different attributes, but in this case also across time.
+1:28:37
+You have the always starting from January going through December.
+1:28:46
+So you see the seasonal patterns nicely popping up here. Um, that's that's I guess a space efficient as it goes.
+1:28:50
+Yeah. When you use pixel based techniques, uh, one issue that you have is again, you want to fill your drawing space as tightly as possible,
+1:29:00
+but sometimes your data is sparse,
+1:29:15
+so you don't have an observation for every possible point in the data context for which you would like to place a pixel.
+1:29:18
+Yeah. And then the question is how do you actually arrange the data.
+1:29:27
+So line by line that's or column by column.
+1:29:32
+That's what we just saw. with the years, right? But maybe your data is not like that.
+1:29:36
+Maybe the data would be if I take data like some data points from everyone here in the room,
+1:29:42
+I don't have like a calendar view or something I can place it in.
+1:29:48
+How can I still visualize that in a tight fashion?
+1:29:53
+And this is then where space filling curves come into the picture, where we just use these,
+1:29:57
+uh uh, piano Hilbert or Morton Z curve, or these fractal like placements of of pixels,
+1:30:03
+so that I guess similar observations are ideally be close to, to each other in the same region, are being placed close to each other.
+1:30:10
+Uh, but we still get this tight packing. And you can see that changing the order gives you different insights.
+1:30:19
+Yeah. So here we have the same data, uh, some stock prices, I assume.
+1:30:29
+And here we have a line by line arrangement.
+1:30:35
+So it always so time goes just from top to bottom. Yeah.
+1:30:39
+Uh, I'm not sure whether this is years or weeks or whatnot. And here we have a calendar based arrangement.
+1:30:43
+Yeah. So we have the different month showing up nicely. We can suddenly see patterns.
+1:30:49
+Yeah, we have a quarter here. Uh, so three, uh, know this if this is a month.
+1:30:55
+Uh, so a quarter would be here. One, one column, I guess would be a quarter.
+1:31:02
+Right. So you you can you have some semantics to that placement that is not visible here.
+1:31:07
+But then again, you're losing this nice,
+1:31:14
+I guess a trajectory from low to high to because you have to kind of wrap around and read this off as you would read off a calendar.
+1:31:16
+Good. And I see I'm missing slides here and that's a shame.
+1:31:26
+Let me just, uh, real quick, I guess they are hidden and I don't want to.
+1:31:32
+I don't know why did I hide them? Unhide and unhide and let you let me show you this.
+1:31:41
+So that's the last example for pixel based techniques. And that's uh called literature fingerprinting.
+1:31:49
+Very different data now. Yeah.
+1:32:00
+So this is a different example for how pixel based techniques can be used to visualize very large data sets, in this case entire books.
+1:32:04
+What literature fingerprinting is doing is that they want to find out.
+1:32:15
+So let's say each author has a certain writing style, a certain sentence length that they use.
+1:32:20
+There's a certain, I guess, richness in their vocabulary that they use and they want to see, you know, maybe.
+1:32:27
+How did an author from his early works towards his later works develop, or maybe other works in the mix that are likely ghost written,
+1:32:34
+because these measures don't fit to the other books that the author has written.
+1:32:44
+How do they do this? Well, they take the book and they subdivide the book into usually equal space or, I don't know,
+1:32:52
+maybe ten pages, 2050 pages, something like this, depending on how large the book is.
+1:33:01
+And for each of these they compute some measures.
+1:33:06
+So in this case they have used the average sentence length from uh, read being very short sentences and blue being very long sentences.
+1:33:10
+And then they have for each of these blocks of whatever that is, ten pages, 20 pages or 1000 words or 2000 words or whatever you you use there.
+1:33:24
+They put you could say one pixel and then you can see that in one year, for example, Jack London's work,
+1:33:35
+you suddenly have a book coming up here, uh, that has much longer sentences that Jack London would usually write.
+1:33:43
+Yeah.
+1:33:54
+Or here, Mark Twain's work, where you see that, uh, Tom Sawyer has much shorter sentences than he would usually write, which can be an indication.
+1:33:55
+And it becomes interesting when you don't have just one measure, but where you have maybe something else here.
+1:34:05
+So, for example, one other vocabulary measure that you can use is the so-called apex,
+1:34:12
+which counts how many words within this block of text occur only once.
+1:34:18
+The more words occurring only once means the richer the vocabulary of the author, because they use synonyms a lot.
+1:34:26
+They are not repeating the same word.
+1:34:33
+And then you see that suddenly, suddenly, Huckleberry Finn is turning up, uh, as an outlier in Mark Twain's work here.
+1:34:36
+And I don't have the slide here, but it becomes really interesting when you then use this technique.
+1:34:47
+And that's what they have done in the paper for the Bible, for example.
+1:34:54
+And look at the Bible and you look at verse length and whatnot, and you can draw certain conclusions about,
+1:34:58
+you know, shared authorship or maybe certain parts that have been latched onto a book later on, etc..
+1:35:05
+So you can can find out you have the whole Bible on one screen.
+1:35:11
+Like it's a very space efficient visualization. Yeah. Pixel based visualization.
+1:35:16
+One verse, one pixel pop pop pop pop pop pop pop pop pop. Really interesting patterns emerge.
+1:35:21
+Yeah. Good. So that's for our overview on multivariate visualization.
+1:35:26
+I've shown you a lot of options that I hope you didn't know about before and that you start using now,
+1:35:36
+uh, practice in particular the, uh, reading of and working with the parallel coordinates.
+1:35:43
+Uh, if I have one tip and of course, don't use radar charts anymore.
+1:35:50
+Uh, but that goes without saying, um, but, uh, yes.
+1:35:55
+So the parallel coordinates are probably the most out of everything I've shown you.
+1:35:59
+They are probably the ones that that give you the most bang for the buck. If if you want to just take have one takeaway from this lecture.
+1:36:04
+Yeah. Good. Then we go into our break until.
+1:36:12
+Yeah, again. 1122 for some reason. And uh, then we do our two visualization critiques.
+1:36:17
+Yeah. 1122 back here.
+1:36:25

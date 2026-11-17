@@ -1,0 +1,812 @@
+	
+Powered by Panopto
+
+oldvideos
+chevron_right
+projects
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+All right, then, let's dive in.
+0:01
+So I only have a very few general remarks up front.
+0:05
+Uh, we've known each other now for a semester.
+0:11
+So if you are contemplating to doing a project in data visualization, you kind of know what you're getting yourself into.
+0:14
+Um, a. We just, uh.
+0:23
+There we go. Yes. So we. At the end. Here we go.
+0:28
+So just to say, when I, uh, do these projects with students, I tend to see myself in the role of an advisor and not of a supervise.
+0:31
+So I will not be telling you what to do. I will advise you on what to do.
+0:47
+It is your project in the end, right? Uh, it will be your intellectual property if you ever decide to do anything with it.
+0:52
+Uh, I, of course, have my ideas, and I have my strong opinions about how things should be.
+1:01
+In the end, it is your decision. Uh, which way you want to take these projects?
+1:07
+Um. I only take on projects that have as their main focus data visualization or visual analytics.
+1:14
+So I sometimes have students coming to me wanting to do a project that has something to do with data mining,
+1:26
+dimensionality reduction, or whatever else. This is all interesting, but this is not my specialty, right?
+1:34
+We can team up with DaVita or with Oculus or ERA or whoever from the data intensive systems groups, if that's something you want.
+1:39
+But in general, my specialty is data visualization. That's what I'm interested in.
+1:47
+Also, uh, is the case for any project you do.
+1:53
+It needs to be a research topic. Yeah.
+1:59
+So, uh, I've also had students in the past who come to me and say, well, I really like the course project.
+2:03
+I want to do something like this, only bigger. And I get. But the course project is a cost project, right?
+2:09
+That's for you to get your hands dirty and to try out a little bit of visualization here or there,
+2:15
+but there's apart from that, nothing to be gained, right?
+2:21
+If you want ten ECTs or if it's a master thesis, you want 30 ECTs to get from that.
+2:24
+Then we need to talk something where you are actually going beyond the state of the art,
+2:31
+trying something completely new, something that no one has done yet.
+2:36
+My role, in the same way as here for the lecture, is to push you to the best possible grades, so to speak.
+2:42
+And also, uh, you will find in me a, uh, advisor who is never really satisfied because,
+2:51
+uh, yeah, that would mean that I settle for whatever you have there.
+3:00
+But of course, I am trying to to push you to, to get the most out of this project.
+3:05
+Ideally, your project should be a win win. Yeah.
+3:13
+So yes, the topics that I put out here, these are topics that interest me, that I am working on.
+3:16
+If you are not interested in them, don't take them. Yeah.
+3:22
+It should be something that you see yourself doing that you identify with when you say,
+3:25
+okay, I'm going to make this project mine and this is going to be my thing.
+3:29
+I want to list this later on my, uh, project portfolio or whatever.
+3:34
+Uh, yeah, depending on what you want,
+3:39
+but it's it's really it needs to be a win win if you're not interested in the topic just for doing a data visualization project, don't do it.
+3:42
+We can discuss other topics. This is just a selection I'm going to show you here today.
+3:49
+And of course you can also pitch your own topic if you think you have something that you would like to explore.
+3:54
+Yeah, a few students have done this in the past. Uh, so.
+4:00
+Just a brief overview of our past projects, just to kind of give you an idea of of what we do in these projects.
+4:08
+Uh, this was one of the projects, uh, that was pitched by the student, um,
+4:16
+of finding a better algorithm for ordering these, uh, layers in the stacked area charts.
+4:21
+And that came straight out of the cross project.
+4:28
+Right. So in that course project, that student, uh,
+4:33
+was playing around with stacked area charts and was not happy with the algorithms that
+4:36
+were out there to create optimal orderings and had good ideas on how to do better.
+4:41
+And he did. So we followed up with a master thesis project and then published the thing.
+4:47
+And, uh, up to now, this algorithm is the, uh, the international state of the art.
+4:55
+There's no better, no better. You Ristic, out there that comes as close to the optimum as as the algorithm from the student.
+5:00
+Yeah. Yes. I'm not sharing my screen.
+5:09
+That might be true. Give me a second.
+5:15
+Let's fix this. All right.
+5:20
+And get rid of this.
+5:29
+So this was one of the past projects.
+5:32
+Yeah. That's the paper that we made from that.
+5:36
+So another one, uh, that also came out of the, uh, cross project was this, uh, algorithm for access splitting.
+5:39
+So you know that for bar graphs, you are never allowed to to actually cut the access.
+5:52
+But for other chart types, this might make a lot of sense.
+5:58
+This is quite common. Yeah. And these can be various charts.
+6:03
+So you see here these uh, kind of B swarm plots where we have a lot of uh,
+6:08
+or we have these outliers here that squish all the other data points into this small range here of the axes.
+6:14
+If we cut the axes, which is hard to see, I think there's a cut here and maybe another cut there.
+6:23
+It's, um. Yeah. So there are two cuts.
+6:28
+Yeah. Then we get a much more even distribution of these data points and can also see how they distribute here.
+6:31
+The same for the, um,
+6:39
+parallel coordinates here where we have individual outliers squishing the whole data set or the rest of the data set into this singular point.
+6:42
+If we determine cuts, then we can actually spread out these, uh, data points much better.
+6:51
+The question here was how can we automatically determine these cuts?
+6:58
+Uh, and so the students here, they developed some, uh, uh, clustering based methods and did some, uh uh um, uh, some some, some,
+7:02
+uh, yeah, optimization algorithm that that helps to position these, these cuts and also to yield cuts that are human readable.
+7:13
+Yeah. Not that the cut is right at 13.756.
+7:25
+And then the next school starts at uh I don't know, 101.7809.
+7:30
+Uh, but that they, I actually then go maybe to, up to whatever it is 30 and then start at 100 or whatever,
+7:36
+so that there is some, some niceness to these cuts.
+7:42
+Yeah. So again, something that has been published.
+7:46
+Then we have sketchy rendering is one thing we did.
+7:54
+So you recall that we have talked about sketchy rendering very briefly, uh,
+7:59
+mainly as a means to show early versions of your visualization to stakeholders without giving away that,
+8:03
+you know, this is already giving the impression that this is already something they could already use.
+8:12
+And, uh, here we have used sketchy rendering to to look at how to improve,
+8:19
+um, the memorability of visualizations by giving them a unique look and feel,
+8:26
+in particular for matrix visualizations where you have all these matrix cells and one looks like the other.
+8:33
+If we draw the matrix in a sketchy way,
+8:40
+could we give these matrix cells a unique look and feel so that it's much easier to refind individual cells, etc.?
+8:43
+So that is a nice project because it, uh, can basically take in any SVG.
+8:52
+So any geometric data that's already generated by a visualization,
+8:59
+extract the lines from it and then redraw these lines a sketchy and reinsert them into the spreadsheet.
+9:04
+So that makes it very, uh, very generic as well.
+9:11
+Then more on the applied side. Uh, here from the, uh, work with the food signs.
+9:18
+Uh, when we were looking at these, uh, uh, real logical measurements.
+9:25
+So where they wanted to find out these visco elastic properties of cheese.
+9:30
+We are all are very interested in this.
+9:36
+Uh, you have to imagine that if they have cheese in order to produce that cheese and processed that cheese in a large manufacturer,
+9:39
+uh, manufacturing environment, let's say just slicing the cheese, right?
+9:52
+If the cheese is two. Elastic.
+9:56
+If it's too squishy, what will happen is that it will stick to the blade that is supposed to slice it.
+10:02
+And after, I don't know, a couple slices, they have to clean the whole thing and then start a new and it so it cannot be too sticky.
+10:10
+But it can also not be too dry and brittle. If that happens, then the cheese crumbles when they try to make the slices out of it.
+10:19
+So they need to ensure that the cheese has just the right viscoelastic properties to be processed by their machinery.
+10:27
+They have their. Another one is, uh, kneading of mozzarella dough.
+10:35
+Yeah. So mozzarella needs to be needed to create this texture that we know from mozzarella.
+10:41
+The thing is, how do you determine the optimal speed for this kneading process that they do in the beginning.
+10:49
+You can actually need faster. And then as these I guess so fibrous uh structures start to form.
+10:56
+You need to slow down the kneading process because otherwise you are destroying that texture of the mozzarella again.
+11:07
+So how can you adjust the speed to have optimum throughput for the mozzarella kneading.
+11:13
+Yeah. So that's also where they do these visco elastic properties.
+11:20
+Um, and uh, we built a visual analytics toolkit that that allows them to, to, to analyze these from different samples and look at that.
+11:25
+Um. Yes, that's the publication.
+11:37
+So. That was just the past. Now let's dive into what's available.
+11:40
+Uh, for, I guess, the, the coming semester or so.
+11:45
+And again, this is just a selection. If you have other ideas or, uh, you seek for something else, we can also discuss other options.
+11:50
+I have three times four projects.
+11:58
+The first four projects are more hardware oriented or they play around with specific hardware.
+12:02
+The next four projects are, you could say pure visualization projects.
+12:09
+And then the last four projects are applied projects, usually with some other stakeholder involved.
+12:14
+So let's start with, uh oh. Actually, the first ones are the visualization and the hard work.
+12:22
+Um, so the first one is accessible VGA light.
+12:28
+So for those of you who have looked at VGA light, you will know that there is this online editor with which you can create VGA,
+12:31
+light and VGA specifications and then render them out as interactive visualizations.
+12:40
+What I would like to have or to build at some point is in the same way as in the when you have a word
+12:47
+processor where you write your text the moment you have a spelling mistake or a grammatical mistake,
+12:55
+it gets underlined. Of course, this editor does something, uh, similar.
+13:03
+When you have a syntax error in here, it will kind of underline it.
+13:09
+That's what I am looking for. What I am looking for is. When you have this in the editor, the output visualization is being generated.
+13:12
+And that output visualization I would like to have automatically assessed for accessibility issues.
+13:23
+So there should be a component that automatically looks at, for example, the background foreground contrast that looks at the size of the fonts,
+13:31
+that looks at, uh, possible, um, colorblind issues that the visualization might have.
+13:41
+And once it identifies these issues, it should then annotate them here in the source code.
+13:50
+Say, you know, the color scale you chose here is not, uh, optimal in terms of accessibility.
+13:56
+Uh, consider choosing a different one. Yeah.
+14:03
+So to have a different semantic layer of annotating the moment, I mean, you could see an accessibility, uh, mistake in my visualization specification.
+14:05
+It should become annotated automatically. And then I can say, no, no, that's exactly how I want it.
+14:17
+Or I can make the changes. That's the the first project.
+14:22
+The second project. We already talked briefly about it when we were, uh, discussing this at one point.
+14:30
+Um, I have not seen a binned version of this for reasons I don't really know why.
+14:38
+They are always a mess. So there are already good redfish implementations out there.
+14:46
+Uh, that we could kind of latch onto open source implementations onto, which we could make a bid.
+14:53
+Uh, it binge read this version.
+15:01
+The question here is, of course, what would be the tiling for such a binned red viz version?
+15:05
+Do we want a hexagonal tiling or square tiling? Does that mesh well with the circular shape we have for these kind of visualizations?
+15:12
+What would be the interaction on these binned?
+15:23
+Uh, rad visualizations. Could we, uh.
+15:28
+Yeah. Do they require special interaction or can they just be interacted with as we interact with?
+15:32
+Uh. Uh, I guess a scatterplot or such. And then I'm also interested in how the visualization that's being that the spin visualization,
+15:37
+how that could be generalized to so-called star coordinates and star coordinates.
+15:49
+We have not talked about much. Uh, they are very similar to Red vis.
+15:53
+What star coordinates do is if you have, let's say, six dimensions,
+15:58
+you want to plot instead of doing this force directed kind of moving around of the point and attracting it to the anchor nodes.
+16:02
+What star coordinates does is they always start from the same origin point.
+16:10
+That could be the origin of your star coordinate, and then you have the first dimension and you then, uh, it's kind of turtle graphics.
+16:15
+So for those of you who know turtle graphic, uh, this will feel familiar.
+16:24
+So let's say the first dimension has a relative value of 0.8.
+16:28
+Then you would move maybe 80 steps in this direction.
+16:35
+You end up here. Then this was the direction you took.
+16:43
+Then you turn by 60 degrees.
+16:48
+Right. So we have uh, six dimension 360 divided by six makes 60 degrees per dimension.
+16:51
+So we would then move with the next into this direction, maybe end up here, would then again move 60 degrees, would then go in this direction.
+16:58
+Maybe this is a high value here and up here move again 60 degrees and so forth
+17:11
+all the way until we have kind of moved around and end up at a final position.
+17:19
+And this is where we then place our point. Yeah.
+17:26
+So this was. Uh, yeah.
+17:29
+Proposed as a simple dimensionality reduction technique.
+17:34
+Uh, in the early days of data mining and visual data mining and the.
+17:38
+In the same way as with the red vis, the original red was this has some issues.
+17:43
+Uh, there are in the same way as there is Red vis plus plus and Red vis deluxe.
+17:48
+There is, uh, a visualization, uh, technique that's called Istar, and then it has a little star on top there,
+17:54
+which supposedly fixes all the issues that the original star coordinates have.
+18:05
+And regardless of how the positioning works, it has the same issues as the red ones with the over plotting.
+18:11
+And so I would like to see whether the binning also works for this technique.
+18:19
+So this is, uh, completely new. I have not tried this or.
+18:25
+Interaction with a triangular model. We've already talked about the triangular model today again.
+18:30
+Um, first off there is no good implementation of the triangular model.
+18:36
+Um, no one has really looked at how to interact with a train but a model.
+18:42
+How do you select points in the triangular model? Would you also need a triangular selection mechanism instead of the usual square or lasso selection?
+18:47
+And how can you make this interaction so that these queries that I showed you,
+18:56
+these temporal queries where you select a particular point or a particular region,
+19:01
+and then you see all the intervals automatically highlighted that contain this region, all the uh, intervals highlighted that are contained.
+19:06
+And then you have the ones that end at the same time as the start, etc.
+19:15
+So we had these, uh, query mechanisms, these visual query mechanisms that work, uh, with triangular models.
+19:19
+And that would be really interesting to to explore them further and to kind of see how does that work in zooming and panning.
+19:27
+Does that work in the same way as it would for a scatterplot?
+19:34
+No one knows. Yeah. So uh, this has not been explored at all.
+19:38
+And of course,
+19:43
+it might then be interesting to see how do our findings generalize to the continuous triangular model where we were not visualizing time intervals,
+19:44
+but where we were actually visualizing time series as,
+19:53
+uh, a triangular model to kind of get the whole scale space from the, uh,
+19:57
+aggregated pixel that has the whole time series aggregated all the way to the bottom, where we see the individual time points color coded.
+20:03
+So again, completely uncharted territory would be really interesting to explore.
+20:12
+In particular, if you are or have a knack for, uh, interaction design.
+20:19
+The fourth one, um, is about anomaly detection.
+20:25
+If you recall, we had this, uh, uh, this I showed you this heterogeneity based guidance for zooming.
+20:32
+So when we looked at, okay, how does, uh, the next level down differ from the current zoom level that we are looking at?
+20:43
+And if there is a large difference then it would be annotated so that I knew where it would make sense to zoom in.
+20:51
+And we're not. And in a similar way this year is about finding anomalies in large time series.
+20:57
+And we want to have a way to guide the user to where these anomalies are.
+21:06
+Now, the problem with this is that we don't really know what are anomalies.
+21:14
+Yeah. The moment we already knew that we could search for them automatically.
+21:20
+We don't need the user anymore. Yeah.
+21:25
+If we say okay, uh, flatlining, that would be an anomaly for me, or, uh, spikes would be an anomaly for me, or I'm looking for particular,
+21:27
+uh, uh, I guess instances of particular high noise where you have a lot of fluctuation going back and forth.
+21:38
+That would be an anomaly. So, um, if we already knew that and had a preconceived notion of what an anomaly was,
+21:46
+we could look for it interactively and we would then still miss out on those that we did not think about to look for.
+21:53
+So what we want is a way to find anomalies without this, I guess strong preconception of what an anomaly is.
+22:01
+And what we do here is we use some research that's already, uh, from the 1990s,
+22:10
+I believe, where, uh, Benoit Mandelbrot, who is known for his, uh, work on fractals.
+22:18
+I actually met the guy once.
+22:25
+Uh, he said that each stock, uh, stock ticker course, uh, can be the line chart for each stock ticker can be approximated using a fractal.
+22:27
+And this is actually known also from geography that coastlines for examples can be approximated as fractals.
+22:44
+So the underlying assumption being that any data that is naturally occurring that comes out of a natural process, not a technical process, right,
+22:54
+where you have strange regularities or whatnot, but a natural process like the process that forms coastlines,
+23:05
+or the process of the up and down of stock prices, etc.
+23:12
+That these can be approximated using these fractals.
+23:17
+Meaning that if we have an interval in these.
+23:22
+Timelines that cannot be approximated for fragments, because there are some of the spike that would not occur there in a natural, I guess, way,
+23:27
+or we have some noise coming in that would not occur either in a natural way or
+23:37
+where we have suddenly the curve is flatlining for a certain period of time,
+23:42
+which would not be a very natural occurrence that all of these different occurrences.
+23:47
+If this comparison to a fractal that tries to approximate the curve should kind of be able to find, should be able to find here, here,
+23:53
+and there are intervals that I cannot, no matter how well I try,
+24:03
+I cannot approximate that with a fractal because it's not a naturally occurring pattern.
+24:07
+And that's, uh, we had some preliminary work already done on this.
+24:13
+Um, but there is more work to be done, uh, to, to try to, to formalize this approach and to create this, I guess, guidance mechanisms.
+24:18
+This would then not be for zooming, but that would be more for panning.
+24:30
+Right. So where are the artifacts? Where are the interesting, uh, positions on my timeline that I need to pan to, to, to investigate further?
+24:34
+Yeah. So these are the four topics that I have picked out which are purely visualization topics.
+24:44
+This one more on the visual analytics side. Uh, to uh, yeah.
+24:53
+And again, each of them is is completely uncharted territory.
+24:59
+Then there is the one with hardware. So the first one is Table of contents of the future.
+25:05
+If you look at current e-books, that's usually the table of contents you get.
+25:14
+Which is really nonsensical.
+25:21
+I have no idea of what's behind chapter 13. Was I in chapter 13 or chapter 14, or what's actually going on in the book?
+25:24
+And it is also really not, I guess, using the full capacity of these ebooks,
+25:33
+we have been able to get D3 running on these ebooks without really any hacking.
+25:41
+So the Epub eBooks standard is basically a packaging of HTML files, CSS files, and yes, JavaScript files.
+25:48
+So you can run on the e-book, uh, scripts and use that to generate visualizations, uh, like we did here.
+25:59
+And with that in our pocket, the question is, now how can we leverage this capability to create something that is a little bit more useful,
+26:09
+a little bit more engaging then this table of contents that you see here?
+26:20
+Yeah. And it doesn't have to be table of contents. Right.
+26:26
+You just the first thing that I picked out. But if you have other ideas of how to use visualization on e-book hardware, uh, feel free to let me know.
+26:29
+So we have devices available. And I even bought one in color.
+26:37
+Uh, so we have a color e-ink display, uh, with which we can also play around.
+26:41
+That's, uh, another one. And I brought the whole thing.
+26:52
+So the tip toy is this device. It's, uh, mainly sold in Germany.
+26:57
+It's a German company that sells them. There are UK companies that sell similar devices.
+27:03
+What it does. Let me just switch this on real quick. Uh, you know this app.
+27:08
+So you have these children's books? I just brought my daughter's, uh, Atlas.
+27:13
+Yeah. And what you can then do, then you can of course, use that like a regular book, but you can also.
+27:19
+And switch that on. Uh.
+27:27
+So I'm now in the book. Stop.
+27:33
+And you can then point at different things in the book, and it has a story to tell about, I don't know the Eskimos living here or whatnot.
+27:36
+Right. So you can tell the people contempt the people.
+27:44
+You have little games that you can play. Uh, you have, uh, songs that you can play, uh, or whatnot.
+27:48
+Uh, different things you could do. So the idea behind this is that on each page here printed there is very faint in the background.
+27:56
+This a little gray code. And the sensor here picks up on the gray code and then knows where in the book it actually is and what you're pointing on.
+28:07
+And then it can play, uh, different, uh, audio files that have been put, put on this, uh, device.
+28:19
+And there's also, uh, some, I guess, simple interaction logic that you can have here.
+28:27
+You have a random number generator, you have if clauses, you have, uh, for loops,
+28:34
+etc., with which you can then implement these little games, for example.
+28:39
+Right. So that's the children's edition.
+28:42
+Now I had last semester already a student working on how to use that for data visualization.
+28:46
+Uh, she didn't get very far because she had to figure out the whole hardware aspect of it,
+28:56
+but she used, uh, so this is, uh, again, some electoral, uh, the 2012, uh, US election.
+29:00
+And I can now do this then Tatian of the Electoral College results in 2012,
+29:08
+using the Democratic Party ground in 2012, the country was approaching its moment of truth and frame of mind.
+29:15
+And you can then wait for President Obama. Home was where the heart and the votes were, as he won an Illinois tip on different states races.
+29:23
+And after weeks of furious campaigning and endless advertisements from both candidates,
+29:31
+President Obama won Ohio the battleground of battleground states.
+29:36
+You can also tap multiple times on something to get more and more details as you tap on tap, but they remain an angry crowd disillusioned by power.
+29:40
+So I stop it here, right? Yeah.
+29:49
+So, uh, so the idea is to to I guess now that we have figured out how to create these visualizations, it's a the process.
+29:52
+It's a little elaborate. Uh, so you have to feed the same paper into the printer twice to to print the code over the
+30:02
+visualization and not the other way around so that it's visible to the pen and whatnot.
+30:10
+But we now know how to do that. And.
+30:15
+The question is what now? How to use this for data storytelling as a possibility for data journalism for example.
+30:20
+Also as a possibility to blend, uh, smoothly between printed publication like this and more of a podcast experience on the other side.
+30:30
+Yeah, people are very much into podcasts these days, so why not kind of instead of printing a whole text and I have to read through,
+30:44
+why not make it a little more interactive and have, uh, text being read out, uh, as you click?
+30:51
+It's also a possibility for, uh, readers who are vision impaired to get, uh, I guess,
+30:58
+some explanation of what there is to see if they can really make it out themselves.
+31:05
+It is also a possibility for visualization onboarding.
+31:11
+Yeah. So let's see. Let's see. I have this car diagram printed in my newspaper, and the person who sees it doesn't know how to read it.
+31:15
+Then they have a means to actually get an introduction that tells them how to read this chart off and what that means and how it's generated,
+31:26
+etc., and why it doesn't look like the usual US in some form.
+31:34
+So these are all the possibilities, and I'm looking for a student who would be willing to explore these possibilities,
+31:38
+potentially together with the school of journalism, uh, as kind of a direct use case so that we are not I mean,
+31:47
+we of course need to have some demo up front that we can show them, but then it would be nice to kind of take something directly from,
+31:55
+we say, oh, we can see a D here there or something, then uh, develop something with this.
+32:03
+So this is another hardware oriented, uh, project where you work with some particular device.
+32:09
+Another one. Uh, Microsoft Surface dial.
+32:18
+Uh, some of you may know this is basically the little knob that you can turn, uh, for a 1D navigation.
+32:22
+You can also tap it, uh, in order to enact something like a mouse click.
+32:32
+And the beauty of it is that it can also vibrate. And that's something that I would like to explore further.
+32:38
+How can we use this device together with the vibration as a means to, uh, guide users so that you,
+32:45
+for example, notice, okay, there is if I, uh, scroll along a long time series, for example,
+32:53
+I should be I could go fast, fast, fast fast fast because nothing's happening and suddenly it much better and I okay,
+33:02
+I was just scrolling over something that I would have otherwise missed.
+33:09
+Uh, but the little knob notified me so I can go back and I can actually explore this in depth.
+33:12
+Yeah. Uh, or the vibration could also be used to, uh, have used different patterns or to identify,
+33:18
+identify, uh, the closer you get to something that is noteworthy and that you should, uh, yeah.
+33:25
+Look at in more detail, for example. So that is, uh, that is a project with this little knob.
+33:33
+We have this project that works on, uh, visualization of EEG data.
+33:42
+And it would, could tie in nicely with that.
+33:49
+But this is not a prerequisite. But, uh, usually these, uh, long term EEG data that they, uh, collect,
+33:52
+for example, at the Department of Engineering with whom we are working together.
+33:59
+So they have these little in your EEG devices that you are not wearing in a laboratory setting for 15 minutes,
+34:02
+but that you wear maybe for two days throughout your usual, uh, how you go about your life.
+34:10
+As usual, you just have this little knob in your ear and it, you know, records EEG data all the time.
+34:17
+Of course, having EEG data for 48 hours is a very long time series to explore and to work with.
+34:23
+So having a guidance mechanism and a, uh,
+34:33
+I guess a hardware that lends itself to actually do the one dimensional scrolling, um, that's something to explore here.
+34:37
+The fourth one is looking at, uh, gas based focus on context.
+34:48
+So we have this, uh, little eye trigger here that can be hooked up, uh, with, uh,
+34:54
+a little Python script, uh, and you can read out, uh, positions of the gaze.
+35:00
+And the idea is, let's see, you have it could also be a map.
+35:06
+I chose a tree map here. Right. So if the user focuses the gaze on a particular region for an extended amount of time,
+35:10
+what will happen is that these regions that are not in focus, they will kind of zoom out, you could say.
+35:22
+So we take, uh, detail away and go up in the hierarchy.
+35:30
+Go up, go up, go up so that it becomes more abstract, which means that we can actually squish it together.
+35:36
+It's no longer yeah, it doesn't take as much space, making more room in the focus area to bring out more details there and go down in the hierarchy
+35:44
+there and show the next hierarchy level and the next hierarchy level and the next hierarchy.
+35:53
+Yeah. Uh, I always envision this like, uh, something like a coral.
+35:57
+Right. So when I look at a particular, uh, point there, it's like it becomes more fine grained and more fine grained,
+36:03
+and it becomes more and more and the rest gets squished to the side so that I have more and more space to actually also show all these details.
+36:13
+The moment I look over to a different position, the coral kind of crumbles again and it's folding back in again.
+36:20
+And something else making room for at the new focus point for more details to kind of unfold and come out.
+36:28
+Yeah. So that's the kind of interaction that I am envisioning here with this, uh, AI trigger.
+36:35
+And yeah, we have we have the basics in place.
+36:43
+Uh, it's now a matter of actually making it work, uh, with maybe something like a treemap or a map,
+36:48
+just something that has enough levels of detail to kind of zoom in and zoom in and zoom in and zoom in in a further.
+36:55
+Then finally applied visualizations.
+37:02
+This is for those of you who may also have taken, uh, crypto.
+37:06
+Um, so together with Peter Schall, we are looking at, uh, adding visualizations to some, uh, common, I guess, crypto tools,
+37:12
+mainly tools that are used for teaching crypto or for understanding crypto, for trying out different protocols, etc.
+37:23
+They are all very command line based and very boring to look at,
+37:32
+and it's very hard to understand from the outputs you get what is actually happening behind the scenes there.
+37:37
+Uh, and does a man in the middle attack work or not?
+37:43
+So that's something.
+37:47
+Uh, without going too much into detail that, uh, we could discuss on which tools to to beef up, uh, with some decent visualizations to,
+37:49
+to make them actually, and not just something you use in real life, but also as a teaching tool, potentially.
+38:00
+Another one is, uh, together with the Department of History.
+38:08
+They have these projects where project where they have collected web sites from the US, from Denmark and from Korea, from the 1990s.
+38:12
+And they want to investigate, uh, what effect uh, the early internet had on the youth, uh, of the time.
+38:26
+They have terabytes of data of these, uh, of these web pages,
+38:37
+and they have no idea how to work with that, how to get an overview of that, how to, uh, efficiently.
+38:43
+Yeah. Uh, investigate all these data.
+38:52
+So historians, as you might know, are very much bottom up people.
+38:55
+They like to look at individual documents, right? Stuff that they unearth in some archives.
+39:00
+And after having seen 12 or 20 or documents or so, they then kind of find commonalities.
+39:06
+And so they go bottom up. That's no longer possible if you have terabytes of data, if you have 40 million websites or whatnot.
+39:11
+So they are basically stuck because their usual way of working with documents no longer works.
+39:20
+And they need new ways of doing that. And, uh, that is a very nice visual analytics challenge to make that happen.
+39:27
+Yeah.
+39:36
+So if you are interested in working with this data and working with the humanities, uh, that is, that is really, uh, a cool project, uh, to work with.
+39:36
+And they are very eager to work with computer science and to get.
+39:47
+Yeah. So they are not the usual customers, but they really want to work with us and want to get new tools.
+39:51
+And because they, they are just so stuck that they have no idea what to do with all that data.
+39:57
+Biology. Uh, this is, uh, interesting data that they have.
+40:05
+These are basically images that they take. Uh, you have color coded here, the, uh, oxygen gen, uh, concentration of yarn.
+40:11
+They have these cameras with which they can then every hour or so, take an image of some organism or something and show the oxygen concentration.
+40:22
+And they do this every hour for, I don't know, a couple of weeks or so.
+40:34
+And then they have an image for every hour. And they have an issue of getting an overview of what is happening over time.
+40:38
+Of course, you can kind of play this almost like a movie, but they need also to quantify this.
+40:45
+They need to track individual pixels, say, okay, there is this blue pixel here with, uh, low oxygen, uh, with low oxygen concentration.
+40:51
+Is that moving over time? Is that particular spot going somewhere else?
+41:00
+Is that merging with another spot, etc.
+41:05
+So analyzing these image data over time, uh, again is is a is a challenge in for for for visual analytics and data visualization.
+41:07
+We have not talked about image data at all or raster data.
+41:19
+Uh, so that is really a cool, uh, problem to work on.
+41:23
+Uh, because nothing of what you've learned here will work.
+41:30
+You have to you have to really? Yeah.
+41:34
+You have to really reinvent the wheel, uh, and and create something completely out of the box, something completely different that that works here.
+41:37
+Yeah. And in particular, if you took the, uh, deep neural network course for, for, for,
+41:45
+uh, computer vision, that might be a good help in this in terms of pre-processing,
+41:52
+etc., and doing some edge detection or corner detection or whatever else it is that needs to be done here.
+41:57
+And then finally process mining.
+42:04
+Um, this is a project where we try to basically, for the first time, have a real world use case for transient visual analytics.
+42:08
+And this one is about analyzing, uh, patients in an emergency ward in a hospital, and to make decisions in that emergency ward for the person who,
+42:21
+I guess, the lead doctor there or whatever, uh, who, who kind of, uh,
+42:35
+decides about, uh, triaging the patients, etcetera, and prioritizing the patients.
+42:39
+What's interesting for them is mainly the patients that are currently there the moment the patient is sent home or sent to a different ward,
+42:45
+etc., they are kind of think regression dropping out of, uh, the data set that is of interest.
+42:53
+They become stale, they become uninteresting for us. But new patients come in with their own kind of history.
+43:01
+So building visualizations based on these kind of data, this work together with um ITU uh,
+43:08
+in Copenhagen where uh, the process mining, uh, expertise sits.
+43:16
+Um, this would be this project, uh, as kind of a first real life use case of transient visual analytics,
+43:22
+where the transience is not something that we just imposed on the problem, but with the transients comes directly from the problem itself,
+43:29
+you know, so you see that we so far we have these mock ups, uh, we don't have anything that like, uh,
+43:39
+is in software or etc. so that would be, uh, something where you could basically, uh, start and be, uh, creative, uh, from the start.
+43:47
+Yeah. So this is what I have prepared.
+43:58
+Uh, if there are any questions, let me know. There will be office hours, uh, later today.
+44:04
+And if any of what I've shown you has, uh, piqued your interest, let me know.
+44:12
+Uh, and then let's talk shop and see. Okay. Which aspects of it, which part?
+44:17
+What would you. Is it more of a ten ECTs project or like a big 30 ECTs master thesis project?
+44:22
+Is it just you by yourself? Is it you in a team? Uh, what would you like?
+44:28
+And then we can discuss this. All right, that's it from my side.
+44:32
+Thank you very much. And I'll see you all on Wednesday for our tea session.
+44:37
+Have a nice day. Bye bye.
+44:42
+All right, then, let's dive in.

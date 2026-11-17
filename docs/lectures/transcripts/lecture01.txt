@@ -1,0 +1,2362 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture1
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+All right. Welcome, everybody. Welcome to Data Visualization 2026.
+0:00
+We are still struggling with some audio problems here. That's why I'm piping up because the mics apparently don't work and neither do all the
+0:08
+does the sound and all the cool videos that I brought today we're working on a workaround.
+0:17
+We'll see if that comes to bear in the time, but for now, it's just us.
+0:21
+Like almost analog, you could say.
+0:27
+And I'll try to fix it in post when I edit the the lecture recording, because thank God I have my own little recorder right here.
+0:30
+So I'm not reliant on the system built into the auditorium.
+0:40
+So congratulations on choosing the best course ever.
+0:46
+Uh, you made a wise choice. It is a fantastic course, and I hope to win you over.
+0:52
+Well, maybe not. If not today, then at least in the coming weeks.
+0:59
+Uh, so that at the end of this semester you are as excited about data visualization as I am.
+1:03
+My name is Hans-Georg Schulz. I'm an associate professor here at the computer science department.
+1:11
+Actually, computer science department is not here. It's down the road.
+1:19
+Uh, we're in the human centered computing section.
+1:23
+I'm 47 years old. I'm married. I have a seven year old daughter and a one year old son.
+1:28
+And I have gathered over 20 years of data visualization experience at various, uh,
+1:33
+I guess, universities and research, uh, research facilities around the world.
+1:41
+And with me here today, uh, or let me before that, let me just tell you a little bit about because I get this a lot and people say,
+1:50
+oh, you've been doing data visualization for 20 years. I mean, there's only so much data visualization you can do.
+2:00
+Yeah. At some point, you know, all the charts that are out there. So what do you do all your day long?
+2:08
+Right. When you do data visualization. And one thing that I do is for example, I look at established charts like this one.
+2:13
+This is a stacked area chart. So we have a bunch of time series.
+2:25
+Let's say these are sales numbers of different departments.
+2:30
+And my large company and I stack them up to kind of see how the sales go for the entire company on.
+2:34
+The interesting thing is that these lines that you see here, their perception depends heavily on their order.
+2:43
+The two examples you see here show the same data.
+2:53
+It's the same underlying data. It is just that we have ordered the different ribbons in a different way.
+2:57
+So what would be a good way of ordering these ribbons and how can we algorithmically do that?
+3:05
+Turns out that is quite a hard problem. And what you see here on the slide is, I guess to date,
+3:12
+the best known worldwide solution that we invented here in August for making these charts as pretty as can be and as easy to perceive as they can be.
+3:22
+But it's not only 2D. Sometimes data grows so complex that we need to step into 3D, need to immerse ourselves in the data and put on the,
+3:35
+I guess, the goggles for the from the from the VR headsets And, uh, just take a look around.
+3:49
+We're standing in the midst of our data and just looking at this.
+3:58
+Uh, I guess in this case, it's some neural network simulation from from brain research that they have done.
+4:02
+Uh, so this is something that you can no longer squish into a pie chart or a bar chart or whatever you have.
+4:10
+Right. You need a visualization that is as complex as the underlying data in order to have a truthful representation.
+4:17
+I also look at collaboration. Yeah. This was kind of triggered during Covid.
+4:28
+So when you have a team working on a visualization together,
+4:33
+how do you do this in a distributed setup where everyone is kind of chiming in from their home offices?
+4:39
+Yeah. How can you present using, uh, visualizations?
+4:47
+How can you overlay your screen with someone else's screen.
+4:52
+Different users have different software. One sees one thing, the other one sees another thing.
+4:56
+How can they share their insights? How can they shrink their insights?
+5:01
+So we build this tool that allows us to merge screens,
+5:05
+make them kind of semi-transparent so that you can actually put them on top of each other to compare,
+5:11
+to discuss, to also merge completely different sets of functionality that may come with different tools.
+5:18
+Yeah. One of the colleagues may work in a visualization tool.
+5:27
+The next 1st May work in something like Google Earth.
+5:31
+The next one is working in a state of the art justice system, and they all have different capabilities.
+5:35
+And how can they talk to each other even though they are sitting in different rooms?
+5:43
+So with Map blender, we have, uh, we have taken a step in this direction.
+5:47
+Data visualization. Last but not least, is a heavily applied field.
+5:55
+Yeah. At the end, the data needs to come from somewhere that we are visualizing.
+6:00
+Yeah. And in the end, our visualization techniques should help someone do their job better.
+6:05
+So you will find also my name on a bunch of different papers like this one here.
+6:13
+Small and large deformation hydrology or rheology on a pizza sheet as an example of application and so forth and so forth.
+6:20
+Um, visual analysis of climate networks, heterogeneous Manufacturing data industry 4.0 settings.
+6:28
+Uh, constructing and visualizing chemical reaction networks.
+6:41
+Visual analysis of large scale heterogeneous genomics data for cancer subtype characterization and so forth.
+6:47
+So all of these different fields come with really interesting data,
+6:54
+data that you cannot just click the Show Me button in the Excel charting wizard or something like this,
+6:58
+but where you really need to think long and hard. How can we present this kind of data?
+7:06
+Yeah. You may even have data that does not lend itself to being put in a spreadsheet.
+7:13
+Yeah. Think about, uh, what have you.
+7:19
+Amino acid sequences in, uh, peptide analysis from the from the food sciences.
+7:24
+Right. So they have these long strings and they are looking for different things in there.
+7:30
+It's a Excel is completely out of it. This is not what Excel has been made for, let alone the charts that are built into Excel.
+7:34
+But still, these researchers need visualization support.
+7:40
+They need us to build a visualization technique for them that is tailored to
+7:45
+their specifics of the data and helps them to immediately see what is going on,
+7:50
+whatever their mass spectrometry analysis has given them, they need to see, oh, okay, this is going on there.
+7:55
+This is why my working with Arla, why my milk when I produce it this way, behaves differently than if I produce it the other way.
+8:00
+In my free time, I collect visualizations, particularly three visualizations.
+8:11
+So there's this website Treviso. Net, where I currently have 340 something visualizations.
+8:18
+I have been lagging behind a little bit because of the baby, but I hope to pick things up soon again,
+8:26
+because I bet there are probably around a dozen new techniques out there that are not on the website yet.
+8:34
+I try to keep it updated as best as I can, but it's a great resource.
+8:38
+Uh, and, uh, I it's, uh.
+8:44
+Yeah. If you are not necessarily using it directly, but for inspiration at least, or even if that's not the case.
+8:47
+But what I have used it for is also just to convince someone that there is
+8:54
+so much more out there than what the Excel charting wizard is offering them,
+8:59
+and why they need my help as a professional to navigate this solution space.
+9:03
+And this is only for trees. This is only for hierarchically structured data.
+9:09
+There are similar websites for time oriented data for what is it, financial data for multifaceted scientific data, etc..
+9:13
+Right. So text data. Yeah, they have like 400 techniques etc..
+9:24
+So this is just a tiny part of what is like the entire field of visualization.
+9:29
+So and that brings me, uh, finally to the other people who are doing the, uh, running this lecture Together with me.
+9:36
+So if you could just come up, please. Another. And Julia Arvind is going to join us in a bit.
+9:46
+I hope he's still fetching my external speakers from the office so that I can at least play you some of those videos that I've prepared.
+9:53
+But yeah. So, Renata, again, I don't have a mic for you, unfortunately.
+10:01
+You just have to speak up. Yeah, yeah. Um. Hello everyone.
+10:06
+I'm Milazzo, I'm one of the Tas for this class. Um, yeah, I'm a first year PhD.
+10:09
+And before that I was in Austria and studied remote computing at Tirana.
+10:15
+And. But my current research is that I'm researching on collaborative XR.
+10:22
+So extended reality and multimodal interfaces. And if you have any problems regarding JavaScript or Python, feel free to reach out to me.
+10:27
+Um, my office hours are always up to session, so if you have some brainstorming and you're still active at session, you can find me.
+10:36
+And the best way to do is maybe drop an email first about what your call is, so I can prepare a bit first.
+10:45
+Um, but if you just want to drop by and have small questions also. Okay.
+10:53
+So Wednesdays from 2 to 4, two hours after the session.
+10:58
+Always think someone is trying to come in. Can you at least there's, uh, can some of you just push the door?
+11:02
+It's. Oh, okay.
+11:08
+Thank you. Yes. Thank you.
+11:12
+Renata Iulia and Iulia, I'm a second year master's student in computer science, specializing in Human-Computer interaction.
+11:17
+Uh, right now, this semester, I'm doing a small research project with Hannah Seward.
+11:27
+Um, and as my background, I did a, I did my bachelor in computer engineering in Bucharest, Romania, where I'm from.
+11:31
+Uh, and how can I help you? I can, um, okay. With any questions?
+11:39
+Uh, mainly in Java and Python. Uh, and maybe I won't know all the answers, but we can work towards the solution,
+11:45
+because I also, uh, took the course last, uh, last year, and I really enjoyed it.
+11:52
+And this is why I applied for, uh, to the FTA. And I can still tell you about how I did my project.
+11:57
+Uh, you can you have my email here and also be nice, uh, during the office hours to have an email before.
+12:04
+But if not, you can just drop by after the class. Um, it's the office, uh, across the room from, uh, so across the hall.
+12:11
+So. Yeah. All right. Thank you very much. And then we have Arvind, please.
+12:21
+Um. Hi, everyone. I'm Arun Srinivasan, and, uh, I've been doing a PhD.
+12:28
+Um, in computer science from 2024, and I'm in my third year, uh, at the center of anytime, anywhere any markings.
+12:33
+I mean, it's the simplest. Um, uh, I currently research, uh, about, uh, how we can visualize some information and then, uh, basically,
+12:42
+uh, make use of that to improve, uh, the way people might interact with the situation for future.
+12:53
+So, um, I received my master's in Maryland, and, uh.
+13:01
+Uh, as for this course, um, I'll be available, uh, on Mondays, um, uh, via email, uh,
+13:06
+always and via in the office from, uh, um, uh, try to, uh, to, uh, on Mondays, Wednesdays, if required.
+13:16
+I can also be there, um, and, um, uh, if you have any doubts, any technical questions regarding,
+13:27
+uh, uh, the interpretations of our projects or, um, the like, you can definitely reach out.
+13:33
+And as you can see, I am familiar with react, JavaScript, TypeScript, Python,
+13:39
+go to name a few so you can help me and I can help you in any way you want.
+13:44
+Um, so, uh, if you have anything else you would like to ask me, you can go ahead and ask.
+13:50
+Okay. Um. Thank you. All right. Thank you very much.
+13:58
+Then, uh, did you manage to bring the speaker? You will get back?
+14:05
+Yes. Please do. Yeah. If you're fetching the big one, there's an extra power adapter to it.
+14:12
+You just rummage around that windowsill of mine, you'll find everything there.
+14:19
+Yeah. Thank you. Good. Alrighty. Now, so much about us.
+14:23
+Uh, of course, this course is not about us, but this is your course, right?
+14:30
+So we do this course for you, and you are sitting here because you want to learn about data visualization,
+14:35
+and it is your job to make sure you do to squeeze every last bit of information out of us.
+14:42
+Right? So that at the end of this semester, you know everything that you came here to learn.
+14:51
+And so, of course, I have a certain lecture program prepared, etc. but I've also seen from the, um,
+14:57
+from the answers to the pre course survey that there is a wide range of interests, a wide range of questions in the room.
+15:06
+Not everyone. Every question we will touch upon in the same, I guess priority in this course.
+15:13
+So if you have additional questions, feel free to raise your hand.
+15:20
+Feel free to come here during the breaks.
+15:27
+Feel free to come to the office hours to get that additional information that you want or need or whatever it is.
+15:29
+Yeah, that you came here for. A few numbers about your course mates.
+15:38
+So we have as every quite a nice, I guess mix of students there.
+15:45
+You see the, the largest part are the CS students. And then come the, the bioinformatics and the data science students and IT product development.
+15:54
+And then we have uh, yeah, some electrical engineers, some physicists, some statisticians,
+16:04
+etc. if you don't find yourself in the mix here, then you are probably in this category blank, uh, for whatever administrative reason.
+16:12
+Don't ask me. This is how I get my numbers from the study administration.
+16:21
+Uh, also, these numbers are not entirely complete, so I know that at least on a bright space, we currently have 94 students,
+16:26
+so there's definitely one more CS student and one more electrical engineering student that should be added to these statistics,
+16:37
+and I expect a few more to come, as some international students are arriving late and they will be added to the course along the way.
+16:44
+Or some students are also not entirely happy with the choice of lectures they made.
+16:53
+Uh, after two weeks of crypto, they noticed that they are completely out of their depth and that they need to switch rather sooner than later.
+17:00
+And, uh, of course, what better course to switch to than data visualization?
+17:11
+Uh, which comes with all the benefits of recorded lectures and whatnot.
+17:16
+Yeah. So I expect that number to grow, uh, a little more, maybe even into the three digits,
+17:21
+which is usually where we are at data visualization I mentioned the Excel charting wizard already twice.
+17:27
+So if there is such a nice tool like the charting wizard out there, why take a full ten ECTs course on the topic?
+17:36
+Well, because the charting wizard doesn't tell you the full story and this is the full story.
+17:43
+Data visualization is an extremely complex, multifaceted, and interdisciplinary subject.
+17:49
+You have, of course, the computer science aspect of it implementing a data visualization,
+17:59
+making it interactive, making it ingest the data, pre-processing the data, whatever is necessary.
+18:06
+These are all usually computer science questions. Then you have, um, design questions.
+18:13
+You want, of course, your data visualization not to look like it's from the 1980s, but you want it to be esthetically pleasing.
+18:22
+It should be something that people want to interact with instead of oh no, I stick with my spreadsheet.
+18:30
+You can you can keep your visualizations to yourself, right?
+18:36
+I mean, there are some of those out there you don't want to be in the bunch that creates those.
+18:39
+So how do you do that? How do you build visualizations that actually, you know, mesh with the user that they like to use?
+18:43
+And then, of course, there's also the part where it's about seeing mistakes in visualizations as a professional,
+18:52
+not just seeing them, but also, of course, improving them, fixing those mistakes.
+19:02
+But of course, you as visualization professionals or soon to be,
+19:08
+should not be [INAUDIBLE] by some chart in the newspaper or online, on Twitter or what have you.
+19:12
+Right. You should say haha, come on, I see exactly what you have done there, right?
+19:21
+Cut off y axis and you have scaled. It's completely bogus,
+19:25
+but you will see plenty of those during this lecture to hone this skill all the way to actually having this as part of the final exam.
+19:29
+Yeah. So there will be a visualization that is just riddled with errors that I will put in front of you.
+19:40
+And then it's your job to point these errors out and suggest fixes.
+19:46
+And on top of this comes a lot of other stuff around it.
+19:53
+Right. The data needs to come from somewhere.
+19:59
+So you should have seen an SQL statement in your life or something like this to be able to fetch that data and get that into your visualization.
+20:01
+Statistics and machine learning. Pre-processing the data, aggregating the data, clustering the data.
+20:11
+Um, yeah, would help be helpful if you knew a little bit about this computer graphics.
+20:17
+At some point the visualization needs to be rendered. Yeah, we are not going to talk too much about this aspect,
+20:24
+but it is certainly helpful if you know a little bit about how you know the difference between a raster and a vector graphic, etc., etc..
+20:30
+Cognitive psychology. How does our eye work? How does our brain work and make visualizations that are compatible with this machine
+20:40
+that we have in our heads and does not go against how we are hard wired as humans?
+20:51
+Graphic design typography already talked about esthetics, interaction design.
+20:59
+Of course, we are not talking about static visualizations here. We're talking about interactive visualizations and web development.
+21:04
+If you want to deploy this, if you want to actually make this available in an interactive fashion to the rest of the world,
+21:14
+you should know a little bit about how to set up a server or how to, you know,
+21:21
+put a visualization online, etc. This is just a small, uh, I guess a small selection of topics.
+21:25
+I have another slide just like this that has many, many more, uh, like cultural aspects.
+21:33
+Yeah. There are. Believe it or not, there are people out there who dare to read from the other side, right?
+21:42
+They are not reading from left to right. They are reading from right to left. What does that mean for your bar graph?
+21:50
+What does that mean for your visualization?
+21:56
+And how can you design a visualization that is compatible with an international crowd, regardless of their reading direction?
+21:58
+Yeah. So there are a lot of nuances and things to be considered when building visualizations.
+22:06
+A few words about the lecture itself. The lecture follows a simple structure.
+22:17
+We do the lectures right here, right now. That's on me, right?
+22:24
+Telling you something about the field of visualization. You're asking all the clever questions you have.
+22:29
+Then we have the to sessions every Wednesday. Um, this is where we will practice what we are learning here.
+22:34
+Practice so that when I put that chart in front of you during the exam, you are not.
+22:44
+But you have an actual plan of how to reason about this.
+22:51
+You have seen dozens of bad visualizations as part of this course, and you know exactly what to look for and how to improve it.
+22:55
+And then there is the project. And the project is mainly on you.
+23:05
+And the project is where you build your own visualization.
+23:10
+During this course, as part of a small team of usually 3 or 4 people, um,
+23:16
+we'll be talking about the project much more in detail later on, so I'm not going to dwell on that too much.
+23:23
+I have reserved some time at the end of today to walk you through what the project is and what's expected of you there.
+23:31
+Yeah, but the project is also when you heard the Tas introducing themselves before, when they were saying,
+23:38
+I can help you with Python, I can help you with JavaScript, I can help you with this and that.
+23:46
+Right? They will be when you are stuck with some library, with some coding issue, whatever it is, and even Claude code can figure it out.
+23:50
+Then we have our professionals who can take a look for you or with you, and try to figure out what's going on and help you get your project unstuck.
+23:58
+Yeah, so it gets more practical, as you can see here from left to right.
+24:10
+Yeah. So the project is of course, the most hands on kind of thing.
+24:17
+The lectures are more on the theoretical or conceptual side,
+24:21
+and the To sessions are somewhere in between where we try to connect these two worlds with each other.
+24:24
+On top of all of this, come the office hours.
+24:31
+This is where you can ask, I guess, questions that are not simply answered quickly during the course or in a break.
+24:35
+You can give feedback. You can get feedback on your own visualization design.
+24:47
+You can bring your own visualization for discussion. You're doing something for the student job you're having, building a visualization for them.
+24:54
+You want some input. You want to show me something, get a, you know, an expert opinion.
+25:01
+Uh, also ask about topics that we don't cover here in the lecture.
+25:07
+We only have 14 weeks, so I can cram everything in there.
+25:11
+There is much, much more about visualization that we are not talking about here.
+25:17
+So come to the office hours and let's have a chat. Yeah.
+25:21
+The office hours are roughly split, so that when you have more practical and coding oriented questions,
+25:26
+you usually want to go to the Tas, because I'm not a big help to you.
+25:34
+But if you have conceptual questions, if you have questions about the course, etc., then you of course come to me.
+25:39
+And as some of the Tas also offer office hours on Mondays like I do.
+25:48
+You might even be able to do it all in one go.
+25:55
+First come to me and then go to the Tas or vice versa. Yeah.
+25:59
+Uh, without actually having to, uh, to hit the department twice.
+26:03
+Times and dates. Every Monday morning we meet here for our, uh, weekly lecture on data visualization for two hours usually.
+26:10
+Then there is the third hour where we do something that's a little different.
+26:23
+There are a couple of exceptions to this today as one such exception.
+26:27
+So today I will just be droning on and on and on until the three hours are over, right?
+26:31
+Simply because there is so much organizational information, everything that I need to get across to you.
+26:36
+But this will change in the coming weeks. And then we have one big three hour lecture at the end of the semester,
+26:42
+which is on visual analytics, and I simply need the three hours to cover this subject.
+26:50
+Uh, this is I cannot squeeze that into two hours.
+26:57
+So that's why that's the only reason. But otherwise we usually do something.
+27:01
+Um, I guess more interactive in the third hour. And then we have the Ta session Wednesday afternoons, uh, 12 to 14.
+27:05
+And the to sessions don't have them here. The to sessions happen down at Finland's gates.
+27:17
+Six so I made this image here with the computer science department as kind of a waypoint or landmark here.
+27:24
+So if this is the computer science department, this is in Cuba. In Cuba next, the big high rise here, star center.
+27:34
+No. Then Finland's gear six is just kind of, uh, down the street from the computer science department.
+27:41
+I nano is a little further down here. Yeah, where we currently are.
+27:48
+So it's actually not too bad. Uh, to get there.
+27:53
+It's right beside Marina.
+27:57
+Uh, if you know that, uh, that outfit, uh, um, you'll see the rooms are a bit shoddy, but they are nice in the sense that, uh,
+27:59
+because the first years I have done my sessions in a lecture hall like this one, and it's impossible, I cannot go around and help people.
+28:10
+People cannot sit in their project groups or whatever it is. It's a it's not a good setup.
+28:17
+So in Finland's case six, we have like these big flat rooms.
+28:22
+Uh, and it's, it's very nice. We can rearrange them and everything.
+28:26
+Whatever we want to do and need, we can do that.
+28:30
+So yeah, on top of these in person, um, I guess appointments that we have, uh, there are also recordings.
+28:33
+I will put the recordings up on Panopto and link them on Bright Space.
+28:48
+They will be usually made available one day after the lecture, uh,
+28:52
+simply because it takes some time for Panopto to process the video and for me to cut the video and then to upload it.
+28:57
+Yeah. And there are certain things like GDPR constraints, right.
+29:05
+Some one of you getting up in the middle of the lecture, suddenly the camera tracking is hanging on you.
+29:08
+And then I need to blur that out because otherwise I can't reuse that lecture recording next year if I need to.
+29:13
+So there are certain things I need to make sure in the long evening hours when I sit there with my red wine cutting these videos.
+29:18
+Right. So that's why there were day after.
+29:25
+Uh, you can of course, also attend the live stream on zoom.
+29:30
+So we are currently live streaming. Um, and, uh, that's also an option if you want to get the live feeling.
+29:34
+That being said, this course is a, uh, I guess, in-person on campus course.
+29:42
+Um, I will not be taking any questions from zoom except the questions.
+29:51
+We can't hear you. Can you please switch on your mic? That's the only question that I respond to.
+29:55
+Uh, but otherwise, uh, I'm here for you in the auditorium, and everyone else is free to listen in.
+30:00
+Uh, but this is not a this is thought as a fallback.
+30:08
+Let's put it like this. Yeah. This is not a replacement for the physical lectures or to sessions.
+30:12
+Um, there are cases where this is, uh, a good idea. Yeah.
+30:21
+A couple of students, for example, aren't here. They are on an Erasmus semester somewhere else in the world.
+30:26
+That's their only chance for them to take this course. Particular for the data scientists for whom these.
+30:31
+This course is mandatory. Uh, so if they don't want to wait another year to take it, uh, they can partake remotely.
+30:37
+Uh, and also, of course, you know, if, uh,
+30:45
+once the fall and the winter hits and you get the sniffles and you don't want to sit inside between all the other students here infecting us,
+30:47
+all right, you just stay home, make yourself a nice cup of tea and, uh, switch on the zooms and, uh, take part from there.
+30:55
+Right. So it is a fallback, but it should not be your default mode.
+31:01
+Um, yes. I don't know why I have that twice, but I have that twice.
+31:07
+And, uh, if you have issues accessing the videos, which sometimes happens.
+31:12
+Uh, Bright Space and Panopto are two different systems from two different vendors.
+31:20
+And the, uh, I guess access, uh, rights are often not transferred properly.
+31:25
+So it could happen that if you want to watch a video on Bright Space, it tells you you don't have the necessary permission to do so.
+31:36
+Which is of course not true. But depending on your browser and your cookie settings and whatnot, that can happen.
+31:43
+There is a workaround that always works, and that is on the course website.
+31:51
+And the activities you see there is a videos Panopto that takes you directly to the Panopto page,
+31:57
+and then you are inside the Panopto system, and there you can have access to all the videos from the lecture.
+32:02
+Yeah. So it's not a matter of embedding an iframe into a bright space and making a kind of a complicated rigmarole there that.
+32:10
+But yeah. So you will always be able to access the videos. There is uh, don't write me an email.
+32:17
+I can't. Yeah. Because I'm not in charge of your cookies or whatever is going on.
+32:23
+But this workaround always works. Yeah. So just that, you know.
+32:27
+For the office hours. Um, so that's what I got from the web page, uh, as Ivan just said, uh, he has swapped onto the Monday shift as well.
+32:34
+Uh, yes, that's a good one. Let's try that. Let's see how much power we can get out of this small one.
+32:48
+Yeah. Thank you. Um, so I'll be available, and Julia will be available every Monday.
+32:53
+Uh, after the lecture, please give me, you know, ten minutes to walk over to the department, and, uh, I'll be there.
+33:00
+Arvind as well, I guess. And Renata will be available on Wednesdays for.
+33:08
+Oral exam at the end of this course. There comes an exam.
+33:17
+And for that exam, you will need to hand in a written project report and a video presentation of your project group's, um, visualization project.
+33:22
+And that is part of your grade. So you can also hand in nothing, but then that nothing will be part of your grade.
+33:38
+So you can imagine how high your grade can then go. If there is a part of nothing going into it.
+33:46
+So, um, the exam structure is quite straightforward.
+33:50
+We have 20 minutes with an internal Co examiner.
+33:55
+Since there are so many of you, I cannot find a colleague who says, oh, I'm so happy to sit two weeks with you from morning to evening in oral exams,
+34:00
+which is why I usually enlist half a dozen, sometimes even more different code censors.
+34:10
+So you might be on with a cryptographer, you might be on with a programing language person,
+34:17
+you might be on with a virtual reality computer graphics person or whatever.
+34:23
+Right. So just so that you know that the internal code examiner is not necessarily a data visualization expert, but could be could be.
+34:29
+Um, it consists of three parts. The first seven minutes, you give a short oral presentation of your project no longer than three minutes.
+34:42
+We're going to practice that. Short presentations to the point pitches.
+34:53
+Yeah. Uh, and then there is a short Q&A, four minutes, maybe five, depending on how much there is to discuss.
+34:58
+Yeah. Then we have another seven minutes where I will put a topic from the lecture in front of you, and we're going to discuss it.
+35:06
+Yeah. Okay. You know, what do you know about map projections?
+35:15
+Oh, and then you tell me everything you know about map projections and Mercator and whatnot, and we have all the beauty things, and then we go, okay.
+35:20
+So now that we have our map, how can we put data on the map, choropleth map, ISO maps, cartographers, metro maps, what have you.
+35:27
+Yeah. And we kind of I kind of see, you know, how how well-versed you are this.
+35:37
+But maybe you get another topic, maybe you get graph visualization, maybe you get visual analytics.
+35:41
+Maybe. Yeah. So everything from this lecture, including some of what I'm going to talk about today, is up for grabs there.
+35:46
+Yeah. So we just going to discuss and see you know what what you can recall and how good you are with the terminology
+35:59
+that you can really converse as a visualization professional with other visualization professionals.
+36:09
+And then the third part is the visualization critique.
+36:18
+Yeah. This is where I put a big A3 print out in front of you.
+36:23
+Actually there is a couple of them lined up. Each of them have a number. You can pick a number that's still there.
+36:28
+You say, I've never had the case that I know that visualization.
+36:33
+I've practiced on that. So I've tried to get visualizations that are really offbeat in the hopes that you have never seen them in your life before.
+36:38
+At least I make sure that you have not seen them in the sessions before, etc. so they should be new to you.
+36:46
+And it's then up to you to tell me what's good about it, if anything, what's bad about it, and how you would improve the bad aspects.
+36:51
+And just the hint there is usually not much good about it.
+37:01
+Um, so that's the the exam structure. Pretty straightforward.
+37:07
+And uh, by touching upon these different aspects of visualization,
+37:12
+we get a pretty good feel of where you stand grade wise and can then, uh, assign you your grade.
+37:16
+Now, the next slide or the next two slides are super important.
+37:23
+So if you are checking your emails in the bag, if you are, you know, doing your Minecraft or whatever it is, please.
+37:27
+The next two slides super important. Uh, there is no excuse for not having seen these slides.
+37:33
+And that is the oral exams. I do not follow the scheduling that the exam office is putting out.
+37:40
+So whatever, wherever they put you in this schedule, disregard it.
+37:51
+It has no meaning for this course. They have been very uncooperative in the past.
+37:56
+I told them I'm doing my own scheduling. Just put a note there.
+38:02
+Don't. No, no, can't do that. Okay. Anyhow, so I do my own scheduling.
+38:06
+What does that mean? That means we have a regular, I guess, exam period.
+38:11
+I tend to follow the exam period that the exam office is also using, mainly because they have reserved the room for me,
+38:18
+and it would be a waste of reserve resources not to use that reserved room.
+38:24
+And that will be the first two weeks of January. I have already chopped off, as you can see here the Monday and Tuesday.
+38:30
+So we will be starting our exams on Wednesday 6th of January and run them all the way through Friday 15th.
+38:39
+That's the regular exam period. Now, I understand that some of you exchange students whatever,
+38:46
+say I can take that exam there because my new semester at my home university is already starting again.
+38:55
+Or something like that, right? So for all of those, those of you who cannot take the exam in January in this period,
+39:02
+I have so far put one more exam day on Monday, December 14th in the books.
+39:10
+Should that be booked out, I'm happy to add another day.
+39:18
+It rarely happens, but if you know everyone says December is the thing, then I want to know.
+39:23
+Never again in my life here about data visualization again. I just want to go skiing.
+39:28
+That's fine. Right? Uh, so, um, also for the exam slots in the regular exam season there, if I guess another day is necessary.
+39:33
+We have more students signing on to the course in the coming 2 or 3 weeks.
+39:50
+I'm happy to open up the Tuesday, the 5th of January or something like this as well.
+39:54
+Yeah, but let's fill up those days first. The reason why I do this, and you can sign up here and you can sign up already.
+39:59
+Now. The reason why I do this, there's also a link on bright space, right.
+40:08
+So if you don't have your cell phone ready,
+40:13
+it's simple because the exam office schedules me with 20 exams per day, and I'm not going to do 20 exams a day.
+40:16
+It's a disservice to you. Yeah. Just imagine being the 20th on that day.
+40:26
+It's a disservice to my family. Yeah, it's a disservice to my co censors.
+40:32
+I can't do that. So I do at most 12 students a day.
+40:41
+Six in the morning, six in the afternoon.
+40:45
+I don't squeeze you into time slots of 20 minutes because the course description says every exam is 20 minutes.
+40:47
+We have 30 minutes, which means we take 20 minutes of these 30 minutes for the exam.
+40:55
+But there's enough time to set up to iron out any technical issues.
+41:01
+You may have some anxious need, you know, a sip of water or whatever.
+41:07
+It's not a big deal. Yeah, we have enough time. We have enough buffer to make this as relaxed as possible.
+41:15
+Uh, in exam experience, the other upside to this is that you know exactly which time slot is yours,
+41:23
+because you are not, as you get otherwise from the exam office.
+41:34
+You just say, I'm, I'm on on that day and I will be the fifth, whatever that means.
+41:38
+Yeah. So I've had students who, you know, I'm the fifth.
+41:46
+I don't even know what student we are on, and they don't dare go to the toilet anymore because it might be them.
+41:50
+The next time around the door opens or whatever. Not going to happen, right?
+41:54
+If you booked the time slot at, I don't know, 2 p.m. all you have to be there is be there at 2 p.m. to get started.
+41:58
+Yeah. So I hope this is good for you.
+42:07
+You know, exactly when you're on, you can choose yourself when you are on, uh, and uh,
+42:13
+you know that your that you have enough time in case anything you know doesn't work out the way it should.
+42:19
+And you know that your examiners will be relaxed and not be completely overworked and just want to get done for the day because,
+42:27
+you know, you are, uh, at the end. Are there any questions about this?
+42:35
+This is important. So you need to sign on. It's not that you say I'm happy with the slot that they assigned me.
+42:41
+I didn't sign up. You need to sign up for a slot here. Otherwise, I don't have you in my system.
+42:47
+Yeah, If you don't know yet. That's fine.
+42:52
+There is enough slots available. You can always grab one, but if you have constraints in that time period,
+42:56
+make sure to book as early as possible so that you will get a slot in exam slot on the day you want, or you need it to be.
+43:04
+Questions. This is really important that you got this.
+43:15
+I will reiterate this at later points, but, uh, experience shows that at later points not everyone will be attending anymore.
+43:18
+And in particular, those students I want to reach at later points won't be around anymore.
+43:28
+And it's very hard to get Ahold of. So that's why I, uh, I dwell on this for so long already during the first lecture, there's a question in the back.
+43:33
+Yeah. Is it possible to modify our times? Yes. If you want to modify your time slot, all you have to make sure is that you put a valid email address.
+43:42
+Then you will get an email with a link that allows you to modify and reschedule your exam slot.
+43:54
+Yes, if you don't put a valid email address then we are in trouble.
+44:01
+Yeah, so I have always students who say I thought my email address was, I don't know, 22,025 407 or whatever.
+44:08
+Right. And uh, that's the email address is the only field in the stupid booking system from Microsoft that I cannot change.
+44:18
+I can change everything else, but I cannot change your email address. If you put it in wrongly once, then it's going to stay wrong.
+44:27
+You will not get an email reminder your exam is coming up tomorrow.
+44:33
+You will not get a confirmation email. You will not get the email with the link that allows you to reschedule.
+44:38
+So when you make that booking, please make sure to enter a valid email address.
+44:44
+Otherwise you have to come crouching into the office.
+44:49
+I would say I knew I had to put in a valid. I messed up, I'm sorry.
+44:53
+Can you manually somehow fix this? And then we manually somehow fix this.
+44:57
+But yeah, it's easier if you just put in a valid email address.
+45:02
+Good question. Other questions? I cannot tell you yet who will be the co censor on which day.
+45:09
+It's a little too far out yet to to enlist consensus.
+45:19
+Uh, my colleagues don't know yet when they will have their exams.
+45:24
+Uh, quite, uh, during January. So I will do that.
+45:28
+Uh, I guess November ish. Yeah.
+45:32
+Uh, so, should that matter to you? Uh, you might want to switch later or whatever.
+45:37
+Yes, they might just do the question. But we have a project in groups, and you should have a deadline for the project.
+45:44
+Uh. Is there any indication where we can pick a template?
+45:53
+Should we take those instructions to each other?
+46:00
+Are up to you. Completely up to you.
+46:03
+Yeah. So in general, I know that some of my colleagues say we want the project groups to be one after the other.
+46:08
+But honestly, I mean, the day is much more enjoyable if I see different projects over the course of the day and not have,
+46:19
+like, four students telling me the same thing over and over again. Uh, so, um, I leave that.
+46:26
+I leave that to you. I don't have any preference. I yeah, another good question though.
+46:34
+More good questions about the exam. All right.
+46:41
+Zoom tells me an unknown error occurred. Wonderful. Am I still.
+46:50
+Uh, no. Good. So much for that. Maybe we take a break.
+46:57
+15 minutes and meet back here. Uh, 10:15.
+47:04
+Uh, yeah. 10:15. We continue here, and I'll try to fix my zoom issues.
+47:09
+All right. Then let's get on with it.
+47:15
+And, uh, where are we? Here. Bup bup bup bup bup.
+47:21
+And so, a couple of pro trips to enjoying this lecture as best as possible and getting the most out of this lecture.
+47:26
+The first one is the reading material that's put out there for each lecture.
+47:36
+It makes a lot of sense to read that before the lecture. You will notice that the reading material I put out is often.
+47:41
+Or at least it does not feel 100% aligned.
+47:49
+And there is a reason for that, because data visualization is not like this,
+47:53
+like math or so it's not like this one field with the axioms and definitions and proofs.
+47:57
+And everyone around the world agrees on the same worldview. What I tell you is in many cases my own, I guess, idea of what data visualization is.
+48:04
+And there are other colleagues out there who have other ideas, who have a slightly different understanding of the terms and concepts.
+48:16
+Yeah. And it's important for you to, to get a feel for that so that if someone comes up to you and talks about,
+48:25
+I don't know, expressiveness, effectiveness, efficiency, you know, yes, this is how Hans York told us.
+48:32
+But there are people who have like a slightly different way of, of how to define those, etc..
+48:38
+So that's for the reading material. Then for the lecture.
+48:44
+Uh, it's best, of course, to be here in person, attend the lecture.
+48:51
+If that is not something that you can do, then the next best option is to watch the live stream.
+48:56
+If that's not something that you can do, the next best option is to watch the recorded video.
+49:04
+And the least, uh, option would be to watch the video in like double speed while you're doing the dishes or something like that, right?
+49:09
+Uh, it's not going to work. There is a good evidence for that.
+49:21
+And it's so small. Every year I'm struggling. Uh, so this has been studied, and here I underlined, uh, the two sentences,
+49:26
+those students who augmented their class attendance with online viewing and those who use the lecture control features.
+49:36
+The most were actually the students who performed most poorly.
+49:43
+Despite how users lecture recordings do not have a significant impact on academic performance.
+49:47
+What has an impact is being here in class? Yeah, so if you want a high grade, it makes a lot of sense to be here.
+49:54
+There is this email that I received from a former student, and after he took the exam and he was like, I had no clue why.
+50:05
+The second part.
+50:14
+So the part about the lecture went so poorly until I realized that the multivariate visualization was covered right after the autumn break,
+50:15
+while I was still away on an extended holiday. I watched the lecture online,
+50:23
+but as we know and is backed up by research and as I now have firsthand experience with that is much less efficient for memorizing things.
+50:27
+I, of course, went through the course material while preparing, but that lecture just didn't stick as much as the others.
+50:34
+Yeah.
+50:41
+So an excellent student did not quite get the grade that he should have gotten, simply because he got unlucky and got this multivariate visualization,
+50:41
+which was exactly the topic that the only topic where he was not present in class.
+50:52
+Right. So again, try to be here.
+50:57
+If you want to further boost your performance. Uh, a simple hack is to pick a new seat every time you come here.
+51:04
+And that's called the variation effect. And it's, uh.
+51:15
+Yeah, you can think of it as being hardwired in our through evolution into our brains.
+51:20
+You know that when you sit in the spot that you're always sitting, you feel comfortable, you feel at rest, you feel at peace.
+51:27
+Whereas if you are in a new spot, you know, you don't know whether a tiger might jump out at you.
+51:36
+And, you know, you have to be alert, prepared. You know something is happening, right?
+51:42
+It really helps you to pay better attention to the lecture content.
+51:47
+Yeah. You don't just do it. You don't have to to overthink this.
+51:52
+It is a nice hack that I wish I had known while I was studying.
+51:57
+So that's that one. Take notes.
+52:01
+Yeah. So I make the lecture slides available beforehand. You can download them as PDF if you have.
+52:05
+What I very much encourage a tab. Or you have one of those Chromebooks that you can scribble on or whatnot.
+52:12
+Right. It makes a lot of sense to put your own understandings, your notes on the margins there so that when you are preparing for the exam.
+52:18
+Oh yeah, that was yeah, I had this clever idea there about and you scribble alongside.
+52:28
+Yeah. Again there is research to back this up uh, about providing PowerPoint slides.
+52:32
+Instructor provided slides. Adversely impacted student course performance on exam items.
+52:40
+Providing slides to students impacts negatively on their academic performance.
+52:46
+So yes, I'm of course providing the slides to you, but you need to be active to work against these effects.
+52:51
+And one way of being active is to actually scribble along, make your own notes on the slides,
+53:00
+etc., so that you don't fall into this trap that's outlined here in the research.
+53:06
+Use the general discussion board on bright space. We're going to look at bright space in just a moment.
+53:14
+There you can ask questions and um yeah post visualizations.
+53:19
+You found that you want to discuss with everyone else, etc.. Uh, so, uh, that's, that's one thing to, to try and, uh, And.
+53:26
+Yeah, let's take a look. So let me bring this, uh, this is, uh, so that's the bright space page here.
+53:36
+Come on. Why is it not showing? There we go. Yeah.
+53:43
+So if I have any, uh, urgent things to share with you, they will usually pop up here in the course home.
+53:50
+Uh, under contents. You have basically everything I already told you about.
+53:58
+You have our, uh, contact details and, uh, know when to find us, uh, for the office hours.
+54:04
+And then you have for the different semesters, the first half of the semester, the second half of the semester.
+54:11
+You can see what's going on. And then when by clicking on the individual, um, on the individual week, you can, uh, find the reading materials.
+54:18
+There will usually be a multimedia quiz at the beginning of each lecture starting next week.
+54:28
+Uh, which is linked There you will find the slides, you will find the video recordings afterwards,
+54:33
+and then whatever is done in the Ta session and the third hour, um, I will swap out the old lecture slides and the old lecture videos as we go along.
+54:39
+They are already here for you, mainly for the course project, right?
+54:50
+If you are doing a course project that requires graph visualization, but graph visualization is a topic that we won't cover until,
+54:55
+like some at the very end of this semester, you need a chance to already read up on graph visualization and familiarize yourself with that topic.
+55:02
+So that's why I put the old lecture recordings here.
+55:10
+Yeah. Um, and then there is information on the course project that you can find here and information on the exam.
+55:14
+So that's the contents. Then we have the discussion boards and the discussion boards.
+55:26
+There are here Cross project groups. This is where you go to find group mates.
+55:31
+So if you are new to or you don't know anyone here, this is the place to make a post and say, you know, I'm I'm seeking for a group,
+55:36
+I want to do something with sports, and I'm striving for a good to a very good grade or something like that.
+55:45
+You put this there and see if it sticks in. Anyone else comes out of the woodwork and says, yes, that's, uh, sounds lovely.
+55:51
+I'm, I'm happy to share, to join. Um, then we have random visualization stuff.
+55:57
+This is like the general stuff where you put your questions, visualizations you found, etc. there's something for off topic materials.
+56:02
+At least in the past, some student cohorts were very active in creating memes from this, uh, lecture and whatnot.
+56:10
+So if you feel compelled to do that, here is a place where you can post that.
+56:19
+And most important for me is the debug the course board.
+56:23
+So if you find anything that's not working in the course in the Bright Space page, etc. please let me know.
+56:28
+Anything that can be a typo on the slide that can be a link that's not working.
+56:36
+Yeah. Uh, usually when I move the course over from one year to the next, I make a few changes and things break.
+56:40
+There's, you know, you change one thing here, and then on the other hand, something is not working anymore.
+56:50
+Uh, and let me know. Yeah. Um, that's very helpful.
+56:55
+And then you have the group discussion. So once you've joined a group, you will have your own little discussion forum.
+57:00
+Uh, just to communicate within the group, um, which you may or may not want to use.
+57:05
+Also, we will use the group discussion board for group hand ins, uh, along the way.
+57:12
+Uh, mainly for the black hat visualization exercise, which is coming up in a few weeks.
+57:18
+So that's the discussion board. And then is there anything else of note?
+57:23
+Uh, we are not using this. Not this. Not. Yeah.
+57:27
+So I think it's really the assignments. Of course.
+57:32
+Here is the final assignment you can find here the project hand in you hand in via bright space, not via wise flow.
+57:34
+I'll wait for the day. They make me change that. But for now, I've run under the radar and can still do hand ins via bright space.
+57:43
+Um, yeah, that's the the overall thing.
+57:52
+Good. Then, uh, let's move first.
+57:59
+Any questions? So this was a lot of organizational issues.
+58:04
+So I guess apart from the project, which I'm going to touch upon in the third hour, I'm done with all the organizational information at this point.
+58:07
+Are there any more questions from your side. Anything that I forgot to mention?
+58:16
+Uh, or do you now have a better idea of what's coming your way and what's expected of you during the semester?
+58:20
+Good. Then let's move on and talk about data visualization.
+58:29
+So what is data visualization? Oh wait a minute.
+58:37
+Oh this is I still have this boom there.
+58:41
+What is data visualization. Um, and I already mentioned it.
+58:44
+Different people have different ideas. And so I brought four different definitions here.
+58:49
+Uh, this first is from Audi. Uh, visual representation of data enables us to communicate a large amount of information to our viewers.
+58:56
+So they see visualization first and foremost as a communication channel, as a communication device.
+59:06
+Huh. So here is an. Here's an example of that.
+59:13
+Who of you, except the statisticians has seen that before this data set.
+59:22
+Good. But the statistician should have seen that, right? Um, four different data sets.
+59:29
+11 data points each, x and Y. If we want to get a better understanding of these four data sets, what we usually would do is descriptive statistics.
+59:36
+All right. So we compute descriptive statistics. And it turns out if we compute the mean and x we get the same value for all.
+59:47
+For data sets the mean and y we get the same value for all data sets 7.5.
+59:55
+Okay let's look at the spread of the data points right. Variance here in x 11.0 for all data sets 4.1 for all for data sets in Y.
+1:00:01
+Okay then let's look at the correlation coefficient between x and y. Oh it's the same for all four data sets.
+1:00:12
+Let's even go so far as maybe compute a regression line for all four data sets.
+1:00:17
+It's the same. All right. So according to descriptive statistics what we would expect.
+1:00:21
+Yes, we can see that there is. The numbers are a little different.
+1:00:27
+Some may have some noise added or whatever, but overall we would expect kind of a roughly similar data.
+1:00:30
+Well the truth couldn't be further from it. These data sets are very, very different from each other.
+1:00:40
+And you can run as many statistics as you want. It will not get you this outcome.
+1:00:47
+You can just visualize these data sets and you see it immediately.
+1:00:52
+It's not that you have to painstakingly compare point by point.
+1:00:57
+No, you see immediately what's going on and in which ways they differ. Now, if you look at the year number on this data set, you see 1973, right.
+1:01:01
+And of course, computer scientists have not, uh, been, uh, kind of, uh, lazy since then.
+1:01:11
+They have come up with other data sets. This one here, for example, 12, 12 different data sets that couldn't look more different from each other.
+1:01:19
+Having the same mean and x and y having the same standard deviation, same correlation coefficient.
+1:01:27
+And then they looked long and hard, and they even found a 13th data set that also shares the very same statistics than all the others.
+1:01:32
+So there is an R package out there that allows you to do that right.
+1:01:43
+So that allows basically if you want your if you are on a student job and you have a coworker and they want to see whether you're still awake,
+1:01:47
+they might just slip a dinosaur into the data sets that you are supposed to analyze just to see,
+1:01:55
+you know, is he just putting the numbers in the black box and believing whatever number comes out?
+1:02:00
+It's actually looking at the data and saying, is it plausible? Does that data set make sense before I start analyzing it and crunching the numbers?
+1:02:06
+Yeah. So this is of course synthetic examples.
+1:02:13
+Here is a real life example of the same Uh, idea.
+1:02:19
+These are six different experiments that I ran with the colleagues at the Department of Food Science.
+1:02:23
+This is their mass spectrometry data. And which of the six data sets sticks out?
+1:02:29
+What do you say? Yeah. What would you say?
+1:02:36
+Yeah. The in the top middle. That one sticks out, right.
+1:02:41
+You don't need to know mass spectrometry. You don't even need to know what's on the x and y axis.
+1:02:46
+You don't need to painstakingly compare. Okay.
+1:02:52
+Let's compare the first with the second. Let's compare the second with the third. The first with the third.
+1:02:56
+No, it's you take one look at it and you see immediately the outlier.
+1:03:00
+Well, my seven year old daughter can see that outlier. Yeah, that's the power of visualization.
+1:03:05
+That's, you know, where you would have a really hard time to grasp that statistically.
+1:03:12
+Yeah. I just asked you which one sticks out? What does that even mean? Yeah.
+1:03:19
+Visually, it's not a problem to identify the one that sticks out, but try to capture that as number.
+1:03:24
+And how many different ways can you define sticking out and then have to algorithmically check for that?
+1:03:29
+And how long does that computation take? Instead of just looking at it once and seeing immediately, okay, there is the issue.
+1:03:38
+So that is data visualization for communication. Then we have Stewart Card.
+1:03:47
+The purpose of information visualization is to amplify cognitive performance, not just to create interesting pictures.
+1:03:55
+Information visualization should do for the mind what automobiles do for the feed.
+1:04:03
+Here's an example of that. This is a visualization showing the number of polio cases in the different
+1:04:09
+states of the US And it has this marker there when they introduce the vaccine.
+1:04:18
+You don't even need an image caption for that because it's so blatantly obvious what the data shows here without.
+1:04:27
+And try putting that data into a spreadsheet and making sense of that spreadsheet,
+1:04:35
+versus this heat map that you see here, or this matrix visualization. Yeah.
+1:04:40
+You take one look and you see immediately. Oh, okay. So that's what's going on.
+1:04:45
+Yeah. Amplifying cognition. This is really, uh, yeah.
+1:04:49
+A, uh, the order in terms of automobiles for the brain.
+1:04:53
+This is for the mind. This is really one of the racing cars, right?
+1:04:57
+Uh, it gets you to the conclusion real quick. And then we have the other end of the spectrum.
+1:05:02
+Visualization is a method of computing. It transforms the symbolic into the geometric visualization offers a method for seeing the unseen.
+1:05:11
+It enriches the process of scientific discovery and fosters profound and unexpected insight.
+1:05:21
+McCormick, one of the founders of the field in 1987,
+1:05:27
+and this transformation of the symbolic into the geometric, is thought of as a pipeline in visualization.
+1:05:33
+So this is your first visualization model here, the visualization pipeline.
+1:05:44
+It's the simplest of them models where we take the raw data and then that raw data is being analyzed.
+1:05:48
+Yeah. And then we get prepared data out of this.
+1:05:55
+Then we take the prepare data and we filter the data. We might not be interested in all of that data in there.
+1:05:59
+Yeah. Only some of it is interesting to the analysis or the communication,
+1:06:07
+the facts that we want to communicate that gives us our focus data, the data that actually matters.
+1:06:12
+Then we do the mapping onto the geometric, onto the geometry.
+1:06:19
+And once we have the geometry, we render it out into an image.
+1:06:23
+So in this case I have put a couple of operators here.
+1:06:28
+Uh K-means clustering in the data analysis step filtering.
+1:06:32
+Or. Yeah. For for horsepower greater than 75 in the filtering step.
+1:06:37
+And then this mapping onto uh colors there in the mapping step and so forth.
+1:06:42
+And then we have the fourth definition that says visualization is essentially a
+1:06:50
+mapping process from computer representations to perceptual representations,
+1:06:56
+choosing encoding techniques to maximize human understanding and communication.
+1:07:01
+So here suddenly we have the human coming into the play.
+1:07:07
+Yeah. Before there was all technical right. It was a transformation process and whatnot.
+1:07:12
+Suddenly we have a human,
+1:07:19
+and that human is perceiving the image data from the pipeline and is based on what they perceive is adjusting those operators of the pipeline.
+1:07:21
+We get interaction into the loop. So maybe they are adjusting in the rendering that opacity,
+1:07:33
+so that not all dots are drawn with the same opacity, but kind of in a semi-transparent way,
+1:07:42
+so that you can kind of see where there are more dots over plotting each other than where it's actually more sparsely populated.
+1:07:49
+That would be one way to adjust. Another one would be to adjust the color scale.
+1:07:57
+So instead of mapping the clusters onto color, you could also map the acceleration onto color in this case on this a divergent color scale saying,
+1:08:02
+okay, I'm interested in all the cars that, uh, whatever that is here, uh, have an acceleration of 12.5.
+1:08:12
+Uh, I don't know what that is. Honestly, uh. Uh, which which which unit they have here.
+1:08:22
+Uh, so you will see all of the cars that are below this point of interest going into the red and all the cars that are, uh, above that,
+1:08:29
+going into the blue, so that you get a nice view of how this particular threshold divides the data into two subgroups of being above and below.
+1:08:39
+You can filter differently.
+1:08:52
+You can, of course adjust the k in the k means clustering, etc., so you can make adjustments to generate a slightly different visualization.
+1:08:54
+The important takeaway from this is that the first two definitions.
+1:09:07
+Consider visualization as a product.
+1:09:15
+It is some artifact. It is a thing that is there to communicate the end product.
+1:09:20
+The image is called visualization. Here is the visualization I've made for you.
+1:09:28
+The other two are seeing visualization as a process, visualization as a verb,
+1:09:33
+as a as an activity of taking data and transforming it into something visual and then interacting with it.
+1:09:39
+And what's important to take away here is that we in our field, and also I in my lecture, will use these two notions of visualization interchangeably.
+1:09:49
+So whenever I talk about visualization, it can mean the visualization that I printed out for you that you have to critique in the exam.
+1:09:59
+Basically the product, the final image.
+1:10:08
+Or it can also mean the process that led up to actually making this visualization and turning the data into this image.
+1:10:11
+Yeah, we use them interchangeably. The image would not be there without the process and without the end the process.
+1:10:21
+I guess there is an image falling out of it, so we don't really distinguish between the two.
+1:10:27
+Why should we visualize data though? And that's, uh, another interesting aspect here about human perception.
+1:10:35
+Our visual channel is the broadest channel that we have.
+1:10:46
+My colleagues in the Department of Food Science tend to disagree.
+1:10:51
+But, uh, according to this and, uh, of course, according to my own understanding as a visualization researcher, I tend to think of it that way,
+1:10:54
+that our visual sense is the one where we can get the most information, I guess, from the outside in into our brains.
+1:11:05
+The next one is touch, which is one order of magnitude worse, but it's still good.
+1:11:15
+Then the next ones are hearing and smelling and then taste is the least.
+1:11:21
+And yes, we of course use visualization to communicate data, but that doesn't mean that others aren't using the other senses.
+1:11:30
+So there are haptic displays out there, for example, mainly for the vision impaired.
+1:11:40
+So what you see here is like a board where they have these little pins.
+1:11:46
+And for each pin there is a servo motor that can kind of put the pin up or pull the pin further in.
+1:11:52
+And then they have this latex sheet that kind of connects the pins with each other so that this 3D relief comes out.
+1:12:00
+So you could imagine an Excel table that you could just feel you can feel the outlier.
+1:12:06
+Yeah. And in the better versions of this, you can actually use these pins also as actuators to edit the values,
+1:12:12
+push the pin back in or pull the pin out to adjust the values that you have in this table.
+1:12:20
+So that would be a haptic display. Then we have of course data sonification.
+1:12:27
+You all know data sonification at least from the movies right?
+1:12:33
+In the operating room it goes beep beep beep beep.
+1:12:37
+The doctor knows all is good. They don't have to, uh, to take their eyes or their hands.
+1:12:43
+I mean, the the eyes and hands are tied with the patient, right? They are doing some, some crazy surgery there.
+1:12:48
+So they cannot look at the monitor. They cannot feel the data.
+1:12:54
+So the next best thing they use is the auditory sense.
+1:12:58
+And the moment it goes beep beep beep beep beep beep beep. Beep beep.
+1:13:03
+Right. They know they better act fast. Yeah.
+1:13:07
+So data sonification uh again very important with real life applications like this one.
+1:13:10
+And then we get into the more playful, um, I guess, uh, realm here smelling data.
+1:13:19
+Um, I like this idea.
+1:13:27
+At least people have tried this out where they have taken an inkjet printer and the inkjet printer with a different, I guess, uh, base colors.
+1:13:29
+It has Sujan and magenta and yellow and black and whatnot.
+1:13:39
+They have infused different smells into each of these different, uh, base colors.
+1:13:43
+And then the moment they mix colors from these base colors, they also mix the smells, and then they print out a page with different colors.
+1:13:49
+And then you can kind of go and smell your data. Yeah.
+1:13:58
+It's not really useful. Right. It's not that you would print out your data and you go like there's a cluster there.
+1:14:02
+I can smell a cluster. No it's not it's not going to happen. Right. But but it is so.
+1:14:08
+So it's not very insightful, but it is certainly a different way of experience in your data.
+1:14:13
+And the same goes for edible diagrams or data dishes where instead of mapping the data values onto color and size and position,
+1:14:18
+as we do for our graphs, they map the data onto the amounts of certain ingredients,
+1:14:29
+uh, how thinly or thickly they slice them, how long they put them in the oven,
+1:14:37
+at which temperature they put them in the oven, etc. and they've made some very interesting.
+1:14:43
+Um, I guess you could even say pieces of art from that. So where you could basically, uh, taste the, the global, uh, rise in temperatures.
+1:14:48
+Yeah. So they mapped the average temperatures on Earth From the early 1900s all the way to today.
+1:14:58
+And I think they mapped that on to temperature and time in the oven.
+1:15:05
+So in the early 1900s, your dish is something like sushi, like almost raw.
+1:15:09
+Right? And then it's like it gets more and more to this burnt college crisp that you get at the end.
+1:15:15
+And it's basically an exercise of how long you can take tasting yourself through the decades and say, okay, I can't taste that anymore, right?
+1:15:21
+It gives you a different visceral experience of your data than you would have by just looking at the numbers.
+1:15:30
+Yeah. So people are experimenting with this as well. There's a question can a project be tactile or auditory if we find a way to do it.
+1:15:37
+Mhm. Yes. Could be.
+1:15:46
+Yeah. Would still be called data visualization since we have the hearing smelling and.
+1:15:51
+No no it's called uh uh.
+1:15:57
+so the smelling is data. Olfaction, uh, data, gas station, uh, data sonification and so forth.
+1:16:01
+Right. What current research shows is that probably the sweet spot lies at a combination.
+1:16:08
+So people are really using data sonification by itself, but they are combining it with data visualizations.
+1:16:14
+Okay. How can we amplify data visualization by adding auditory cues on top of that?
+1:16:22
+Yeah. So, uh, if you want to take your project in this direction, that's what I would suggest you to do.
+1:16:28
+Uh, because that seems, at least in the current understanding of the field, to be the most promising direction.
+1:16:35
+Uh, we have a data visualization with some material called, like, something is melting or transforming or has a texture.
+1:16:41
+Does that appeal to the tactile aspect of it?
+1:16:50
+I wouldn't touch anything melting. No no no no no.
+1:16:54
+Like if it's a visualization, like an animation, but clearly evokes some tactile quality, like you see the data being like, go for it.
+1:16:58
+Try me. Uh, it's very hard to talk about a hypothetical here.
+1:17:09
+Right. But if you say here we brought our virtual reality headsets with us.
+1:17:13
+Put that on and see if you can see, uh, the word melting around you or whatever it is.
+1:17:17
+I don't know. Uh, yeah, but it's important that it is database.
+1:17:24
+So there should be concrete data underneath, and there should be. And there must be interaction.
+1:17:28
+Yeah, that's one part of the project. It must be interactive. It can be just a simple animation or something like this.
+1:17:32
+Yeah. So but yeah. Go for it.
+1:17:38
+Make my charts melt. I'm all for it.
+1:17:42
+All right.
+1:17:46
+So again, my colleagues in the food sciences, uh, they disagree with that in particular, since, uh, the the gas station is there at the very bottom.
+1:17:47
+Um, and I, of course, don't have a hard evidence.
+1:17:57
+I don't think anyone has really hard evidence, but there are a couple of, I guess, in indicators that this might actually be what's going on.
+1:18:01
+And I brought one for you with me. And that's the so-called McGurk effect.
+1:18:12
+And let's see with how good my little speaker is doing here.
+1:18:17
+Let's try this. Baa baa baa.
+1:18:22
+Have a look at this. What do you hear? Baa baa baa baa baa baa.
+1:18:30
+But look what happens when we change the picture. Baa baa baa baa baa baa baa!
+1:18:41
+And yet the sound hasn't changed in every clip.
+1:18:53
+You are only ever hearing bar with a B bar bar.
+1:18:58
+It's an illusion known as the McGurk effect bar.
+1:19:05
+Take another look. Bar. Concentrate first on the right of the screen bar.
+1:19:09
+Now to the left of the screen bar.
+1:19:16
+The illusion occurs because what you are seeing clashes with what you are hearing in the illusion.
+1:19:20
+What we see overrides what we hear. So the mouth movements we see as we look at a face can actually influence what we believe we're hearing.
+1:19:28
+If we close our eyes, we actually hear the sound as it is.
+1:19:37
+If we open our eyes, we actually see how the mouth movements can influence what we're hearing.
+1:19:40
+Bah bah bah. It's creepy.
+1:19:46
+Uh, but, uh, yeah. Uh, so there is this McGurk effect, which has been studied.
+1:19:50
+I mean, I've seen this video now. I play this every year.
+1:19:55
+I'm not sure whether this particular video still works on me, but the first time I watched it, it certainly did.
+1:19:58
+Uh, and maybe for some of you, it did as well. So there is, I guess,
+1:20:04
+some indicators that indeed our visual sense is much wider in terms of the
+1:20:08
+bandwidth that we have than our auditory sense overriding it because of that.
+1:20:15
+And yes, data visualization in particular, physical visualizations have been a thing even before computers came along.
+1:20:22
+Right. So you see here IBM Cosmos Graph 1933, where they were already building these, um,
+1:20:29
+Sankey diagrams or Sankey like diagrams, basically where you have a company and they have certain,
+1:20:38
+uh, money that goes into the company, their earnings on one side, and then they have whatever they are spending on the other side.
+1:20:46
+And that's then, I guess, by how many of these paper bands they glob together, you can kind of have wider or, um, I guess narrower ribbons.
+1:20:53
+And then they take a photograph of that from the top, and then they have made their visualization or here,
+1:21:04
+1968, uh, matrix visualization, which is basically just a big table where they put little blocks in.
+1:21:11
+And then again, you can even see the camera. Uh, here it is.
+1:21:18
+Right. Uh, you can see the camera here taking pictures of that.
+1:21:22
+So physical visualization also, uh, a strong tradition there.
+1:21:26
+I'm running dangerously low on memory. Look at that. Okay.
+1:21:38
+Good. Let's see.
+1:21:45
+Yeah. No. Dangerously low. I like to live on the edge.
+1:21:50
+All right, let's take a 15 minutes break. Uh, and meet back again here.
+1:21:57
+11:10, and I'll do a restart in the meantime and see what that brings us.
+1:22:01
+Thank you. Okay. Welcome back.
+1:22:06
+So let's go through the last stretch of the lecture.
+1:22:12
+Uh, and let's see how long the laptop holds up here.
+1:22:17
+My internet connection is unstable. Wonderful. That's what I want to hear.
+1:22:22
+So data visualization, when you Google that, what will you usually find?
+1:22:25
+You will find something like this. That visualization is for storytelling, creative storytelling.
+1:22:32
+It's always about telling a story. Yeah. And I brought a video that I guess tells that story of storytelling.
+1:22:39
+Let's try this. Outrageous claims require outrageous evidence, yet Professor Farnsworth has provided no evidence whatsoever.
+1:22:47
+What do you call this? You arrange a dump near miracle mumbo jumbo.
+1:22:57
+It's just a big bowl of number salad. Salad is for losers.
+1:23:02
+Well. Professor, maybe we could put the data in a more visual form.
+1:23:06
+What is this? Nursery school? Why don't we just put out a dance video or a cartoon that tries to make science funny?
+1:23:14
+Ah, we don't have to stoop that low. I'll just turn it into a graph. Let me guess.
+1:23:22
+You're going to use drop shadows and color the hot part red.
+1:23:27
+Knock yourself out. You've already failed miserably in your attempt to shock us into her.
+1:23:31
+Holy [INAUDIBLE]. Look how high and red it gets. Why didn't you show us this before?
+1:23:39
+I did show you before. It's the same data with lipstick on it.
+1:23:45
+Yeah. So that's that's an interesting take on visualization,
+1:23:50
+even though I think it's meant not in a necessarily nice way to say visualization is data with lipstick on it.
+1:23:56
+Uh, there are, of course, things that you can do with data of lipstick on it.
+1:24:02
+And one of them is you can persuade people.
+1:24:09
+Yeah. So send a crash report. Yes. Please do.
+1:24:13
+Uh. Next send. Yes.
+1:24:17
+All right. So much for that. I think I should not play any more videos today.
+1:24:24
+This is, uh, not working out the way I was expecting.
+1:24:29
+Um, so one is for persuading.
+1:24:36
+So the image I just showed was, uh, the climate stripes that you may know, uh,
+1:24:40
+that have actually been a very successful data visualization in the sense of rallying people behind them for the, I guess, cause of climate action.
+1:24:46
+Yeah. No, it's crashing again. See, can I?
+1:25:01
+This is what digital sovereignty looks like once you move to Linux.
+1:25:10
+Uh. Things don't don't work anymore.
+1:25:17
+Um, so that's the first. That's the first part.
+1:25:24
+Uh, that you can use it to persuade. The second part is.
+1:25:29
+Yes. Actually, data with lipstick on it is quite a nice term to it because it means it's still the same data.
+1:25:34
+That's what the Farnsworth says there. Right. And that's exactly what we want from a visualization.
+1:25:42
+It should not alter the data.
+1:25:47
+The data should be represented as truthfully as possible, only in a visual format.
+1:25:52
+Yeah. So it's actually not too far away from what we want to do, uh, with, uh, with these kind of visualizations.
+1:25:59
+So for, I guess, persuading people for communicating, that's also what the storytelling is about.
+1:26:11
+And then I'm not going to show any other videos, I'm just going to, uh, I guess, uh, move through the PDFs or what?
+1:26:18
+We'll see. Oh, there we go.
+1:26:29
+How about that? Thank you. Good. Getting there.
+1:26:38
+So that was all. This is such a nice video. I wish I could show you.
+1:26:43
+Uh, you find it linked in the, uh. So for many, data visualization is the endpoint of a data analysis.
+1:26:48
+What we are going to do is we're going to take data visualization at every individual step.
+1:26:58
+As I already mentioned to you in the beginning with a dinosaur, right.
+1:27:04
+You want to actually take data visualization to look at your raw data before you even do anything with it,
+1:27:08
+before you do anything number crunching, because you just want to make sure. Is that raw data even plausible?
+1:27:13
+Yeah. Then you do your number crunching. Then you want to check the results of this.
+1:27:20
+Are the results plausible? Oh, no. It did something crazy there.
+1:27:24
+It identified clusters that aren't even clusters. I can see that with my own eyes.
+1:27:28
+Right. So you have to adjust the parameters, etc.. So, uh, we use a visualization at every step of the analysis pipeline,
+1:27:32
+not only at the end to communicate the findings once the number crunching is done.
+1:27:43
+And that was the video to show that, and to give you a bit of an idea of where visualization or what visualization can be.
+1:27:50
+Is there is this very nice visualization design space by Barry Nadeau where he asked two very simple questions.
+1:27:58
+The information that we are showing. Is that conceptual or is that data driven?
+1:28:05
+Conceptual meaning it's a it's just an in idea.
+1:28:13
+So this would be data driven. Yeah. So we have I guess a stock data.
+1:28:18
+And we plot that stock data into a chart.
+1:28:23
+That would be a conceptual visualization right.
+1:28:27
+We don't have actual data behind it, but we visualize something like an experience or common knowledge in such a form.
+1:28:31
+But there is no. There are no numbers on the axis. And you can argue whether this is exactly or whether it's more stretched or whatnot.
+1:28:40
+It doesn't really matter. It is a conceptual visualization that illustrates an idea, not underlying data.
+1:28:47
+Same visualization though, right? Both are line charts.
+1:28:54
+And then the next question he asks is, is the visualization declaring something or is it exploring something?
+1:28:58
+And for declaring something that means basically communicating you have already found something out and now you want to declare that output.
+1:29:07
+Yeah. The example that I showed you with the polio vaccine in the beginning was a declarative visualization.
+1:29:21
+Yeah. Or is it exploratory? Is it meant to actually help users to explore the data, to get a better understanding of the data,
+1:29:27
+to see what's inside the data, immerse themselves with the data. Even so, here is an exploratory visualization.
+1:29:37
+Yeah, lots of interactive controls. It looks very messy, but you know, you're in the midst of something.
+1:29:45
+You have not yet made your final discovery with the data you are.
+1:29:50
+You are doing that as you speak. And this would be the declaring something visualization.
+1:29:54
+Yeah. Again a line chart. But here it's very clear.
+1:30:00
+Canadian house prices rise past US prices.
+1:30:05
+So the, um, the number crunching has been done.
+1:30:09
+The message has been, I guess, carved out from the data and is now building the foundation for a news article or whatever that is.
+1:30:14
+So the outcome is being declared. And then he puts this together. So he uses these two questions as axes and says, okay,
+1:30:24
+either my visualization is conceptual or data driven or it is exploratory or declarative and that forms these four different quadrants,
+1:30:33
+saying, okay, we start with data driven and exploratory.
+1:30:42
+That's what he calls visual discovery. Yeah.
+1:30:46
+So an interactive tool like Google Data Studio would be a tool that allows you to make data driven explorations.
+1:30:50
+Then we have data driven and declarative is what he calls everyday database.
+1:31:02
+So that's what you find in the newspapers right. So in result has been obtained.
+1:31:07
+And now this is being shown in the best possible way to the readers.
+1:31:13
+Then he has conceptual and exploratory idea generation.
+1:31:18
+Yeah. An example are mind maps for example as a hierarchy visualization,
+1:31:23
+mind maps are a visual technique that are not for data, but for concepts that you order using them.
+1:31:28
+Yeah. And then you have the conceptual and declarative.
+1:31:35
+Right. The visualization pipeline that I showed you earlier would be such an example, what he calls ideal illustration.
+1:31:42
+So what we are going to focus on in this lecture.
+1:31:51
+I mean there's a reason why it's called data visualization. So we are of course on the data driven side of things.
+1:31:54
+And we will be talking a lot about this visual discovery part and to some degree also about the everyday database,
+1:32:00
+mainly for the visualization critiquing part where it's about, you know, finding the mistakes, etc..
+1:32:08
+They are mainly to be found in these, um, declarative visualizations that try to get a point across.
+1:32:14
+Sometimes that point is not valid, but they still try so hard to push it somehow into the visualization.
+1:32:20
+So why learn about data visualization? Yeah. Let's, uh, in the interest of time, Skip this.
+1:32:30
+This is not really something particular as the animations won't work anyway.
+1:32:35
+Course overview. So what's coming your way? Um, this course is structured, you could say in a like a.
+1:32:40
+Yeah, four different layers. Uh, the first one being the introduction.
+1:32:50
+That's where we add today.
+1:32:56
+Um, then we have next week the visual mapping and encoding, where we look at the individual building blocks of how to make visualizations.
+1:32:59
+And then in the week number three, we look at how these building blocks are being used,
+1:33:10
+uh, to cobble together, you could say visualization templates recurring visualizations.
+1:33:18
+Line chart bar chart, scatter plot. These are all visualization techniques that have stood the test of time.
+1:33:23
+Why is that so? And what do you have to, I guess, be mindful of when creating them.
+1:33:31
+And that's the basics that we are going to talk about.
+1:33:38
+After that we go into the visualization techniques, uh, in the the building blocks and processes.
+1:33:42
+So we talk about interaction, interaction design for visualization, interaction designed for human data interaction.
+1:33:51
+Yeah. Because again your project needs to be interactive.
+1:33:59
+Uh, and uh, you need to have a grasp on interaction design for visualization.
+1:34:05
+What are the common patterns that we use and why do we use them to know what is applicable to your particular project?
+1:34:11
+Visualization design. At some point you need to design your visualization.
+1:34:19
+You need to know what you want to implement at the end. And there are structured ways of doing so.
+1:34:24
+Yeah, I'm only an engineer. I'm not a graphics designer or whatnot, but there are structured frameworks to help us with this ideation process.
+1:34:30
+And this is what I'm going to teach you in that week, and that we're also going to try out in the Ta session,
+1:34:39
+the design activity framework and mainly the five design sheet method.
+1:34:46
+Data pre-processing. Your data may not come in a format that lends itself yet to visualizing.
+1:34:53
+You may need to clean your data. You may need to preprocess to reduce your data.
+1:34:59
+Uh, so we're going to talk briefly about data pre-processing. Yeah.
+1:35:05
+And then already the first half of the semester over, we will have a recap lecture or recap lectures, a blackboard lectures.
+1:35:13
+Uh, so there is not much slides or anything to them we will be discussing.
+1:35:21
+It's a very interactive thing, almost like a Ta session where we will be developing a huge, big, uh, I guess a scheme here on the on the blackboard.
+1:35:25
+Uh, if you are contemplating to attend the lecture virtually.
+1:35:36
+Uh, I urge you to maybe prioritize the recap lectures again,
+1:35:42
+because there is not much it's really here in the room discussing about what's on the blackboard.
+1:35:47
+Uh, that makes the lecturers a bit hard to, I guess, get this across in the zoom feed as well as in the recorded video, but it can't crash, right?
+1:35:53
+A blackboard is always there, uh, no matter how much memory. Uh, it's a wonderful technology.
+1:36:03
+So. And then Tara for break.
+1:36:10
+Yeah. So you go to Cancun or whatever you do in fall breaks, right?
+1:36:16
+Uh, and, uh, get a breather.
+1:36:21
+Breather. And then we meet back here after the fall break.
+1:36:25
+For visualization techniques specifically for particular data.
+1:36:30
+What about multivariate data visualization? Yeah. So when you have not just one, 2 or 3 different variables you want to show,
+1:36:34
+but what about a dozen different variables that you want to show in concert? What options do you have to make that work?
+1:36:42
+Um, visualization of temporal data? Yeah.
+1:36:49
+What if your data has a time component? You have longitudinal data.
+1:36:52
+How do you show that best? Besides the usual suspects of a line chart, etc..
+1:36:56
+Um, we look at geospatial data. Yeah, maps, map projections, how to get data on a map.
+1:37:04
+And we will look at graph data networks hierarchies a little bit about directed acyclic graphs.
+1:37:12
+And once we have done that we're going to look at what I call cross-cutting topics or visualization applications,
+1:37:24
+and that will be, uh, 3D data visualization.
+1:37:31
+Uh, I have a guest lecture on this topic because I'm not a big fan of 3D visualization.
+1:37:36
+I think it should be abolished. Uh, but there are, of course, colleagues of mine who believe differently.
+1:37:40
+And again, I don't want to deprive you of their worldview.
+1:37:48
+So I have asked Stephanie Tolman, who does a lot of visualization in, uh,
+1:37:54
+virtual reality and augmented reality, to come and give this lecture, uh, and talk about 3D data visualization.
+1:38:00
+And after that, we have visual analytics, the big three hour lecture on how to combine visualization with machine learning, basically.
+1:38:10
+Yeah. So that's and then we have another recap lecture there at the end.
+1:38:20
+And after that recap lecture, we're still not done, but we get into the more optional part.
+1:38:26
+There will be a hackathon in the week after the lectures are over.
+1:38:34
+So on the Monday 77th of December, 9 a.m. to 3 p.m., in the same place where we also have our Ta session.
+1:38:40
+Pizza will be provided with a little luck. Uh, I'm still negotiating with the sponsors.
+1:38:50
+Also beverages.
+1:38:56
+And that hackathon is meant for you to finish or you to push your course project over the finish line, which are due by the end of that week.
+1:38:57
+Yeah. So, uh, different project groups use that in a different way.
+1:39:09
+Uh, some are still coding, others are writing their report, but the Tas will be there.
+1:39:14
+I will be there going around, giving you our opinion.
+1:39:20
+solicited or unsolicited. You can, of course, come up to the desk and ask your questions.
+1:39:24
+Yeah. And we're gonna, I guess, close out the semester in style with this hackathon.
+1:39:30
+Then you'll be off for handing in your project at the end of that week and off for Christmas.
+1:39:36
+Some of you taking already the, uh, the early exams.
+1:39:42
+And for those of you who use the regular exam season, I will offer a two hour zoom Q&A on the 4th of January.
+1:39:46
+So if you are preparing for the exam over Christmas.
+1:39:58
+Yeah, two days before the exam start, I offer you to ask any questions that might have arisen in that meantime.
+1:40:02
+So if you go through the lecture notes again, go through the videos again through the reading materials and say, okay, I,
+1:40:10
+I didn't really notice while taking the course, but now since I'm preparing for the exam,
+1:40:17
+I'm having a hard time making sense of this, that or the other thing. Then this gives you a last chance to ask your question.
+1:40:21
+Even if you don't have questions. It's usually a good idea to partake because you can gain a lot from listening to the questions of others.
+1:40:29
+There may be questions that you know you just didn't think about asking. It will be recorded.
+1:40:37
+So you can also send in your questions by email upfront. If you have an exam on the 4th of January or something else going on.
+1:40:44
+You cannot take partake, live. You can still get your question answered.
+1:40:52
+Yeah. And then we get into the exams and then the semester is over.
+1:40:56
+There is this reading that was already reading for today.
+1:41:03
+You can find that on the bright space. Um, and, uh, for next week, I ask you to read a few pages here from this chapter three.
+1:41:07
+The readings are all from this book interactive visual data analysis.
+1:41:17
+You don't need to get that book. I have made PDFs available on the bright space with the chapters that I selected.
+1:41:21
+We will have a few select chapters from other books, but this is our main reference.
+1:41:30
+Now. If you want to supplement with other materials,
+1:41:36
+there is a wonderful Nature Methods series called Points of View that you have access to from the university network, and it very nicely outlines,
+1:41:44
+I guess, core concepts of visualization like design and layout and negative space,
+1:41:59
+typography, color coding, etc. usually on like 1 or 2 pages in a very accessible way.
+1:42:05
+It is very nice. Uh, series of articles that, uh, if you care for it, you should really take a look at.
+1:42:12
+For those of you who know the points of significance,
+1:42:22
+so they have a similar series of articles for statistics if you want to get a better understanding of statistics,
+1:42:26
+they have also these 1 to 2 major introductory articles on, I don't know, t testing and all the things that you might want to do in statistics.
+1:42:34
+This is basically the visual counterpart only, unlike the statistics series of articles which is open access.
+1:42:42
+This one unfortunately isn't. So you have to go through the university network to access them.
+1:42:48
+Um, there are a bunch of free books as well online, so you can just download the PDF and have fun with those if you like.
+1:42:56
+Uh, I'm not particularly fond of any of those.
+1:43:04
+Maybe the first one is the best of the group. I use that usually in my bachelor courses as well as in my five ECTs courses.
+1:43:08
+It's a little more fluffy. um. Even though it has more pages than this one.
+1:43:15
+Uh, but, uh, it's not as dense. Um, so it's maybe a nice companion.
+1:43:21
+Or if someone else asks you, where should I start? Point them, maybe to this book.
+1:43:27
+There is a wonderful website, uh, that Arvind, uh, has helped me put up where we collect,
+1:43:32
+uh, teaching and learning materials that is freely available from all around the world.
+1:43:39
+Uh, so you can just head over to visualization info and find many, many other online lectures,
+1:43:44
+uh, notebooks, Jupyter notebooks to, to test and try things out and whatnot.
+1:43:51
+It's all there. Yeah. And here are some of the resources from what I showed you or didn't show because the video didn't work.
+1:43:57
+And that leaves us with a few more minutes for the visualization projects.
+1:44:07
+Any questions up to this point? Yes.
+1:44:12
+I think you said that this course may be more complex. They are different.
+1:44:21
+They are their visualizations. And my question is, um, in, uh, a different subject for each week.
+1:44:26
+Uh, where are the, uh, where are the parts that, um, we will learn that, um, that we don't have, uh, like too much bias toward our,
+1:44:38
+our narrative that we want to form and how how do we like, um, incorporate unexpected to form a narrative in the final visualization?
+1:44:59
+Good. So when you talk about narrative, That already means you are railroading your viewer down a particular path.
+1:45:12
+Yeah, so I'm not a big fan of narratives, right?
+1:45:19
+I'm a big fan of letting the data speak for itself and letting the viewer take that in whichever direction they want to take that.
+1:45:23
+Um, but yes, the critical, I guess, um, reception of visualization.
+1:45:32
+Let me just, uh, get my browser up here.
+1:45:40
+We will be practicing in some to sessions.
+1:45:45
+Uh, let me bring the course plan up again. So we have here contents, and let's move that.
+1:45:50
+Let's move that here. Yeah. So you will see here we have, uh, in the third hour, we have often visualization critique one,
+1:45:59
+two visualization critique three for visualization to critique five,
+1:46:08
+six etc., where you learn to, I guess, take on a critical stance on visualizations, including your own.
+1:46:11
+Uh, we will try that. We have visualization critique to sessions where we learn about this,
+1:46:19
+and there will also be talking about not being biased in terms of the visualizations you develop.
+1:46:25
+There is a series of project presentations that you can but don't have to do at the end of the semester,
+1:46:32
+where you can present what you have created for your course project so far,
+1:46:40
+and then the other students sitting in will tell you, you know, all the mistakes you have made and help you to get an outside perspective.
+1:46:44
+Yeah, so it is baked in here. Maybe not as explicitly as you would have expected.
+1:46:53
+Yeah. Good. More questions?
+1:46:58
+Yeah, you may need my questions related to that, but, uh, what makes, uh, this recession misleading or bad, even if the data is correct.
+1:47:01
+Yeah. We will take a look at that.
+1:47:14
+I cannot give you all the answers today because you are basically asking things that will we'll be talking about, uh,
+1:47:16
+as I think next, next in next week's to session, we go right into that and look at all the different things that can go wrong.
+1:47:23
+Yeah. Yes. What are your thoughts on theses projects which come into conclusion first and then try to fit the data to the conclusion.
+1:47:33
+Yeah. What about that. What are your thoughts on that. You don't do that.
+1:47:44
+Yeah I mean that's that's one of our jobs as data visualization professionals, as I call it.
+1:47:49
+We follow the data wherever it leads. Yeah. And that may not necessarily be comfortable to our clients.
+1:47:57
+Yeah. They may not like what we find in their data or what we have to show them about that data.
+1:48:04
+Yeah. So I have had some run ins with the food scientists.
+1:48:09
+When I showed them problems in their data that they didn't know about, but they had already published the data and they did not want to retract.
+1:48:13
+Yeah. So yeah, yeah.
+1:48:25
+So we follow the data wherever it leads. We are an advocate of the data.
+1:48:29
+But as you will see in the Ta session next week, uh,
+1:48:35
+you can take the same data in different directions to bolster two different worldviews if you want, depending on how you design the visualization.
+1:48:41
+Right. So there is always a bit of leeway there. Good. Then let's use the last 20 minutes for the project.
+1:48:50
+So what is the project all about?
+1:49:03
+Uh, the the aim of the project is to understand how everything that you learn here in the lecture relates to practice.
+1:49:06
+Yeah, to have a practical, uh, project alongside that allows you to to practice all these things.
+1:49:16
+You can test drive your skills, uh, in particular in an environment where, you know, I mean, there is no, no stakes, right?
+1:49:24
+I mean, we encourage trying things out. We encourage making mistakes.
+1:49:32
+Yeah. Uh, you just need to let us know then in your report and in your, uh, uh, presentation during the exam, you say, okay, you know.
+1:49:37
+Yes. Our solution does not look like much, but here are all the dead ends that we have tried along the way.
+1:49:47
+And we have learned so much from trying those. Uh, yeah.
+1:49:53
+So it is really an environment in which we encourage you to try different things out and, you know,
+1:49:57
+maybe even go a little overboard because that's something that you cannot afford any longer to do in the real world.
+1:50:04
+Once you have a job and you are there for a company and they want you to build a visualization, then you have to be all serious about it, right?
+1:50:10
+And at least look as if you know what you're doing.
+1:50:18
+So that's not the case here, right? Uh, don't even pretend.
+1:50:22
+Just ask questions. Right. I don't know all the answers. And sometimes we may disagree, and that's fine.
+1:50:26
+That's visualization. Right? What you think is the right solution may not be what I think is the right solution.
+1:50:32
+And then we can discuss based on what the lecture says and what the research says about perception and so forth.
+1:50:36
+Um, to kind of look from first principles, what is the most likely right solution to improve your visual literacy and critiquing skills?
+1:50:45
+Right. I said, so what we do for the declarative visualization, you of course, can also do for the visualization that you build yourself.
+1:50:57
+Actually, that's what you should do. First and foremost, say, okay.
+1:51:05
+Did I do something wrong? Uh, to also showcase what you have done at university,
+1:51:08
+this is one of those few courses where you can actually show off the outcome as part
+1:51:15
+of a portfolio that you submit together with the job application or whatever it is.
+1:51:20
+Right. It's a I've had students saying they really enjoyed this part, most because they had other lectures where, you know, hey, mom, look what I did.
+1:51:25
+Here's this prompt on the command line, and I can type this. And then something gets spit out and she's like, yes, so what?
+1:51:35
+Right. But when you show a nice interactive visualization, that's something your family can get behind and say, oh, that's so cool.
+1:51:40
+And, you know, so use that to your advantage. Um, you can also use the project to kind of find out whether data visualization is actually your thing,
+1:51:47
+and which aspect of data visualization is your thing.
+1:51:57
+Yeah. Are you more on the creative esthetics design side, are you more on the software engineering side?
+1:52:01
+Are you more on the analytics side of things? Are you more in the storytelling or data journalism side?
+1:52:06
+Yeah, and of course, during the exam, the project is to prove that you have engaged with the lecture contents,
+1:52:12
+that they are not just some theoretical knowledge that you learn for the exam and then forget,
+1:52:22
+but that you actually have gotten some, some mileage out of them and put them into practice.
+1:52:28
+How does the project work? We have student groups, usually 3 to 4 students per group.
+1:52:39
+We have the statistics from the bachelors to show that usually the more persons you have in a group,
+1:52:45
+the better the the average grade that you receive on projects.
+1:52:52
+So we highly encourage three and four person groups.
+1:52:57
+Um, and it also means that you can put more work hours collectively into the project, so the outcome will simply look better.
+1:53:01
+It's more polished, more mature.
+1:53:11
+You can also tackle more interesting or complicated problems if you are a four person group instead of a one person group,
+1:53:15
+and it gives you different perspectives, right? So you have a larger skill set and expertise in a fourth person group.
+1:53:22
+You also have simply more critical eyes looking it over and finding mistakes that may have snuck in.
+1:53:29
+Uh, so all of this makes usually for higher grades.
+1:53:35
+Um, there is one important precondition on forming a group, and that is that you must align on your group's ambition.
+1:53:41
+Right? So, uh, if you want to get a 12 in this course, then you better team up with other persons who also want to get 12.
+1:53:50
+If you want to have as much fun as possible in this course.
+1:54:01
+Right. You heard about the alcoholic lecture that we're going to have when Christmas comes around, etc., right?
+1:54:04
+Sounded like a good idea. That's also fine, but please find group mates who see it.
+1:54:10
+Likewise. Yeah. Otherwise you're not going to have a good time together.
+1:54:15
+Everything else falls in place from there, and it's actually a good idea to form groups with different expertise.
+1:54:19
+Right. To have maybe a data scientist who has the main focus on the data preparation and pre-processing and analytics side,
+1:54:27
+to have someone who is more skilled in the design and more on the artsy side of things.
+1:54:35
+Right. Have someone who is more on the software engineering side so that altogether you can bring all these different skills together.
+1:54:41
+So don't try to oh, we are forming a group of all computer scientists or of all data scientists or so Uh, really, the, uh,
+1:54:49
+the beauty lies in combining, uh, with, you know, the statisticians and electrical engineers and whoever else is in the room.
+1:54:56
+There are exceptions, uh, under which you might want to consider doing a solo project.
+1:55:04
+And, uh, for these, you need my approval. Just come up and tell me, you know, I need to do a solo project for this, that or the other reason.
+1:55:11
+And then we can discuss, uh, some of the reasons that are valid are maybe you are a PhD student,
+1:55:18
+and you want to use that visualization project as part of your PhD research, and it shall go into your thesis in the end.
+1:55:24
+Then, of course, you need to be able to say the intellectual property to this is mine, right?
+1:55:31
+I have done this. I am going to earn my PhD on this and not on the backs of others who have done the work.
+1:55:36
+Yeah. So, uh, that is something for the PhD students among you.
+1:55:42
+If you want to integrate the project with a student job, you may have.
+1:55:48
+So maybe you have you employed at some company, and you can actually talk them into letting you do a visualization project there.
+1:55:52
+Of course, try to get the most bang for the buck, right? Don't you only have so many hours in the day?
+1:56:00
+So if you can get paid for doing the visualization project and also getting the ECTs for the visualization project, that's the best thing possible.
+1:56:06
+Right. So try to do that.
+1:56:13
+But of course that may mean that you are working with confidential data that you cannot share the code that whatever it is, right?
+1:56:15
+Of course, that makes that sense to do a solo project. Maybe you want to combine this project with another course project.
+1:56:23
+Maybe you have another lecture on the I don't know.
+1:56:30
+Bioinformatics among you have some lecture where you do where you run some simulations.
+1:56:33
+That's fine. You run the simulations in this course project, and then you use the output of this simulation to visualize them in this course project,
+1:56:39
+so that you again, have kind of a synergy between two course projects, uh, Building on the same data preparation.
+1:56:48
+You don't have to do things twice, right? That you can kind of reuse things a little bit.
+1:56:55
+Wanting to visualize confidential data that happens. Also personal data.
+1:57:02
+I've had one student visualizing her own dream diary, and she didn't want to share that for obvious reasons with others, which is absolutely fine.
+1:57:06
+Uh, or maybe you simply cannot work in a team, for example, because you are an Erasmus student, uh, currently abroad, and it's impossible to do that.
+1:57:17
+Right? So. So there are good reasons to form a solo team. Come up to me and let me know if you plan to do that.
+1:57:29
+How does the project work? You pick a data set and you build an interactive visualization around it.
+1:57:37
+That's basically the main the main objective here.
+1:57:42
+There are a couple of must haves. So it's you should make sure that you are an expert on that data that you are visualizing.
+1:57:47
+Otherwise, you won't know whether your visualization visualization is any good or not,
+1:57:54
+whether you found something interesting or it's just a glitch from the way you are mapping things.
+1:57:58
+Yeah, so if you go out and visualize, I don't know, earthquake data, but you have no idea about earthquakes.
+1:58:03
+Uh, it's I mean, yeah, maybe that I don't know.
+1:58:11
+I don't know if there's a fault line. I'm not a earthquake guy.
+1:58:15
+Right? I just took the data and visualized. Hey, that's not helpful, right?
+1:58:19
+So try to use data that that that you can relate to that you have some expertise on.
+1:58:23
+Um, make sure that the data is big enough to warrant a visualization.
+1:58:29
+I've had a student who visualized her own activity tracking data, and it was like four months worth of activity, like step counts per day.
+1:58:34
+And that was like it was just too simplistic. There was nothing there.
+1:58:43
+Uh, it really I mean, you want something that is meaty enough that you can twist and turn it in different ways,
+1:58:47
+and filter it in this way to see this and filter it in that way, to see that, etc..
+1:58:54
+So if you choose a data set, make sure to come to me with your group so that we talk about this.
+1:58:59
+Usually what the groups do is they come to me with 3 or 4 options, say, okay, we are contemplating these four data sets.
+1:59:05
+And then I tell you, okay, I tell you, take this one.
+1:59:13
+This is the one that has, you know, the highest likelihood of you building really something great.
+1:59:16
+The others have this, that and the other problem. Um, and you should also make sure to pick data that is of reasonable quality.
+1:59:21
+Otherwise, you spend most of the semester cleaning up your data instead of visualizing it.
+1:59:30
+So try to avoid that. Use something that is already clean enough so that you can get right into the visualization,
+1:59:35
+which is what will get you your grade in the end, not how well you cleaned that data.
+1:59:41
+That's not part of this course. Nice to haves. I already mentioned it before to align the project with other work.
+1:59:46
+You have student job, other courses, whatever so that you.
+1:59:53
+Yeah, don't have to, uh, to do things twice.
+1:59:56
+Um, maybe choose the project also so that there is a possibility for follow up work to say, oh,
+2:00:01
+we had such a great time building this, can I do a ten ECTs project course next semester to further work on this?
+2:00:08
+Yeah. Uh, maybe even use the project to jumpstart a career.
+2:00:16
+Yeah. Put it out as open source github.io. Uh, and, uh, see what the world thinks about it, huh?
+2:00:21
+What else do I have here? It's for you to decide who is your project team again, try to complement each other.
+2:00:32
+Except for the ambition. You should align the ambitions. Everything else you should try to complement for you to decide which kind of data set.
+2:00:40
+It should be large and complex enough to, you know, get you enough different options if one thing doesn't work out.
+2:00:49
+There's still enough meat on that data set that you can try something else,
+2:00:56
+and you don't have to go back to the drawing board and use a completely different data set.
+2:01:00
+After all, um, what you want to do with it?
+2:01:04
+A goal or question? I think that's the that's an important part, right?
+2:01:08
+I had a student team last year. They said, we want to visualize IMDb data, right?
+2:01:13
+We are into movies. We like IMDb. So we want to visualize IMDb, maybe some Rotten Tomatoes or whatever.
+2:01:18
+So I said, okay, but now what?
+2:01:23
+You know what's why, what's what. What do you want with this data?
+2:01:27
+I mean, you can just take that data and kind of dump it in visual form in front of your user and say, here, take it.
+2:01:31
+Yeah, but that's not. Well, what shall I do with that?
+2:01:38
+Right. What they ended up doing is that they yes, they used that data, but they used it in the lens later on that they said, okay,
+2:01:43
+we're going to visualize it from the perspective of we want to compare movies that are made by male producers or male,
+2:01:50
+um, um, male producers versus female producers.
+2:01:59
+And then they looked at the differences, the gender differences in the cast, etc..
+2:02:03
+So it was they took that, I guess, plain data set, but then they put on like the glasses, these gender glasses,
+2:02:09
+and looked at them and they made this really beautiful and insightful visualizations by taking this particular perspective on it.
+2:02:14
+Right. So I invite you to do the same if you want to visualize Spotify, if you want to visualize whatever it is,
+2:02:21
+that's all fine, but try to find like an interesting twist to it, right?
+2:02:28
+Something we say, okay, we are not just dumping the raw data in visual form in front of the user,
+2:02:33
+but we have we have this, this, this notch to it, right?
+2:02:37
+We look at it from a particular angle. Yeah. Um, so that's something again for you to decide, though.
+2:02:41
+The tooling here, of course, the tooling must fit the problem, right?
+2:02:49
+Um, I know many of you have come with certain skills in Python, in R and whatever it is.
+2:02:55
+Uh, so it it requires a bit of, I guess, fiddling around to, to make the problem fit your skills.
+2:03:02
+And the skills fit the problem. Maybe learn also or try out different, uh, libraries and whatnot.
+2:03:10
+Uh, the Tas, uh, can help you also with, uh, I guess, giving advice on what might be the right tooling for the particular problem.
+2:03:17
+Uh, who shall be your users and your mode of feedback?
+2:03:27
+Right. I mean, are you building this visualization for your mom or for your, uh, for for professionals or.
+2:03:31
+Uh, yeah. What's who's going to use it?
+2:03:38
+And how are you going to tap into that so that you actually building the right thing and not just imagining this is what I don't know.
+2:03:41
+Uh, a soccer coach would like. This is how a soccer coach would like to see soccer data.
+2:03:49
+But you have never asked one, right?
+2:03:54
+So it might be might make sense to, uh, to actually think about this and whether you have users that are available and accessible to,
+2:03:55
+to have interviews with just a second. And of course, if and how you want to make the results public as part of a portfolio, uh,
+2:04:06
+on GitHub as a live demo on a web server, somewhere, as a publication, as a video demonstration, whatnot.
+2:04:15
+Yeah. Sometimes you are not allowed to do that because the data you are using is not public, but sometimes it's easier.
+2:04:21
+There was a question, um, about the users and the dataset can be be quite niche, like for example gameplay data from a certain video game.
+2:04:29
+Yeah, absolutely. Could only be really useful for those who play that game.
+2:04:40
+I'm curious. Yeah. And if you have access to these users via an internet forum or something and can, you know, just get feedback.
+2:04:44
+Um, yeah. That certainly. Yeah. So it doesn't have to be super pragmatic market.
+2:04:53
+No. No, not at all. So that was, uh, another video that I'm not going to play.
+2:04:59
+You can find Old Course projects.
+2:05:07
+There is a link on the bright Space where you can see videos that others have uploaded and other projects that they have done about,
+2:05:09
+I don't know, wildfires in the US and all kinds of different ideas if the evaluation criteria.
+2:05:16
+So what makes a good project? Well, first of all, this is a master's level course.
+2:05:22
+So I'm expecting a scholarly academic project. Right.
+2:05:27
+The project report should have literature references, look at related work,
+2:05:30
+follow all the best practices that we know from, uh, I guess, uh, academic reporting.
+2:05:34
+It's a ten ECTs course, which means that overall there are around about 250 to 280 hours of workload per student.
+2:05:41
+If I subtract the hours for lectures to sessions, reading the reading material, preparing for the exam,
+2:05:51
+etc., that still leaves around about 150 hours per student to work on the project.
+2:05:59
+Just to give you a bit of an expectation.
+2:06:05
+So if you are a four person project, the project I want to see at the end should kind of show these 600 hours that roughly have gone into it.
+2:06:07
+Yeah, it's a visualization project.
+2:06:17
+It should focus on analytic data visualization and the correctness of that visualization.
+2:06:21
+I don't necessarily care if the data has been cleaned super well or whatnot, right.
+2:06:27
+This is not part of this course. Yeah. Um, so focus on the visualization and the interaction.
+2:06:32
+You need to be able to argue for the design decisions.
+2:06:40
+So in the exam I will ask you why did you choose this particular color skill and not the other?
+2:06:44
+Why did you implement it like this? Why are you using a scatterplot instead of a line chart, etc. and you should like a good engineer, right?
+2:06:48
+Deliberate design. For every design decision you should have an answer.
+2:06:55
+This has not been left to random chance, but we have thought about this long and hard.
+2:06:59
+And here's the reason the resulting visualization must be interactive.
+2:07:05
+I put this in quotes because I know that the coding skills are different in among the participants.
+2:07:11
+So interaction can also be, you know, I guess if you are doing your project in power BI or whatnot,
+2:07:17
+you have interactive charts there and you have to hand in this written report.
+2:07:25
+Um, yeah. There was a question here you mentioned that pollution is not a major part of the evaluation.
+2:07:30
+No, we have to. There's a strong component for the correctness of the visualization.
+2:07:39
+Yeah. So the thing with the raw data versus the story that we're trying to tell is that we don't often access,
+2:07:45
+have access to the data which fits the story well or the other way round.
+2:07:52
+But to argue that the visualization is correct, you really have to massage it into a particular form, which takes a lot of time.
+2:07:58
+So you should not massage data. You should go from the data.
+2:08:06
+So you take the data set that is available and then you see what can I do with it.
+2:08:10
+Don't come with a we want to do this. And now we have to find the right data for it.
+2:08:14
+You're not going to succeed. It will be hard to actually find the exact data for this particular idea.
+2:08:18
+So go start from the data and then work from there. Yeah. And start from a decent data set.
+2:08:26
+Yeah, I replied, I think, I think it's more that we might have to do data cleaning.
+2:08:31
+It's just not going to be part of a project report, right?
+2:08:38
+You can mention it, right? But it's not. I'm not an expert on data cleaning.
+2:08:43
+I mean, we're going to talk a little bit about it, right? But I want to see you build visualizations, not clean data.
+2:08:47
+Right. So if you have to do it well that's. Yeah.
+2:08:53
+But try to get this over with as quickly as possible so that you can build start on the visualization.
+2:08:56
+Yeah. So time is running out. I have a couple of ideas here where you can go for potential data sets.
+2:09:02
+If you don't have ideas yourself. They are all on the slides that you can find online.
+2:09:09
+And that's it from my side for today. So thank you very much.
+2:09:15
+Hanging in here. Uh, despite the technical difficulties, we'll see how much of that we can get solved until next Monday.
+2:09:19
+We'll see each other again on Wednesday for the Ta session.
+2:09:27
+Until then, have a good week. Bye bye. And I'm also, of course, available for office hours right after I went over.
+2:09:31
+Yeah.
+2:09:38
+does the sound and all the cool videos that I brought today we're working on a workaround.

@@ -1,0 +1,1648 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture12
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Good morning. Good morning everybody. So welcome to another week of data visualization.
+0:00
+The plan for this week is as follows.
+0:08
+We will hear today about 3D visualization.
+0:12
+Uh, Stephanie, my colleague has come here to set the record straight and tell you what I don't want to say.
+0:17
+Don't like to say whatever. That. Yes, there are cases where 3D is actually not a bad option and she will tell you all about it.
+0:24
+And also how to actually do 3D visualization. And uh, so we're going to have our quiz.
+0:32
+Then we have Stephanie's lecture.
+0:39
+And then there will be two our last two installments of the visualization critiquing practice that we do in the third hour.
+0:41
+Yeah. And on Wednesday there is again, uh, we have actually all eight slots of the Presentations filled.
+0:51
+So there will be eight groups. Project groups showing off their work.
+1:01
+And we're going to discuss that on a, I guess, organizational note.
+1:06
+You may also have seen that on Bright Space. You can now sign up for the hackathon.
+1:12
+If you intend to join the hackathon, please do so so that we know how many pizzas to order and which kind of pizzas, right?
+1:19
+I mean, if we buy all the meat lovers and then it turns out half of the class is vegetarian, we are in problems, right?
+1:27
+So that's why I need you to sign up there. Also, if you don't, uh, if you can't come, uh, just join the group.
+1:34
+Uh, no, I won't come. That also helps for the planning.
+1:41
+Yeah, so that that would be nice. Good.
+1:46
+Then, without further ado, let's move into our Manti quiz.
+1:51
+And, uh, I'm going to move that up here.
+1:57
+See the code as always. Yes, please.
+2:03
+Uh, you see the code, as always on the, uh, blackboard as well as on the, um, you have the link on Bright Space to join.
+2:10
+I give you a few moments to do so. All right, then, let's get started.
+2:23
+So five questions about graph and network visualization and 15 players.
+2:28
+That's not a lot. Let's see. Start. So good chance is to win the pot today.
+2:38
+Which one is not a criterion for a good node link layout. Minimizing edge crossings.
+2:45
+Minimizing aspect ratio. Minimizing crossing angles or uniform edge length.
+2:50
+All right. Three of you knew that. So of course we want to minimize edge crossings.
+3:04
+Right edge crossings is where two edges cross each other.
+3:10
+And that is usually confusing to read off.
+3:14
+Um, it creates visual clutter. It is makes it more problematic to actually trace edges.
+3:18
+So that's something we try to avoid.
+3:26
+So if we have a planar graph, a graph that can be drawn without edge crossings, we tend to also want to draw it that way.
+3:28
+Yeah. Minimizing aspect ratio. That was also one thing.
+3:38
+So basically we want aspect ratio to be close to one so that the layout does not stretch too much into either direction.
+3:42
+Uh, for the reason that if it stretches into either direction,
+3:52
+it will automatically also make the edges longer, and longer edges lead to more edge crossings.
+3:58
+Yeah, so an aspect ratio of one of roundabout a square drawing space is the best I guess we can do in terms of aspect ratio for, uh,
+4:04
+for actually putting our drawing into a drawing area that that by its nature already reduces the chance of edge crossings, uniform edge length.
+4:18
+That's something that we also like to have.
+4:32
+So that edges, uh, we don't have like one very long edge or multiple very long edges and then very short edges.
+4:35
+But that edges are round about similar in length.
+4:42
+If you recall again from the novice lecture about Metro maps, we had the very same,
+4:45
+um, criterion there where we want it in between stations on the metro map.
+4:54
+We wanted them to be rather, I guess, uniformly, uh, distanced from each other.
+4:59
+Yeah. So, uh, that's that's something that that we have here as well.
+5:05
+And yes, we do not want to minimize crossing angles.
+5:10
+We want to maximize crossing angles, the crossing angle. So if there is a crossing, if we cannot help it, but there is an edge crossing,
+5:14
+then that edge crossing should be so that the crossing angle is as large as possible,
+5:21
+meaning that the two edges, if possible, stand perpendicular on each other or orthogonal to each other.
+5:26
+The more acute the angle becomes.
+5:34
+If we minimize the crossing angle, it will be very hard to actually trace the individual edges and to follow them through.
+5:37
+Yeah. So for crossing angles we actually want to maximize them.
+5:45
+We don't want to minimize them. Questions about this.
+5:48
+Okay. Next one.
+5:56
+How do we call the artificial reduction in velocity in the force directed layout balance?
+6:11
+Hot optimization, simulated annealing, barycenter algorithm or Coulomb's law.
+6:16
+Okay, that was easier. That is of course simulated annealing.
+6:30
+You recall annealing is this process of metal cooling down.
+6:34
+And simulated annealing is then just, I guess a simulated version of that.
+6:38
+And that's exactly what we did, where we had this velocity and we had this cooling rate with which we multiplied
+6:45
+the velocity at each iteration so that it become became smaller and smaller,
+6:51
+so that in the beginning the layout was still kind of looking for global changes.
+6:56
+It kind of threw nodes around left and right and moved them all over the place.
+7:01
+But over time, these movements were more restricted until in the end, the movement of a node could only be in its local neighborhood.
+7:05
+So it kind of found its place in between its neighbors without jumping to the other end of the screen anymore.
+7:14
+Yeah. So that gave very good visual results, this simulated annealing.
+7:20
+And it also led to our layout stabilizing much quicker.
+7:26
+Once had optimization. That was something we did in response to the quadratic runtime of the false directed layout.
+7:31
+Because in order for the repulsive to compute the repulsive force between all pairs of nodes,
+7:39
+we have to, well, compute them between all pairs of nodes, and that is. quadratic and that if you have a lot of nodes is problematic.
+7:45
+So in order to get that down,
+7:53
+we use this quadtree spatial index so that when we were instead of computing the individual I guess forces to very far nodes,
+7:55
+because very far nodes only have a tiny influence on the node that we are currently looking at.
+8:06
+So we were kind of glossing all the nodes that are very far in one direction together into one big meta node,
+8:12
+and only computed the force once and applied that in one go instead of doing it for each individually.
+8:18
+So that is the bounds hot optimization. The barycenter algorithm was something that I showed you for the Sugiyama layout.
+8:27
+When we were trying to find the node ordering on the level,
+8:37
+we were computing the averages of a neighboring level and were then sorting based on
+8:41
+these averages And Coulomb's law is just the physical law that we use for the repulsion.
+8:46
+For the repulsion. Yeah. So this is this, uh, electrostatic repulsion has, uh.
+8:54
+Yeah. It's just something that we stole from physics, uh, to, to do this for us.
+8:59
+So simulated annealing, the right answer here. Questions about it.
+9:05
+Next one. Question number three. Matrix displays are a good choice for sparse graphs, for trees, for showing edge attributes, or for dense graphs.
+9:26
+Very good. All right. You're all right. Yeah.
+9:50
+So there are basically two good reasons for choosing a matrix display.
+9:54
+One of them is you want to show edge attributes because unlike in node link diagrams
+9:57
+where the edge is just a line which limits you on what you can map onto it.
+10:03
+I mean, the line, you can make it a little wider, you might be able to kind of stipple it or whatnot.
+10:06
+You can maybe add a color or something, but it's very limited of what you can actually add.
+10:11
+In a matrix display. Each edge becomes like a little matrix cell, and in that matrix cell you are free to embed.
+10:17
+Whatever you like can be just a color, can be a little glyph that you put inside.
+10:24
+There could be a spark line, like a little line chart that shows how the connection strength of that edge developed over time or whatnot.
+10:28
+Yeah. So you have a little more, uh, freedom here to, to show edge attributes.
+10:37
+So that's one reason to use a matrix display. The other reason is dense graphs.
+10:43
+Yeah, I mentioned the example. If you have like almost a clique.
+10:49
+So you have a bunch of nodes and each node is connected to every other node. Tons and tons of edges.
+10:54
+Actually two edges are missing. You would not be able to find these two missing edges in a node link diagram because it's completely overdrawn.
+11:01
+You have this hairball. Yeah. In a matrix display, you immediately see, oh, this cell and this cell, they are blank.
+11:09
+Huh. So for dense graphs, it makes a lot of sense to use a matrix display up to the point where people were kind of intermixing them.
+11:18
+I showed you this example of node tricks, where for the sparse parts of the graphs that you'd use the node link diagram,
+11:26
+and whenever there was a cluster or quasi cluster that was very dense,
+11:32
+they embedded a little matrix into this, uh, into this display, I guess you don't have questions about this because you all got that right.
+11:37
+That's wonderful. But if there are, you know, good.
+11:46
+Right. Question number four.
+12:00
+Square feet three. Map layout is a slice and dice algorithm, a randomized algorithm, a greedy algorithm, or an optimization algorithm.
+12:08
+That was a tough question. We did not spend too much time on this clarified tree map layout.
+12:28
+Slice and dice is not clarified. The square fight tree map was the answer to the slice and dice layout algorithm.
+12:34
+If you recall, if we are slicing and dicing in the same way as we also do for mosaic plots, right?
+12:42
+So we have our drawing area and then we have. So this is our root node.
+12:48
+That root node has three children. So we might be subdividing it like this.
+12:53
+And then this first child of the root node has four more children 123 and four.
+12:59
+This 1st May have 51234, five.
+13:08
+And then this 1st May only have three children. And then we switch the orientation again and say, okay, maybe this one here has ten children.
+13:12
+So 123456789.
+13:21
+And so what this layout does is that it can create um, like areas for this for, for the children that have a very, uh, extreme aspect ratio.
+13:24
+So they become can become very thin and long.
+13:39
+And that is not only very hard then to embed anything into it, but it also is very hard to compare them to each other.
+13:43
+So what we ideally want is we want our drawing areas that are created to be roughly aspect ratio one.
+13:50
+And that's what this clarified tree map algorithm does.
+13:59
+Yeah that's in the name square ify. It tries to. It is a heuristic to get these nodes as close as possible to a square aspect ratio of one,
+14:03
+so that it eases our comparison between them and also helps with embedding information into them.
+14:13
+And in order to do that, and I mentioned that along the way.
+14:20
+This is a greedy algorithm.
+14:24
+So it starts with the biggest nodes first and then goes towards the smaller nodes and tries to kind of puzzle them in there.
+14:26
+Yeah. So and that greedy nature of that algorithm also leads to its runtime, which is n log n because.
+14:34
+So for the computer scientists here, because, of course, in order to to do this in a greedy manner,
+14:45
+we first have to sort the nodes in ascending in descending order, so that we can start with the largest first and have the smallest last.
+14:50
+And that sorting step takes n log n, and that's that bounds the whole algorithm.
+14:59
+Otherwise the layout itself is much quicker than that. But since we have to sort up front, that gives us this overall runtime complexity of n log n.
+15:04
+It is not an optimization algorithm in the classic sense.
+15:15
+There is no cost function or anything like that that we define. It is just a heuristic.
+15:19
+Uh, and uh, it is not randomized in any way.
+15:24
+It is, uh, very deterministic. So the same input will always result in the same output.
+15:27
+Yeah. Given the same drawing area. Of course, if you change the drawing area then it will yield a different layout.
+15:34
+Good questions about this. Right.
+15:44
+And last question. Which one is not a step of the Sugiyama framework?
+15:58
+Upward expansion. Crossing reduction layer assignment or horizontal assignment.
+16:10
+Pretty much split here. So the Sugiyama framework you remember we have our directed acyclic graph or a partially ordered set.
+16:26
+And the first thing we need to do is to create a hanging.
+16:38
+So we take all of our source nodes and put them up on the first layer,
+16:41
+and then we see, okay, everything that dangles from them gets to the second layer,
+16:47
+and everything that dangles from those gets on to the third layer, etc. we have to maybe add some virtual nodes.
+16:51
+Uh, but that is the first step, the layer assignment,
+16:57
+then the second step after we have done the layer assignment so we know which nodes are on which layer is the crossing reduction.
+17:00
+And that brings us back to the barycenter algorithm that we were just talking about.
+17:07
+For one of the previous questions, where we compute the average positions of a neighboring layer and then sort the nodes based on these averages,
+17:12
+and then kind of percolate up and down, up and down, up and down, until we get kind of a stable, uh, a stable order in each layer.
+17:22
+Yeah, that's the horizontal assignment, the crossing reduction.
+17:34
+And then once we have done the crossing reduction then we do in the third step,
+17:38
+the horizontal assignment and the horizontal assignment meant that we don't change the order of the nodes on each layer anymore.
+17:42
+But we might kind of move the node out a little.
+17:48
+So in order to reduce edge bends so that we can actually draw a straight line instead of having a bend line, uh, with multiple bends in it,
+17:51
+it reminds me I have to fix that slide with all the arrows going all over the place, and upward expansion is just something I made up.
+18:00
+So yeah, that's the right answer.
+18:08
+Questions about this. Yeah.
+18:12
+And just the way I just explained the Sugiyama layout framework to you, that's exactly how you should do it in the exam as well, right.
+18:16
+And then if we want to go into depth, yeah, we can do.
+18:23
+But otherwise that's kind of a nice in a nutshell.
+18:26
+You know, two minute explanation of what the Sugiyama layout does.
+18:30
+Good. Then let's see who takes the cake.
+18:34
+What's in? Who's what's in? Congrats. Good.
+18:43
+So then, uh, let me end my screen share and invite Steffi over here.
+18:51
+Perfect. So here is mic number one.
+19:04
+And you have the other work that you just long press, and then it, uh.
+19:09
+Yeah. Perfect. Good. Right.
+19:15
+You share your screen and I get rid of this.
+19:27
+And I put up this so we can all see your screen.
+19:32
+Something like this. Can I put this in full screen? Yeah. Wonderful.
+19:38
+And, uh. Good, good. I had yourself prepared here.
+19:43
+This. Good. So I'm very happy to welcome, uh, Stephanie.
+19:47
+Stephanie Solomon, my colleague, uh, also working here.
+19:52
+And. Oh, who's at the human centered computing section? Uh, maybe you are actually taking, uh, her course right now as well.
+19:56
+Um, Stephanie has been an associate professor at the University of Otago in New Zealand for quite a long time.
+20:06
+And before coming here, you have also worked in industry for Daimler Research for what's there called Animation Research Limited.
+20:14
+And we both met at Graz University when, uh, many, many years back,
+20:22
+15 years ago when Stephanie was doing her PhD and I was, uh, we actually shared an office there.
+20:28
+So, uh, it was kind of a coincidence that, uh, after 15 years or so, uh, we again.
+20:33
+Well, we are not sharing an office anymore, but, uh, a hallway, let's put it that close.
+20:41
+Yes. And Stephanie is an expert in anything.
+20:45
+Augmented reality, extended reality. And with that comes, of course, also a lot of 3D.
+20:50
+Yeah. So Stephanie's work is, uh, mainly in 3D.
+20:57
+I don't know if you actually do anything in 2D. No no no no no no no.
+21:02
+2D is for the losers, right? So okay. That's the spirit. Well, I hand it over to you.
+21:07
+Uh, thanks for being here today, and we look forward to your lecture. Thanks for the nice introduction.
+21:12
+And, um. Yeah, actually, I was just thinking about, like, you know, if I'm doing anything 2D,
+21:17
+and I have to say, I actually enjoy video games more in 2D than in 3D.
+21:22
+So that's maybe, you know, a bit more towards the 2D. Um, yeah.
+21:27
+So I will talk about 3D visualization and um, maybe the first question that I have for you is, um, what is 3D visualization for you?
+21:32
+So if you think about this topic, is there anything that comes to mind to you?
+21:43
+Are you experiencing anything? Yeah. So moving across three axes and this would be.
+21:49
+But this is about you moving around or that the data is moving. Yeah.
+22:07
+Okay. Very nice. Yeah.
+22:14
+So basically, like, you know, moving around something, um, can be, you know, like a 3D visualization or supported by 3D visualization.
+22:15
+Actually, I have a, you know, funny, Um, uh, what's coming out of this?
+22:23
+Uh, any any other ideas? Yeah.
+22:28
+Yeah. So you are thinking about, like, also three axes and having, like x, Y and Z.
+22:34
+Um, any, any particular data that comes in mind or something from your daily life maybe.
+22:47
+Okay. That's pretty interesting. So you're talking about like, uh, like space data, like heavy maybe like.
+23:03
+Very interesting. And any other, uh, maybe encounters that you have in your, maybe your daily life.
+23:18
+Nobody playing 3D video games. Wow, that's a bit disappointing.
+23:28
+I hope everyone is still sleeping. Um, yeah.
+23:34
+So, um, basically, like, you know, um, there are, you know, different things that could,
+23:39
+uh, now basically describe, um, 3D in the context of data and visualization.
+23:45
+So, um, we heard already about that, you know, that people were mentioning x, y, z.
+23:52
+Um, so we have like some kind of, um, three dimensions, so to say, um, this could be something like,
+23:58
+you know, we try to maybe map independent variables to these kind of tree accesses.
+24:05
+So you could maybe like look into this example up there where you have like a
+24:11
+three dimensional coordinate system and one axis is representing efficiency,
+24:14
+another one is representing displacement and the other one is representing power.
+24:20
+So really having like abstract data, but it's basically three dimensional data.
+24:25
+And you try to visualize this in a three dimensional coordinate system. Um, but then we also have this kind of so-called true 3D representations.
+24:29
+And here the difference is now that actually instead of having abstract data that you try to map to three dimensions, you have a true 3D data.
+24:39
+So basically data that is by its nature already three dimensional.
+24:49
+Um, I have an example here with a terrain.
+24:54
+So instead of having like, you know, like map data that you are already familiar with, um, in this case we would actually have like three dimensions.
+24:57
+So you have like, you know, that your geo coordinates, for instance.
+25:04
+Um, but then in addition, you have some kind of height data or elevation data.
+25:08
+Um, so in this case, basically the data itself would be like a true 3D representation.
+25:14
+So it's true, um, 3D data in this case.
+25:19
+Basically, once you're visualizing this type of data, you would represent the nature of its data.
+25:23
+And then you have this kind of so-called courageous 3D data.
+25:29
+And that's maybe what Hans is most afraid of. So basically where people are scared of hates it.
+25:34
+Uh, it's not the biggest fan of maybe, um, or maybe, you know,
+25:45
+this was 44 I would talk about when I, uh, you know, was saying, I can talk about 3D visualization.
+25:49
+Um, so basically, um, this is something that happened quite a lot in the early days of 3D visualization where people were using,
+25:55
+um, 3D as a special effect to basically make their visualizations more interesting.
+26:04
+Um, basically adding depth, uh, to styling their, um, 1D or 2D data without actually encoding any third variable here.
+26:10
+So we can see this as an example. Um, in the bottom, which is basically like, you know, like a, like a pie chart.
+26:20
+And it's, you know, there is nothing that adds to the visualization.
+26:27
+It's basically just using the third dimension to now show something fancy.
+26:31
+So it's maybe not the best, uh, best way to, to, to to use 3D visualization.
+26:36
+So that's basically, um, you know, could be what 3D data and 3D visualization refers to.
+26:43
+As you can see here, there are many different ways. You know what people understand when you're talking about 3D data.
+26:49
+So it's always a good idea to very double check, like, you know, what kind of 3D, 3D data visualization do you actually want to look into?
+26:55
+Um, also here I have like two examples where we actually have like a very similar data.
+27:02
+So we are working here with temperature data. And this temperature data has some kind of spatial location.
+27:10
+So it's basically Temperature measurements in a room and on the left hand side.
+27:17
+We basically encode in this kind of 3D visualization where was a measurement captured.
+27:24
+And then in addition to the um, uh, to the coordinate that we are visualizing in 3D, we are also visualizing the actual measurement.
+27:31
+So that's like, you know, one option how you could visualize 3D data.
+27:41
+This data is also, by its nature, three dimensional because you have the exact, you know, spatial coordinate.
+27:45
+There's like an x, y, z coordinate, which is um, representing the location where the temperature was measured.
+27:51
+Um, and then on the right hand side, we basically have a different visualization of this type of data.
+27:58
+But now we basically using the um, the sorry, the y axis in this case, um, as a tool to basically visualize the temperature.
+28:05
+So now instead of showing the actual height within the room where this was measured,
+28:16
+we are now showing the, um, the temperature as, um, yeah, as the y axis.
+28:20
+So what you can basically see is that we can have two different options,
+28:26
+even if we are working with like three dimensional data or data that was captured in a spatial sense.
+28:30
+Um, so on the left hand side, that's basically where you really have this kind of, uh,
+28:36
+geometry that is described by x, y, z, um, and you have like a sensor location which was recorded before.
+28:40
+Um, and then um, another option is that you have these kind of visual encodings that use this additional axis to now visualize,
+28:49
+um, an additional data entry such as the, the temperature.
+28:56
+Any questions so far? Yeah. My my visual engine is fine.
+29:03
+Yeah. It's not the best example. Possibly. Um. So. Yeah.
+29:12
+Yeah, that's. I think it's a good idea. Maybe I've never turned the.
+29:17
+Inaccuracy in my career. Well, I mean, it's maybe a good question for Hans-Georg because.
+29:33
+So I'm not a data visualization expert, but I would say, like, you know, the temperature is actually quite linear because.
+29:39
+Is it not? No. Because. Yeah.
+29:52
+That's a good question. Okay. Because zero centigrade is kind of an arbitrary point too.
+30:00
+So you could also in Fahrenheit it would not be twice the same. So it is a that's that's one thing.
+30:06
+And the other thing is that temperatures but that is that goes is not your point that you are trying to make.
+30:11
+But the temperatures are not an extensive quantity. So having 18 degrees and having 20 degrees, they don't stack up.
+30:16
+So we usually don't like to show temperatures as bars because it is not something like an amount of sugar or water that just,
+30:23
+you know, but but if you have more so so so there are subtleties here.
+30:30
+But I think the for for me the, the more egregious part is of course, the perspective distortion that is introduced by the 3D.
+30:34
+To bring it back to the, uh, topic of today's lecture. Right.
+30:41
+And, uh, maybe that's what you were. Yeah. So, I mean, I think it's a good point, and I'm not a data visualization expert.
+30:44
+So I have to say I'm like, you know, like a 3D person, but very good point.
+30:51
+Um, I basically like, you know, was more thinking about having like a temperature scale and you basically just show like a similar visualization.
+30:55
+But it's a good point to think about, like, you know, um, does it actually make sense?
+31:03
+Um, then for everyone in here, of course, here you have green and red and. Yeah.
+31:07
+Yeah. So yeah, for for the exam you would have boom, boom, boom boom boom, right?
+31:10
+And then I would ask you how to improve that. Yeah. Yeah I put them in here on purpose so that you can like, you know.
+31:15
+Of course. Yeah. Now everyone is awake. Yeah, yeah. Perfect. Yeah.
+31:21
+I actually like, you know, um, did them, uh, a bit quickly, so to just, like, you know, show you a bit the idea of how we can actually visualize,
+31:25
+um, you know, different, different types in 3D, but there are basically, like, you know, challenges around this.
+31:33
+Um, and, yeah, basically what Hans was mentioning now, here is this whole idea about like, you know, what happens once we have like, you know,
+31:38
+like a perspective distortion because basically measurements that are further away will, you know, have like a smaller space in on your screen.
+31:45
+So that's basically bringing additional challenges in here.
+31:54
+Um, also then we have actually like lots of, um, 3D data sets that are also coming as like, you know,
+31:59
+true 3D data sets, such as data sets that are coming out of medicine, like CT scans or MRIs.
+32:06
+Um, so basically something that you actually like, you know,
+32:13
+scan data and you get like density measurements that are captured in, uh, in three dimensions.
+32:16
+Um, this could be other data sets that are coming out of fluid dynamics.
+32:24
+Um, you could look into geoscience. And I know that Hans joke was actually like, you know, talking about Geo, uh, graphic data before.
+32:28
+Um, but in this case, it's going also into, like, you know, like, um, three dimensions,
+32:37
+and you would also like, you know, like, in addition to having, like a,
+32:42
+you know, like a map, um, you would also have a third dimension that represents,
+32:44
+for instance, uh, terrain elevation and these kind of additional things.
+32:49
+Um, photogrammetry. So I see at least one person doing the visual computing course.
+32:54
+Um, so they encountered, you know, the, uh, the photogrammetry or the structured promotion already before that.
+33:00
+But it's basically this whole topic around how do we capture real environments using cameras?
+33:07
+So you basically capture photographs,
+33:14
+and you use this input in order to extract 3D structures and then render this or use it for measurements later on.
+33:17
+Um, that also molecular structures, um, those could also be uh, data sets that are actually represented in 3D.
+33:26
+So basically here we look kind of like, you know, x, y, z coordinate describes where is the data actually living.
+33:33
+Like, you know, what is the density of a certain point in your volume?
+33:39
+Um, what is a certain, uh, visual art effect on a 3D model?
+33:44
+All of these kind of things are basically encoded in an X, y, and z coordinate.
+33:49
+Um, what you can see up there are like, you know, like this kind of more like medical data sets, like CT scans of, for instance, like a skull.
+33:54
+And you can actually see exactly what is the dome that's like the bone density and what is skin and you would likely render this output.
+34:01
+Okay. Um, so we basically now had a bit of a look into like, you know, what do we actually understand?
+34:12
+Um, of like 3D data and also coming a bit back to this whole like, you know, criticism around that 3D is maybe not the best option for everything.
+34:19
+Um, this mostly relates back into the days where, you know, people were encountering are, you know, we can actually do 3D renderings,
+34:29
+we can create some kind of three dimensional words and then like, you know, putting this into the area of data visualization as well.
+34:38
+So, um, and the early days.
+34:46
+Um, and I have to say, you know, these kind of examples are not the highest quality because they actually go, um, you know, quite back in time.
+34:49
+Um, but the idea back then was that we, you know, just use like three dimensional visualization in order to visualize abstract data.
+34:56
+So for instance, um, the image on the top on the left hand side is showing some kind of hierarchical data.
+35:04
+And now this kind of hierarchical data is basically shown in a 3D viewer.
+35:11
+So you can see like move around. So you can explore the data from different perspectives.
+35:16
+But you will encounter, you know, problems around uh, yeah, occlusion perspective distortion and these kind of things.
+35:23
+Another example that was called perspective war.
+35:32
+And here, um, visualization technique that, you know, comes from data visualization,
+35:37
+uh, focus and context was basically used in three dimension, two dimensions.
+35:43
+And it was used in order to now view traditional 2D tables.
+35:48
+But you basically make use of the screen in terms of visualizing this in a three dimensional space.
+35:53
+And your focus area was basically in the middle of the screen, everything which was not as not as important would basically be rendered further away.
+36:01
+You have a question up there. With the visualization 12.
+36:12
+Point five perspective. I. See, so you're wondering why they were using the shadows or.
+36:28
+To represent. The source of the distortion itself.
+36:41
+I mean, it could basically create some kind of artifacts because it could actually, you know, occlude data.
+36:49
+But could you see any any benefits of using, uh, shadows in this kind of visualization would add anything It's almost like a reduction.
+36:54
+It's like a dimensionality. It's a 2D projection.
+37:06
+That's interesting. Yeah. Yeah, exactly. And it's the same principle that we had with the Space Time Cube, if you recall, right,
+37:12
+where we had the map, and then we had that trajectory going into time winding its way up.
+37:17
+And then there was also a shadow cast down onto the map. So you could also see the trajectory in that 2D space again.
+37:24
+It's the same principle. Yeah. And it's very interesting because I think it's also an addition.
+37:31
+It's basically like one of these kind of depth cues that we as humans would actually use in order to understand data.
+37:37
+So, um, I'm not entirely sure what the main purpose was, why they actually included the shadows.
+37:43
+Um, so my my guess was that we're using this in order to provide additional depth, um, depth cues.
+37:51
+But it could also be that I actually wanted to like, you know, support the data visualization in addition as well.
+37:59
+So that's an interesting, interesting question. Um, so yeah, and you know, very infamous 3D, uh, pies or bar charts.
+38:05
+Again, you know, I show like a horrible example down there. And uh, so all of this was actually back in the days, visualized on flat 2D screens,
+38:15
+like, you know, on a desktop computer on a two dimensional screen.
+38:26
+So, um, by initially people were actually quite excited about this, like, you know,
+38:31
+having the option of, like showing something in 3D and also, you know, created some kind of engagement.
+38:35
+Um, once they ran some, you know, user studies or more extensive studies on this, they actually figured out that it also adds to the complexity.
+38:42
+And it made actually the researchers more cautious in terms of like, you know, where to use 3D visualization, like in particular,
+38:51
+if it was about using this kind of additional depth for abstract data, where it wasn't really bringing any additional benefit.
+38:59
+Yeah. So, um. The question was a bit like, you know, why were people actually considered to be so like, you know, challenging?
+39:08
+And I think, like, you know, one aspect that you already mentioned is that, you know, you can end up in a situation where,
+39:18
+um, some of the 3D content is actually occluding something that you want to want to explore.
+39:25
+So, um, and for these scenes, you naturally have some kind of occlusion happening because certain parts of your scene will occlude other parts.
+39:30
+And it might be like, you know, like just the 3D geometry itself.
+39:40
+But it could also be that, you know, maybe have like shadows or additional, um, parts of your rendering basically occluding other parts.
+39:44
+Um, then, as Hans was mentioning before, perspective distortion and this kind of depth ambiguity.
+39:51
+So often users actually struggle when they have to, you know, perceive depth, um, without additional, um, cues or additional depth cues.
+39:59
+And also like having this kind of perspective distortion really, you know, challenges how we are understanding the data.
+40:11
+Um. In addition, you are now adding a third dimension, and this makes it, of course, more complex.
+40:19
+So if you want to navigate to a certain, you know, part of your, of your data set, it will cost you more.
+40:25
+Um, yeah. More workload the more cognitive load because you actually have to understand how do I now navigate to this certain position?
+40:32
+How are certain parts related to each other? Um, and then also we are working often with high data sizes.
+40:42
+So you have like larger data sets because you often have to store now three dimensional data.
+40:51
+So lots of, um, you know, entries per, um, uh, per data set.
+40:56
+Uh, so this is basically, uh, then, you know, often solved with using, uh,
+41:02
+special hardware such as GPUs for the rendering where you can optimize quite a lot.
+41:08
+Um, this will not be the topic of today because, um, yeah.
+41:13
+Actually, um, Hans York reminded me that I should maybe be not too technical about some of these kind of topics.
+41:16
+So we will not go into GPU rendering here. But if you're interested in this, um,
+41:23
+join the visual computing course because then you will learn something about GPUs and shader programing and these kind of things.
+41:27
+So um, but overall we can basically say that there is a special, um, you know,
+41:34
+visualization technique or special visualization techniques needed if we want to render three dimensional data.
+41:40
+So it's not only about, you know, taking the stuff that we know from 2D and expanding this to 3D,
+41:47
+we really need to think about how can we actually implement this in a meaningful way.
+41:52
+Any questions so far? I'm getting scared.
+41:59
+Um, so, uh, what we basically have to now look a bit into are these kind of, um, depth cues.
+42:08
+Like, you know, what are we as humans using in order to understand depth and also how to deal with this?
+42:16
+So, um, a question from my side for you would be, um, just like a very simple picture of a bridge.
+42:23
+And, um, there are actually lots of depth cues that we as humans are using in order to make sense of the spatial arrangement of the scene.
+42:31
+So is there anything that you can see what we are using, uh, in terms of a depth cue.
+42:42
+And here you are very fast. You know how they could sleep.
+42:48
+So why do you think that you are.
+42:55
+And. So you're mentioning like, um.
+43:00
+Yeah. Known objects such as a. You.
+43:05
+Have an idea. So you have some kind of understanding how big they would be.
+43:12
+And also once you see them in the image being larger or smaller, you can basically refer some kind of size from them.
+43:18
+Geometrical pattern. I assume that you know about this kind of regular.
+43:28
+Decay in size. So basically using some assumptions.
+43:40
+Yeah. Like patterns. Yeah. On the basis of that stuff like, okay, I can probably continue with similar makeup.
+43:49
+So yeah, like basic vision, but uh, yeah.
+43:58
+No, I think it's uh. Yeah, yeah, certainly like something that we are using, like, you know, we use some kind of patterns and priors.
+44:03
+Um, yeah. So the the the sorry, the the perspective use.
+44:10
+Yeah. So basically what we can see is that, like, you know, uh, parallel lines are converging, so they're like, you know, ending up in certain points.
+44:17
+And that's something that we use as a perspective, um, distortion here.
+44:27
+Uh, any any other things? Yeah.
+44:33
+Maybe. And arrives in the shadows. Yeah, I think I mean, maybe the sun itself.
+44:48
+It's a bit like, you know, hard to guess. I think like some people are a bit better with this.
+44:55
+But I think what you're saying, like the shadows, they are actually like, you know,
+44:58
+something that we mentioned already beforehand, and now we can actually see how they are helping us in terms of understanding,
+45:00
+you know, that this kind of bridge structure is above the the road, for instance, like, you know,
+45:07
+it's basically giving us some indications because we assume that the sun is sitting on on top of the scene.
+45:12
+It's like. Perspective. Uh, yeah.
+45:23
+Yeah. And it's it's exactly right. Like, you know, the vanishing points, the shadows.
+45:29
+Um, then we had like this, um, you know, some kind of assumptions about, like the, the height of objects.
+45:33
+So, um, I think that's like lots of the, you know, relevant information that actually comes out of the of just like a single picture,
+45:39
+like, you know, we're not talking about like a 3D scene at this stage, but we're just talking about, like, a two dimensional picture.
+45:46
+Um, should we take a break? How are you?
+45:54
+How are you usually at saying at 10 or 1?
+45:57
+I think it's very good. Uh, so. And then we can come back to the depth cues after this.
+46:03
+And, um. Yeah. Cool. Okay. I hope everyone had a bit of a break, and, uh, we can, uh, just go straight back into the topic.
+46:08
+So I think we had a good, good discussion before about, like, you know,
+46:18
+depth cues and how much we can actually already derive from just like in looking at, like, a two dimensional picture.
+46:21
+Um, but then if we, like, you know, look into everything that we as humans are using in terms of supporting our depth understanding,
+46:29
+um, there is way more like there's more that you can only like, you know, render on a 2D screen.
+46:39
+Um, so I think what we covered so far from our two dimensional image.
+46:45
+We're like occlusions. Uh, relative size. Like how small or large are items or objects rendered on a 2D screen?
+46:49
+Then we have a relative density. I think we didn't mention this, but it's basically the further away something is,
+47:00
+you will basically have like finer details that are not, as you know, like visible anymore.
+47:06
+They're basically like, you know, blur. So like, you know, these kind of things are getting included in our depth understanding.
+47:12
+Then the hidden visual field is basically like how high in my visual field I am.
+47:20
+I'm showing a certain object like the higher it is, the further away it will be.
+47:25
+Um, area perspective. It's also like a certain like, you know, um, yeah, density effects that you will have.
+47:30
+Like once you have like, you know, foggy scenes, um, things that are further away will disappear in the fog.
+47:38
+Um, and then, uh, We also briefly talked and talked about the the shadows,
+47:45
+but then we have a lot of additional cues that we can't really show in a pure two dimensional rendering.
+47:51
+And this includes things like motion parallax.
+47:59
+So basically what happens when you're moving your head around binocular disparity, which relates to what we see in each eye.
+48:03
+Um, accommodation basically where is your eye focusing convergence.
+48:12
+What is the angle of your eye? All these kind of things are basically contributing to our understanding of depth.
+48:18
+And then in addition, these kind of depth cues are actually working differently depending on how far away are certain objects in the scene.
+48:24
+And depending on this, they will basically contribute more or less to your depth understanding.
+48:32
+So what you can see here is that actually, you know,
+48:37
+just having a two dimensional screen is often not enough in terms of giving us enough depth understanding.
+48:39
+So pictorial depth cues, the ones that are just coming from a two dimensional image.
+48:46
+Occlusion. You know what is in front of something. What object?
+48:52
+Occlusion. Another one gives us information about the order of things.
+48:57
+Perspective changes especially this kind of projective size.
+49:01
+And it makes a parallel parallel lines appear to converge, which is something that we discussed before.
+49:04
+And shading shadow and texture also something that is quite important for us as we have seen in this image before.
+49:10
+So we are able to show exactly this in a two dimensional rendering.
+49:18
+But then these kind of additional things like binocular disparity, they actually now come from rendering different content for each eye.
+49:24
+So we basically show the same scene but at different, um, from different perspectives,
+49:32
+so slightly different perspectives for the left and the right eye. And the disparity is basically this kind of difference between the two eyes.
+49:39
+So like what? How much are they eyes away from each other. So don't get sick.
+49:47
+But I will just show you like a little animation here about the disparity.
+49:52
+So what you can see here is basically like the rendering of the left and the right eye.
+49:56
+And you basically see how this slightly shifts.
+50:00
+You can also like, you know, simulate this by just like putting like a finger in front of you and close in the left and the right eye.
+50:03
+This is basically what we talk about when we're talking about binocular disparity, motion, parallax.
+50:10
+Once you are moving through a scene, objects that are closer to you will move much faster compared to things that are further in the back.
+50:17
+Um, so we can see this in example here. Um, the sky and the clouds are moving way slower.
+50:29
+And then we have like, you know, this kind of, uh, whatever it is, like little mountains, uh, moving a bit faster.
+50:37
+and then our trees and scraps in the front are moving quite fast.
+50:42
+So that's basically what we call the motion parallax.
+50:47
+And um, when you're using, for instance, head tracking, like in a VR headset or also with like, you know, um,
+50:49
+certain display setups where you are tracking the movement onto the head here, you can actually simulate this.
+50:56
+You can also use like a mouse or controller where you move a virtual camera.
+51:03
+Also here you can actually um, simulate these kind of effects.
+51:07
+Um, it could also, you know, object or use object manipulation where you move an object around.
+51:11
+And also there you will actually be able to create depth cues for motion.
+51:17
+Um, so the question is now about, um, how which of these kind of depth cues can certain types of displays now provide?
+51:23
+Um, I already mentioned, like a 2D image is basically limited to these kind of pictorial cues such as occlusion and perspective.
+51:32
+Maybe some Schedules. But if you are moving a bit further into like a 3D desktop viewer where we can, you know, maybe change the position,
+51:40
+we can, for instance, create a motion parallax when you move the virtual camera sideways.
+51:49
+An example is here from my old workplace.
+51:56
+Here we had a 3D visualization of actually the rebuild of Christchurch, which was a town in New Zealand which was heavily affected by earthquake.
+51:59
+And we had like a 3D viewer, maybe just try to visualize how the city was looking before and after.
+52:07
+And as you can see here, we get this kind of motion parallax by actually just moving the virtual camera around in the scene.
+52:14
+Um, we could also use something which is called like fishtank VR.
+52:22
+And you can hopefully see this in this example here. Um, so here you just have like a, you know, mobile phone,
+52:26
+but you can also like show this on like a normal screen where you create the impression of a three dimensional structure by actually tracking the,
+52:32
+um, the the user or the head movement of the user that is watching this.
+52:40
+So by basically doing this, you are able to then visualize, um, a certain perspective and creating this kind of motion parallax.
+52:44
+Other objects are you could use like head tracked MCU headsets.
+52:52
+So basically like, you know, like a VR headset. Um, also here you can basically simulate binocular disparity in motion parallax,
+52:56
+or you could even have like a variable focus headset where you also then accommodate for accommodation.
+53:03
+So really looking into how can we replicate the accommodation effect in, uh, in a VR rendering.
+53:09
+Um, the main advantage now with the uh, stereo VR headsets is that we are supplying actually, like, separate images per eye.
+53:18
+Um, so we have like a, like a left and right eye, which basically gives us the disparity.
+53:27
+And then the head tracking is actually updating. Where is the user looking?
+53:32
+Often they are limited to this kind of standard fixed focus optical optics,
+53:38
+which means that you have like only like a fixed or constrained accommodation.
+53:44
+Like you don't really move this kind of focus area around. Um, other options are these kind of like, you know,
+53:48
+stereo caves that you have like a massive room filled with different screens or display walls and tile displays,
+53:55
+which is a bit what you can see up here. They really like the visualization. The 3D visualization is around a user.
+54:04
+And then the next thing or like even going a bit more into the future.
+54:12
+Uh AR and also like physical displays. So here we are actually adding additional graphics um, to either like the,
+54:19
+like a camera capture of the real world or even having like an optical see through where you see the real world,
+54:27
+and then the display is only showing some additional graphics on top of this.
+54:35
+He is often quite important that you find like a really accurate registration between the real world and the content that you want to display,
+54:40
+because otherwise the content or a visualization would don't really match the scene.
+54:47
+I'm using my horrible example here with the temperature visualization, but now basically showing this on a street scene.
+54:52
+And the idea is that the user can actually explore my temperature readings.
+55:00
+Now with a heat map, I think, um, just directly on, uh, in their real environment.
+55:06
+Um, but I hope you get the idea. Um, it's not, uh, we're not the best visualization here,
+55:11
+but we basically try to embed the information directly into the field of view of the user or even like,
+55:17
+you know, one step further, you could actually use something which is called a physical visualization, where you give your data a tangible form.
+55:23
+So you could use something like for instance string.
+55:31
+So you we can see here in the example on the in the bottom image,
+55:34
+where you try to create a physical representation of your data so that the user can actually like, you know, touch this and really move around this.
+55:38
+So in this research, I actually used like, you know, like strings, but also like 3D prints and different other materials to really make it tangible,
+55:51
+which means you can move around and really explore this in more detail.
+56:00
+So if you now want to bring this all together, like, you know,
+56:07
+like the depth cues that we talked about before and then like the different device types.
+56:11
+So we can actually end up with this kind of really like, you know, complex metrics.
+56:16
+That is in the Mario chapter that was basically like one of the readings for the reading for this lecture.
+56:20
+So here you can see that, you know, all these kind of different devices are supporting Different depth cues and basically
+56:27
+help us to support the general understanding of the 3D scene and the depth in our scene.
+56:36
+I just want to highlight here because I don't want to go into all the details, but basically, like,
+56:43
+you know, the most simplest form was our like, you know, 3D print or two dimensional screen.
+56:48
+As you can see here, we have all these kind of pictorial depth cues that we talked about before.
+56:54
+But you don't get any recommendation. You don't get the convergence. You don't get the disparity.
+56:58
+Of course, then once you're moving into like desktop VR, um, you, you know,
+57:02
+get some of these aspects like, you know, motion parallax or motion perspective.
+57:08
+Um, and depending on like, you know, if you're working with stereo displays or not, you could also support.
+57:12
+Yeah, disparity.
+57:19
+And then if we are moving into, yeah, augmented reality, for instance, here we are actually able to, you know, create this kind of motion perspective.
+57:20
+And if you have like a Say you are set up.
+57:29
+You can actually render like different images per eye and you are able to create this kind of disparity.
+57:33
+Okay, so with this basically we can look a bit into like what are the opportunities of now using uh,
+57:40
+the, you know, the different types of devices that we talked about before.
+57:48
+Um, so like, you know, what basically allows like what a 3D visualization allows us to do is now to use depth to show an additional data dimension.
+57:52
+And we talked about this before. We had a bit of discussion like, you know, when does that make sense and when does not make sense, but um,
+58:03
+where you can basically use it for encoding an abstract variable with depth,
+58:11
+or you basically could also like use it in terms of arranging two layers along, um, an axis.
+58:15
+Um, then we have the option for actually putting the user inside the data.
+58:23
+So for instance using the curved displays, but you wrap a view around the curved surface and basically allow the user to explore the data like this.
+58:29
+Um, then furthermore, you can also show abstract data in its spatial context where you,
+58:39
+you know, for instance, in the AR display example that I showed before,
+58:46
+where you show, for instance, the temperature readings directly on the, you know, on a street or in a room in front of you.
+58:50
+Also, you can actually now use the 3D representation in terms of arranging multiple views in a 3D space,
+58:57
+and then maybe arranging and linking different views together and exploring it like this.
+59:04
+Um, and another option or another opportunity that came out of the, uh, merit work was basically like supporting engagement.
+59:10
+So like often people are a bit more excited about having something in 3D.
+59:18
+So we like, you know, we talked about this before, like the depth as a data channel that we now use the third spatial access for variable.
+59:23
+And this might be like, you know, some kind of like time measurement or some kind of quantity here.
+59:32
+You know, the question is always does it make sense?
+59:39
+Does it really add anything or is it making things more complicated once we're adding this kind of third dimension?
+59:41
+Um, you can also use it in terms like, you know, like network visualization.
+59:48
+So you maybe try to link like multiple layers of a network and you want to show some kind of relationships between them.
+59:52
+Um, so the extra access, um, can be useful, um, at times, but actually that, you know, reveals additional information,
+59:58
+but it's always something where you need to be like, you know, cautious when you want to use it.
+1:00:07
+Then we have this opportunity around having these kind of curved, um, yeah.
+1:00:12
+Surrounding views. An example could be that you have maybe like, you know, like a, like a time slider,
+1:00:17
+which is representing 24 hours and you want to surround the user completely with this information and creating basically
+1:00:23
+a closure to the gap that would actually come from like a simple 2D representation of these kind of representations.
+1:00:31
+It could also be some kind of global information. So everything or like, you know, like some kind of panoramic mapping in this case,
+1:00:39
+you really want to put like the user in the center of the visualization and the curved screen around them
+1:00:45
+would actually benefit in the sense that she could explore this data without seeing the map scheme,
+1:00:52
+for instance. Um, so the difference to sorry, exo centric views is that instead of looking at the data from the outside,
+1:00:58
+you now can actually use an egocentric view where you're standing inside the data and you just like, you know, get surrounded by all of this.
+1:01:08
+Um, and yeah, you can basically preserve these kind of neighborhoods.
+1:01:14
+Um, and, um, the important thing is that it can be quite challenging in terms of like looking into what is visible.
+1:01:20
+Um, you know, maybe interesting data is behind you. So the question here often is, how can we point the user to the the right position?
+1:01:26
+Then the third opportunity was kind of idea of now spatially embedding data.
+1:01:35
+And that's basically something that we can now do with 3D visualization.
+1:01:41
+So for instance um coming back to my example for the temperature now we can think about, you know, having a building.
+1:01:44
+And you know, we have these kind of sensor readings that are relating to certain positions in my, in my room.
+1:01:52
+Um, and we can now use this in terms of putting the sensor reading directly to where it was capturing your data.
+1:01:59
+Or you could, you know, use the height to visualize the measured value, which might not be the best option in lots of cases.
+1:02:06
+Um, but basically the interesting thing is here that we can have this kind of reference space which is now connected to a certain attribute.
+1:02:16
+And we can basically show these kind of attributes directly where they are relevant.
+1:02:26
+This can be like a linked plan. It can be like a table or plot.
+1:02:31
+Or if you look into AR augmented reality applications here, you can basically anchor the the data directly to where it's,
+1:02:36
+you know, having like a physical reference in a, in a real world.
+1:02:46
+So this, you know, these kind of different options are nicely represented in this kind of dimensionality space or reference space by double at all,
+1:02:50
+which was then extended by the married work.
+1:03:03
+And you can basically see this kind of difference. Like we have 2D references, we have 3D references.
+1:03:06
+And then we have our 2D attributes and 3D attributes.
+1:03:13
+And what we can basically see now here is that, you know,
+1:03:17
+like a 2D reference could be like a flat map or like, you know, like a flat screen or a flat plane.
+1:03:21
+Um, and here on the flat plan, you can put either like two dimensional references,
+1:03:28
+but you could actually also put like three dimensional attributes on top of this kind of 2D reference,
+1:03:33
+which would then basically match with the, uh, yeah, uh, dimension here on the, on the bottom, on the left hand side.
+1:03:40
+Um, on the other hand, on the right hand side, we have this kind of 3D reference.
+1:03:48
+And now we basically can talk about like terrain data, or it could be like, you know, an actual room in front of you.
+1:03:52
+It could be a globe, all these kind of different things.
+1:04:00
+And, um, you can still work with two dimensional data or two dimensional attributes and put them basically on your, uh, terrain data.
+1:04:03
+You could show some kind of like, you know, like, uh, marks on there.
+1:04:11
+Um, and the other option is that you're actually working with 3D attributes where
+1:04:16
+you put like three dimensional attributes on your three dimensional reference.
+1:04:21
+And this basically brings us to this kind of last dimension down here.
+1:04:25
+Um, maybe we could then basically like, you know, show some kind of spatial data that is directly embedded on top of our,
+1:04:29
+um, terrain, for instance, or on top of a globe.
+1:04:37
+Then we had this kind of option about like, um, yeah, basically now having, like multiple views, um, and a 3D workspace.
+1:04:44
+So this could now mean that you, you know, have, for instance, like, you know,
+1:04:52
+flat charts, um, you have to maybe place around the viewer or on a wall.
+1:04:55
+But now with your 3D visualization, you can actually connect multiple of them at the same time, and you can use, um,
+1:04:59
+techniques that you know already from, like 2D visualizations to, you know, use like highlighting, such as brushing.
+1:05:06
+Um, and you can basically have these kind of visible connectors to Uh,
+1:05:14
+visualize relationships between different, uh, yeah, different different views of the data.
+1:05:19
+Um, also here, like one of the challenges would be, um,
+1:05:26
+how can we make sure that the user is actually able to find a chart which is maybe behind them?
+1:05:29
+So, like, you know, how do we make sure that we maybe point them into the right direction to really explore the data in a meaningful way?
+1:05:36
+And then this kind of idea around engagement. So, um, what is the preference of users?
+1:05:44
+Um, so what they do, they prefer to use. Um, but also how accurate or how quickly can they actually work with the data?
+1:05:50
+And does the 3D visualization help them to, um, actually, uh, work efficiently here?
+1:05:58
+Um, are they just, you know, excited to use the 3D visualization or is this really something where they maybe remember more,
+1:06:06
+maybe they have, like, you know, some kind of spatial, uh, mapping or Spatial memory here.
+1:06:13
+So the question is really. Like, you know, will it be helpful for them maybe also in terms of collaboration.
+1:06:20
+Um, so I have a little exercise for you guys.
+1:06:26
+And this will again like, you know, use my little temperature example.
+1:06:32
+So, um, maybe let's say that you are now, uh, maybe your building inspector for, I don't know, like a property management.
+1:06:36
+Um, and you are supposed to investigate a cold spot in in a room and a room maybe.
+1:06:45
+Looks a bit like this. Um, what kind of data visualization would be helpful for you?
+1:06:50
+And how would you, you know, implement this?
+1:06:56
+Um, you want to also compare, like, you know, temperatures between different rooms and, um, what kind of design would actually be helpful for you?
+1:06:59
+So, uh, for this, um, I would just like, you know, use two minutes of your time, but maybe, like, you know, like, take a neighbor and have of a chat,
+1:07:09
+and then we just try to collect a couple of ideas like, you know, what would be like a meaningful way in terms of visualization.
+1:07:18
+You can also say, I just want to use a 2D data visualization. That's totally fine.
+1:07:24
+I will not be offended by this, but maybe think about like, what are the options that we actually have?
+1:07:29
+What would be meaningful for you? Cool.
+1:07:33
+And I will just have a little timer. Hey, I think I heard some people discussing temperatures and some readings.
+1:07:38
+So what are your ideas? And again, I don't feel that you have to use 3D.
+1:09:38
+You can also use anything else. Any. Any ideas? You're very active.
+1:09:43
+That's great. So you basically your 2D camera like the infrared.
+1:09:48
+It would be like a heat map on top of the camera view or showing like a some kind of overlays there.
+1:10:24
+Yeah. So do you think this would be the 3D or some kind of, um, embedded visualization?
+1:10:35
+Yeah. Yeah.
+1:10:44
+Yeah. Nothing. Somehow, I don't know.
+1:10:49
+I would consider this to be somehow like, you know, 3D in a sense that you are actually there and you're moving around.
+1:10:51
+So there will be some kind of motion parallax, I think. Um, yeah.
+1:10:57
+Um, maybe. No, like, you know, like disparities, but I think it's like a good, uh, yeah, good, good way of doing this.
+1:11:02
+So exploring the space with a 2D camera in a very active way.
+1:11:07
+So you actually would go there? If I understand this correctly. Very cool.
+1:11:11
+Any any other ideas? Okay, cool.
+1:11:15
+So like like your visualization, would it be like a, just like a volumetric data set or would it be something which is more like a,
+1:11:29
+I don't know, like an actual 3D model for instance. And in slices.
+1:11:37
+Okay. Okay. Um, okay. That's interesting. So you would basically like slice through the, the temperature data so to say okay.
+1:11:41
+Interesting. Yeah. Yeah.
+1:11:49
+Any any other ideas. Would anyone prefer like 2D visualizations for this.
+1:11:54
+Or maybe AR. Who who would be interested in implementing this?
+1:12:01
+An augmented reality. I would be.
+1:12:05
+Yeah. And I mean, it could even like, you know, if you combine this,
+1:12:15
+you could actually directly map the data onto a 3D model with doing some kind of like, you know, online 3D reconstructions.
+1:12:18
+I think this would be pretty, pretty cool. Oh, yeah. Just to tag on to the first answer about the heat map,
+1:12:26
+I just want to draw your attention again to this wireless signal map example that we had in one of our visualization critiques.
+1:12:32
+Yeah. And you could do the same thing here because it clearly says we are only interested in the cold spots, right?
+1:12:40
+So we could make everything that is warmer than something also transparent, so that it does not occlude because we don't want to see the warm spots.
+1:12:45
+We're interested in the cold ones. Right.
+1:12:53
+So you can employ these tricks and that everything you've learned throughout the semester for different, I guess, scenarios also.
+1:12:55
+Then two questions like this. Yeah. So when you come to the exam and I ask you, okay, so how can you improve this visualization?
+1:13:03
+You have now seen a whole variety of different things that you could do.
+1:13:09
+Make use of those. Yeah. It's a it's a you have a broad range in your toolbox now that you can employ.
+1:13:13
+So that that's I think it's a very important point because I think like lots of, you know,
+1:13:21
+visualization techniques that you already know you can actually like, you know, reuse them in 3D.
+1:13:25
+Um, if you are careful about, like, you know, these kind of aspects about occlusion and what we discussed before,
+1:13:31
+but in theory you can actually reuse quite a lot there. So in that case, it was actually a 3D visualization that we analyzed.
+1:13:38
+Yeah. Oh yeah. Yeah. Uh, but but it was about signal strength and finding and finding out, uh, I guess spots that I guess were not covered.
+1:13:44
+Well. Uh, and you couldn't see anything because they basically plotted the whole heatmap and.
+1:13:54
+Yeah. But if you were only interested in the spots that, you know, filtering them.
+1:13:59
+Yeah, exactly. That would make a lot of sense. The floor cameras can't do that by themselves.
+1:14:03
+But I guess if you took those images and fed them into some post-processing, that should certainly be possible.
+1:14:07
+Yeah, I think also maybe like a lot of like, you know, computer vision, uh, methods could be quite useful for this, which like, you know,
+1:14:15
+like doing image filtering and stuff like this,
+1:14:21
+which is also something that we cover in the visual computing course just to like, you know, put a bit of advertisement.
+1:14:24
+Yeah. The second question is more interesting. Compare temperature trends across rooms.
+1:14:29
+That's really a tough one. So are there any good solutions in the room for that one?
+1:14:33
+Comparison. Uh, comparison on the on on the on the slide there to compare temperature trends across rooms.
+1:14:46
+Right. So where it says there on the third one maybe to find the room with the steepest drop.
+1:14:52
+Yeah I mean maybe horizon graphs come to mind or something like this where you have a little line short, so to speak.
+1:14:58
+A little horizon graph for each room. But but still, I find that, uh, it's a challenging setup.
+1:15:07
+I, I don't have anything. But I'm already busy with the navigating the 3D space.
+1:15:12
+I don't want to navigate the time on top of that, because then I'm completely overburdened.
+1:15:56
+Right? So something. I agree.
+1:15:59
+I mean, I think it's like I mean, it has like a trace that, you know, is like a, a ghost in the wall.
+1:16:21
+Right. You, you can kind of see. Okay, this is what, where the spot has been yesterday.
+1:16:27
+This is where the spot has been the day before. And you can kind of see it move.
+1:16:30
+I don't know what it's a I'm. Yeah.
+1:16:34
+Something like that I don't know, but but did you have anything in mind? No, no, no, it's completely open.
+1:16:42
+And I mean like, so I'm like, you know, like a, like an AI person.
+1:16:47
+So I would like, you know, think about maybe like, you know, like some kind of view transition.
+1:16:50
+So I would maybe like, you know, try to for my AI view transition out into like an overview model and then like,
+1:16:53
+you know, exploring like how the, um, the, you know, the temperature changes between the rooms from a bird's eye view.
+1:16:59
+So I think those were the things that I had in mind. Um, but again, like, you know, there might be some.
+1:17:07
+It could be. I mean, I was actually thinking of solving this more in the pre-processing to compute something like,
+1:17:13
+you know, the first derivative or something like this to just kind of see,
+1:17:17
+you know, is it going upwards and how steeply and, and encoding that instead of the, just the temperature uh, to, to to.
+1:17:20
+I, I don't know, I, I'm just I think it's yeah, I think it's, it's a very, uh, interesting question.
+1:17:29
+We could do a session about that. Ah.
+1:17:34
+That would be easier. That's. Yeah. I think that's not a not a problem. Um, but yeah.
+1:17:43
+So I think there are like lots of different things to maybe like, you know,
+1:17:48
+think about and certainly like, you know, having 3D can be something that could be helpful,
+1:17:51
+but it could also be that you just, you know, use something in 2D or maybe a combination like a hybrid approach,
+1:17:56
+but you switch between different, uh, different things.
+1:18:01
+Um, I put like an additional thing in here, which was not in a marriott chapter or not actually, like, you know, like highlighted.
+1:18:05
+Um, it was, but hidden in a text. Something that 3D also gives you is this kind of idea of collaboration.
+1:18:12
+And this could be like, you know, with our example of the temperature readings,
+1:18:19
+maybe there's like a second worker and you're discussing these kind of values on the side with your fancy AI device.
+1:18:22
+Or here they basically have like, um, users that are using VR glasses and they are all together in a actual room and
+1:18:28
+exploring the same data together and see virtual representations of each other.
+1:18:37
+And this helps them to basically understand what are the colleagues then exploring.
+1:18:42
+So I would just try to like briefly show this video here. Um, so, um, let's work from Tim Dwyer's lab in Monash, Australia.
+1:18:47
+And as you can see here, the users with their VR classes, they're just in a wide room.
+1:18:57
+There is no actual like, you know, display around them. Then once they're putting on their VR headsets,
+1:19:02
+they are actually in the same virtual space together and can now explore the same data together and discuss this data.
+1:19:07
+So I think like a really big advantage of having the data in 3D around you is that you can actually collaborate and talk to other people as well,
+1:19:14
+and you are going through the data together again, like, you know,
+1:19:25
+some of these kind of visualizations might not fulfill all the the requirements that we that you have discussed in this course.
+1:19:29
+But there are certainly like, you know, opening some, some interesting aspects here.
+1:19:37
+Okay. So with this, I think I just want to touch briefly on, um, a topic which is now extending this whole idea of 3D visualization,
+1:19:41
+but also immersive visualization, where we actually do a visitation that is situated?
+1:19:53
+So the idea is that you are presenting the data where it actually belongs to, um, uh, to the yeah, to the physical referent.
+1:20:00
+And this term was introduced by Shaun White and Fina in 2029.
+1:20:09
+So in 29 um 2009 sorry.
+1:20:14
+Um, and the idea is basically that you have data in the visualization that is related to its physical context.
+1:20:18
+So an example could for instance, here be you want to learn guitar playing.
+1:20:25
+And the visualization is now, you know, showing instructions directly on top of the guitar to visualize and highlight which strings you have to pull.
+1:20:29
+And what is the next step? Um, the visualization here is based on the relevance of the data to the physical context.
+1:20:40
+So there's always like, you know, like a strong connection to what is in front of the user, what is in their surroundings,
+1:20:47
+and the display and the presentation of the visualization lie together in the physical context.
+1:20:53
+This idea of situated visualizations was also later on expanded or more detailed.
+1:20:59
+Detailed, discussed by Willett et al.
+1:21:05
+So they basically looked into these kind of different aspects here,
+1:21:10
+like starting with non saturated visualization where we basically just have like a 2D traditional screen and we see our data being displayed there.
+1:21:12
+The next step would be that you're actually going on site similar to our temperature example.
+1:21:22
+We're now going on site. We're going into the room. We're going into the building or here into the supermarket.
+1:21:27
+And the data is visualized where it is relevant to the user.
+1:21:32
+So you're not sitting somewhere else, but you're actually going to where the data is relevant.
+1:21:36
+And then the next step would be that you actually embedding your visualization.
+1:21:42
+So this means now you're overlaying the data directly onto the physical world and highlight for instance, certain aspects on a supermarket shelf.
+1:21:47
+And then the last extreme case here is called the embedded physicalism.
+1:21:56
+And this would mean that you actually like changing the color of the shelf.
+1:22:02
+So you really change the actual physical environment of the user,
+1:22:06
+which is somehow connected to the physical data visualization that we discussed before.
+1:22:09
+So you really have these kind of different options.
+1:22:16
+And the main purpose here is that you are actually presenting the data where it is relevant to the user.
+1:22:18
+An example for this could be for instance if you want to visualize street pollution levels.
+1:22:26
+So here the researchers were going with like a little mobile device showing an AR view.
+1:22:31
+And the yeah, the pollution levels were basically visualized with different color codings.
+1:22:37
+Again, this is not color deficiency colorblindness robust, but it's basically like, you know,
+1:22:44
+showing this kind of purpose of going somewhere and showing the data that was actually captured directly on top of the real world of the user.
+1:22:51
+Um, something from my own work is related to construction site monitoring.
+1:22:59
+And here the idea was that you actually visualize the progress of a construction site with different
+1:23:05
+visualization techniques to basically document what was the status of a construction site,
+1:23:11
+and how were certain steps actually conducted.
+1:23:16
+So you could easily, you know, some kind of color codings here? All the data was captured with a drone.
+1:23:20
+Um, yeah.
+1:23:25
+Basically doing a 3D reconstruction and then doing data processing on top of this and later on using the input data for the visualization purposes.
+1:23:26
+So for instance here the example is showing, um, what was the progress of this kind of data of this kind of construction site over time.
+1:23:36
+And you could basically scroll through the time by basically being, um, directly on site to really show how it was progressing over time.
+1:23:44
+So in this case,
+1:23:54
+basically the visualization allows us to bring together like the spatial location time and also like the current state which is observed on site.
+1:23:55
+And you basically try to put like all of this together. So you have like the space which would be like your buildings.
+1:24:06
+Then you have like the time, which is basically you capture the building during different steps of your construction.
+1:24:12
+And the context would be like the physical structure where the yeah, the work is actually happening here.
+1:24:18
+You can also like, you know, use certain techniques that we are. Yeah.
+1:24:27
+You know, from data visualization such as overview in detail.
+1:24:31
+You basically like, you know, explore some kind of overview of the scene.
+1:24:37
+And then maybe you want to drill bit further into what happened at a certain point
+1:24:40
+in time where you really try to get like more precise data and maybe like the
+1:24:45
+highest level of detail would be that you can look at certain 3D reconstructions
+1:24:49
+at different points in time to get like a high level of detail to visualize,
+1:24:54
+maybe like a, like a, like a mistake that people were doing to maybe find like the responsible worker at this stage.
+1:25:00
+And then the last example, which is the one that I want to conclude here, is also really going into the wired.
+1:25:08
+So here this was like one of my research projects, um, from New Zealand where we actually used situated visualization for sports events.
+1:25:14
+And the idea was that we wanted to bring basically like the data visualization directly to
+1:25:22
+stadium spectators to do something similar to people are used from broadcasting very often,
+1:25:28
+like, you know, get a lot of additional explanation and data being represented on broadcast cameras.
+1:25:35
+But as soon as you are going into a sports stadium, you will only see like a live action, and there's like a bit of a disconnect between the data.
+1:25:41
+App that is actually there because a player tracking data is available.
+1:25:48
+Statistics are available, but they are not really connected to what we are seeing on the field.
+1:25:52
+Um, with our current sport event. I have to say this is rugby, which is maybe not too relevant for people here.
+1:25:58
+So maybe just imagine this to be like, you know, soccer.
+1:26:04
+I was working a lot with rugby back then because it was in New Zealand, even if they actually performed not that great last night in Wales.
+1:26:07
+But I will not talk about this because maybe nobody's interested. Interested in this.
+1:26:15
+Um, but, uh, in order to build such a system.
+1:26:19
+And I don't want to scare you away with this, but it's actually getting now a bit more complex because we really need to now integrate a lot of
+1:26:23
+different data sources in terms of implementing our 3D visualization or situated visualization.
+1:26:31
+So we have to integrate player tracking. We have to integrate some kind of on device tracking.
+1:26:37
+Where is every user in the stadium looking at what is the 3D shape of my sports event site.
+1:26:43
+How is the data related to this? So what are the spatial mapping between those.
+1:26:51
+So really now. Yeah. Move into a space where we have to connect like lots of different data sources which make the idea of saturated visualizations.
+1:26:55
+Yeah, sometimes a bit challenging in particular if you're going outside into the wired.
+1:27:06
+So um, but also for this you can basically think about different types of visualizations.
+1:27:10
+So you could basically like, you know, take something just more coming from traditional broadcasting, just showing that,
+1:27:17
+you know, like bar charts and so on, or what you could do is you could actually directly embed the visualizations on site.
+1:27:23
+So, for instance, using the different sides of the teams to visualize certain ball procession,
+1:27:31
+for instance, or the scoring, and you really make it connected to what happens on the on the field.
+1:27:37
+So we have this kind of like, you know, additional option of having object reference and word reference data here.
+1:27:44
+So there's an example for this. And you can basically see how we have like the players that are, you know, performing the activities on the field.
+1:27:51
+And in addition you basically see different um, data marks on the field and also bar charts.
+1:28:00
+Again, this is not the best visualization from a point of a data science or data visualization person.
+1:28:08
+Um, I was mostly focusing on AR tracking for this and then integrating the data as well, which was very interesting for myself back then.
+1:28:14
+But if you're interested in this and you see any potential for improving the visualization, please come and talk to me.
+1:28:23
+We also offer some, uh, yeah, uh, bachelor and master projects for this.
+1:28:28
+Um, so to conclude for this, um, we then ran different studies in the lab.
+1:28:33
+Um, but also really going into different, different venues here.
+1:28:39
+So for instance, like, you know, having like demonstrations at different conferences, but also very important,
+1:28:45
+really going outside into the wild and exploring this with actual users in user
+1:28:51
+studies to provide us feedback on how they are actually engaging with the data.
+1:28:56
+And here we found, for instance, that there is certainly, you know, some benefit in terms of the, you know, overall game.
+1:29:01
+Understanding the overall fan experience is much better if you just, you know, go there.
+1:29:10
+But if you want to understand a bit like, you know, what's going on in terms of the data and the sports data,
+1:29:15
+then having an AR visualization on site can be beneficial.
+1:29:20
+Um, and with this I would like to include. So the main question that I tried to answer today was a bit, you know, what does 3D actually add.
+1:29:25
+Um, and is it only about, you know, showing an additional variable, um, or is it more about actually, you know, understanding spatial relationships.
+1:29:34
+Um, to use, for instance, like a 3D view. Um, to put like the, the data where it actually belongs to.
+1:29:44
+And this could be anything like, you know, a temperature maybe, you know,
+1:29:50
+construction site information where you really want to show what is the progress or the example that I showed before,
+1:29:54
+where you can actually use augmented reality to let spectators see statistics and game related data directly where the action is happening.
+1:30:01
+So, you know, at the end you need to ask yourself, is the data visualization in 3D really adding something to your application?
+1:30:10
+And if this is the case, go for it. And if it's only about making it fancy, maybe, you know, stay away.
+1:30:19
+Because actually we're adding quite a lot of challenges to your implementations.
+1:30:25
+And with this I'm concluding and you have a question. That's a really cool thing with this.
+1:30:31
+Yeah. Yeah. No, there's definitely, like a very big advantage, like, you know, like with this kind of in particular with the studio visualization,
+1:30:41
+you can actually really go into the wild and, you know, show data where it's relevant.
+1:30:50
+And this can be like, you know, lots of practical applications.
+1:30:56
+We also work with like training applications, for instance, like, you know, where you try to learn a new skill,
+1:30:59
+for instance, maybe like, you know, like karate or some sports skills with situated visualization,
+1:31:05
+you can actually like, you know, go into the gym or go to where the user is actually practicing and show,
+1:31:11
+you know, directly as an overlay to their own body or like, you know, in front of them.
+1:31:17
+So it can be something that can be helpful, like, you know, for lots of practical daily applications.
+1:31:21
+Cool. All right. Thank you very much, Devin. Thanks for coming.
+1:31:29
+That's wonderful. There was a. mistake that you made.
+1:31:37
+I don't know. What's your name?
+1:31:42
+Julius. You made a mistake. Yeah. You set a time space cube instead of space time cube.
+1:31:46
+And I think that's really interesting. I think there is a master thesis topic in that.
+1:31:53
+No one has explored that of actually putting the time at the and then using space in the other direction.
+1:31:56
+So, uh, if you or anyone else is interested in exploring this option,
+1:32:02
+I think that could be really interesting to put a calendar view or spiral at the,
+1:32:06
+at the bottom and then just have like a path as kind of a, uh, spatial, um, I guess a progression in the third dimension.
+1:32:10
+So very good for giving me this idea. Thank you so much. Uh, that was wonderful.
+1:32:20
+Um, good. We take a break 15 minutes, uh, until 11:17.
+1:32:26
+And then we look at the two remaining examples.
+1:32:34
+Good morning. Good morning everybody. So welcome to another week of data visualization.

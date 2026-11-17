@@ -1,0 +1,2306 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture2
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+All right. All right. Good morning everybody. Good morning. So we're back.
+0:00
+The audio's finally working. I hope I have all my bugs fixed out here this time.
+0:05
+Everything will go without a hitch. The plan for this week is as follows.
+0:11
+We will be talking today about visual encoding, visual mappings for how to actually take the data and map that on to visual primitives.
+0:16
+And we will do so for two hours.
+0:26
+And then in the third hour we will only talk about color.
+0:30
+Because color is such a big topic that it kind of deserves its own thing.
+0:35
+And I have in the past kind of mixed it in with others. And it's not it's good to have like a dedicated session on color.
+0:39
+So that will be our third, uh, hour today.
+0:45
+On Wednesday we will be then looking at visualization, critiquing.
+0:50
+So looking at visualizations that are deceptive Misleading.
+0:55
+Uh, just not done. Right. Yeah. Uh, so just to start and get our hands a little dirty and learn from the mistakes that others are making.
+1:01
+First of all, that we pick up on these mistakes, but also that we don't make them ourselves.
+1:12
+So you see here, please find a different seat from last week.
+1:17
+You remember the variation effect? I spoke about it. I'm not anal about this.
+1:21
+So this is the last reminder you will ever get. Yeah.
+1:25
+So if you like the seat you're having and you want to keep it for the rest of the semester, I'm not going to say anything.
+1:28
+Right. Uh, just remember that there is this, uh, I guess, research that shows if you mix things up a little, uh, you have a higher chance of, I guess,
+1:33
+being attentive and being right here in the moment and not drifting off because you're feeling all too comfy in your seat that you are always having.
+1:43
+We start as almost every week from now on with a quick magnetic quiz.
+1:53
+So please head over to mandy.com and type in this, uh.
+1:59
+This number. I guess I need to start the presentation first.
+2:08
+I'm not sure. Let's see. There we go.
+2:12
+Database week one. You can also find a link to the Mandy quiz on, uh, the Bright space page.
+2:17
+Uh, in case you don't want to type. Yeah. Yeah, yeah.
+2:28
+Please, please, please, please, please, I hope you did. I see.
+2:32
+The mistake. Good.
+2:42
+I hope that did the trick. Yeah. Good. All right. So. Everyone who wants to be on the Manti quiz.
+3:00
+Is there anyone needs more time?
+3:08
+Yeah. Okay, then let's get started.
+3:13
+There we go. And first question.
+3:33
+The term data visualization is ambivalent and means either product and process
+3:40
+preprocessing and presentation plots and perception or mapping and rendering.
+3:46
+All right. So I gave you this for definition last time of data visualization.
+4:01
+Because, you know, even as data visualization folks can really agree on what data visualization is.
+4:09
+And the big distinction between these definitions was that some of them are emphasizing the product.
+4:14
+So visualization being whatever falls out of what we are doing.
+4:22
+Yeah. The end product, the image that we are looking at. Yeah.
+4:26
+Others as a means of communication and whatnot. There were all these, uh, definitions there.
+4:30
+And then there were others who were looking at visualization as the actual process that does this transformation from the data into the graphics.
+4:36
+Yeah, from the symbolic into the graphic, as McCormick put it in his one.
+4:47
+Yeah. So the visualization pipeline I gave you as one model that I guess, uh, captures this process in different steps.
+4:52
+So visualization is understood as kind of both at the same time.
+5:01
+It is the process that takes in the data and generates the image.
+5:07
+But also the final image is considered a visualization.
+5:13
+Yeah. So it can be both. That's the main distinction here.
+5:17
+And I told you that we will be using the term more or less interchangeably, just to be aware of that.
+5:21
+Whenever there is a visualization that has usually been a process that transformed the data into it.
+5:27
+And whenever we have a process and we're talking about algorithmic details, yes, there will,
+5:32
+of course, at some point be a visualization in the sense of an image that falls out of it at the end.
+5:37
+So product and process and everything else I kind of made up.
+5:42
+So let's see. Leaderboard.
+5:50
+This is where I want to go. Allison. Nice.
+5:54
+All right then. Question number two.
+6:00
+Which of the following is not a step of the visualization pipeline rendering loading, filtering or analysis.
+6:11
+Oh well done. Yes. So what were the steps of the visualization pipeline.
+6:32
+We start out with what's the first step we do.
+6:38
+Anyone remembers. Yeah. No no no no no.
+6:43
+You you you you are somewhere else. So I'm talking about the visualization pipeline.
+6:49
+The model I gave you that the data is kind of funneled through.
+6:53
+And at the end an image falls out. And the first step is the analysis step.
+6:57
+Right. So any form of pre-processing, data cleaning, anything that we need to do to enhance the data,
+7:03
+to make the data, to bring it even into a shape that we can visualize it.
+7:09
+That's what we do in the first step.
+7:13
+Once we have done that comes the next step, which is filtering in the filtering stage from all the data that we have.
+7:15
+And that would in theory be visualize able. We select those data that are actually of interest to us.
+7:26
+Yeah. If I'm looking at, I don't know patient data for diabetes patient I want to see blood sugar levels.
+7:35
+I don't care about shoe sizes or whatever else is stored there. Right.
+7:41
+So selecting the Uh, data that actually matters.
+7:45
+Filtering step. Now, once we have that subset of data that actually matters to the analysis we want to run, then we do the mapping.
+7:50
+That's what we're going to talk about today. Yeah. So how to take this data and turn it into something I guess geometric.
+7:58
+And then once we have that geometric geometry data we need to render it out to whatever device we have.
+8:07
+Then comes the rendering step. And then we have our final image.
+8:15
+And that image is being interacted with by the user.
+8:19
+And this interaction takes the form of adjusting any of these operators analysis filtering mapping rendering that I just talked about.
+8:24
+Yeah. So it's the most fundamental models of data visualization that we have.
+8:37
+And it helps you to better, I guess, discern the different, um, the different responsibilities, right?
+8:43
+Whether you are actually talking about data cleaning or whether you're talking about data filtering or mapping or rendering.
+8:54
+Yeah. That you are not mixing everything up and that you kind of have an idea which stage you are in when you're talking about something.
+8:59
+Questions about this. All right.
+9:08
+Most of you knew that. That's wonderful. So loading is of course you need to somehow load the data.
+9:11
+But that's not part of the that's the technical problem right.
+9:16
+This is not a conceptual step in that pipeline.
+9:19
+All right. Let's see where we at here.
+9:25
+All right. Next question.
+9:35
+Which is an axis of Bernardo's visualization design space.
+9:46
+Computation versus cognition. User driven versus task driven.
+9:51
+Symbolic versus geometric or declarative versus exploratory.
+9:55
+Declarative versus exploratory. Absolutely. So Bernardo's design space had two axes, if you recall.
+10:09
+Yeah. This one was the axis where we had a declarative up here.
+10:19
+Declarative. And down here we had exploratory.
+10:29
+And then we had another axis who recalls what was on that axis.
+10:39
+Yeah. Data driven versus conceptual.
+10:48
+Versus conceptual. Exactly. And that opened up these four quadrants in which we kind of subdivided visualization.
+11:02
+And I told you that we only talking about this part of the design space because we are looking at data and not concepts,
+11:11
+but of course everything you learn here, you can also apply if you ever make conceptual figures.
+11:22
+Yeah. Good. So that's Bernardo's design space.
+11:29
+Questions about this. All right.
+11:34
+Again most of you knew that. That's wonderful. Yes.
+11:40
+Alison is making a comeback here. What's that?
+11:52
+I don't know what this is, but, uh. Yeah. To take the oral exam and database.
+11:59
+Now, what's going on here? Stop stop stop stop stop stop.
+12:03
+Mean something? Something is up here. No, I don't know what's going on here.
+12:10
+Something is different from the, uh. I just added a new question, and it looks completely out of place.
+12:19
+This is what I hate. Demeter. All right. Just take it as, uh, as it is.
+12:26
+I think it's not. Uh, I messed something up here. This is not the quiz category, but this is the multiple choice category or something like this.
+12:38
+I chose the wrong slide type or whatnot. So my question here was to take the oral exam.
+12:46
+A database you must hand in a course project, have attended all the lectures, sign up for an exam slot, or hand in all homework exercises.
+12:52
+Of course you need to sign up for an exam slot, right?
+13:01
+You don't have to hand in a course project, but, uh, yeah, well, then, uh, it's a zero on that part, I guess.
+13:06
+Uh, but it's not a, uh, hard, uh, constraint to take the exam.
+13:14
+Right? You don't have we don't check attendance. You don't have to attend the lectures.
+13:19
+You can do whatever you want. Uh, but the one thing you cannot do, whatever you want is you have to sign up for us in exam slot.
+13:24
+Please remember, if you haven't done so already, or if you don't want to do it right now, that's also fine.
+13:34
+Just, you know, put a reminder in your calendar that you don't forget doing this.
+13:40
+And yes, there is no homework exercises, at least none that are mandatory.
+13:44
+Good. So wrong. Slide here. Another issue to fix in the future.
+13:50
+Allison is still in the lead.
+14:01
+Good. Then the next one. Now we're going back.
+14:05
+Last question. Communicating data through the auditory sense is called phonation audition, sonification or resonance.
+14:12
+Very good. Yes. So that's called sonification. Phonation is the process of making sounds with your vocal cords.
+14:35
+Ordination is what good musicians have that they can basically read the notes on the sheet and they without actually humming or anything,
+14:45
+actually hearing any music. They can still in their head, uh, have an understanding of what the music will be like.
+14:54
+That's called ordination. And the resonance is from physics.
+15:02
+It's just I needed another word there. Uh, right. So.
+15:06
+But yes, it's called sonification. Wonderful. You have looked at your course notes.
+15:09
+That's great. And our winner is Allison.
+15:17
+Allison. Congratulations. Wonderful.
+15:23
+Good. So, any any questions left over?
+15:29
+Yes, yes. Um, I don't mind that. No, you don't have to.
+15:34
+But you will then get a zero on that part of the of the exam. It's not really.
+15:44
+No, it's. You can take the exam. It's not a prerequisite for the exam to hand in a course project.
+15:52
+I strongly recommend you do so because then you already have some points in your pocket when you enter the room.
+15:58
+But, uh, if you want to live on the edge and, uh, you know, uh, but of course, as the course description says,
+16:03
+the overall grade is a joint, uh, assessment of the course project and the project report as well as the oral exam.
+16:12
+And if there is no project report, then that part will automatically be assessed as zero.
+16:21
+And then, I mean, I guess you can if you are excelling in the oral exam, you can then make it up to a two and pass still, I guess.
+16:27
+Yeah. So I strongly recommend you do a project, but it's not, uh, strictly necessary.
+16:38
+No. Yeah, I don't know.
+16:45
+Study administration. They forced me to do that back in the day. We had this, actually.
+16:49
+You had to hand something in, which was good, because then I knew people have actually engaged with the lecture contents and had a good chance of.
+16:53
+We are not wasting an exam attempt. Uh, but, uh, apparently that is not lawful.
+16:59
+And so you cannot. If I would have done this as a prerequisite, then I could not grade it in the exam.
+17:07
+I cannot use it twice. I cannot use it as the entrance hurdle into the exam and at the same time also graded in the exam.
+17:13
+I think that was the gripe that the study administration had there with me. So I said, okay, no entrance hurdle, you can take the exam, whatever.
+17:20
+Yeah, because I really want to grade your project. More questions.
+17:28
+Good. Then let's move on to mapping. So that was already illuminating here.
+17:35
+Found another bug. Good. So we are here.
+17:43
+Still in the basics. Yeah. Um.
+17:48
+Let me get this. So we will be looking at, uh, these, uh, visual encoding.
+17:55
+Uh, today and then, uh, and then next week we look at chart types and then we have the basics covered.
+18:02
+Why should we talk about visual mappings? Well, usually when you deal with visualizations and, uh, you heard me talking about the, uh,
+18:11
+the charting wizard in Excel or whatever, uh, ever other, uh, spreadsheet tool you use.
+18:21
+The thing is that it only allows you to choose among preset charts, but you need to parameterize these charts.
+18:31
+You need at some point to, I guess, uh, for example, say, which color scale do you want to use that chart with,
+18:40
+or how do you want to map something on the heights or on the sizes or whatnot?
+18:49
+Yeah. So, uh, just because something is a scatterplot doesn't mean that you don't have to make any more design choices.
+18:54
+Yeah. Then, um, you might need to adjust the base chart.
+19:03
+Adjusting for perceptual bias. I'm not sure. I don't think I have, uh, anything about bias in this lecture.
+19:12
+Uh, in the upcoming lectures, I think there is there's here and there a little bit about perceptual bias and how to adjust for it.
+19:20
+Um, Sometimes you need to build your own chart type.
+19:28
+Yeah. So, uh, what I mentioned last time about the the peptide sequences that they have there at the Department of Food Science.
+19:33
+Right. There is no chart type that is ready made to deal with these kind of data.
+19:42
+This data is just too special. It doesn't fit any of the chart types we have.
+19:47
+So I need to design a new chart type that fits that particular data.
+19:52
+And in order to do that, I need to know how to do that.
+19:57
+How to cobble together from the basic building blocks in new chart type.
+20:00
+And finally, it also helps you to, I guess, deconstruct a chart and to not just take it in as one whole,
+20:07
+but actually look at it from its different aspects of facets.
+20:16
+What about the color? What about the mapping onto size? What about the mapping onto position?
+20:20
+Uh, yeah. So that you you actually can spot the mistake if there are mistakes in the mix somewhere.
+20:25
+So what we are going to talk about is marks and channels and dimensionality.
+20:34
+Color scales. I've moved to the third hour, uh, labeling and a little bit about rendering.
+20:40
+Uh, just to give you the big overview here. And we start right out with marks and channels.
+20:47
+Marks are the visual objects that we have at our disposal to map data onto.
+20:55
+And these marks can be zero dimensional points, one dimensional lines, two dimensional areas.
+21:06
+If you go into 3D visualization also volumes.
+21:17
+Um, so these are the objects we have.
+21:22
+And now in order to map data onto these objects, we are modulating the channels.
+21:26
+Channels are the properties of the marks.
+21:34
+The I guess most prominent property is the position where to actually put that mark on our screen, or whatever we have on our sheet of paper.
+21:38
+Color is another property. Angle or tilt is another property shape size.
+21:48
+Yeah. So all of these are channels that we have that we can use to map data onto our mark.
+21:55
+And we will have a part of a to session where we will look at many, many more channels.
+22:05
+Yeah, basically as many as we can find the craziest that you can imagine.
+22:13
+So the issue now is, yeah, there's a question.
+22:20
+Yes, that would be another dimension. I'm not I'm not getting your question.
+22:30
+So if something shrinks or grows, that has nothing to do with dimensionality, that can also be a circle that shrinks or grows into in 2D.
+22:47
+Yeah. It would be another channel.
+23:01
+Like how quickly something like whether it's it's flashing boop boop boop boop boop or whether it's slowly or you could map something onto that.
+23:04
+Yeah. Absolutely. Mhm. So uh, a channel in the, in a sonification would be uh, the pitch that you put on.
+23:10
+Yeah. Uh, and, uh, it channel, if you think about these edible diagrams that I talked about.
+23:25
+Right. So we had different channels there where you had the temperature of the oven and how long you have something in the oven and,
+23:32
+uh, how much of an ingredient you put into a dish and how fine you chop it up.
+23:39
+All of these are channels onto which you can map, uh, a quantity or quality.
+23:44
+Now, that's the visual side of things. In order to map our data onto these, we need to better understand our data.
+23:53
+And my worldview of the data is very simple. It's the same as, you know, from the book and the reason why, uh,
+24:02
+my worldview about data coincides with the book by Tom Minsky and Shuman is that actually I wrote a draft of that chapter for that book.
+24:11
+Uh, and they took it later over. So, um, that's that's my worldview.
+24:21
+Most of the data, I'd say probably 95% of the data that you will find will fit into this particular, uh, scheme that you see here.
+24:27
+And we have we start at the right. We have categorical data.
+24:36
+Categorical data is data that you can only match.
+24:41
+Yeah. So categorical data would be eye color. For example, I have brown eyes.
+24:47
+You have blue eyes. Not a match. I have brown eyes.
+24:52
+You have brown eyes. Match. That's all there is. There is no better or worse.
+24:56
+All I can do is I can see whether they are equal or not.
+25:01
+That's it. That's the only operation that I can carry out on categorical data.
+25:04
+The next best thing is ordinal data. So ordinal data are categories where I actually have them in a particular order, let's say.
+25:13
+Newborn baby. Toddler child.
+25:28
+Teenager. Young adult. Old adult. Retiree.
+25:31
+Whatever. Right. If I gave you these categories, you would have no problem putting them in an order.
+25:35
+But there is nothing that says I don't know. A young adult is twice as old as a teenager or something like that.
+25:43
+Right. There is no quantitative measure to it.
+25:49
+Just categories. Then we move over to the quantities.
+25:53
+And here we have discrete data. So discrete data is data that I can match, that I can sort and that I can form a difference of.
+26:01
+But I cannot interpolate. What would that be.
+26:11
+So for example My daughter has a birthday party and she invites other kids from her
+26:17
+school and let's say two of them are in grade zero and one of them is in grade one,
+26:28
+and three of them are in grade two. That's all wonderful.
+26:35
+I cannot say on average, the guests to the birthday party of my daughter were in grade 1.3 something.
+26:41
+It doesn't make sense. There is no grade 1.3 something. It's [INAUDIBLE].
+26:48
+Yeah. So this is discrete data that can you can form differences.
+26:54
+You can say, okay, between this child and the other child, there are two grades difference.
+26:58
+That's all fine, right? You can match them. They are in the same grade.
+27:03
+You can order them by grade, but you cannot interpolate. That doesn't make any sense.
+27:06
+And then finally continuous data. This is where we can do all these things and now also interpolate.
+27:14
+So that's my worldview of data. We're going to dig in a little deeper just in a moment.
+27:25
+And not necessarily my worldview,
+27:30
+but I guess pretty much the accepted worldview about this Marx and channel business that visualization folks have of the visual side of things.
+27:34
+Now, in order to map, we need to bring these two sides together.
+27:43
+And there are a couple of rules for doing that.
+27:50
+And the first one is expressiveness. Expressiveness.
+27:53
+You can, I guess, loosely think of as truthfulness and expressiveness means, uh, I wrote here,
+27:58
+a visualization is expressive if it shows the data and only the data in the book, they have a slightly more complicated formulation.
+28:09
+It shows the intended relations and only the intended relations, or something like this.
+28:18
+Same difference. Right? You want to show you show the data and only they did nothing else.
+28:24
+You're an advocate to the data. You are as transparent as can be. You have not added anything.
+28:29
+You have not removed anything that would substantially alter what?
+28:33
+What can be seen. Now, what does that mean in practice?
+28:38
+Expressiveness. Here we go. Expressiveness.
+28:43
+For categorical data. An expressive channel would for example be form or shape.
+28:49
+Why is that an expressive channel. Yeah.
+28:56
+What would you say. You're waffling a bit, but I think you're on the right track.
+29:05
+Yeah. What would you say? Why is it expensive to use symbols for categorical data?
+29:31
+Yeah, yeah. Exactly.
+29:57
+You can only match them. So if you recall that table.
+30:02
+Right. Categorical data. All I'm allowed to do is match, not a match.
+30:06
+That's exactly what I can do with symbols. They don't invite the reader to kind of see in order where there is none.
+30:14
+That's important. Exactly.
+30:25
+There's no hierarchy between them. They are all on par. Yeah, and that's exactly what we want here.
+30:28
+So we want to find channels that allow us to do exactly what we are allowed to do with the underlying data.
+30:36
+And if we are only allowed to do matching, then we need a channel that does that and only that, not more.
+30:43
+Here's an example. Two categories. Uh two clusters.
+30:52
+And here they actually use two channels. So it's a double encoding.
+30:58
+They use different shapes and also two different color use to distinguish these two categories from each other.
+31:03
+These two clusters from each other. Next one ordinal data.
+31:10
+So for ordinal data we like these discrete patches I used gray here.
+31:18
+Right. Could be any other color. Why. Because you would have again no problem putting them in order.
+31:24
+But you would be hard pressed to say, oh, I think this dark gray is kind of three times as gray as that light gray or something like this.
+31:31
+It's very hard to actually put a quantitative notion to it.
+31:38
+I mean, it's not impossible, but at least you are not inviting your readers to do that.
+31:42
+Right. You're inviting them to see the order between the items, but that's it.
+31:47
+Where is that being used? Likert scale data.
+31:52
+So if you have a survey and you have a neutral answer in the middle,
+31:58
+and then you have negative answers to one side and positive answers to the other side,
+32:05
+you see that these answers are distinguished in different shades of whatever that is blue or green or whatever, right?
+32:10
+Um, so that's where we use this because Likert scale data is not equidistant.
+32:20
+Yeah. We only have our different categories and they stand in an order.
+32:27
+But nothing is saying that I'm feeling very good today as opposed to feeling good today is kind of twice as good or something like that.
+32:30
+Right. There is no quantitative notion to the to these different categories.
+32:38
+Next one discrete data. Here we often use repetition.
+32:45
+Yeah. How often we actually draw a particular mark.
+32:50
+Um simply because an individual mark as an atomic um building block cannot be subdivided.
+32:55
+There is nothing like a half a point or something like that.
+33:02
+Uh, the statisticians Among you, and hopefully the data scientists as well will know the dot plot.
+33:07
+Right here we have discrete data in exactly that manner, but there are other representations.
+33:13
+We will be talking about the mosaic plots when we talk about geospatial visualization.
+33:21
+Right. So here we have it's actually my favorite, uh, election representation for the US because it shows what matters,
+33:27
+which is the votes in the Electoral college that each state has.
+33:36
+And there is no half a vote. Yeah. It's either the, uh, member of the Electoral College votes, Republican or Democrat.
+33:40
+And this is this is nicely shown here in this, uh, mosaic, uh, cartographer.
+33:51
+Um, so, again, a unit representation that takes the discrete nature of the data to heart does not allow any ambiguities.
+33:56
+And then finally continuous data. And yeah I mean here mapped onto height.
+34:10
+And that already looks almost like a bar graph, right? I mean, uh, yeah.
+34:15
+So here's my example here actually double encoded onto the height.
+34:19
+And the color is a stylistic choice.
+34:24
+You can do this or not. Um, but yeah. So that's that's for this for continuous data.
+34:28
+Now one of my main gripes, and I'm already diving a little bit into Wednesday's to session here is exemplified by the following visualization.
+34:35
+What is wrong with this visualization. And there are multiple things wrong.
+34:53
+But there's one thing wrong in particular with respect to what I just talked about.
+34:58
+So what do you think is wrong here? Yeah, I think that's, uh, the perspective distortion from the 3D.
+35:02
+Right? So we have, uh, a three dimensional bar graph and we are looking from, from below.
+35:15
+And that's why it looks like this, uh, bar overshoots the grid line in the background.
+35:20
+Um, I don't think that's an actual mistake, but the mistake is the perspective distortion.
+35:28
+And the perspective distortion, of course, has been put in to do what?
+35:33
+No, it's not a highlight. This is this is a manipulation here, right?
+35:43
+Yeah. So they want to diminish Linux. Yeah.
+35:47
+Make the bar because it's further in the background. Appears smaller than it actually is.
+35:51
+Yeah. No need to do that. Linux can diminish itself.
+35:57
+Well, as we saw Uh, last lecture, right? Uh, so.
+36:02
+But apart from the 3D, this is not. This is this is, uh, of course, an important part of of what's wrong with this visualization.
+36:07
+But there is one thing that is, like, even more wrong than the 3D perspective distortion that we have here.
+36:15
+And what would that be? And what's the mistake they made here?
+36:22
+Let's not think about expressiveness. We're talking expressiveness. Yeah.
+36:43
+Yes. And it is not a quantity. And that is my main gripe that I have.
+36:54
+You will often see that, that just because something is a number, people think it's a quantity, but it isn't.
+37:00
+As you can see in this case here, these are version numbers. They are not quantities.
+37:09
+They are just meant as indices to kind of keep track of what came before and what comes after.
+37:13
+That's it. And they are individual to each operating system.
+37:19
+So there is no uh no sense and actually comparing them across systems.
+37:23
+Also Linux is up to seven. Yeah.
+37:31
+Just just to but this is a little older this example. But uh so anyhow so you will find that often.
+37:35
+I live in house number 260. You live in house number 140.
+37:46
+That doesn't make my house so much better than yours, right?
+37:51
+It is just an index. It is just a number. It's not a quantity.
+37:55
+Yeah. That's important to understand. My birthday is on the 26th of February.
+38:00
+Your birthday is on the, I don't know, 10th of February.
+38:06
+That doesn't make your birthday so much better than mine because you are closer to the first place or something like that.
+38:09
+It's. Yeah. Or talking about places, right?
+38:15
+Uh, the first, the one who is the first world rank in, uh,
+38:19
+in the tennis world ranking and the second world rank doesn't mean that the second is only half as good as the first or something like that.
+38:25
+Right. It is just a ranking. It is ordinal data, even though it is shown as a number.
+38:33
+It is ordinal data. First place, second place, third place, ordinal data, not a quantity.
+38:38
+And that's important. So whenever you see a number, ask yourself is it actually a quantity?
+38:47
+And only if it is, then you use a magnitude channel as we say onto which to map the quantities.
+38:53
+Otherwise you use in identity channel onto which you map categories.
+39:02
+So that's the first part expressiveness. The second part is effectiveness.
+39:11
+And when we can translate expressiveness roughly with truthfulness then you can translate effectiveness roughly with usefulness.
+39:17
+And the visualization is effective if it best exploits the capabilities of the human visual system and supports the task.
+39:27
+So let's take a look at what that means. So coming back to this overview, we would have two different channels that we could use for categorical data.
+39:37
+We have form and we have color you color. You also has no inherent better or worse.
+39:48
+There's nothing that says pink is so much better than blue or whatnot, right.
+39:52
+It's a they are on par with each other. Now, which of these two channels should we use if both of them are still available?
+39:56
+And there is research into channels that investigates which ones we can pick up best.
+40:05
+And these are also sometimes called pre attentive visual cues because we don't have to search for them as you see here.
+40:16
+Position is the first channel that they have here. You don't need to search for the outlier.
+40:26
+It's not that you have to go through the uh the visualization.
+40:32
+Okay. I still don't see the outlier. No, it's not here. It doesn't appear to be here.
+40:37
+No no no no outlier. No no no. Ah, I think that's it. No, that's not how it happens.
+40:41
+You take one look at it and you see it immediately. It's almost like constant time processing.
+40:46
+Right. That is a pre attentive visual cue. You don't have to pay attention Two.
+40:51
+Reading the visualization, it jumps out at you and position jumps out at you a little quicker than color does,
+40:57
+and color jumps out at you a little quicker than size does.
+41:07
+So not all channels are created equal. Some of them we are better at perceiving than others, and there are a whole bunch of different channels.
+41:14
+As you can see here. Some of them are quite weird.
+41:24
+Um, and the question of course, is then, okay, so in which order do these channels stand in order to find out they make these tests?
+41:28
+Here is one. Yeah. So where they basically take two channels and they mix them up.
+41:38
+So you see here we have two blocks that have the same form.
+41:46
+And then they sprinkle in different color use. And then we have two blocks that have the same color.
+41:49
+And they sprinkle in different forms,
+41:54
+and then they test this with participants and how quickly they can actually distinguish these two areas from each other,
+41:56
+and how much the other channel is kind of a distractor to this task.
+42:05
+And then they get to the point that they say, well, color you is a much stronger channel then form is.
+42:10
+Yeah, people are much quicker identifying the two halves of the visualization in here than they are doing so in here.
+42:19
+Yeah. And that's what it's called in this case you on form hierarchy.
+42:27
+So the you is much better than the form. And there are more of these hierarchies right.
+42:30
+Luminance on you hierarchy. So we have two different use and we have two different luminance.
+42:37
+And we match up. And you can see that this one here, uh yeah.
+42:45
+I mean already from the name luminance on you. So luminance is a much stronger, um, channel than color you is.
+42:50
+And that's not surprising. If you look at how our eye is built in our eye.
+42:59
+We have, uh, rods and cones, and these rods are for perception of brightness.
+43:08
+And we have around about 120 million rods. And then there is this tiny, tiny speck here, the macula of area.
+43:18
+This is where the cones are only here, and they are for color perception.
+43:31
+And we only have around 6 to 7 million cones.
+43:40
+And they are distributed in a different way.
+43:43
+You see, we have most of them are red cones and then, uh, green cones and then very few blue cones.
+43:47
+So we have so many more rods than we have cones,
+43:52
+which means that we are much more hardwired to see differences in brightness than we are to see differences in color.
+43:56
+You just by looking at the physiology of the eye.
+44:02
+You see here the number of blue cones is really, really low. There is a research out there that looks at interior design for elderly homes,
+44:09
+and they say you should never put in an elderly home signage that is in blue because, uh, the blue vision is the first that deteriorates with age.
+44:20
+We only have 2% of the cones are for blue. So this is the first thing that you know will blur out and be hard to read.
+44:31
+So never put blue signage in elderly homes.
+44:38
+Yeah. Uh, not necessarily.
+44:42
+No. No, I don't think that it has much to do with with these percentages.
+44:52
+Uh, but we can see also from here why red is a single color, why it jumps the eye much more than other colors,
+44:57
+simply because we have so many more cones dedicated to perceiving red than all the other colors.
+45:07
+Yeah. So we can kind of derive a lot of guidelines for doing visualizations and using color just from looking at how the eye is built.
+45:15
+Now, I have good news for you. You don't have to kind of go through the literature and look at all of the perceptual studies that have been done.
+45:28
+Yeah, finding out all these hierarchies and whatnot.
+45:36
+But, uh, jock McKinlay in 1986, uh, jock has done a sabbatical here in all who's actually a while back, and he often comes back to visit.
+45:39
+Uh, and, uh, he has taken all the literature that was available to him and has put this into this table,
+45:51
+which I call the small multiplication table of data visualization.
+45:58
+And it shows you for quantitative, for ordinal and nominal data, for all practical purposes.
+46:05
+You can see here we equate nominal with, uh, just a categorical.
+46:12
+Um, shows you which channels are best.
+46:17
+And you see position is the best channel. No matter where you come from, position is the strongest channel that we have.
+46:21
+And you can find our old friends in here. You can find the, uh, the you on form hierarchy, for example.
+46:31
+Right. So you see that you is constantly ranked higher than, uh, form or shape.
+46:39
+This schema is so important that at the exam,
+46:46
+there will actually be a printout lying ready for you so that you have that schema in front
+46:50
+of you and you can use it to argue for or against design decisions you made in your projects,
+46:57
+design decisions that were made in the visualization, critique, visualization that you get,
+47:03
+etc. so it's not a matter of learning this by heart, but of learning how to use this.
+47:08
+Yeah. So there's a question. Yes.
+47:16
+So this is of course, as you can see from an age where there were no color printers around.
+47:24
+Right? So dithering and textures and so forth was still a big, um, a big thing.
+47:29
+Not so much today anymore. Yeah. Yeah.
+47:37
+Yes. Good. With that, we go into the break and we take our break until 10:18.
+47:50
+And then we continue 18 plus ten back here. All right.
+47:59
+Welcome back. Let's get started again. So we were talking about effectiveness and looking at this, uh, chart by McKinley.
+48:07
+Yeah. What uh, I call the small multiplication table of database.
+48:17
+And that chart actually also gives us answers to questions we may have or rumors we may have heard, such as you should never use pie charts.
+48:23
+You should always use bar charts. Who of you here has heard this rumor?
+48:36
+Yes. A few hands are coming up. Exactly. So what's up with this rumor?
+48:41
+Well, we can use a McKinley's chart to kind of look at the different channels being used.
+48:48
+So, for example, when we use the bar chart, we have length encoding our value in length for the pie chart.
+48:57
+It is a little more complicated because no one really knows whether users are reading off the angle or the area of the different pie slices,
+49:06
+or whether it is actually a combination of both, regardless.
+49:18
+Yeah, we don't actually care. Let them haggle it out. The perceptual cognitive scientist to find that out.
+49:24
+We can see that angle and area are both below length.
+49:30
+So we know already that length is definitely the channel that is that jumps more quickly out at the reader, then the other two.
+49:35
+It becomes even more apparent when you try to use these charts for a comparison task.
+49:46
+So if I asked you which of the blue pie slices is I guess.
+49:54
+Um, whether they are all the same or to put them in an order, you would be hard pressed the same for the green ones.
+50:02
+Yeah. Um, because it's very hard to compare area and angle, but it is quite easy to compare heights with each other.
+50:09
+And what I showed you here also works for donut charts.
+50:21
+So it's basically a pie chart with a little hole in the middle. Same thing.
+50:26
+So that is why there is this rule of thumb around to say you should never use pie charts.
+50:30
+And uh, uh, people who use pie charts are being made fun of, etc. etc. now it's of course not as clear cut as that.
+50:37
+Yes. So there may be very good reasons to use pie charts, and one of them is that they guarantee you an aspect ratio of one.
+50:47
+So let's assume you're building a dashboard and you have a certain screen space that you allowed for the chart,
+50:59
+but you don't know upfront how many categories will be in that chart.
+51:08
+If you make that a bar graph. Right?
+51:13
+I mean, if you have 20 categories, you are in big trouble because your dashboard, the the little screen space you have that won't hold it.
+51:18
+But if you put them into a pie chart, I mean, it may look ugly, but it will never grow outside of you know,
+51:26
+it stays within this square area that you have allotted for it.
+51:32
+So Using pie charts in a dashboard might actually make good sense from a layout perspective.
+51:37
+And for managing the screen real estate that you have. Another one is that pie charts are unbiased with respect to reading directions.
+51:47
+If you are using bar charts, you have a problem.
+51:58
+The moment you design something for an international audience, because around the world people tend to read from different directions.
+52:03
+With pie charts. No such problem because there is no directionality to pie chart.
+52:14
+A pie chart can be read. No matter what the cultural frame of reference will be in which it is being consumed.
+52:20
+So that makes a lot of sense. It's also a possibility if you want to particularly emphasize apart hull relationship and not so much do a comparison.
+52:27
+Yeah. So here is an example. Ingredients in a McDonald's Big Mac.
+52:43
+Yeah. If you want to compare the different ingredients yes then the bar graph is the right one.
+52:49
+But if you want to see kind of how the whole Big Mac is kind of made up, what's the largest part and how much?
+52:54
+Yeah, the beef patty is, I guess, taking one third of the of of the overall weight, etc. that's best communicated with the pie chart.
+53:01
+And finally, I don't have an image for that.
+53:12
+Pie charts don't impose an order on unordered categories, right.
+53:17
+So if you have categories let's say again uh I color I do a survey and we within the
+53:23
+classroom here within the auditorium we count how many people have which I color.
+53:31
+And then we turn that into a bar graph versus a pie chart. If we put this in a bar graph then maybe a fight breaks out.
+53:35
+No, the blue light should be the first bar and then it goes downwards from there or downhill, whatever.
+53:42
+Or no, it should be the green eye. They are like the best people ever or whatever, right?
+53:48
+I mean, the moment you have a linear order of the bars, you are imposing an order on otherwise unordered categories.
+53:53
+If you put them all in the circle, there is no beginning or no end.
+54:04
+It depends really where you start reading, and there is no first or last or second or whatever.
+54:08
+They are just all on par. Yeah. So pie charts do have their place in the visualization canon and should not be like completely shunned.
+54:14
+But of course, if you use a pie chart in your visualization project, I will ask you about it in the exam.
+54:25
+Why did you choose a pie chart? Everyone knows pie charts are the worst.
+54:32
+They're from [INAUDIBLE]. Uh, haven't you seen here? It's right in front of you.
+54:36
+Look at McKinley. Right? Uh, and then you should better have 1 or 2 really good arguments.
+54:40
+Why, in your particular case. Actually, pie chart is the right chart to use, and then I will shut up.
+54:45
+Yeah. But this is a sunburst.
+54:51
+This is not a pie chart. What you have there. Yeah. This is a different chart type.
+55:06
+Yeah. I'm nobody is uh, is uh, giving sunburst any crap sunburst have there.
+55:11
+No no no, there's not a pie chart right.
+55:18
+We're going to talk about sunburst very briefly when we look at, uh, tree visualization and network visualization.
+55:20
+Good. All right. So finally, and just to reiterate how important McKinley's schema is, uh, don't take McKinley schema as a dogma.
+55:27
+Yeah. McKinley schema is also particularly geared towards reading of values.
+55:44
+So which channel make it easy to spot values, to read off values, etc.?
+55:52
+You may have a different aim with your visualization.
+55:59
+Maybe reading off individual values is not really that important to it.
+56:05
+After all, you have maybe something else that you want your visualization to do.
+56:11
+And I brought a little video and, uh, of such a visualization that I think most of you have already seen.
+56:15
+So let's take a look at that. Uh, let's try this.
+56:23
+And of course, that didn't work. Nothing works.
+56:29
+Working on it. Why doesn't that work?
+56:37
+Aha. Because it's, uh, going into the zoom. And the zoom is, uh, speaker.
+56:48
+Ha ha ha. Now, here we go. All right.
+56:55
+Let's start this again. Um, and it's from the 1.5 degrees IPCC report.
+56:59
+And, uh, she and Tom, they have been working on the graphics there,
+57:08
+and it shows in great detail the observed projected global temperatures, different scenarios, model ranges, annotations.
+57:11
+It's technically very well crafted. It's a really well-made piece of information design.
+57:18
+Right. Um, but when I talk to them back when the report came out, I remember having a debate about it, And I was really making this point that I said,
+57:23
+this is this is great work, don't get me wrong, but I think we need more iconic work to get through to people.
+57:33
+Right? It's not enough to just be right and correct. We need to think about communication here.
+57:40
+Like how do we get how can we be more bold and not so tame and sober in the communication because the situation is sort of calling for it.
+57:46
+And funnily, just very soon after we had this discussion, the most capturing and iconic design possible made the rounds.
+57:55
+The now famous warming stripes by this guy Ed Hawkins, who's a climate scientist, not a data viz expert,
+58:04
+not a designer of data visualizations, typically is sort of became one through his practice.
+58:13
+But this is not where he started, and that's not his background. And I think it's sort of a stroke of genius here.
+58:18
+It's at the Reading Festival on stage, right? And it's really an unprecedented success when it comes to the impact of data graphics.
+58:25
+I think it might be the most successful data visualization of the last ten years, maybe.
+58:34
+Right. And the climate movement might be the first movement to have a data driven visual identity, right?
+58:38
+Um, we find it in train stations in Germany. Um, it's even being impersonated on demonstrations.
+58:45
+So there's a whole field of data cloth ification apparently emerging right now.
+58:53
+It's being used in remixes. It really has become a meme of sorts.
+58:58
+Right. It's sort of transcended its own genre. It became a sign, a logo, a branding device, basically.
+59:02
+And I think there's something really quintessential about that and really interesting that's happening here.
+59:10
+Um, and again, just I can make this point, right.
+59:16
+Technically, it's not a great visualization. Technically speaking.
+59:21
+Probably. you know, color.
+59:26
+For quantitative information we know the rankings. And so I think that's so interesting right.
+59:30
+And maybe in the course if a student had made it, maybe you would have been quick to dismiss it as yeah, try again.
+59:36
+It might have been a line chart. Right. But it does something that the line chart does not do.
+59:42
+And what is it. And can we explain that and in which framework can we explain.
+59:47
+That's what I'm not interested in right. And so it does this really powerful thing even transcending its own genre,
+59:51
+becoming an icon a symbol, a logo, a sign for an idea, for a fact basically.
+59:58
+And um, again, there's no great insight or pattern really to be seen.
+1:00:03
+Or the pattern you look at is actually secondary. What's primary is the act of communication, right?
+1:00:08
+Um, the mere fact that these colors are somewhere make climate change present.
+1:00:15
+The medium is becoming the message. It becomes a vehicle for a whole thought, but the data sort of steps back in that context.
+1:00:20
+Yeah. So here a very powerful and well designed visualization example that goes completely against McKinley.
+1:00:31
+Yeah. So again, don't use McKinley as a dogma.
+1:00:41
+It is a crutch. It is scaffold that in particular in these first weeks of the course is meant to help you.
+1:00:46
+Yeah. If you don't have any experience to go by yet, you fall back to McKinley.
+1:00:56
+But the more visualizations you design, the more visualizations you deconstruct.
+1:01:03
+You will also see the boundaries of McKinley and where that scheme fails and is no longer useful, and where you should actually do something else.
+1:01:08
+Yeah. Then We have something that's also interesting, which is not about the individual mark, but it is really about multiple marks together.
+1:01:19
+How can I show that multiple marks belong together? And here we have these Gestalt principles.
+1:01:33
+Proximity being the I guess a prominent one basically because it builds on position,
+1:01:41
+which we know is our strongest channel and basically says those that are positioned close to each other.
+1:01:51
+They also have something to do with each other. They will appear as a group, but you can also have similarity and closure connection.
+1:01:57
+And you have all these others here. Yeah. So if you want to visualize something that is not something, not a trait of a particular individual mark,
+1:02:06
+but it is a trait of a group of marks and you want to show that grouping you need
+1:02:18
+to look a little further than these individual channels that I talked about,
+1:02:23
+and look at these options from Gestalt theory.
+1:02:27
+So here is a good, good example. Which Gestalt principles can you find in this visualization which are in here?
+1:02:34
+And I know that some of you are looking at the slides. You just shut up.
+1:02:41
+But everyone else, which uh yeah.
+1:02:45
+So so which Gestalt principles are in here? Yeah. Enclosure is here.
+1:02:49
+Yeah. So we have this boundary, this convex hull being drawn around it.
+1:02:56
+Yeah. What else? Proximity.
+1:03:01
+Yeah. So I don't know how they did it, but they found a projection,
+1:03:07
+I guess that made sure that all the data items belonging to the same cluster are also kind of close to each other and don't overlap.
+1:03:11
+Yeah. So we have proximity. What else? Yeah.
+1:03:21
+No. Connection is not here. This is enclosure where we have this. It's not that.
+1:03:27
+There is, like a spanning tree or something that connects them all or, uh, that's that's not what we have here.
+1:03:30
+Yeah. In the back. Yes.
+1:03:36
+And shapes. Yes. So similarities. So we have proximity.
+1:03:42
+Similarity in color. Similarity in shape and enclosure.
+1:03:46
+So they have actually made really sure.
+1:03:50
+I mean there is if there's one message to take away from this figure, it's about this clustering that they have found.
+1:03:52
+Yeah. So they have not just double encoded it. They have quadruple encoded it so that you can really not miss the grouping in this picture.
+1:03:59
+Yeah. The median.
+1:04:12
+Yes. The cluster median is being shown in the middle. Yeah.
+1:04:20
+Uh, that goes back to uh, animation, uh, which was asked before.
+1:04:28
+So this is about data items moving in the same direction. Yeah.
+1:04:33
+Uh, we will see some possible examples in the visualization for, uh, time oriented data.
+1:04:39
+There I have a little bit about animation in there. Yeah.
+1:04:48
+Another question that, uh.
+1:04:52
+It's not necessary, but, I mean, it's not used. The channel is up for grabs, right?
+1:04:59
+They are not using it for anything else. And they really want to get across that message, apparently.
+1:05:05
+So why not use it, right. In the same way as I showed you this bar graph in the beginning where they also had used double encoding,
+1:05:10
+so they encoded the value into the height of the bar and also into the color, just to make it more visually prominent.
+1:05:17
+You can do that. Um, it's not forbidden it.
+1:05:25
+Maybe. How should I say a little flashy? Yeah.
+1:05:29
+It's like the the word art of, uh, of data visualization or whatever you want to call it.
+1:05:32
+Right. Uh, the drop shadows and whatnot. Right. So it's a little flashy.
+1:05:39
+Maybe for a scientific publication, you would go with something that is a little more conservative.
+1:05:44
+But if you want to, you know, get your stuff out and make it look pretty and have people talk about it.
+1:05:50
+Sure. Why not? Yeah. Yes.
+1:05:56
+In the back. Yeah.
+1:06:01
+This is. This is a valid point. Um, and this is where I guess there is some leeway.
+1:06:23
+Right. If you don't feel comfortable with it, you could also leave the enclosure out and just have the, uh, colored background.
+1:06:29
+Yeah. So don't have, like, all you could have dotted lines for the enclosure to make sure this is not measured data.
+1:06:37
+This is actually just a helper line that helps you to kind of group things together.
+1:06:46
+So so yeah you have different options to to play around here and to,
+1:06:50
+to adjust it so that you feel comfortable with it and say, okay, I stand behind this graph.
+1:06:54
+Right. Uh, I can say that, you know, I'm not lying.
+1:06:59
+I'm not overemphasizing anything. I'm not putting anything in.
+1:07:04
+But yeah, it could be a point to raise. Yeah. Mhm.
+1:07:07
+Good. So A visualization is expressive if it encodes.
+1:07:12
+And here's the definition from the book. All data relations intended and no other data relations, or simply if it shows the data and only the data.
+1:07:19
+If visualization is effective, if it best explores the capabilities of the output medium and the human visual system and supports the task.
+1:07:30
+Yeah, we were talking about the task a little bit with McKinley. Right.
+1:07:39
+So should we build something for comparing or should we build something, uh, that is, uh, like a communication device and, uh, a logo of sorts.
+1:07:42
+And there is a third criterion which I not go into, and that is historically called appropriateness.
+1:07:52
+In the book they call it efficiency, just because they like the ease so much.
+1:08:01
+And it has always been a kind of an inside joke to to talk about the three E's, even though the last one was called appropriateness.
+1:08:06
+So what didn't even start with E um, so they just turned it into something that actually starts with E and they say here a visualization is
+1:08:13
+appropriate if it balances the trade off between efforts required to creating it and the benefits yielded by it.
+1:08:21
+So yes, you can create beautiful visualization, but if it's a one off, if it's just for you internally, who cares, right?
+1:08:31
+You can also take a crappy visualization and zoom and pan around for five minutes until you found what you found,
+1:08:43
+wanted to find, instead of building for half an hour, a beautiful visualization that only you are going to see.
+1:08:49
+The trade off may be a little different if it is a visualization of, I don't know, the quarterly report financial report.
+1:08:58
+So then building it once and reusing the same visualization every quarter gives you, of course,
+1:09:06
+a different benefit at the end of actually putting in a couple of hours for the visualization to do that.
+1:09:14
+Yeah. So not every problem asks for a visualization.
+1:09:19
+Yeah. All right.
+1:09:27
+Let's take a look at dimensionality because that's something that I really want to get out of the way.
+1:09:31
+I already mentioned that I'm not a big fan of 3D. And here I'm going to tell you why 3D leads to occlusion.
+1:09:38
+You have data objects in front of other data objects, which makes it very hard to see what's behind them.
+1:09:46
+So without actually interacting and turning the thing back and forth so that you can look at it from all angles, right?
+1:09:54
+Even something as easy or as simple as a globe. Yeah.
+1:10:00
+Occlusion. You can only see half of the world on a globe, on a map. I can't see the full word, but it's distorted.
+1:10:05
+Okay, well, I can't have everything at once, right? But that's one of the issues of 3D.
+1:10:11
+Next issue. Perspective. Distortion. Here's a classic example that you will see in every visualization lecture.
+1:10:19
+The late Steve Jobs in one of his presentations for Apple.
+1:10:28
+And here he shows the market share of the different smartphone producers.
+1:10:32
+And it turns out that Apple is the the green one.
+1:10:38
+And if you look closely, you will see that he is actually not using a 2D pie chart here, but a 3D pie chart.
+1:10:43
+And that 3D pie chart is slightly tilted to the back, so that these 21.2% up there looks smaller than the 19.5% that is actually Apple's market share.
+1:10:51
+Yeah. So perspective distortion used to mislead the viewer.
+1:11:05
+If Apple's wasn't the one that actually came out up front and was thus enlarged, I would say okay, maybe honest mistake.
+1:11:10
+But no, this is not a mistake. This has been done on purpose, uh, to mislead, uh, their shareholders.
+1:11:17
+Yeah. Question is also very clear in the order so that it's okay.
+1:11:26
+For one of the biggest. Reasons.
+1:11:38
+I'm not sure about the ordering. I mean, you could go and say these are categories and they don't have an inherent order.
+1:11:50
+Uh, so any order would be permissible. That's fine.
+1:11:57
+Right. Uh, so so I'm not.
+1:12:00
+But that the order just happens to put Apple in the sweet spot where it is the one that actually benefits from this mistake, right?
+1:12:03
+I don't believe that. Which is even better.
+1:12:12
+Yes. So perspective distortion, an issue that we have in 3D visualization.
+1:12:17
+Another one called non anchored points 3D scatterplots a big no no no no no don't do this.
+1:12:24
+Never do 3D scatter plots. You have no idea what you're looking at there.
+1:12:35
+This point cloud that you're seeing, it could be, uh, very close to us.
+1:12:41
+Yeah. Sitting here in the corner somewhere with a lot of distance to the back.
+1:12:48
+Or it could actually be wedged all the way into the back.
+1:12:53
+We have no idea where it actually sits. We have no possibility to read off these points to to to know what's going on there.
+1:12:56
+It's impossible. So 3D scatter plots, uh, are useless.
+1:13:03
+You can't really do anything with them. I mean, they might be able to show the shape, but then again,
+1:13:11
+it's only from this perspective when I look at this point, cloud from the side, it might look completely different.
+1:13:17
+Maybe there are actually even distinct, uh, planes or something like this on which the points lie.
+1:13:23
+I wouldn't know by looking at it from this particular view. So, uh, it's, uh, 3D scatter plots.
+1:13:29
+Not a good idea. Yeah. Yeah.
+1:13:37
+It is. There's no other way about it.
+1:13:57
+It's. It's just useless. Right? Um, another one is the lost in space syndrome.
+1:14:01
+So for navigation and orientation, when you are in 3D, uh, it is very hard to keep track of what's up and what's down.
+1:14:10
+Up to the point where you see here where they put in the background of this, uh, 3D molecule or whatever, that is a virtual, uh, kind of sky,
+1:14:19
+so that you have a background that that gives you an orientation of what is up and what is down so that you can easily reorient yourself,
+1:14:31
+uh, and, uh, yeah. Otherwise, it's very hard to keep track of from which angle you are currently looking at a particular shape or a data set.
+1:14:40
+And then there is, of course, the issue of interacting with a 3D visualization.
+1:14:50
+Something as simple as a selection becomes really tedious.
+1:14:56
+Let's say you want to select that yellow, uh, point cloud inside of the blue point cloud.
+1:15:01
+How do you do that? Because you have the occlusion, right?
+1:15:07
+So how do you do that without selecting the blue ones?
+1:15:11
+And, uh, this problem is of course, known. So you see here an approach that uses sketching and then uses some,
+1:15:15
+some very sophisticated deep learning methods to match that sketch that the user
+1:15:26
+drew on top of that 3D point cloud with the underlying data to find the data set,
+1:15:32
+the subset that the user, uh, hopefully meant.
+1:15:39
+Yeah. So you see here that at least in these, uh, artificial examples, that works quite well.
+1:15:43
+I would be curious to see how that works. In a realistic example, let's say a medical data set or something like this CT scan or whatnot.
+1:15:49
+But something as simple as making a selection requires big canons like deep neural networks to make that work,
+1:15:58
+at least in a, I guess, halfway intuitive fashion.
+1:16:05
+So not an easy problem to fix in 3D.
+1:16:10
+That being said, there are of course applications for 3D visualization and the most important is volume visualization.
+1:16:19
+So basically, whenever you have 3D data, you want to show that in 3D.
+1:16:31
+Yeah, a surgeon cannot plan the operation if he only sees 2D data.
+1:16:38
+Uh, of the CT scan, he needs the 3D view, either in an auto stereoscopic display or in VR or whatever they are using,
+1:16:43
+uh, to be able to understand what's going on, where the issue is and how he needs to operate.
+1:16:52
+Yeah.
+1:16:58
+We will again have an expert on 3D visualization at the end of this semester, so that you see the other side of the coin while I will hammer into you.
+1:16:58
+Never use 3D throughout the semester.
+1:17:08
+There is a counterpoint to that coming from someone who does nothing but 3D because they work in virtual reality and augmented reality,
+1:17:11
+and they beg to differ with me. Yeah, there's a question.
+1:17:21
+Yeah, that's where I'm getting to in just a moment.
+1:17:32
+So if you are forced to do 3D, let's say, right, you're working for a company and your manager says, no, I want 3D.
+1:17:35
+You know, 3D is the future. You need to do 3D. Then you have a way out.
+1:17:44
+And that way out is called 2.5 D and 2.5 D.
+1:17:49
+There are two different versions of 2.5 D you can see here in this little scheme that we have a 2D visualization where we have a 2D substrate.
+1:17:54
+You could say so a 2D based visualization. And on top of that 2D substrate we put 2D marks.
+1:18:07
+Yeah. These little, uh, these little, uh, squares here.
+1:18:14
+And then we have the complete opposite. This is a fully 3D visualization.
+1:18:19
+So we have a 3D substrate. And on top of that 3D substrate we put 3D marks two and a half D is in these off diagonal quadrants here.
+1:18:24
+So where we have either a 3D substrate but we then have two dimensional marks that we put on.
+1:18:38
+This is called build boarding. Right.
+1:18:45
+So when you drive down the US highway and you see the billboards coming up, right, you, you are driving through a 3D landscape,
+1:18:47
+but the billboards are only 2D,
+1:18:55
+and they are always oriented so that you can actually look at them and read them and buy whatever they are advertising.
+1:18:57
+And then we have the other way around where we have a 2D substrate, and on top of that 2D substrate we put three dimensional marks.
+1:19:04
+And I'm going to show you an example where this two and a half d visualization comes out quite nicely.
+1:19:14
+This is an example from a colleague of mine. In the early days of GPS tracking.
+1:19:22
+He bought a GPS tracker, put this in the back of his car in the trunk,
+1:19:27
+and then whenever he drove to work back and forth, he tracked his route, uh, going, uh, from home to work and back.
+1:19:31
+So, uh, this is the visualization. It looks like a map.
+1:19:41
+And only when you tilt this map, you will then see the three dimensional traces come out.
+1:19:46
+So this is each day being put or stacked on top of it.
+1:19:53
+So we have a 2D base representation, and then we have these three dimensional traces on top of it.
+1:19:57
+And you see color coded in red where he drove slowly, usually when there was a turn, and in green where he drove more quickly.
+1:20:03
+And then as he goes up, you can see that at some point there was a road construction where he had to switch to a different route,
+1:20:13
+which has much more red in it, and it was not as optimal as his route before.
+1:20:21
+So this is a two and a half D visualization, uh, as, as it's in the books.
+1:20:25
+And. You might have seen that when we actually zoom in and go up the base representation, our substrate, the map is lost.
+1:20:32
+So we can actually bring in the map as kind of a cursor that we can take us with us as we go up in the, uh,
+1:20:45
+as we go up in the stack so that we always have the geospatial frame of reference with us if we need it.
+1:20:53
+And then finally. Not always interested in all of the, uh, values.
+1:21:02
+So we can actually use the legend as an interaction device and unselect all the parts that we are not interested in, only leaving, in this case,
+1:21:12
+the instances where the car drove very slowly and making all the rest of these stacks transparent
+1:21:20
+so that they are not occluding as much as they would if if we left the green patches in there.
+1:21:29
+Right. Only looking at the problematic points in these trajectories.
+1:21:36
+What you see here is called a space time cube. So we have space in the x y dimension.
+1:21:42
+And then in the z dimension we have time going from the earliest to the latest.
+1:21:49
+Uh, as uh, from from from bottom to top.
+1:21:53
+Yeah. Good. So this is just an example of a very well done two and a half d visualization,
+1:21:58
+just to give you some perspective where they are very aware of the issues that you are having in 3D.
+1:22:04
+All the way to occlusion etc.. So you have a possibility to remedy as much as possible of this.
+1:22:11
+Labeling. Just very quickly for labeling.
+1:22:21
+Uh, a good guideline is that you want to direct to favor direct labeling over legends.
+1:22:29
+So here we have four lines in this line graph in this spaghetti graph.
+1:22:36
+And instead of color coding these lines in different colors and then having a legend somewhere here and you always have to look up.
+1:22:42
+Okay. So this is the yellow line. The yellow line. Oh yeah. This is coal and oil or whatnot.
+1:22:49
+Right. You have no color and you have the label right here on the side, which also is nicely a nice flow of the reading direction.
+1:22:54
+So you see the line and then exactly where the line ends the label starts.
+1:23:04
+So you can keep on reading and you see what this is about. Yeah. So this is preferred.
+1:23:08
+It reduces the round trip time that you otherwise have to the legend and back into the legend and back into the legend and back,
+1:23:14
+and makes it easier to take the visualization in, in general by placing labels.
+1:23:22
+Uh, there are different label types that you can have. Um, the first one is the plain label.
+1:23:29
+You just put the label onto the object that you want to label, which, uh, is rather simple.
+1:23:35
+You have good attribution, so you know which object the label belongs to,
+1:23:42
+But you have a high likelihood of occlusion, in particular when you have a lot of points in a particular area.
+1:23:48
+Then you have these circular labels. Uh, you also still have a good attribution, but they are hard to read.
+1:23:56
+Now you have to kind of tilt your head around, and if you have longer labels, you run into an issue real quickly from there.
+1:24:06
+And then you have eccentric labeling. This is where you have a connecting leader line that connects the label to the object that you want to label.
+1:24:15
+Uh, the problem is that these connections add visual complexity.
+1:24:27
+So you add additional lines, which might be problematic, in particular for visualizations that already have a lot of lines in them.
+1:24:31
+Yeah. Say graph visualization, network visualization, for example.
+1:24:38
+But it allows you to alleviate occlusion in dense areas to a certain degree.
+1:24:42
+You don't have to use the same label type for the entire visualization, right?
+1:24:48
+So you could use plain labels for sparse areas and eccentric labeling for dense areas as it's needed.
+1:24:53
+And I'm going to show you an algorithm that that does that.
+1:25:02
+There's a question first. So you don't map anything onto the labels.
+1:25:07
+The label is, in a sense, an additional channel that you can use by placing this,
+1:25:17
+uh, this textual label, uh, on the side of the, of the marks, so to speak.
+1:25:21
+Yes. That's people do that. It it gets tough though, because, uh, the textual description may not be the same for all the different marks.
+1:25:34
+Right? So you might have a long label here and a small label there.
+1:25:48
+And automatically that long label, just because for being a longer word will take more visual attention than the other,
+1:25:51
+even though it is not more important than the other or something like this.
+1:25:58
+So I would be a bit careful with this, but there is some people do this for numbers.
+1:26:01
+Uh, there is a you can look this up. It's called fat fonts, uh, where they, uh, encode visually into the, the font of the numbers.
+1:26:08
+Also the weight of the numbers if you want.
+1:26:17
+So, so higher numbers are not just written out as higher numbers, but they also come around as being visually more prominent.
+1:26:19
+Yeah. So particle based labeling uh, kind of combines all of the possible labeling strategies with each other.
+1:26:27
+And it starts with the four position model. So it first tries around the object that we want to label the following positions in this order.
+1:26:37
+All right. So it starts with position one because that's at least in a Western world, the logical reading direction you have your object.
+1:26:49
+And then from that object you read. You have the start of the label.
+1:26:56
+And you can kind of read on. So it tries these positions.
+1:27:00
+If none of these work, there is occlusion. There's overlap with other labels or with other objects.
+1:27:05
+Then it tries the eight position model and the eight position model tries then these labeling positions.
+1:27:12
+If all of these are also occluding something, so you cannot place the label there because the label would then occlude information or another label.
+1:27:23
+It tries the slider model. The slider model goes around the object once in a continuous fashion and does it like this.
+1:27:32
+Now you could of course argue. Why not do this up front? Like, because this kind of the slider model kind of contains all the other options inside.
+1:27:41
+And the reason for that is, uh, the computational runtime.
+1:27:49
+Yeah. So the slider model and all the different collision checks it needs to do take up a lot of time.
+1:27:54
+So if we can do a quick and dirty, uh,
+1:28:00
+assignment of the label already with the four position or the eight position model and be done, that's much more efficient.
+1:28:02
+So we try these eight positions first. And if they don't work out only then we go into the computational complex slider model.
+1:28:09
+If the slider model also doesn't work, that means we can't place a plane label.
+1:28:19
+And that means we need to place an eccentric label. How do we do that?
+1:28:24
+Here we take the label and we spiral it outwards from the object that we want to label until we have found a space that is still empty,
+1:28:29
+then we place the label there and we connected with the leader line to our object.
+1:28:40
+Now, there is one thing about this that we need to, uh, to observe, and that is how do we now actually find these collisions?
+1:28:48
+And this is where this name particle based comes in.
+1:28:57
+So we have a label particle and a virtual particle. So red are the ones that we want to label.
+1:29:01
+Blue are the ones that we place. So we have three items we want to label. We try the first the four position model.
+1:29:06
+First you see that it runs into a collision there, but it finds in position two, it finds a place to label and then it places where the label appears.
+1:29:12
+It places these virtual particles. So for the next collision detection test from label number two, it will then automatically switch to the other one.
+1:29:22
+And the nice thing is we can actually encode arbitrary objects with these virtual particles,
+1:29:33
+and make sure that none of these arbitrary objects are overlapped by the label just by tracing them, uh, using these virtual particles.
+1:29:40
+And this particle based labeling works quite well.
+1:29:50
+Here you see a 3D visualization where the labels adjust. Here the eccentric label links are switched on.
+1:29:54
+You see, there's a bit of a fluctuation there. Uh, but overall you have to, uh, think that this is, uh, a technique.
+1:29:58
+And the video the same is from 2008. So it's almost 20 years old.
+1:30:07
+Uh, and it was already this interactive back in the day, which was quite the achievement.
+1:30:11
+So just to give you a bit of an insight into labeling.
+1:30:18
+And then that's, uh, yes, I see.
+1:30:24
+Let's close this. Yep. Just a few words about rendering before we go into the break.
+1:30:28
+So your visualization doesn't have to look boring.
+1:30:37
+Yeah. You can render your geometry in all kind of styles here.
+1:30:41
+You see, uh, like a Kandinsky artsy kind of style or a watercolor style.
+1:30:46
+There are different ways in which you can render out your visualization.
+1:30:52
+Uh, there's also here something that is more like an oil painting where they this is a hurricane visualization,
+1:30:57
+and they actually encode not just in the color, but also into the width and the length of the strokes of the virtual, uh, oil brush, oil paint brush.
+1:31:04
+They encode the intensity of this hurricane.
+1:31:15
+Uh, so this this is, uh, quite a nice example.
+1:31:20
+I don't have, uh, this would be even nicer if it was an animation.
+1:31:24
+Uh, I don't have that, um, one that you will find a lot is so-called sketchy rendering.
+1:31:28
+So where you render out a visualization in a way that looks hand-drawn and kind of unfinished.
+1:31:36
+Yeah, there are libraries to do that.
+1:31:42
+Semiotic by Elijah Meeks is one where you can render out your geometry in a sketchy way, and you can even hear they use the rough edges.
+1:31:44
+You can even have a UI controls that mimic this sketchy style.
+1:31:57
+So with wire JS you can also have sketchy, uh, UI controls if you want.
+1:32:04
+Why would you use this kind of rendering for your visualization?
+1:32:13
+Does anyone have a good idea? When would be a good.
+1:32:18
+What would be a scenario where you could use that? What would you say? Yeah, well that's okay.
+1:32:25
+It gives you maybe a unique look and feel, but that's that's, uh, I guess more of a subjective, uh, but but what?
+1:32:34
+Where can you actually use that? Uh, if you are working as a visualization professional?
+1:32:40
+No. What would you say?
+1:32:47
+No. For children, maybe.
+1:32:55
+So where this is really shining is when you have to, uh, present a prototype to the stakeholders.
+1:32:59
+Because when you have, like, a prototype setup using VGA light or something, you know, quick and dirty, have code, whip something up.
+1:33:11
+And here is kind of how it looks like, right? Uh, what the stakeholders who are not computer science experts will see.
+1:33:21
+It's almost done. That looks already super polished and finished, right.
+1:33:29
+But he said, but you know, there is no back end. There is no. It's just a fixed CSV that I'm just kind of, uh.
+1:33:34
+You know, it's a it I don't yeah. I mean, this takes maybe, maybe it's done to 20%, but it looks as if it's done to 95%.
+1:33:39
+So you need to communicate to these non-expert stakeholders that there is still a lot of work to do.
+1:33:47
+So what you do is you render out your prototype not using the regular SVG renderer,
+1:33:53
+but you use a renderer like a rough JS or semiotic to make it look unfinished.
+1:34:01
+Say, okay, you know, this is this is a prototype. Just try it out, click a little bit here and there.
+1:34:07
+You see it's not not done yet right. I mean everyone sees it's not done yet right.
+1:34:12
+I mean that doesn't look like the finished product yet.
+1:34:17
+So it is a great way to communicate to non CS experts the state of the project and what to expect.
+1:34:20
+Uh, so that you are not done like a week from now, but that there is more work to come.
+1:34:28
+Yeah. It does, it does.
+1:34:33
+It uses this. Yeah, exactly. And just to give you an idea of how this works, here is a quick animation.
+1:34:40
+So if you have this quasi ellipsis that they have there the shape that they want to put this uh hasher on top of it,
+1:34:48
+uh, what they do is they subdivide it in half and they place random points on both halves,
+1:34:57
+and then they just connect the first random point on one side with the other,
+1:35:03
+first random point on the other side, etc. and they get automatically these slightly crooked looking lines.
+1:35:08
+Yeah. So it's actually quite clever of how to do this.
+1:35:14
+There's an interesting algorithm behind it. So with that, uh, there's a bunch of literature resources.
+1:35:18
+There is some weekly reading for next week. Um, if you download uh, this is not really a chapter that you read from start to finish.
+1:35:26
+This is more like a, uh, an overview of different visualization techniques.
+1:35:35
+Um, go through them, pick out five that, you know, have not heard about and read up on them.
+1:35:40
+Uh, yeah. Uh, it's not really that you have to to, at this point, know all of them by heart and have to read all of these 40 pages or whatever it is.
+1:35:46
+Uh, but just for you to get a bit of an idea and an overview of what's out there and maybe read
+1:35:57
+up on some of them to get a better feel for when to use them and when not to use them.
+1:36:02
+And, uh, what to think about when using them.
+1:36:07
+And with that, let's go into the break and meet back here 11:20 for color coding.
+1:36:12
+All right. Welcome back. Good. So let's take a look at color coding.
+1:36:20
+color is a very prominent channel.
+1:36:28
+Yeah. You've already seen this from the video with the climate stripes.
+1:36:33
+There's a reason why the climate stripes work so well, because they use color and people tend to like colorful things.
+1:36:38
+Mhm. So what is color. We tend to think of color as a composite of you saturation and lightness.
+1:36:44
+Now so you is the wavelength of the color green, red blue yellow orange etc..
+1:36:59
+Saturation is the intensity of the color from gray to a pure vivid color.
+1:37:06
+Like the fullest color you can imagine. And lightness is the brightness from black all the way to colorful and then to white.
+1:37:15
+So zero lightness would be black. 100% lightness would be white,
+1:37:30
+and 50% would be just in the middle where the color comes out best without any white or black being mixed in, so to speak.
+1:37:35
+So here is a an example. When defining a color, we first picked the you say okay I want a blue color.
+1:37:43
+Then for that you we picked the saturation.
+1:37:54
+Say okay, we I want to slightly desaturate that color so that it doesn't come, uh, come around so so so crass, so stark and then lightness.
+1:37:57
+We could again make it a little darker or a little lighter. In this case, we chose to just keep it as it is 50%.
+1:38:06
+Oh. The reason why I give you.
+1:38:15
+Yeah. What?
+1:38:18
+What is on the projector? Yeah.
+1:38:29
+And look at the file. I can't fix the projector.
+1:38:41
+I mean, I. I'm trying. I'm really trying here.
+1:38:45
+Right. But the the projector is the projector. I got to work with what I have here.
+1:38:48
+Right. Good. So the reason why I give you this particular color definition is because it is the closest what we have to how artists work.
+1:38:52
+So if you have an artist or designer, you first have your color wheel with all the different colors, the spectrum.
+1:39:04
+Yeah.
+1:39:13
+So our wavelength and then once you pick the color from the color wheel, you then talk about the tone, which is basically color plus gray added in.
+1:39:13
+So how much grade do I add into the color? Yeah, that's what we call it saturation.
+1:39:23
+Uh, then we have the tint. This is how much white do I add into the color.
+1:39:29
+And then we have shade is how much black do I add into the color.
+1:39:34
+And tint and shade are the two different ends of what we call lightness.
+1:39:38
+So it gives you kind of a,
+1:39:44
+a similar way of defining a color as an artist would pick a color by first picking a base color and then adding either gray, black, or white to it.
+1:39:47
+Now, one important property is contrast, and in order to understand contrast, we need to understand luminance.
+1:39:59
+And luminance is the visually perceived brightness.
+1:40:06
+You will also find this under the term color temperature. And here is an example.
+1:40:12
+So here we have colors of the color wheel.
+1:40:23
+And they are all fully saturated and in their full saturation.
+1:40:28
+It is usually the case that the yellow looks much brighter than the fully saturated blue.
+1:40:36
+Now the blue is simply a darker color for our eyes.
+1:40:45
+And that's also when we put these this color circle onto a, uh, if we print it out in black and white, or we put it onto a photocopying machine,
+1:40:49
+or we read it in an e-ink display,
+1:40:59
+then the gray that will come out of the yellow is a much lighter gray than the gray, uh, that comes out of the blue.
+1:41:02
+So it will be transferred into different shades of gray, even though it has the same saturation.
+1:41:12
+They have the same amount of gray mixed in, so to speak.
+1:41:17
+So that's luminance. That's this inherent brightness.
+1:41:24
+This visually perceived brightness of a color and contrast. Now is the difference in this luminance.
+1:41:28
+So it's not about lightness, but it's the, uh, difference of luminance.
+1:41:35
+And here comes the kicker. Luminance is a perceptual property.
+1:41:41
+It's not a technical property.
+1:41:47
+And in order to compute luminance, well, there are different formulas that try to approximate what the luminance of a color is.
+1:41:50
+And you will find that, for example, Photoshop uses a different formula to do that.
+1:42:00
+Then Excel or some other, uh, software around there.
+1:42:07
+So what turns into one form of gray in one software may actually turn into a different form of gray in another software,
+1:42:12
+depending on which of these formulas they use to approximate our perceptual system and how we perceive luminance.
+1:42:19
+So that's not set in stone. This formula for luminance. Usually we strive to have a contrast of, uh, I guess greater 3 to 1.
+1:42:29
+Yeah. At least that's what the, uh, accessibility guidelines say, uh, for, for websites and everything else.
+1:42:44
+So background foreground contrast should be roughly 3 to 1.
+1:42:52
+3 to 1 means that the luminance of the background and the luminance of the foreground should stand in.
+1:43:03
+This should be three times as high or as low, depending on whether you have a dark background or a light background.
+1:43:11
+so that you can actually discern them. Or also people who may be slightly vision impaired can discern them.
+1:43:19
+Yeah there are. If you follow this link here, that's why I put this link here.
+1:43:26
+It says formulate and then it has this wonderful long link. Uh, there is a, a lot of math behind this that if you want to implement this, uh,
+1:43:31
+by yourself or you need this to, to check this, uh, you can you can find this, uh, on this website there.
+1:43:42
+I'm not bothering because it's it's like a whole slide of math, right?
+1:43:49
+Yeah. Now, let's talk about color.
+1:43:54
+What makes a good color scale? And a good color scale is first and foremost perceptually equidistant.
+1:43:58
+That means that the same change in the underlying data results in the same change in its visual appearance.
+1:44:08
+And you see here that, uh, we have the rainbow color scale,
+1:44:16
+and you see that a change of one in the rainbow color scale can sometimes go from one shade of green to almost the same shade of green.
+1:44:21
+And then in another section of that color scale, it actually goes from one color you to a completely different color you.
+1:44:32
+So the same delta in the underlying data is not evoking the same change visually.
+1:44:39
+And that's what we want. Same for the hot metal uh, visualization there or color scale where we have a change of 50,
+1:44:47
+in this case going from red to orange in one part of the scale,
+1:44:55
+and then from one light yellow to another, light yellow in another part of the color scale, which is not perceptually equidistant.
+1:45:00
+There's a question. Has nothing to do with contrast.
+1:45:08
+This is about the different color use. We're only talking color use here.
+1:45:17
+Yeah. So that's the first thing from a good color skill that we want.
+1:45:24
+It should be perceptually equidistant. And neither the hot metal color scale nor the rainbow color scale are.
+1:45:31
+The second thing we want from a good color scale. We want it to be colorblind safe.
+1:45:37
+So when we run the visualization on the color scale through the colorblindness simulator here,
+1:45:43
+simulating a red green colorblindness, we can see that the same yellow.
+1:45:50
+Come on, where's my mouse? Here. That the same yellow appears twice and I guess the same whatever this is.
+1:45:56
+Bluish blue, yellow whatever. Also.
+1:46:04
+So we have no means of actually reading of this short if we are colorblind.
+1:46:08
+If you want, and you should run your own visualizations through the colorblindness simulator, this is the one that I use.
+1:46:17
+Uh, you can find it just by. I always type in colorblind a simulator into the search engine, and this is the first link that comes up.
+1:46:26
+You can upload an image, and then you can try the different forms of colorblindness and see how the image looks like under these conditions.
+1:46:34
+And then finally and here we come back to luminance. We want our color scales to have increasing luminance.
+1:46:45
+Meaning basically if we print out our visualization and black and white,
+1:46:54
+we don't want the same, uh, shades of gray appearing multiple times across the scale.
+1:46:59
+But it should go either from dark gray to light gray, or from light gray to dark gray.
+1:47:07
+I don't care, but it should do so in a monotonously increasing or decreasing fashion.
+1:47:11
+And that is important because otherwise, um, if someone is viewing your visualization on an e-ink device.
+1:47:19
+Yeah, one of these, uh, remarkable tablets or whatever that are very popular these days, uh,
+1:47:31
+they won't be seeing the what you want to show them with the visualization, but it goes beyond that.
+1:47:37
+So here is an example of a visualization. Something with, uh, whatever.
+1:47:45
+Something about some weather stuff. Evapotranspiration across the US.
+1:47:52
+So different counties in the US. If you just take a look at this image, what do you see in this image.
+1:47:57
+What do you think is the main takeaway from this image? Would you hazard a guess?
+1:48:03
+Yeah. What would you say? Uh. What's the main takeaway from this?
+1:48:08
+Exactly. There's a huge divide between the east and the west.
+1:48:23
+Whatever is going on in the US, right? Somehow, uh, this continental climate there, uh, is divided into these two halves.
+1:48:26
+The problem with this interpretation that kind of, you know, jumps out of the picture is that this is not in the data.
+1:48:36
+This is just an artifact of the luminance not showing in a, in a, in a good way in this color scale.
+1:48:45
+Yeah. So if I take this color scale and I turn this into black and white, you can see that it's all over the place.
+1:48:52
+So it goes from white to dark, and then it becomes light again and then even lighter, and then it goes all the way to dark again.
+1:49:00
+And you can see that this it's mainly here between the dark green and the light green.
+1:49:07
+So we have here this jump. Yeah that is kind of shown here in this divide.
+1:49:12
+And that jump is not in the data. The data actually behaves nicely.
+1:49:18
+The data goes uh from yeah from from small values to large values.
+1:49:23
+There is no jump here, but it looks like a jump that also then jumps out to your eye because we have the sudden jump in luminance.
+1:49:29
+Where, uh, here, these colors have a much darker, at least perceptually than the colors down here.
+1:49:39
+And that's that's the only reason why there is this divide appearing.
+1:49:48
+It's an artifact from a bad visualization. It's not actually there.
+1:49:51
+So another motivation besides e-readers.
+1:49:57
+Why, uh, monotonically increasing or decreasing luminance is important now.
+1:50:01
+Are there visualizations or are there color scales out there that, uh, that allow this?
+1:50:10
+And indeed there are. So here are a couple of, um, a couple of color scales that are, that fulfill these.
+1:50:16
+They are perceptually equidistant. They have, uh, monotonously increasing luminance, and they are colorblind safe.
+1:50:24
+You just need to be careful. Parola is copyrighted by MathWorks, so only if you have a Matlab license, which all students here at the university do.
+1:50:33
+Uh, but once you leave the university, you should be careful with using the Parola color scale.
+1:50:43
+Uh, unless you actually have a Matlab license. Yeah.
+1:50:50
+Yeah. Yeah. You can copyright your own color scale if you want.
+1:50:58
+If you have the money to do so. But that's why your readers was invented to have an open source alternative to Parola.
+1:51:05
+Uh, and you will see the readers a lot in. So the next question is should you use a multi you or a single view color scale?
+1:51:13
+There are, uh, intellectual wars being fought over this.
+1:51:26
+Um, the main argument for the multi, for the single use color scale is that people say,
+1:51:31
+well, there is no difference in terms of what the color encodes.
+1:51:37
+It's not that, uh, you know,
+1:51:44
+I have a green point here and a blue point here that these are somehow of different materials or types or categories or anything.
+1:51:46
+It's just that one of them is larger than the other, and I have no means of knowing which one is larger because one is green and the other is blue.
+1:51:54
+And yeah, we just learned that two different color use are kind of on par.
+1:52:01
+There is no nothing that says blue is always larger than green and etc., right?
+1:52:06
+So that's the one side of the argument. That's the expressiveness argument to say, okay, you should not encode anything that's not in the data.
+1:52:10
+And that's kind of what you're doing.
+1:52:19
+If you use a multi color scale because you're showing kind of different characteristics or traits depending on different,
+1:52:21
+uh, regions of the color scale. Now comes the effectiveness people and the effectiveness people say, yes, we get your point.
+1:52:29
+But let's assume you have three three points in your visualization.
+1:52:38
+And you use a single use color scale. Then all of these points are blue as you want because they are not of different types, right?
+1:52:48
+They should all be blue in our case. They all have different colors.
+1:52:54
+Which one is easier to read off? For which blue can you actually say for a blue?
+1:52:59
+Oh, this blue is actually 16. It's not 14 or 18, it's actually 16 for the orange.
+1:53:06
+We can say that because with a different color use that we are having, we have a much higher color resolution.
+1:53:11
+We can much more fine grained pinpoint the the color on the scale.
+1:53:18
+We can say pretty much exactly what kind of number it encodes.
+1:53:25
+That's impossible by just having a bunch of blues. And it is kind of, you know, blurring.
+1:53:29
+And it's just like this blue, or is it a little more blue or less blue or what's going on there?
+1:53:33
+So you see here already a first example of expressiveness and effectiveness, standing in conflict with each other.
+1:53:38
+And you have to make a choice. You cannot fulfill both criteria at the same time.
+1:53:46
+If you want to be truthful, then you can't be as useful as you could be.
+1:53:53
+If you want to be useful. Then you can't be fully truthful.
+1:53:59
+Yeah. So we will have these kind of trade offs a lot. As part of this lecture.
+1:54:05
+And it's, uh, I guess part of what you are learning here is to navigate these trade offs.
+1:54:10
+Sometimes it's more important to be truthful. Sometimes it's more important to be useful.
+1:54:16
+There's a question. But there's nothing that says red is more than orange, or orange is less than red, or the vice versa, or there is no inherent.
+1:54:21
+Yeah. No, I don't have any.
+1:54:49
+That's. That's you. Green and yellow. Live in completely separate rooms in my head.
+1:54:55
+There is a. There is nothing blending or bleeding over from one to the other or such.
+1:55:01
+We get to the subjective nature of color in a bit. So just be aware.
+1:55:06
+Yeah. When you choose a color scale, uh, which ones do you choose?
+1:55:13
+Multi you color scale or single you color scale and why? So also the option of a diverging color scale.
+1:55:18
+Diverging color scale is when we have a neutral middle ground. And we want to show data that is either less or more than this.
+1:55:25
+Sometimes this is also used uh, for um, not necessarily a neutral middle ground, but the threshold, right.
+1:55:33
+Let's say you are a machine operator, and you need to keep that machine at exactly 6000 rotations per minute.
+1:55:43
+And the moment it goes below the 6000 per minute, the numbers become redder and redder in the moment they get are higher than 6000 per minute.
+1:55:49
+They become bluer and bluer, right?
+1:55:59
+So it does not necessarily have to be a neutral point like zero centigrade or your bank account at zero or something like that,
+1:56:00
+but it can also be a threshold that you want to maintain.
+1:56:07
+You can have a diverging multi color scales.
+1:56:13
+So what I said about single you versus multi you also holds true for a diverging color scales.
+1:56:19
+Only then you are trading in a colorblind safety.
+1:56:26
+Because then you get into the realm where you need so many colors that you can no longer prevent green and red appearing at the same time.
+1:56:31
+Yeah, but it's possible. And I put the link down here.
+1:56:40
+Uh. If you want to choose a color scale, a good point to start is the color brewer website, color brewer.org.
+1:56:44
+You can choose there how many colors you need and whether they are sequential or diverging or qualitative,
+1:56:53
+etc. and whether they should be colorblind safe and whatnot. And if you can claim in your project that you are using a color blue color scale.
+1:56:59
+No further questions, Your Honor. These color scales have been perceptually tested.
+1:57:09
+Uh, they are good to go. If you need a categorical color.
+1:57:14
+I personally like this website called Color Oracle, which allows you or which is specified specifically only for choosing categorical colors.
+1:57:20
+Huh. There are other resources like, uh, Paul holds quantitative colors.
+1:57:32
+Uh, and he also has qualitative colors. Uh, you can find the the link down here.
+1:57:40
+They are a little different. They are not as well known.
+1:57:47
+Uh, I guess Generally, if you look for something that that looks a bit different, that has a fresh look.
+1:57:50
+It's not the same color. Brewer look all over again. Many people use the color brewer.
+1:57:56
+Then you can also go with polyols colors. They are also colorblind safe uh, and so forth.
+1:58:00
+So these are the quantitative ones and these are his qualitative uh, colors.
+1:58:07
+Then that's the basics right. How to choose a color.
+1:58:15
+Now it gets interesting. Let's take a look at, uh what's it doing here.
+1:58:19
+Go away at Advanced Colors. And I'm gonna, in the interest of time, I'm going to skip over this.
+1:58:25
+This is not, uh, super important. The color space.
+1:58:32
+Let's talk about color coding for different data characteristics.
+1:58:37
+And one issue that you will have for color coding is that often you have most of the data in, in one region of the of the value range.
+1:58:41
+And then you have one outlier out here. And that outlier is squishing all the interesting things that are happening in
+1:58:54
+this region where most of the data is into this tiny region of the color scale,
+1:59:02
+so that it's impossible to actually discern what's happening there.
+1:59:06
+And one way around this is the so-called histogram equalized color coding.
+1:59:12
+What this does is it subdivides the data into percentiles.
+1:59:16
+So we have the lowest 10% of all the values.
+1:59:22
+And then the next 10% of all the values and the next 10% of all the values all the way to the top 10% of the values, including that outlier.
+1:59:25
+And then it maps these subsets, these percentiles individually onto a 10th of the color scale.
+1:59:33
+And that prevents that outlier from squishing everything down here because we now have only the top 10% of all the data.
+1:59:46
+Whatever they are, whatever their value range is, are being mapped onto, onto this, this part here and so forth.
+1:59:55
+So you still have plenty of color resolution left over to show, uh, what's going on, where the meat actually lies, where most of the data points are.
+2:00:03
+And here is, uh, a side by side example.
+2:00:15
+So we have a linear color coding here.
+2:00:19
+Uh, and you can basically not see much because I don't know where exactly I think here is, uh, a, uh, a zip code area that has a very high number,
+2:00:22
+and it basically squishes most of the rest of what's shown in this choropleth map into the black and dark red, uh, area here.
+2:00:32
+Whereas when we use the histogram equalization, then you see that the color is much differently distributed.
+2:00:42
+So we have, uh. Yeah. The most of the I guess high values are very sparse and kind of fill up these, uh, uh, white or light red area.
+2:00:50
+And then we have a high color resolution down here where most of the, uh, values lies.
+2:01:02
+So it brings out these distinctions much better.
+2:01:07
+But you need to be extremely explicit about it to the user, because otherwise they will misread or misinterpret what you're showing here.
+2:01:09
+Then there are bivariate color scales. So what if you don't just have one variable you want to show, but actually two at the same time with color.
+2:01:19
+And you can do that, uh, by choosing two different colors and mixing them together.
+2:01:26
+So you see here we have uh, one attribute and we have it in, uh, low, medium and high.
+2:01:32
+And we have another attribute low, medium and high values.
+2:01:40
+And then we have this bivariate color scale That shows us all possible combinations and then color codes the US accordingly.
+2:01:43
+There are different ways in which you can do this. So here is for example it doesn't have to be just three steps.
+2:01:55
+Here we have four different steps. Right. Uh, of uh I guess low and high and then two intermediate, uh, stages here.
+2:02:00
+Here you can see an example where we have one quantitative and one qualitative attribute.
+2:02:11
+So we have one quantitative attribute that is mapped here from from top to bottom.
+2:02:18
+And that uses different, uh, different levels of lightness.
+2:02:24
+And then we have different use for the other attribute which is a categorical one.
+2:02:28
+So if you wanted to show, I don't know which, uh, uh, party won an election or whatever,
+2:02:35
+you could show it in this way, and then you could encode How much their share was in the other.
+2:02:42
+Using the lightness variable, for example. Right. So you have these two dimensional color scales to map two different values onto the map.
+2:02:49
+You can also of course play around with this like they did here.
+2:03:00
+So they said for example, I don't really care for this middle ground where you know, there's really nothing to say.
+2:03:03
+It's kind of everything is in the middle. It's in the middle of this. It's in the middle of that.
+2:03:10
+What should I say about this? I'm really curious about these extremes.
+2:03:13
+I want these extremes to come out where either both of them are high or both of them are low, or one of them is high, the other low,
+2:03:17
+etc. so you can adjust the color scale accordingly to bring out those, I guess,
+2:03:23
+combinations of values that are most interesting to you and that you want to communicate or draw attention to.
+2:03:29
+You can also, yeah, kind of put this on the side.
+2:03:37
+I've always wondered why they have kind of put this so that the.
+2:03:41
+Yeah so he it's clear low. Low is at the bottom. High highs at the top.
+2:03:45
+Right. And then you have the high lows and the low highs kind of in the middle.
+2:03:49
+Right. Like a has a diagram of uh for the mathematicians among you.
+2:03:52
+So that's uh, also a nice way of doing it.
+2:03:57
+I wouldn't overdo it. So here they have actually ten different graduations in both directions.
+2:04:00
+And that's impossible to read off anymore. Right? So that's in my mind.
+2:04:06
+This would be too many subdivisions.
+2:04:10
+It's I can't really if I take this kind of orange, I would have a hard time pinpointing it in this, uh, color scale here.
+2:04:13
+Yeah. And also the color scale becomes as large as the actual visualization, right?
+2:04:20
+It takes up a lot of space. Not necessarily the best way of doing it.
+2:04:25
+Also, what I wouldn't do it not use any subdivisions at all as they did it here.
+2:04:30
+Uh, which makes it extremely hard to read off. Here they try three different attributes.
+2:04:35
+Yeah. So they have a pH and nitrogen and pH and potassium and potassium and nitrogen.
+2:04:43
+Uh, while each of them individually is fine,
+2:04:50
+what they have done in the next one is they have actually put this into a tri variate color scale, and that doesn't work any longer.
+2:04:52
+Right? Besides not being colorblind safe because red and blue.
+2:04:58
+Green. Right. But, uh, this is, uh, this is a nightmare of a color scale.
+2:05:03
+Yeah. So don't do that. Please don't do that. Yeah, they have taken it too far.
+2:05:07
+If you want to try this, there are a couple of color palettes for you to get started.
+2:05:13
+Uh, so that you don't have to kind of fiddle around with.
+2:05:18
+Okay. What would be good colors to mix together?
+2:05:21
+Uh, when you use them, though, make sure to, uh, test for colorblindness safety so that all of the different intermediate states can be told apart.
+2:05:24
+And also for, uh, grayscale. Right. So if you put this, uh, print this out in grayscale, can you actually tell them apart or, uh, or not.
+2:05:35
+So that was color coding for different data, right.
+2:05:45
+Highly skewed data or uh, multivariate in particular bivariate data.
+2:05:49
+Now let's take a look at color coding for different tasks.
+2:05:55
+And you can have what's called task driven color coding where the color coding is optimized to what you want your users to do with your visualization.
+2:05:59
+Do you want them to identify a value to read off a value right.
+2:06:09
+Then you have like this, uh, multi you, uh, sequential color scale here, or do you want them to localize objects of a particular value, say, okay,
+2:06:13
+I'm only interested in all the, uh, I don't know, all the movies, uh, that have exactly or that have between 4 and 5 stars or something like this.
+2:06:23
+No more, no less. Yeah.
+2:06:33
+And then you can use a diverging color scale like this, uh, to highlight this area that is of highest interest to you and your viewers.
+2:06:35
+That's a beauty. I sometimes call this the poor man's ISO lines, so you can do a lot of cool stuff with color scales.
+2:06:48
+So here they have used a rainbow color scale. And in order to create ISO lines that help you to identify these discrete steps,
+2:06:58
+they have desaturated it in intervals so that it always turns to gray, always turns to gray, always turns to gray.
+2:07:09
+So when you have a smooth transition going from one from a low value to a high value,
+2:07:17
+from a high value to low value, it has to automatically go through the gray.
+2:07:23
+And that will result in these ISO lines appearing in your visualization.
+2:07:27
+Clearly distinguishing these two regions from each other, which is a very clever idea,
+2:07:32
+doesn't need any marching squares or whatnot to extract the ISO lines.
+2:07:37
+You just put it in the color coding like you did, like they did here.
+2:07:42
+Two tone pseudo colors. Two tone pseudo colors are a nice way to enhance reading off the value.
+2:07:48
+So what you do here is you first discretize your color scale.
+2:07:57
+It's done here. So we have here a diverging multi color scale that's being discretized.
+2:08:03
+And then it's kind of skewed so that when you have a value let's say I have something like 60 which would be here.
+2:08:09
+Then what I would encode is I would encode maybe one third of orange and two thirds of yellow.
+2:08:19
+So when I go into this temperature, uh, visualization here, uh, where do we have now?
+2:08:27
+Here the color coding is a little different. So let's say we we want to find.
+2:08:36
+So we see I don't know it's something interesting here.
+2:08:41
+We want to read off this value here. It looks like I don't know two thirds orange and then one third of this dark yellow.
+2:08:45
+So two thirds orange, one third of this dark yellow. I'm pretty confident that this is probably at around 13 13.5 degrees, right.
+2:08:53
+So because of this distinction between the two colors, I can very detailed pinpoint the value that it actually encodes and vice versa.
+2:09:02
+That's called two tone pseudo coloring. It's a very powerful technique.
+2:09:13
+Last year we actually had a student project making good use of that, uh, because they liked it so much here.
+2:09:17
+Uh, also temperature values, uh, a picture from the original publication that uses them.
+2:09:24
+We will revisit this, uh, in the form of horizon charts, uh, in the time series visualization lecture after the fall break.
+2:09:29
+There you will see similar pictures that make use of the same coloring technique if you want.
+2:09:39
+Semantic color coding.
+2:09:47
+There have been studies that if you want to color code something that already has an inherent color, you better use that color, right?
+2:09:49
+So they have taken here apple, banana, blueberry, cherry, whatever.
+2:09:58
+And they have had two groups of participants for one group of participants.
+2:10:02
+They actually gave the bar the color of that fruit.
+2:10:07
+Yeah. So apple was green, banana was yellow, blueberry blue, cherry red and so forth.
+2:10:12
+And then they had another group of participants where they did a random assignment of colors.
+2:10:17
+And then they had the participants fulfilled certain tasks with this visualization.
+2:10:23
+And you can see that those that use these semantic colors, so these colors that actually coincide with the color that the fruit has.
+2:10:29
+In real life, we are much quicker to perform the task than those who were given these random colors.
+2:10:38
+And that, again, is of course plausible because those with the random colors,
+2:10:45
+they had to make all the trips back and forth to the legend, always seeing, okay, what was that again?
+2:10:49
+Oh, okay. Blueberry is green okay. Doesn't make sense but okay.
+2:10:55
+All right. So so so if there is an inherent color in what you are showing, you should make sure to to also use that color.
+2:10:58
+That being said colors are perceived very differently across cultures.
+2:11:09
+Um, and uh, so you see here it's kind of the opposite.
+2:11:16
+So if you are encoding something that cannot be seen happiness, life and death, uh, Bitcoin prices, whatever.
+2:11:24
+Something that does not have an inherent color. Then basically every culture makes up their own color.
+2:11:36
+It's open for interpretation. There's a wonderful paper out there that is called when red means good, bad or Canada.
+2:11:43
+Uh, and that kind of captures it quite nicely. So there is nothing inherent in red that says, okay, warning bad or hey, this is good or whatever.
+2:11:52
+Yeah, it can mean very different things to different observers. So whenever you're encoding something that's not visible in the real world,
+2:12:03
+be very aware that different people may have different associations with the color.
+2:12:09
+And yes, small changes in color in the color scale can transport very different messages.
+2:12:17
+So here we have the same data. Only you see that in one case they have kind of uh shaved off the two extremes.
+2:12:24
+So they have taken the purple out, and they have taken the, uh, blue out here and then stretched the color scale accordingly.
+2:12:32
+And it was perceived very differently by the people that they interviewed about it.
+2:12:39
+So this one is about temperatures. And, uh, it came.
+2:12:45
+They came back with a feeling of powerlessness. Their chart is disillusioning.
+2:12:49
+It's discouraging, even fear. Whereas this one was perceived more as a call for action.
+2:12:53
+There is more hope being less judgmental about, uh, about climate action and so forth.
+2:13:00
+So small changes can make very drastic, uh, differences in how it's perceived by the users.
+2:13:06
+If you want to learn more about color, then this quick, uh, overview that I just gave you,
+2:13:16
+there is a wonderful podcast out there called Data Stories, uh, in particular these two, um, episodes here on color.
+2:13:23
+I've learned more from this podcast about color than I ever did from my own visualization lecture that I had as a student,
+2:13:33
+and it's a wonderful resource. So if you want to immerse yourself more in data visualization, just put on that podcast while you're running,
+2:13:40
+while you're doing the dishes and learn a little further, uh,
+2:13:48
+also about topics that we don't necessarily cover or don't cover at the depth that they do there.
+2:13:52
+They do a very good job of actually talking about visualization without you seeing anything.
+2:13:58
+You can still envision what they are talking about here.
+2:14:02
+A couple of resources. And that brings me to the end of this, uh, overview on color.
+2:14:07
+Um, thanks for being here today.
+2:14:15
+If you have questions, I'll stick around for five more minutes or so, and otherwise, you can also come to the office hour.
+2:14:17
+Yeah, I'll head over right after. And, uh, then we'll see each other on Wednesday for the today session.
+2:14:23
+Have a good day. Bye bye.
+2:14:31
+And we will do so for two hours.

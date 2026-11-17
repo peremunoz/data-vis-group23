@@ -1,0 +1,2054 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture7
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+All right. Good morning. Good morning everybody.
+0:00
+Let's get started with our lecture before we start, uh, a few public service announcement is group number ten in the room.
+0:05
+That's, uh, Aaron, Andrea, Anton and Timo. One of you, group number ten in the room?
+0:13
+No, that's a shame. Uh, so they were, uh, in last session.
+0:21
+There were outrageous accusations in the room that I had overlooked one of your submissions and, uh, of course, completely unfounded.
+0:29
+And I didn't have time to check at the moment. I did later, and it turns out you were actually right.
+0:36
+And I did overlook one of your submissions, so that should not have happened.
+0:41
+And I have like a little mic. Good for you. Group number ten. So, uh, unfortunately, you're not here, so I guess we have to eat your make good.
+0:45
+Or you just come to the office hour later and pick it up. Yeah. So group number ten and Aaron, Andrea, Anton and Timo, this is for you.
+0:52
+So if you're seeing this in the recording right here recording, uh, then uh, make sure to, to pick that up at some point.
+1:00
+A, another public service announcement if your name is Emma or John and I'm probably butchering the name, so I'm just, uh, so Emma and.
+1:09
+John or if Emma or John are in your team.
+1:26
+In your project team, please tell them to sign up for an exam slot.
+1:32
+Yeah. They are not answering to my emails. They have not signed up for a project team.
+1:39
+I have no means to know who they are, where to reach them. So, uh, they have a few more days left to do so.
+1:43
+Otherwise I will, uh, assign them an exam slot. Yeah.
+1:50
+So, uh, if you, Emma or John are seeing this in the recording or, uh, they are part of your team, then, uh, please let them know.
+1:54
+Yeah. Good. So that was it from my side.
+2:06
+Uh, the plan for this week is as follows. We will be, uh, doing our, uh, I guess, recap round up whatever you want to call it.
+2:12
+Uh, I've had some feedback in the past. I said, no, this is not a recap.
+2:24
+What you are doing. You are doing something completely else. Okay. So I started calling it roundup.
+2:29
+I don't know how to call it. Uh, so basically where we try to take the stuff that we have learned so far out of their isolation and
+2:33
+connect them together to kind of see how it all fits together into the bigger picture of it all.
+2:42
+Yeah. Um, so that's what we will be doing here today in the first, uh, two hours.
+2:48
+In the third hour. There will be a quiz. So, unlike, uh, how we do it usually where I just do a quiz in the beginning on the contents of last lecture,
+2:54
+we will have a big quiz in, uh, the third hour.
+3:04
+Over all the contents we've had so far. And because it's a big quiz, there's also a prize.
+3:09
+Yeah. So here it is just to motivate you a little.
+3:18
+And that will be today. And then on Wednesday we will be talking about the exam.
+3:23
+Yeah. So I have all of Wednesday with the Ta session reserved for talking about the exam.
+3:29
+We will do an exam simulation. Uh, you can ask all the questions you want to ask.
+3:34
+And we will do a similar session only in more detail.
+3:40
+Then also towards the end of the semester, again, so that you know exactly what is coming your way.
+3:43
+You know what will be in the room, how to prep, uh, what, you know, dongle you need to bring or whatever.
+3:50
+Right. So we're going to talk about all of these things. Uh, and this will be Wednesday.
+3:56
+And there is also a, uh, midcourse evaluation that, uh, I think I will ask you more formally on Wednesday to fill out,
+4:02
+but, uh, I know that some of you won't be here on Wednesday.
+4:13
+Uh, so if you, uh, can find some time during the break today.
+4:18
+Uh, the link is at the very bottom of the of this week's, uh, bright space page.
+4:23
+Yeah. Uh, just a few questions to to get the temperature, uh, of, uh, I guess the, the course and see how we are doing so far.
+4:27
+Yeah. And we will be talking about this then after the fall break. So.
+4:38
+Recap roundup, whatever you want to call it. That's what we're going to do today.
+4:44
+And the first step to doing that is that we will be collecting All of the, I guess, concepts and terms and, uh,
+4:48
+whatever you want to call it, uh, algorithms, methods that you have learned so far that you want to talk about.
+5:00
+And for that, I have opened here a little editor window.
+5:09
+Come on. Excuse me.
+5:16
+So. So it's, uh, now your job to throw terms and things at me that you want to see recapped, so to speak, in this lecture.
+5:22
+So if there is anything unclear, you're still wondering what this whole thing about?
+5:37
+I don't know, expressiveness and effectiveness is about, uh, why we even should use color or whatnot, right?
+5:43
+Uh, you just, uh, throw it in the room, and I will put it down here so that we have, uh, then a list, man.
+5:51
+It lists later to to discuss. Yeah.
+5:58
+So what? What shall it be? What do we want to put on this list?
+6:02
+Anyone? Which concepts?
+6:08
+If you had to go into the exam today, which concepts would you be most uncomfortable with to ask questions about?
+6:21
+Yeah. You mean the visualization pipeline?
+6:35
+Yes. Okay, good. So the visualization pipeline will actually be coming up as our first, uh.
+6:47
+Pipeline as our first term anyway.
+6:56
+But, uh, that's good to have it on the list. And we can also cross it off the list real quick.
+7:01
+What else? Yeah.
+7:06
+Data context and data content.
+7:49
+Okay. Thank you. More.
+7:55
+Interaction is a broad topic, right? I mean, there was a whole lecture.
+8:31
+Um, so what exactly about interaction is it that, uh, you would like to revisit?
+8:35
+Different lenses okay. Lenses.
+8:46
+Yeah. Yeah. Mhm.
+8:50
+Andrea angle and Andrea angle. Yeah.
+8:59
+Yeah. Also think of the um to sessions, right?
+9:43
+So we had to sessions about, uh, visualization, critiquing, where I introduced you to different concepts, glass slippers and whatnot.
+9:53
+Uh, so they are, of course, also on the table to be revisited. Could you have a chance to, uh, just later.
+10:06
+Throw in, I guess, more topics as we go along.
+10:44
+Yeah, so let's get started.
+10:49
+We will be, uh, laying out the big picture, the bird's eye perspective on what we have been doing so far using three models.
+10:52
+You have these models as, uh, slides. Uh, for today's, uh, I guess, lecture, but I want to bring them also up here on the, on the blackboard.
+11:02
+And we start with the model in the middle, so to speak.
+11:16
+And that is the visualization pipeline that was uh, asked about first and the visualization pipeline,
+11:19
+not very surprisingly, uh, was already mentioned starts with.
+11:26
+The data. And what do we then do with the data in the first step?
+11:34
+What do we have to do with our data? So yes, it was a stepwise procedure to turn it into a visualization.
+11:44
+And the first step in this stepwise procedure was what?
+11:52
+Yeah. No, that's the second step.
+12:00
+Yes. So we do analysis on that data.
+12:10
+So this is our whole pre-processing lecture.
+12:18
+Yeah. The analysis step. And that gives us.
+12:26
+Prepared data. So data preparation is done.
+12:33
+Then comes the filtering. So now.
+12:38
+We take our prepared data so we have no missing values in there anymore.
+12:48
+Everything is great. Everything is well defined. And now we still may have more data than we need or want.
+12:54
+Yeah, I mean it's still the full data set, but we may not be interested in the full data set.
+13:06
+We may only be interested in a certain part of the data set in a subset of that data particular columns, particular rows.
+13:10
+Yeah. If I'm doing a study on, I don't know, child mortality, I don't need the patient records from for everyone all the way up to 100 years old.
+13:18
+Right. I mean, what's child, right? I mean, that would be something, uh, between zero and, I don't know, 14,
+13:28
+maybe something like that, maybe 18, depending on which kind of definition you use.
+13:37
+So you filter that data down to only contain those rows that interest you, and only those columns that interest you.
+13:41
+Yes, there may be more in the data, but that's not relevant to the question you want to ask with it.
+13:51
+Yeah. And that's then called, uh, focus data.
+13:56
+Or focused data. Now that we have our focus data, what's the next step?
+14:06
+Yeah. The mapping. The mapping is the most important step, you could say from a visualization perspective,
+14:20
+because this is where we leave the data space and actually create something visual.
+14:28
+And the outcome of the mapping is Geometric data.
+14:34
+All right. So that would be an SVG for example some geometry.
+14:42
+Yeah we have axes. We have lines. We have uh points.
+14:52
+We have labels and whatnot. And we have to take this geometry data and do what with it.
+14:57
+What's the next step in that pipeline.
+15:10
+The rendering. And the rendering then gives us our image data.
+15:16
+What happens. I gave you an example of something that you would.
+15:37
+I guess then, uh, consider during that rendering step.
+15:42
+What was that? If you had to give me an example in the exam for why is the rendering step important in visualization?
+15:46
+What happens in the rendering step? What is going on there.
+15:57
+Yeah. Yes.
+16:02
+That could be that.
+16:09
+Uh, it is a means to take the geometric data, which is not device dependent yet and render it out into something that is actually device dependent.
+16:10
+Yeah. Another aspect I gave you was with these spaghetti plots where you were taking the geometry,
+16:23
+the different lines and the spaghetti plot, and you were ordering them so that you were rendering out.
+16:33
+You were drawing those lines that had high fluctuations first, and then those lines that were,
+16:39
+as you know, well behaved as possible last, so that they do not overdraw each other.
+16:47
+Yeah. So in the, uh, lecture on chart types, we were discussing this briefly.
+16:53
+And that's also something you do in the rendering step. Yeah. Because the geometry is always the same.
+16:58
+You have a bunch of lines that are defined. But how do you render these lines out in which order for example.
+17:03
+Yeah. So that's uh image data.
+17:08
+And then what happens with the image data. The pipeline is not quite done yet.
+17:12
+So please don't stop in the exam at this point. But I always think there's still something missing.
+17:21
+And what is missing in. This year is missing.
+17:26
+The user, the reader. The human who perceives the image data perceives.
+17:42
+And based on what that person perceives.
+17:54
+They start fiddling with these steps here ya turning little knobs saying, oh, I have to adjust.
+18:00
+Uh, what? I hear how I treat missing data because, uh, it's not it's not working the way it should.
+18:12
+I have to adjust that. Yeah. It's, uh, removing too much information.
+18:24
+I have to adjust. My definition of what a child is for my investigation of child mortality.
+18:29
+That adjustment does not necessarily have to be coding.
+18:42
+That can be a slider on the side that says, okay, what's your cut off value for, you know, the age range you consider for that analysis.
+18:47
+And you just adjust that slider a little to have more or less data points in the focus data.
+18:54
+You might adjust the mapping. Oh holy smokes.
+19:03
+I can't see a thing in this visualization because the color scale is not colorblind safe.
+19:06
+Let's make a new color scale switch to a color scale that is colorblind safe.
+19:11
+You may also adjust the rendering. Uh, that's not often needed, but you could.
+19:22
+For example, uh, if you have a lot of over plotting, you could, um, add some transparency or add some jittering or something like that,
+19:28
+right where you say, okay, there is some, some, some stuff happening that's not not useful.
+19:39
+You can also remember that sampling lens that we could put over the data if there was just a big blob of black.
+19:44
+Yeah, a hairball or just depending on what kind of data you have, there are different names for this big blob of black that's completely over plotted.
+19:52
+You can't see anything from it, so you need to find a way to still work with it and then putting this lens on it.
+20:01
+Well, we know lens is actually a parallel pipeline. We get to that once we talk about lenses.
+20:09
+But that would also be something you would then do in the in the rendering step.
+20:14
+Yeah. So that's our pipeline.
+20:19
+Yeah. So we have our steps taking the raw data in I don't like the term raw data, but you can think of it that way.
+20:24
+Perform analysis. That's our lecture on data pre-processing.
+20:36
+Get prepared data. Do some filtering. That's usually not a very complicated step.
+20:41
+It can be if needed. Yeah. Think stratified sampling.
+20:48
+I say yeah I want to filter it down to a certain.
+20:53
+I cannot handle too many data, but the data should be kind of, uh, evenly distributed proportionally to certain cohorts and whatnot.
+20:55
+Right. So, I mean, you can have some, um, complexities here.
+21:05
+Then you have your focus data, then comes everything that you usually think about as mapping.
+21:09
+Right? Think the mapping lecture marks channels. You get geometry data.
+21:13
+And then that geometry data is being rendered out into image.
+21:19
+Yeah. With the I guess, complexities I mentioned.
+21:23
+Other things we talked about sketchy rendering, for example,
+21:28
+where we take our geometry data and we kind of jitter it up a little so that it looks as if it's hand-drawn.
+21:31
+For example, you have your human user who perceives that data and uses whatever insight they gain to make adjustments to any of these stages here.
+21:38
+That's our visualization pipeline. That's the first model we'll be talking about today.
+21:51
+And we have the second model. And that is Munster's nested model.
+22:01
+And you have seen monstrous nested model already. Briefly monstrous nested model of visualization.
+22:09
+Let me try to sketch it like this here.
+22:16
+Uh, it looks something like this. So we have.
+22:22
+Looks like this. Now, you've seen this in the design lecture when we talked about evaluation.
+22:37
+So the outer shell of monstrous nested model is.
+22:47
+This is about how we design visualizations at the different layers.
+22:51
+We are kind of peeling away. And the first layer is the outer layer.
+22:56
+And that is what monster calls domain situation.
+23:01
+Yeah. And out here is the real world somewhere, right? Real world.
+23:11
+So domain situation means that, uh, we're trying to understand what is going on?
+23:18
+What does our visualization actually need to solve? What is the problem that they are having?
+23:26
+And once we have understood that, we can formalize that into a data and task abstraction.
+23:33
+Once we have that formalization, we can then find a visual encoding.
+23:52
+Encoding and interaction. Idiom that matches our data and task abstraction our problem.
+24:04
+And once we have found that only then we can actually go out and code something and put an algorithm.
+24:21
+To the to the problem. That's monstrous nested model.
+24:32
+You see that the actual coding comes at the very last step.
+24:39
+I. Tell you an anecdote.
+24:44
+I had a meeting with an industrial partner the other day.
+24:50
+We had to give a. Their name shall not be mentioned.
+24:54
+Uh, and we had a presentation for the managers there showing our visualizations here.
+24:58
+This is what we've built for you.
+25:04
+You can now look at the crazily complex data you have in entirely new ways, and everyone was happy, etc. and two days later,
+25:06
+one of these managers comes back and says, well, I took that visualization that you showed us,
+25:16
+and I got Klodzko to implement that for me in 20 minutes.
+25:21
+So why are we paying a postdoc for a year to actually do that?
+25:25
+The thing is, that person is only thinking about this last step of this.
+25:30
+They did not see how long it actually took us to come up with the idea to brainstorm,
+25:36
+to test it with different data types, to see how resilient it is, even if the data has errors to see.
+25:42
+What can we do with this particular visualization? Talk to the people who actually worked there,
+25:48
+etc. to build the interaction for that visualization so that it makes sense and you can do exploratory analysis with it.
+25:53
+Yes and yes. At some point we also coded that. But that is not that is not I mean anyone could do that, right.
+26:01
+You could also give that to someone else and say, here's our idea. Now we have tested this is all good.
+26:08
+Now go ahead and code this right. And that's the, I guess, misconception that many have about visualization, that it is a coding job, but it isn't.
+26:13
+Yeah, that only comes at the very end. And I, in this lecture, don't care about it at all.
+26:25
+Yeah. Because this is a master's course and I assume you can code.
+26:31
+So you're not here to learn how to code. Yeah, Claude, code can code for you for all I care.
+26:35
+Yeah, I care about these first steps here. This is what I want you to master.
+26:40
+So that is monstrous nested model.
+26:49
+And then we have a third model, which is a new model that you have not seen before, unless you have already looked at the slides.
+26:56
+And that is Fenwick's model of visualization. What Fenwick has is he says, okay, first of all, we have three boxes here.
+27:04
+This is our data box and we have another box here.
+27:14
+This is visualization. Now we have another box here.
+27:21
+Let's leave a little space here. And that's the user.
+27:28
+And Fenwick says okay we start out with the data.
+27:36
+That data is then being visualized. That visualization is generated according to some specification that we have.
+27:44
+Yeah. Can be some code can be some, uh, uh, constraints.
+28:01
+You have whatever it description that you are some, uh, uh, MD file,
+28:08
+some markdown file that you put into your Whatever AI that generates the visualization, I don't care.
+28:13
+You have some form of specification that says how the visualization should look like.
+28:19
+Out of this, visualization forms an image. Oh.
+28:23
+That image is then perceived by the user, which results ideally in some.
+28:30
+Increase in knowledge. So we have here some decay of a deity.
+28:46
+And based on that knowledge the user thinks, oh, I should make some changes which we call exploration, interactive exploration.
+28:54
+And that interactive exploration changes this specification to generate a new tool, run a new visualization to generate a new image, etc..
+29:05
+This is Fenwick's. Model of visualization.
+29:16
+This is the visualization pipeline that's by the way, it's the same Fenwick who together with Newey made this smooth navigation.
+29:35
+Yeah. So they're not. There's only one Fenwick in visualization.
+29:43
+That's the guy who crops up. He has also invented the square five tree maps and done a lot of other good things.
+29:47
+Uh, maybe we have time to to talk more about his work at some point.
+29:56
+So this is a visualization pipeline. And this here is Munster's nested model.
+30:00
+Man one snares nested model.
+30:18
+Yeah. From Tamara manzana from Canada. All right.
+30:29
+So that's our lay of the land. Why do we need three models.
+30:35
+Well, they all capture different aspects of visualization. The visualization pipeline captures the visualization process.
+30:42
+So how to take some data, get some image out.
+30:52
+Then the user perceives it. It adjusts whatever process we have here to get a new image out and so forth.
+30:57
+This would be what you would implement. Yeah.
+31:08
+This is kind of the the different conceptual, algorithmic steps that you have to go through,
+31:15
+including enabling the user to turn the knobs and adjust things here if it's an interactive visualization.
+31:24
+This one here is about visualization design.
+31:30
+How do we even come up with the pipeline? How do we know it's the right pipeline to start with?
+31:34
+Well, because we have to look at the domain situation first. We have to have a formal representation of our visualization problem.
+31:39
+We then need to, uh, perform visual encoding and interaction, come up with a visual encoding interaction idiom.
+31:47
+And yes, once we have that, then we can think about how can we actually realize that?
+31:56
+How can we take these ideas and cast them into a visualization pipeline that then does that thing for us.
+32:02
+Fat Mike's model. Puts a lot more emphasis on how do you actually use the resulting visualization.
+32:12
+So the pipeline is here. Where is the pipeline here.
+32:21
+Who can see the pipeline in this? In this model where would you locate the pipeline?
+32:26
+It's what. The visualization pipeline.
+32:42
+Where is it? In here. We can't have a visualization without the visualization pipeline.
+32:50
+Yeah. Yeah.
+32:59
+No, it's actually it's. Yeah, you're right, but it's actually this. So.
+33:02
+So all the, uh, All the squares in here are artifacts.
+33:06
+Yeah, they are some that either goes in or comes out. And then the round ones are processes.
+33:12
+And we as a process kind of captures this whole thing.
+33:18
+Van Wyck doesn't bother to actually pull that apart into its individual steps.
+33:26
+She could have, but he doesn't. So the visualization pipeline, uh, or running the visualization pipeline is here.
+33:31
+The actual specification of the pipeline is down here. How what is actually being done in each step, the operators in that pipeline.
+33:40
+Yeah, he puts much more emphasis on this aspect down here.
+33:49
+How do we actually use the final visualization. That's only very crudely defined here.
+33:55
+And there is no mention of it anywhere in Munster's model. So he says, well, we have to perceive something.
+34:00
+That perception generates knowledge.
+34:09
+And that is actually a, uh, error missing here, because that knowledge has an effect on how we perceive the image.
+34:11
+Yeah. So if we have prior knowledge about something,
+34:22
+we will see the image differently than if we know nothing about a certain data set or, uh, background or domain.
+34:25
+Yeah. And then when we have something interesting that we want to explore, then we go out and adjust the specification, right.
+34:33
+Adjust the specification as it's done here in four different arrows.
+34:42
+So visualization design at the far left.
+34:49
+Visualization creation. How do we actually get to the image.
+34:53
+Yeah. Algorithmically different steps. Visualization pipeline in the middle.
+34:58
+And then how we do we actually use the visualization in this loop.
+35:02
+Being modeled here by Fenwick. So we have three different models capturing three different stages of visualization designing, running it, using it.
+35:08
+Questions about this. At first that's important that you get this big lay of the land, right?
+35:25
+And don't be shocked I asked for this in the in the exam. Right. So it's good to to have a bit of an idea.
+35:31
+Right. Yeah.
+35:37
+Yeah. So we have the domain situation.
+35:48
+That's basically what we find in in the company or in the situation.
+35:59
+Right. Well, if you're doing your project with some actual, I guess, project partners, a company,
+36:04
+some NGO or whatever, you go there, you say, okay, you know, what's your visualization problem?
+36:12
+And they will tell you something. Oh, I don't know.
+36:18
+Yeah, I'm Jimmy, I have trouble selling my ice cream, having a good overview of where to go and whatnot.
+36:20
+There's this domain situation that doesn't tell you yet what his visualization problem is.
+36:26
+So to actually carve out and specify that visualization problem, that's where you do.
+36:32
+And I take, uh, this is where the, uh, design activity framework comes in.
+36:40
+This is where you would then first do this. Understand step.
+36:46
+Yeah. You try to understand the domain situation and to parse out what is the visualization problem in it.
+36:52
+And that visualization problem you capture as a data and task abstraction.
+36:58
+What is the data the customer has and needs visualized? What is the task that they need to carry out on the resulting visualization?
+37:06
+Once you have understood that and you have your formalization in whichever form right,
+37:17
+be it a list of tasks from a task taxonomy, be it a specified, an Andrea potato notation, whatever, I don't care, right?
+37:23
+Or you have some formal way of of talking about this.
+37:32
+It's no longer about how how can I sell more ice cream?
+37:37
+But you talk about overview, comparison to historic precedents, uh, maybe prediction, uh, whatever different tasks you may have.
+37:41
+And then once you understand them, then you can do the ideate step.
+37:51
+Yeah. Think five design sheets method.
+37:59
+and you can come up with a visual encoding and interaction idiom that will ideally solve this visualization problem.
+38:01
+And only once you have done that, then you start to make.
+38:16
+And finally to deploy. Yeah.
+38:26
+So it's basically turning this idea into an algorithm in two steps.
+38:31
+First using a hi fi prototype.
+38:36
+Yeah, just some simple mock up that still kind of feels similar to the final visualization software that you are going to build.
+38:40
+You can click it has interactivity. It has a certain portion of the data already in it.
+38:50
+You can throw that against the users and say, okay, try this out, you know.
+38:55
+Does that feel natural to you? Would you kind of prefer the views to be in a different order, or see something else at different points?
+38:59
+And once you have found a solution where they say, yeah, that that actually would work for me,
+39:06
+then you can start deploying it and tying it in with the actual data, uh, real time data, whatever it is, they maybe haven't.
+39:11
+Yes. And also tighten it up against. Of course you will. In a prototype.
+39:20
+You will not if they enter a crooked value or something like that, that your software is not built to.
+39:24
+Well, then it will just crash, right? It's a prototype. It's not. Yeah, but of course, the final software should not do that.
+39:31
+So this is where you then put in all the bells and whistles and the undo and redo and whatever you may think is needed.
+39:37
+Yeah. So that's how the design activity framework.
+39:45
+Ties into monstrous nested model. Yeah.
+39:52
+does that answer your question? Good. More questions about this big lay of the land.
+39:58
+And let me ask you a question. Where is expressiveness in this big picture?
+40:13
+Where would you position it? Where would you put it? Which parts of these models does it concern or relate to?
+40:21
+And let me find a good color to do this. Let's take orange. Yes. Okay.
+40:35
+Let's let's revisit. What is expressiveness? What's the definition of expressiveness?
+40:54
+If visualization is expressive? If. Yes, it is true.
+41:01
+Yes, it's certainly true. It shows the data and only the data. Yes, exactly.
+41:08
+So I told you, you can roughly think of expressiveness as truthfulness.
+41:12
+Yeah. So that our visualization does not show you something that's not there.
+41:17
+It's also not hiding anything away necessarily. So expressiveness.
+41:21
+Where do we have this notion.
+41:25
+Which notion? Uh, which aspects of these models does the notion of expressiveness touch?
+41:29
+What does it relate to? Yes. Definitely the mapping.
+41:35
+Yes. So that's, uh, that's of course, a expressiveness.
+41:42
+Right. That's of course, the key aspect. Right. That, uh, because this is where we take our data and turn it into a visual.
+41:49
+And we need to ensure that it's a good match.
+41:59
+Yeah, that the visual does not show something that's not in the data. Uh, yeah.
+42:04
+So here this is, of course, the key concern. Absolutely.
+42:09
+Right. Where else? Yeah.
+42:13
+Well, image is not a step. Image is an artifact, right? Visualization is a step.
+42:43
+This is a process that takes in the data and the specification and produces the image.
+42:47
+Yeah. So And this only carries out what's being defined here.
+42:52
+Right. So it is the specification must make sure that.
+42:58
+That the output is expressive. Yeah.
+43:06
+And the monster. Yeah.
+43:13
+Yeah. Yes. It's the visual encoding step, but it's also the data abstraction.
+43:36
+Yeah. Without a proper data abstraction, we cannot build anything that's expressive because we don't know what our data is.
+43:46
+Is it categorical? Is it a, uh is it a numerical?
+43:53
+Is it a scalar, or is it a vector, or is it whatever it is? Right.
+43:58
+We need to first have that concrete ized and know exactly what our data is, and only then we can build a truthful representation of it.
+44:01
+So yes, these two come together or belong together.
+44:11
+Expressiveness. Effectiveness.
+44:17
+Where does effectiveness come in? What was effectiveness? What's the definition of effectiveness.
+44:30
+Yeah. Yes. So it is it is a useful visualization.
+44:37
+It must be useful in the sense of that it's well attuned to our human perceptual system and also to the task that we want to perform.
+44:43
+Yeah, it doesn't make sense to put out a visualization that is well suited to find outliers.
+44:53
+If the user actually wants to compare instead of finding outliers, they're not interested in outliers.
+44:59
+They want to compare things to each other. Right. So it might be the wrong visualization after all.
+45:04
+So this is what effectiveness is about. Where does effectiveness come into play in these three models.
+45:09
+Yeah. Yeah.
+45:21
+Yes. So it has this perceptual aspect. Yeah.
+45:26
+So that's uh effectiveness. And where else?
+45:31
+No, this is I'm still with the visualization pipeline. Where else in the visualization does effectiveness come in?
+45:39
+No. Here in the pipeline. Yeah. No, I mean, yes to a certain degree, but it it it all boils.
+45:51
+That boils down to perception again, that you, of course, want to render in a way that, uh, it enables the perception.
+46:00
+But what else do we need to enable? Yes, exactly.
+46:07
+Here the interaction. Yeah. Interaction.
+46:11
+If I don't provide the right interaction facilities for the user, they may not be able to perform the task that they want to perform.
+46:21
+Maybe they want to do a perturbation analysis. Yeah.
+46:34
+And just let's see I have this uh, you will see in the visual analytics lecture,
+46:37
+I have this wonderful video where they have this clustering and then say,
+46:42
+okay, what if I take this element out of this cluster, how would that change the entire clustering?
+46:45
+So they can kind of interactively play around with these steps.
+46:50
+And that only makes sense if you have that interaction capabilities.
+46:56
+Yeah. So that's where effectiveness comes in here as well.
+47:02
+So effectiveness where does effectiveness come into the play in Munster's nested model.
+47:07
+It almost logically follows from what I just said for the visualization pipeline.
+47:28
+Yeah. After we.
+47:32
+No, I'm honestly not sure what you're referring to here.
+47:45
+Yeah. What would you say? The interaction idiom.
+47:50
+Exactly. So it's exactly that, that point that I just made down there.
+47:54
+If I don't provide the user with the right knobs to do whatever they want to do, the task that they want to perform,
+47:59
+then, well, they can just stare at the static image, but it's not going to to do anything for them.
+48:05
+And which other aspect? Of.
+48:11
+The task abstraction of course, without knowing what the task actually is, how can I support it?
+48:17
+How can I make it useful if I don't know what the user actually wants to do with the visualization?
+48:24
+And then there is an aspect we will again be talking more about in the visual analytics lecture.
+48:32
+And that is the algorithm part.
+48:40
+Yes. My visualization is perfect. It has it's it's it's useful in the sense that it fulfills exactly what the task abstraction asks me to do.
+48:45
+I can do everything. Only that. Every time I turn that knob in the visualization, I change a slider.
+48:57
+It takes ten minutes to update because the algorithm is too slow.
+49:03
+Also not useful. Yeah, so the algorithm plays actually a huge role in making something useful,
+49:08
+because it needs to be performant enough to actually allow to be used in that interactive manner.
+49:16
+I will tell you much more about this in the visual analytics lecture,
+49:24
+where when we combine long running pre-processing like a clustering algorithms and whatnot with interactive exploration,
+49:28
+we run automatically into this problem and I will show you a solution to that.
+49:37
+So that's effectiveness. Now before we go into the break.
+49:42
+How does that particular with the visualization pipeline.
+49:46
+How can you think about these two aspects.
+49:51
+You can think about expressiveness is about showing the data being truthful being truthful to the underlying data.
+49:54
+That's expressiveness. So you, uh, you basically you take the resulting image.
+50:08
+And you look backwards. Okay. What was my actual.
+50:25
+Data. She does it.
+50:31
+Does it, uh, truthfully show that data or have all these intermediate steps that I have done, introduced artifacts,
+50:36
+done something to the data that now whatever I see here is not really anything to do anymore with, with, with that over there.
+50:45
+And that can be a tiny thing. Remember again, that map of the US with that, uh, luminance, the botched luminance with the evapotranspiration,
+50:54
+which looked like there was a clear divide in the middle of the US,
+51:03
+even though there was no such divide in the data, it was just poorly chosen color scale that made that divide appear.
+51:07
+Right. So that would not be expressive.
+51:14
+There is something shown in the data that's not in the in the visual visualization, that's not in the underlying data.
+51:17
+So you take your visualization and you look backwards towards the original data and compare the two and see, okay, does that actually hold up.
+51:24
+And that's what we do when we do visualization, critiquing, the effectiveness goes the other way around.
+51:35
+Effectiveness is really about, uh, that I, I am at this point and I said, okay, what does the user need at the end?
+51:48
+Not what my data does show, but what does the user need to do with my visualization at the end?
+52:01
+What's the task? What are his perceptual prerogatives? Is that user colorblind or not, or whatever it is, right.
+52:07
+And that governs your, uh, choices in that pipeline.
+52:15
+So here we take a look from that angle and see, okay, does that actually match up.
+52:25
+Is that truthful for usefulness. We, when designing this pipeline have to have our eye on the user, say, okay,
+52:30
+what does the user actually want to do with this visualization at the end? Yeah.
+52:38
+So that we are not building something that is only data driven.
+52:42
+Here we have a nice visualization of your data. Yeah.
+52:47
+But it doesn't answer my question because it shows shows a completely different aspect of the data.
+52:49
+It has a completely different wrong level of detail at which it shows.
+52:55
+It does maybe some aggregation. Yeah. Across I don't know, ice cream types or whatnot.
+52:59
+Right. And Jimmy says I can't do anything with that. Right. So you need when designing this to look also at what the user needs.
+53:05
+So it's the the other way around. And there is not just a single arrow really that I could put there, maybe from here to here.
+53:14
+If you say interaction is maybe the most important aspect of it. Uh, it's really what does our user, what does our user need in the end?
+53:21
+Yeah. Good. That's the big picture we take now.
+53:33
+15 minutes break and then we start putting in these terms and concepts that you had there.
+53:40
+Yes. There's a question. Again can you.
+53:46
+Effectiveness. Have we not.
+53:55
+No. Thank you. Doctor Sandeep to the rescue.
+54:04
+So we have, uh. Yes.
+54:10
+You are absolutely right. For some reason, I skipped that. I was just, uh, I guess.
+54:14
+So. Where is effectiveness in here? What would you say?
+54:19
+Any good guesses? How can we make our visualization, which is kind of this process governed by this specification.
+54:23
+Effective for the user. Which aspects does it touch it here?
+54:35
+Some of it just is the same as over there. So we can just say it's the perception.
+54:44
+Exactly. So with respect to the perception. Yeah.
+54:51
+Yes. So I guess it also touches this. It's most effective if it maximizes.
+54:58
+This and we put interaction here.
+55:09
+And that is basically what we have here with exploration right.
+55:13
+If we don't put the right knobs we do not allow to change the specification in a particular way,
+55:17
+even though the user would need to do so to fulfill the task, then we are hampering effectiveness.
+55:23
+Yeah. So yes. So that is effective.
+55:30
+That is effective effect. And here we have effective.
+55:36
+And you could in the same way as we also pointed to the algorithm before,
+55:44
+say that this process here needs to run in a certain time frame for the whole loop to not break down, right.
+55:49
+Otherwise the loop is no longer a loop. It just breaks down. And I've.
+55:59
+Yeah. But that goes also, I guess, for the visualization pipeline for each individual operator there.
+56:03
+If I make a change to the underlying data preparation and it takes 15 minutes to process these changes.
+56:08
+Right. It's not not a good experience. Thank you very much.
+56:17
+Yes. But now we go into the break and we take our break until 1025.
+56:23
+And then we put in the, uh. Uh, we put in the, the terms that we have gathered.
+56:30
+So find if you find more terms that you want to see on the blackboard here.
+56:38
+Be employed. Think about it in the break and we can add them to the list.
+56:41
+Yeah. Good. Thank you. Okay. Then let's continue.
+56:45
+So. Visualization pipeline was the first topic brought up by you.
+56:56
+We've already discussed the visualization pipeline. Are there any questions about the visualization pipeline left that I have not addressed so far?
+57:08
+Or is the visualization pipeline now clearer than it was before?
+57:18
+Looks like that. Okay, the next point here is data context and data content.
+57:24
+So first of all, what was data context and data content.
+57:33
+Who has kind of a handy definition for that.
+57:41
+Or an example. If I asked you that question in the exam how would you answer that.
+57:44
+Yeah. Yeah.
+57:57
+In Brazil. Yes. So you can either just define it with other terms.
+58:18
+Say well data context are our independent variables and our data content are dependent variables, right?
+58:28
+They depend on the independent variables at this point in time.
+58:37
+At this point in space, which temperature was measured, the temperature is the dependent variable.
+58:43
+The latitude, longitude and timestamp would be the independent variables.
+58:49
+Huh. The data context is.
+58:57
+I'd like to think of it is is important to allow you to relate the observations to each other.
+59:05
+If you only had temperatures, here's a bunch hundred temperatures.
+59:15
+So what am I supposed to do with that? I wouldn't know.
+59:21
+Are they from all at the same time, but different places. Are they all from the same place but the different days or.
+59:25
+Yeah, only when you have the data context together with these data content then you can actually relate them,
+59:33
+and only then you can make a useful and truthful visualization of them.
+59:42
+Yeah. So you need this separation into data context and content to know okay,
+59:52
+what is kind of my frame of reference into which I'm embedding my data and showing the data and what is the actual data?
+59:59
+Um, and the same attribute under different circumstances can be either context or content for the temperature value.
+1:00:08
+Latitude. Longitude is data context and I measure the temperature there If I take a GPS trace of where I did my run this morning, then latitude.
+1:00:19
+Longitude becomes data content. Yeah.
+1:00:34
+Then it's suddenly the measured values over time.
+1:00:37
+Yeah.
+1:00:42
+So there is no inherent, uh, characteristic that says, okay, this particular kind of variable is always data content or it's always data context.
+1:00:43
+But it depends very much on the scenario in which you're operating. So does that make sense?
+1:00:55
+First of all, you asked the question, I believe, right. Yeah. Is it clearer now in your head or still question marks?
+1:01:04
+Okay. So now that brings us here. So where is data context and content in our big picture?
+1:01:12
+It's actually quite easy. Where would you place it? Yes. If.
+1:01:22
+You are so. It's certainly here on the data side.
+1:01:38
+Yeah. That's that's that's true. Um.
+1:01:43
+Where else would you place it? So data context.
+1:01:50
+Data content. Let's stick with the visualization.
+1:01:55
+Are there other places in the visualization where you would. Place this distinction?
+1:02:02
+Yeah. I'm.
+1:02:18
+I mean, of course, I mean, if we have a truthful representation that should somehow mirror this distinction between data context and data content.
+1:02:35
+Why? I mean, let's let's come back to our to our temperatures.
+1:03:02
+Right. So I measure temperatures across Denmark at the same time.
+1:03:09
+And I get I don't know how many meteorological stations there are.
+1:03:16
+Let's say it's 100 stations. I get 100 different temperatures, and then I throw away all the data context and I just show,
+1:03:19
+I guess, the mean temperature and the spread around it from all the different.
+1:03:30
+So basically a statistical, uh, aggregate of these hundred temperatures, without any regard of the data context, that would be a useful visualization.
+1:03:35
+I could see me doing that. So. Yeah.
+1:03:49
+Of course. Yeah. It doesn't make much sense. It, it and that brings us back to which concept from the data specification, the data abstraction.
+1:03:59
+It's actually a very good point. Know the extent.
+1:04:09
+So for how, uh.
+1:04:21
+How wide a range is that value actually valid?
+1:04:24
+Yeah, if I did I cannot do this for a global extent.
+1:04:31
+It would be kind of. Yeah. The global average temperature today was, um, bogus, right?
+1:04:36
+Doesn't really. Uh, but for something like Denmark or maybe even if you take, uh, yeah, only Jutland or something like this.
+1:04:42
+So you have a regional kind of extent it can make sense.
+1:04:50
+So that brings us to this notion of the extent of the data, which we have not, uh, covered so much.
+1:04:57
+And that extent is also part of the data context, of course, because it allows you to say, okay, now I'm comparing apples with oranges, right?
+1:05:04
+The daily temperature in Copenhagen and the daily temperature in Nairobi is apples and oranges, right?
+1:05:12
+I cannot really put them on par with each other. But the daily temperature in Ohaus and Copenhagen, that's close enough to actually, you know,
+1:05:19
+make them relatable and put them into the same picture and aggregate them statistically and whatnot.
+1:05:29
+Yeah.
+1:05:35
+So so that is a that's actually a very good consideration to, to, to put on top of, I guess, the base just distinction between context and content.
+1:05:36
+Uh, now I was also thinking about something and that.
+1:05:50
+Yeah, I remember now uh, maybe we discuss it here.
+1:05:58
+So data context and data content. Comes of course in here for the data abstraction.
+1:06:01
+Yeah. But if you use and that already brings us to Andrean goes framework.
+1:06:12
+If you use Andrean goes framework which relies to define the task on that abstraction, then it's also important there.
+1:06:21
+Yeah. Because if you misclassified a variable as data content, even though it would have been data context,
+1:06:34
+then suddenly you can no longer define certain tasks like in inverse lookup, lookup, etc. because it's in the wrong potato.
+1:06:43
+You know, we get to that in a moment so it can have repercussions also for the task abstraction.
+1:06:52
+If the task abstraction relies on this distinction.
+1:06:59
+And that of course can then once you implement it, also have repercussions here for the interaction,
+1:07:03
+because suddenly certain interactions aren't possible,
+1:07:11
+even though they should be Just because you misclassified one of these variables as a content or context.
+1:07:13
+Even though they were the other way around. And here I don't think it has, uh, any.
+1:07:20
+I mean, it would of course, be here, but it it's it's not it's at such a high level, this model that it doesn't really care about,
+1:07:33
+uh, or allows us to reason much about this, uh, distinction of data context and data content at all.
+1:07:41
+That doesn't care about that. Questions about data context and data content.
+1:07:47
+Is that clear now or still anything left over that puzzles you?
+1:07:59
+Good. Now let's switch directly to Andrea Angle and come back to the lenses in a bit.
+1:08:09
+Since we already started talking briefly about Andrei Yanko.
+1:08:13
+So what was the Andrei framework? Andrei and Andrei Engels task abstraction.
+1:08:18
+How would you describe that? In two sentences. A formal way to say semi-formal.
+1:08:32
+But it's more formal than others. I agree. Yeah. So we have a formal way of defining tasks.
+1:08:58
+And in which ways do. Does the Andrei ankle framework allow you to define these tasks?
+1:09:03
+It's the potato one. Yes, exactly. Yeah, yeah.
+1:09:18
+That's, by the way, something I have been criticized about this a lot that, uh, I'm such a stickler for the names.
+1:09:23
+The issue with the names is in five years from now, you will have forgotten all of this.
+1:09:30
+But you need to remember these names. Otherwise you have nothing to Google for, right?
+1:09:38
+So, uh, that's why I'm hammering these names.
+1:09:43
+So much fun.
+1:09:47
+Vegan monster and visualization pipeline and Andrea Angle's framework and design activity framework and five design sheets method, etc., etc..
+1:09:48
+Right? Even if you forgot the details and the inner workings of that, you still know,
+1:09:57
+okay, yeah, this and then you can get right back into the knowledge again.
+1:10:01
+Yeah. So that's why it's so important to know these names. Yeah. But yes.
+1:10:06
+Yeah. That's actually a that's that that's a very nice train of thought there.
+1:10:29
+Yes. So Andrew of course does not say anything about the mapping.
+1:10:33
+So Andrea Engels framework, we have the two potatoes. Let's move this out of the way for the moment.
+1:10:38
+So we have our two potatoes one potato and the second potato.
+1:10:45
+And uh this potato is the data context in our terms.
+1:10:54
+Yeah. They called it references or something like that.
+1:11:06
+And this is the data content. I forgot how they called that observations values.
+1:11:10
+Something like that doesn't really matter. And then they define the tasks as functional dependencies between these two spaces.
+1:11:18
+So they basically say that data is nothing else.
+1:11:35
+Then you have. A function given that maps any form of x here to.
+1:11:39
+Some y there. So this could be a place in space and time.
+1:11:55
+And then this would give you the measurement for it.
+1:12:03
+If there exists one, if there doesn't exist one, then well, it's up for us to define how that function should behave.
+1:12:08
+Should that function give you back just null?
+1:12:16
+Should that function perform something like a, uh, shepherds interpolation?
+1:12:21
+So if you are asking for a time, for a point in space where there is no meteorological station,
+1:12:30
+but you still want the temperature from there, then maybe that function is a little more complex,
+1:12:37
+and it pulls in the k nearest meteorological stations and computes the inverse
+1:12:42
+distance weighted value for that particular uh x and y or latitude longitude.
+1:12:48
+Yeah. And then they say, well any kind of task can actually be defined on top of this.
+1:12:57
+So this would be a lookup task A given an x.
+1:13:07
+I'm interested in the y. It can also be the other way around given a temperature.
+1:13:14
+Yeah. So I have given a temperature. Uh, give me all the times and places here.
+1:13:23
+When this temperature was measured, there would be an inverse lookup task.
+1:13:39
+And then there were the more complicated issues of having done a comparison task where you look up an X and the Y,
+1:13:48
+you get their corresponding values, and then you compare their values to each other.
+1:13:55
+And inverse comparison task where you have given two values.
+1:14:00
+You look up their respective points in the data context, and then you compare these points to each other.
+1:14:04
+For example, if the data context is temporal, yeah, you can say, okay, one of them came a week before the other or something like that.
+1:14:10
+Yeah, that would be then the inverse comparison and so forth.
+1:14:20
+And when you no longer define tasks over individual data items which we call elementary tasks, but over groups of data items.
+1:14:25
+Yeah. So you want no longer it's no longer about the actual observations.
+1:14:39
+But you are then looking okay. If I have a bunch of references here and yeah, and another bunch of references,
+1:14:43
+I want to see whether their trends are equal or the same or whether one is more trending than the other or something like that.
+1:14:50
+That's then called synoptic task. And for all of the elementary tasks.
+1:14:59
+That is basically a synoptic, uh, counterpart to it, only that in the original book they don't call it like that.
+1:15:07
+They make that not very obvious, but it's actually once you look closely, you see that it's actually the same thing.
+1:15:15
+So that's what I in the slides, if you revisit the slides, you will see there that I have used the name the task should actually have if they
+1:15:20
+would follow the same I guess nomenclature as they are using for the elementary tasks.
+1:15:30
+Was that good enough? In explanation, I forgot who asked the question.
+1:15:39
+Otherwise. We need to bring up the slides again and do it again. Yes. Yeah.
+1:15:44
+Was good. Okay, so that's Andrea Eco's framework.
+1:15:47
+I just call it Andrea Angles. But again it's two right? It's a married couple.
+1:15:51
+So it's a Natalia and Gennady. Andrea go.
+1:15:55
+All right. Task?
+1:16:02
+Yeah. And task abstraction. We already mentioned it here. So this, of course, comes in here.
+1:16:08
+Uh, it's no big surprise. And, uh, the task abstraction comes in implicitly.
+1:16:13
+We have already talked about this a bit here for creating something that is effective.
+1:16:20
+Yeah. Without a task abstraction, we cannot create something that is effective.
+1:16:25
+Without a data abstraction, we cannot create something that is expressive. Good lenses.
+1:16:29
+What are lenses? We like to call them interactive lenses.
+1:16:43
+Usually because. Yeah. What would you say? Ken.
+1:16:49
+It doesn't have to alter the rendering.
+1:17:01
+Uh, so a lens is, first of all, belongs to which overall class of interactions from the interactions that I told you about.
+1:17:04
+There were two principal classes of interaction. There was overview and detail, and that was focus on context.
+1:17:23
+Which of these two classes do lenses belong? Focus and context.
+1:17:31
+Exactly. Because there is no separation between the lens and what it shows and the underlying.
+1:17:38
+You could say a base visualization. So the lens is embedded right there on top of the base visualization.
+1:17:47
+And if you do it right, there might even be some kind of a boundary region to smoothen the transition from the lens to the base region.
+1:17:54
+Yeah, I showed you the the different the fisheye and the plateau and these different, um, ways of transitioning there in the boundary region.
+1:18:05
+So technically speaking, uh, a lens, ya can be anything you can put inside of the lens.
+1:18:14
+You can have different levels of detail.
+1:18:27
+So you can have more detail inside of the lens, uh, maybe showing labels inside of the lens or whatnot, bringing in neighbors, stuff like this.
+1:18:31
+You can have less detail inside of the lens. You can aggregate inside of the sample inside the lens.
+1:18:42
+Right. So a lens can be used in a multitude of different ways.
+1:18:47
+It's not just about Enlarging something, as you, I guess colloquially, would think about a lens.
+1:18:54
+Yeah, it's a magnifying glass kind of thing. No, it can be anything.
+1:19:02
+A lens can also be, um, a computational device.
+1:19:08
+Yeah. So you can take the lens and you can move it about.
+1:19:14
+And inside the lens, it shows you some kind of, uh, processing it has done for the objects that are inside of the lens body.
+1:19:18
+Yeah. That can be simple descriptive statistics that can be clustering.
+1:19:28
+There can be all kinds of, um, processing that you do for the parts that are inside of the lens.
+1:19:33
+Um, the important aspect of a lens is of course, and that's why it's called Interactive Lens,
+1:19:43
+that you can actually move it about the base visualization. It's not stuck in one place, uh, but you can move it to wherever you want it to be.
+1:19:48
+And some more sophisticated lenses. They also allow you, for example, to adjust the size of the lens body.
+1:19:57
+Yeah. So that you can, uh, in the same way as you would adjust the size of a brush stroke in a, in a, in a painting, software or whatnot.
+1:20:04
+You can also adjust the size of that lens body, depending on whether you want to capture a wider area or a smaller area in that lens body.
+1:20:15
+Maybe the lens body is not then, uh, large enough to actually show all that information.
+1:20:26
+No problem.
+1:20:32
+Yeah, you can actually outsource think eccentric labeling and other techniques things into the circumference of the lens and show things there,
+1:20:33
+which makes a lot of sense because that's only the context anyway that you are then plastering with additional information.
+1:20:43
+Yeah, you are Building on the assumption that the lens captures the focus region.
+1:20:50
+So that is what the user is interested in and the context is there for orientation purposes,
+1:20:57
+and of course, for moving the lens in an informed manner into other regions.
+1:21:04
+But that doesn't mean that you cannot superimpose some information over there.
+1:21:10
+It's just contextual information anyway that you show there. So a lens, again, a multitude of different things you can do with the lens.
+1:21:15
+Uh, it gets really interesting when you do lensing.
+1:21:26
+Not on top of something simple like a scatter plot or so, but if you do lensing, let's say on a,
+1:21:31
+on a text visualization, let's say you have a word cloud or something like that, right.
+1:21:37
+What would a lens do then? I mean, I can read the words.
+1:21:41
+It doesn't need to enlarge anything, but what in terms of additional information could the lens bring out?
+1:21:44
+Would it be relations between the different terms? Would it be actual text snippets in which the term that's shown there is, is used, etc.?
+1:21:51
+So you can think of different ways of um, of utilizing a lens and.
+1:21:58
+That is, first of all, what a lens is. Who asked the question I forgot you.
+1:22:07
+Does that kind of describe the the concept? Yeah, but the most important aspect for the, um, for the exam is to know that it's a focus on context,
+1:22:13
+technique and what we have not talked about yet,
+1:22:22
+or only briefly mentioned, is that when you implement a lens, you want to implement it as a parallel visualization pipeline.
+1:22:25
+And who remembers the reason why we want to implement it as a parallel visualization
+1:22:33
+pipeline that can take information from any stages of the underlying pipeline,
+1:22:38
+and feed back information into any stages of the underlying pipeline, not just the rendering as was mentioned earlier.
+1:22:44
+Why do we want to do that? Yeah. Yes.
+1:22:52
+So that we can stack them. Right. So it's the same interface always.
+1:22:57
+And if we want to put another lens on top of a lens, will it just expect a pipeline underneath.
+1:23:01
+And that other lens is a pipeline. Yeah. It doesn't care whether that's the base visualization or whether that's another lens.
+1:23:07
+So we can actually have these stacks of lenses to combine different lens functions with each other.
+1:23:13
+Questions about lenses. Good.
+1:23:23
+And then we have multiple coordinated views. What are multiple coordinated views?
+1:23:32
+What are multiple coordinate views? Yeah.
+1:23:52
+Yeah. Yes. Usually it's the same data that we show.
+1:24:06
+It does not necessarily always have to be.
+1:24:10
+But, uh, that's I guess in, in 95% or so, we have a data set that is often really complex.
+1:24:14
+And then we basically come to the realization that we cannot show everything we want to see of that data set in one visualization.
+1:24:23
+There's just no way it would be completely overloaded. So we are then teasing apart the data set into individual aspects and say,
+1:24:35
+okay, let's show, for example, the data in its geospatial frame of reference.
+1:24:48
+So you have a little view that shows a map, and then you put dots on the map or whatever kind of data you have,
+1:24:53
+and then you see how the data distributes in geo space. Then you may have another view that shows the data in its temporal context.
+1:24:59
+Maybe you have a calendar view there, that hair looks calendar.
+1:25:08
+You have years and months and weeks and whatnot. And then you have a like a heat map.
+1:25:13
+Yeah. You you just color code the, the cells inside of the, uh, calendar view, uh, to show the data in its temporal context.
+1:25:17
+And then you may have another view. You know, I'm very fond of a scatter plot, so maybe you put a scatter plot there because you want to please me,
+1:25:28
+and then you have the data shown, you know, one attribute, another against another attribute where it makes sense.
+1:25:36
+Yeah. I don't know the Spotify folks here.
+1:25:44
+Yeah, you put the dance ability and the acoustics or whatever it is, and you can see where the songs lie within that space.
+1:25:47
+Yeah. So you use you kind of break down the complex data set into,
+1:25:56
+into smaller parts that each capture an individual concern and that allow you to answer different questions,
+1:26:03
+look it up in a different frame of reference. Right.
+1:26:11
+So coming back to Andrew Angle, the map would allow you to make these tasks with respect to geo positions.
+1:26:14
+Where in geo space. Yeah. And then you read off the value.
+1:26:22
+The calendar view would allow you to perform tasks with respect to the temporal data context, temporal references when in time.
+1:26:26
+And then you can read up. Yeah.
+1:26:36
+And then you have these uh, uh, Plots that that use purely the, uh, the data content where you can then relate one to the other.
+1:26:39
+Uh, depending on what kind of lookup you want to facilitate, if you want to facilitate the lookup at all,
+1:26:52
+usually you use them for synoptic tasks, trying to see if clusters emerge or there are certain trends or correlations.
+1:26:57
+Right. High acoustic ness goes along with a high density or whatever it is.
+1:27:06
+Yeah. So that, uh, that's about multiple coordinated views and multiple coordinated views are not just a way to, I guess,
+1:27:13
+simplify an otherwise complex and overloaded visualization is also a way to cater towards different needs of different users.
+1:27:28
+Yeah. You may have users of your visualization that really want to go into the nitty gritty.
+1:27:38
+Well, then you provide them a view that allows them to do that,
+1:27:44
+where they can zoom in and get details on demand and look at the data and all its gory details.
+1:27:47
+Click on things, but you also have another view that is more like the executive summary of the data.
+1:27:54
+Uh, for the managers who take a look at this, and then you have yet another view that allows to compare.
+1:28:01
+Right. For the, uh, I don't know, uh, people who look at compliance or whatever, and they need to compare certain things against each other.
+1:28:07
+Well, then you have another view in there for them. Right. So it's also a possibility to cater to what's different needs and user groups.
+1:28:16
+There were a couple of rules. Maldonado's rules for multiple coordinated views that I gave you.
+1:28:27
+I guess you don't have to know all of them, but it would be good if you know a handful of them, right?
+1:28:36
+Say, okay, You know, it's a rule of parsimony. There shouldn't be more views than necessary.
+1:28:40
+Uh, rule of complementarity. You don't need two views effectively showing the same thing, only in different visualizations.
+1:28:47
+Yeah, but you want, of course, to bring out different aspects of the data.
+1:28:56
+They should complement each other. Uh, rule of attention management, uh, etc..
+1:29:00
+There were all these rules, right? You don't again, I think there were 8 or 10 or even 12 of these rules.
+1:29:05
+Uh, don't bother with all of them, but you should have kind of a good feel of when to use multiple coordinated views and when not.
+1:29:10
+And there was an interaction technique that went along with multiple coordinated views, which was that.
+1:29:19
+Yeah. Yes.
+1:29:28
+Brushing and linking it was called. Right. So and that idea here was that you could basically.
+1:29:39
+Yeah. Select brush items in one of the different views of the multiple coordinated view set up.
+1:29:46
+And then it would highlight the same items in all the other views.
+1:29:53
+Right. So if I highlight a particular week in the calendar view, it would also light up on the map to kind of show me,
+1:29:57
+okay, where did these transactions actually take place or whatever was there.
+1:30:05
+Right. So in all the other views, likewise, if I highlight all the transactions made in Europe,
+1:30:08
+I would then see in the calendar view where they light up and when they have actually been made, etc..
+1:30:15
+So you can through this brushing and linking an issue kind of composite queries, you could say right where you can, uh,
+1:30:20
+select something in one view and then you see a subset appearing in another, and then you can further fine tune that there, etc..
+1:30:30
+So that's multiple coordinated views. Who asked the question?
+1:30:38
+I forgot as well. Okay. Does that answer? Yeah. Okay.
+1:30:46
+So in terms of multiple coordinated views are interesting in terms of visualization design.
+1:30:49
+Right. At which point do you decide okay, my visualization problem is too complex to be solvable by a single visualization.
+1:30:56
+I guess with a little bit of experience, you will kind of have a gut feeling about that up front.
+1:31:11
+Otherwise you will at the latest.
+1:31:18
+No, the idiot step when you do your five design sheets and you cannot come up with a solution that, you know, just puts it all in one.
+1:31:20
+So that would then of course mean to go back to the data and task abstraction and see, okay, maybe I can parse out 2 or 3 different user roles,
+1:31:32
+different tasks that I can then design for individually for one view in a multiple coordinated view setup.
+1:31:44
+Many of you already instinctively did that.
+1:31:56
+In our first week when designing the solution for Jimmy, you had no idea what multiple coordinated views were yet.
+1:31:59
+Maybe about dashboards or something like that. But many of you already came up with a setup that actually contained a little map,
+1:32:06
+and that contained a little, I don't know, ice cream indicator and whatnot.
+1:32:14
+So you had different views on the same kind of data.
+1:32:19
+And then once you have that designed and test it, then of course, each of these views has its own little visualization pipeline.
+1:32:24
+Only that the interaction is then through the linking and brushing matched with each other.
+1:32:35
+Yeah. So if you adjust something in one view it also adjusts the other view.
+1:32:41
+And that is not necessarily just about the linking and brush and brushing and linking.
+1:32:45
+That can also uh be about uh adjustments to the filtering step.
+1:32:50
+Very important. Yeah. Remember in a multiple coordinated view setup we usually want to see the same data in all views.
+1:32:59
+Meaning if I filter the data down in one view, it should also be filtered down in the other views because otherwise they become out of sync.
+1:33:07
+I see a different data set in one view than I see in the other view.
+1:33:16
+The same, possibly for the mapping. Yeah, I think I don't know.
+1:33:22
+Titanic data set. Who perished? Who survived? Yeah.
+1:33:28
+You have a certain color coding for who perished. Who survived. You changed that color coding in one view.
+1:33:31
+Then that color coding should also be changed in all of the other views.
+1:33:38
+Yeah, so that the views are consistent. That was also one of the rules of Maldonado, their, uh, the rule of consistency that you, you know,
+1:33:42
+you don't use one form of color coding here and a different form of color coding there for the same aspect of the data.
+1:33:51
+Good and multiple coordinate views, again, is uh, is a level of detail that does not play into, into Fenwick's,
+1:34:03
+uh, model here, except that you would then of course have multiple specifications, one per view.
+1:34:10
+Yeah, because each specification is one pipeline. And your exploration relates to one of these specifications.
+1:34:17
+So your brush may be in one of the views and adjust something.
+1:34:24
+That means that these specifications somehow need to kind of be linked up with each other so
+1:34:28
+that a change in one specification automatically also changes other specifications if needed.
+1:34:34
+Questions? Anything left over at this point?
+1:34:41
+So that's the idea to kind of connect the different topics that we have talked
+1:34:52
+about here and there and in the different lectures into this big picture,
+1:34:57
+so that you see how they all mesh with each other and one leads to the other,
+1:35:01
+and you cannot think about one of these, uh, concepts without also thinking about the other.
+1:35:06
+Now, you cannot think about data pre-processing without also thinking about the repercussions it may have for expressiveness.
+1:35:14
+And so forth. Good. Then let's take another break until 11:20.
+1:35:27
+And then we do our big quiz. I have prepared 15 questions and just remember there is a prize.
+1:35:35
+Uh, so stay tuned and I will put the menti meter thingy on here.
+1:35:43
+And I will also, uh, take photograph of the blackboard and put it on bright space so that you have a copy of this as well.
+1:35:49
+Thank you. Good. All right, then, let's start the battle for the Toblerone.
+1:35:56
+And, uh, so the code is on the blackboard.
+1:36:06
+It's also on the bright space. Uh, the link, if you want to join through that, I give you, as usual, a few moments to do so.
+1:36:10
+All right. Anyone who wants to join.
+1:36:38
+Still not there yet. Okay, then let's get started.
+1:36:44
+Question number one. 34.
+1:36:49
+There we go. 36. 37. Okay.
+1:36:54
+What is the outcome of the understand step of the design activity framework?
+1:37:02
+The brainstorm sheet. The data to be visualized. Lo fi prototype or visualization requirements?
+1:37:07
+Yes. So understand.
+1:37:27
+We just had it on the blackboard over here is the connection from the, uh, domain situation to the data and task abstraction.
+1:37:33
+Yeah. So you try to understand the domain situation, and as an outcome of that,
+1:37:45
+you have your formalized visualization requirements, your visualization problem in the form of data and task abstraction.
+1:37:50
+The brainstorm sheet is part of the five design sheet method.
+1:38:02
+And that is part of the ideate step that comes afterwards.
+1:38:06
+So once you have your data and task abstraction, then you want to generate the visualization, uh, the visual encoding and interaction idiom.
+1:38:10
+And you do this coming up with good ideas for how to do this through the five design sheet method.
+1:38:21
+The same goes for the lo fi prototype, right? The lo fi prototype is the outcome of the eight step so of that design sheet method for the sketch.
+1:38:28
+The final sketch on your final sheet that says this is what I envision the solution should look like,
+1:38:38
+and the data to be visualized is hopefully already there before you even get in, right?
+1:38:45
+That's not of your concern to get the data. Yeah.
+1:38:50
+So if you go to a customer, they ideally they should provide you with the data, right.
+1:38:53
+It's not part of the design process or anything that you have to come up with the data yourself.
+1:38:59
+Questions about this. Most of you knew that. That's great.
+1:39:08
+But then again we just spoken about it. Right. Okay.
+1:39:13
+Now let's see. Okay, I'll close up there.
+1:39:18
+Question number two. Color you.
+1:39:31
+What is color you? Color you is a magnitude channel a visual mark, an identity channel or contrast channel.
+1:39:40
+Okay. Interesting. So color you is obviously an identity channel.
+1:40:04
+Yeah. Red. Blue. There's nothing better or worse.
+1:40:11
+There is. No. Yeah. You can only match them. Yeah.
+1:40:16
+That's. That's all you can do in identity channel. And the same form as the shape would also be triangle, circle, cross.
+1:40:21
+There is no better or worse among them. Yeah. So also another identity channel magnitude channel would be the opposite to that.
+1:40:31
+Yeah. So that would be a channel where you actually have from which you can infer an order between the expressed values.
+1:40:40
+One is higher and the other one is lower. There is a magnitude encoded in this.
+1:40:48
+Yeah. So for example the brightness of the color that would be a magnitude channel.
+1:40:53
+It's definitely not a visual mark. Visual marks if you recall, are the geometric objects onto which we encode data.
+1:40:59
+We can have zero dimensional objects which are points.
+1:41:08
+Yeah. Things scatterplots. We can have one dimensional objects lines things line charts.
+1:41:12
+We can have two dimensional objects. Areas. Think area charts or tree maps.
+1:41:19
+And if you are into virtual reality and whatnot, we can also have three dimensional objects, volumes that kind of float in front of us.
+1:41:26
+That would be visual marks. Yeah. Color is a channel, not a mark.
+1:41:37
+Yes. Yes, yes.
+1:41:42
+That would. That would also be a channel. Yeah yeah, yeah. It's the change of the mark.
+1:41:50
+Right. Which again is a channel. Uh yeah. Mhm.
+1:41:59
+So in contrast channel I'm very happy. That's something I made up. There is no term like this.
+1:42:04
+Uh I'm glad I hit a sweet spot here.
+1:42:10
+So questions about this about color use.
+1:42:14
+Good. Oh! Come on. Here we go.
+1:42:20
+All right, Timo, since I say Timo here, I'm still looking for Timo from group number ten.
+1:42:35
+So if that Timo should be the same team will come back up here. I have some for you.
+1:42:41
+All right. All right then, let's move on.
+1:42:46
+Uh, yes. Question number three. You see, there is a word missing in the pyramid.
+1:42:52
+What is the missing term? Is it? Let's see.
+1:42:59
+Insight or pattern or observation or knowledge? Okay, that was too easy.
+1:43:04
+So yes, of course, that pyramid is famously called the d I k w pyramid.
+1:43:26
+So I guess I should have chosen more words with k uh. And that can only be knowledge.
+1:43:32
+Yeah. So data is the underlying data that we observe the values.
+1:43:38
+Nothing more information would then be the patterns we extract from that.
+1:43:44
+If we see clusters, if we see correlations, trends whatnot, that would be the information inside that data.
+1:43:49
+Knowledge would then be a model that explains us why these patterns are there, where they come from, what are the effects?
+1:43:56
+Yeah. Uh, so basically a digital twin, you could say, of the data that allows you to to kind of, uh, Interactively play around with the data.
+1:44:04
+What if the data wasn't as it is? What if you know the data would be different here?
+1:44:18
+What if I shaved off all these low values here?
+1:44:22
+What would that do to the clusters? What would that do to the.
+1:44:25
+So if the observations had been different, would I still arrive at the same information or not.
+1:44:30
+So you have a model of that. And then wisdom is where you have some actual knowledge say, okay, because of the ways I played around with that model,
+1:44:35
+I now am reasonably informed to make the following decision with respect to the real world system that the data was measuring in the beginning.
+1:44:46
+Yeah. So because data is just an abstraction for some real world system that we are measuring.
+1:44:57
+Yeah, in the same way as your grade that you will receive is just an abstraction of the actual knowledge of visualization that you have.
+1:45:01
+Yeah, it's imperfect, but it's the best.
+1:45:08
+We have good questions about this. Most of you knew that.
+1:45:12
+Good. All right. So that was an easy one.
+1:45:18
+Next one. Data wrangling is the pre-processing step for reducing the data, cleaning the data, formatting the data or accessing the data.
+1:45:28
+Yes. So data wrangling is mainly about cleaning the data right.
+1:46:06
+So in the data profiling we are looking at how to access the data.
+1:46:10
+How is the data formatted?
+1:46:16
+Which kind of, uh, I guess character encoding is being used, which kind of a number formats are used, which units are used, etc..
+1:46:18
+And from that, once we have understood the access modalities and how the data is formatted, then we can find out.
+1:46:28
+Hold on a second. Right. Based on that formatting these values don't make sense, right?
+1:46:34
+They should probably be missing values. And we have these missing values.
+1:46:40
+And then we can go into the data wrangling stage and can try to fix these missing values or
+1:46:43
+remove them or do something about them so that we get a data set that is as clean as possible.
+1:46:49
+And once we have that clean data set, we still may be left with data that is just too much to visualize.
+1:46:54
+If you have more data entries, then you have pixels on your screen.
+1:47:02
+You have an issue. So that's then where we go into the data transformation where we reduce the data, where we normalize the data.
+1:47:06
+Yeah. Questions about this. Okay.
+1:47:15
+Question number five. A good color scale is what a good color scale is.
+1:47:35
+Perceptual illuminant. Perceptually divergent perceptually equidistant or perceptually achromatic.
+1:47:46
+All right. Yes. Someone thought so.
+1:48:08
+Yes. Perceptually equidistant. Very good. So that was one of our main concerns that the same change in the underlying data, no matter where in.
+1:48:13
+That color scale will also result in the same change in terms of color.
+1:48:23
+Yeah. So if it changes from one color you to a different color you, then that should be the case everywhere for the same delta.
+1:48:28
+And if it doesn't, if it just changes from one shade of something to another shade of something, then that should also be the case everywhere.
+1:48:36
+So that's perceptual equidistant. And uh, the others are just made up.
+1:48:46
+There is, uh, nothing really to explain about them.
+1:48:53
+Questions. All right.
+1:48:58
+Good. Question.
+1:49:11
+Number six. Adjusting the chart to better support the task increases its expressiveness.
+1:49:18
+Is effusive ness, its effectiveness or perceptiveness?
+1:49:28
+All right. Yes. So effectiveness is the usefulness of the chart right.
+1:49:47
+And if you better support the task, if you have a visualization that is like really well geared towards comparison,
+1:49:55
+because that's what your reader wants to do or that's what you want them to do with the data in this chart, then that increases its effectiveness.
+1:50:03
+Expressiveness is how truthful to the underlying data it is.
+1:50:12
+It has nothing to do with the task, and effusive ness and perspective ness are just words I threw in their questions.
+1:50:17
+We've been talking about this on the blackboard before, so it's not a huge surprise.
+1:50:28
+Hopefully. All right, so whenever you see task, you should immediately think effectiveness.
+1:50:32
+Whenever you see data you should immediately think expressiveness. Yeah that's kind of the connection to have there.
+1:50:42
+Good. How did the Apple stock price change from ten years ago to today?
+1:50:53
+Is that a comparison task, a synoptic task, an inverse comparison task, or an inverse lookup task?
+1:51:11
+Oh well done. Really well done. Good. Yes.
+1:51:33
+Of course. So why is it a comparison task? Because it goes from the data context potato into the data content potato.
+1:51:38
+So in the data context we have today as one reference.
+1:51:48
+And we have ten years ago from today, whatever date that was as another reference for both of these.
+1:51:54
+We then look up the values the stock prices in the data content.
+1:52:00
+And once we have these stock prices, then we compare the two to see how do they relate to each other.
+1:52:05
+So comparison task inverse comparison task would be the other way around.
+1:52:13
+Yeah. Where I look up to stock prices and I ask myself, okay, from this stock price to this stock price,
+1:52:17
+how do the dates relate to each other when they were observed? Yeah.
+1:52:26
+So I look from the potato of the data content into the potato of the data context.
+1:52:31
+It is definitely not a synoptic task.
+1:52:36
+Synoptic task, as you recall, is about subsets of data, not about individual data items or individual observations.
+1:52:39
+And it's not an inverse lookup task. Inverse lookup task would be just for one stock value.
+1:52:46
+We look what was the date when this stock value was observed.
+1:52:52
+That would be the inverse lookup task. Questions about this.
+1:52:57
+I'm very happy with this result. 25. That's good. That's great. Really good.
+1:53:03
+Yes. Why is that?
+1:53:08
+No it is. Yes it is.
+1:53:14
+Yes. So the. Yes. Exactly.
+1:53:20
+So that's that's I think the example in the lecture that I gave for the inverse comparison task would be if, uh, uh, take the uh,
+1:53:23
+when Apple stock price first hit $100 and when it then first hit double that, how much time, uh, kind of passed between these two points.
+1:53:34
+So you have to look up 100 and double that 200.
+1:53:47
+You look into the reference. Okay. First time it happened, that was this date.
+1:53:52
+First time this happened was that date. And then you compare the two to kind of see how they relate to each other.
+1:53:56
+Yeah I know. Absolutely. You can do that.
+1:54:01
+More questions. Good.
+1:54:06
+All right. You'll see a shot there on the side.
+1:54:18
+And the question is. What short is this?
+1:54:24
+Is this a heat map? A missingness map. A matrix plot or tabular plot?
+1:54:32
+Okay, yes. So that's a missingness map, right? So in the pre-processing lecture, I showed you this map where we basically color code, uh,
+1:54:55
+all the items that are missing, and then you can make, uh, an easy distinction, say, okay, these whatever.
+1:55:05
+This is there, uh, what is that? Six, six different attributes.
+1:55:12
+I can't really see it even with my glasses, uh, that have like the rows where they are almost colored in almost all red.
+1:55:18
+Right. That means we have barely any observations there, so we might as well just drop these rows.
+1:55:25
+And then you have a couple of columns where you also have a lot of observations missing.
+1:55:32
+So you see here these orange stripes. Uh and you would probably also want to remove these records.
+1:55:38
+Yeah. In the version that I showed you, it was a little better organized because they did the sorting right.
+1:55:45
+They sorted all the data records with, uh, high numbers of missing values to one end and all the,
+1:55:51
+uh, attributes with, uh, a lot of value is missing to the other end.
+1:55:57
+And then you had these, uh, regions into which the missingness plot was kind of divided.
+1:56:02
+Yeah, but nevertheless, a missingness map. Uh, yeah.
+1:56:08
+Questions about this. Good.
+1:56:14
+All right. Question number nine.
+1:56:31
+To sample 1000 EU students proportionally across faculties, you use stratified sampling, uniform sampling, random sampling or quota sampling.
+1:56:40
+Yes. So stratified sampling is the right answer here.
+1:57:02
+And the key term is here proportionally. Right.
+1:57:07
+So, uh, we have the different faculties.
+1:57:11
+We know, like the percentage of the student body that each faculty makes up.
+1:57:15
+And we want within our sample of a thousand students to have the exact same makeup, the exact same percentages.
+1:57:22
+So what we do is we then take our thousand students and we stratify them up ahead and say, okay, we need whatever it is, 250 students from that,
+1:57:30
+and we need 150 students from tech, and we need 300 students from health, and we need another 300 students from BS or whatnot.
+1:57:41
+Right. And then you go out and you sample these 300, 150,
+1:57:50
+250 students individually so that in some they make up the 1000 and they are exactly proportional to the underlying distribution of these faculties.
+1:57:55
+When you use random uniform sampling, you would also get there, but only kind of in a roundabout way.
+1:58:06
+Yeah. So if you sample from the whole student population, a thousand students,
+1:58:14
+you would probably also get a number of students that is close to being proportional but not exactly proportional.
+1:58:21
+Yeah. And quota sampling is where you no longer want necessarily proportionality, but where you look at fulfilling a particular quota,
+1:58:30
+say, okay, out of these 1000 students, I want 500 to be male, 500 to be female for whatever reasons.
+1:58:39
+Yeah. And I gave you one, um, example for the use of quota sampling.
+1:58:48
+And that is if you want to do statistical analysis also over minorities.
+1:58:55
+And if you would sample, uh, proportionally, then you would only have 1 or 2 of, uh, certain minorities in your sample.
+1:59:02
+And that's not good enough to make any statistically significant observation over them.
+1:59:12
+So to say, okay, I want to sample proportionally, but in each sub cohort there should be at least I don't know, 10 or 15.
+1:59:18
+Yeah. There's kind of a minimum that needs to be there, a quota that needs to be fulfilled.
+1:59:29
+Questions about this. All right.
+1:59:36
+Question number ten. Which stage of the design activity framework yields hi fi mockups or prototypes that deploy stage,
+1:59:56
+the ideate stage, the implement stage, or the mic stage? Very good.
+2:00:07
+Yes. So the idea stage.
+2:00:27
+This is where we get low fi mockups from. Yeah.
+2:00:34
+Think five design sheets method. Out of the five design sheets comes a sketch that is a low fi mock up of your visualization.
+2:00:37
+Then comes the make stage. This is where you implement a little prototype without a lot of effort,
+2:00:48
+just to kind of have something interactive that you can already throw at the user to kind of see what comes back and whether they like it.
+2:00:53
+That's the main stage. And then comes the deploy stage.
+2:01:00
+Out of the deploy stage comes the finished visualization.
+2:01:05
+It's no longer a prototype. Now that's the finished software. And there is no implement stage in the design activity framework.
+2:01:09
+Questions. Good.
+2:01:20
+Good. Shaking things up there. Little. That's good. All right.
+2:01:33
+Question number 11. Last observation carried forward.
+2:01:38
+That is a clustering method. Sampling method an imputation method or an interpolation method.
+2:01:48
+Okay, so last observation carried forward does not interpolate anything.
+2:02:11
+It just takes.
+2:02:18
+If I'm if I'm missing a sensor reading at a particular point, it just carries forward the last sensor reading I have and uses that instead.
+2:02:20
+The next one. Oh still no new value. Oh well, I still use the old one.
+2:02:30
+Oh, still no new value. I still use the old one. Oh. Finally a new value came and then I used that new value.
+2:02:34
+Yeah. So last observation carried forward. Yeah. Think again about the extent the validity of the data.
+2:02:39
+They say the data value the the reading is valid until the next valid measurement comes in.
+2:02:46
+Yeah. That's last observation carried forward. And that's an imputation method.
+2:02:55
+So whenever you're missing a value, you're just using the last value that you had.
+2:03:00
+Interpolation would mean that you are taking the last value you had and the next value that you get, and then you interpolate between them.
+2:03:06
+Kind of formatting average or something like this, and then use that instead.
+2:03:15
+Yeah, but that's not what we're doing here. We're not interpolating. It's not a sampling method and it's not a clustering method.
+2:03:19
+Questions about this. Already.
+2:03:28
+Next one. Question number 12. What is contrast by the way is contrast a Gestalt principle a difference in color.
+2:03:46
+You a difference in luminance or difference in saturation. Yeah, exactly.
+2:03:59
+So it's definitely not a gestalt principle, right? Style principles are about showing that things belong together, that they are grouped.
+2:04:21
+Yeah. And contrast. It's already in the term. Right.
+2:04:30
+It's about setting things apart from each other. So difference in color you also not contrast.
+2:04:34
+Difference in saturation. Alternate contrast. Contrast is the difference in luminance.
+2:04:42
+So you have a color with a high luminance and a color with a low luminance.
+2:04:47
+Yeah. Meaning one that appears to us as bright and one that appears to us as dark.
+2:04:51
+They would then be contrasting colors. Questions about this.
+2:04:58
+Most of you knew that. Yeah.
+2:05:04
+No, there is a it's a definition. Contrast is defined as a different illuminance.
+2:05:16
+There is, uh, no other way around it. Yes, there may be the colloquial use of the term contrast, but that's not how we use it here.
+2:05:21
+Right. Contrast means one very specific thing. Yeah.
+2:05:28
+And that is difference in luminance. If you look at the slides again also about the background foreground contrast and how to actually measure that.
+2:05:32
+That's always about the luminance of these colors huh.
+2:05:41
+Yeah. So that is I mean that's why we're doing this here.
+2:05:45
+Right. This would be the expected answer at the exam. Boom.
+2:05:50
+Done. Next question. Right. Uh, yes.
+2:05:54
+More questions. All right.
+2:06:01
+What is luminance, by the way? Yeah.
+2:06:13
+No. No, almost.
+2:06:24
+But no. Lumens is the perceived brightness of a color.
+2:06:27
+Yeah. So I gave you these examples that we have two colors that have exactly the same brightness values, yellow and blue.
+2:06:35
+But still the blue appears to our eye as darker as the yellow.
+2:06:44
+Yeah, that's the perceived brightness. I would also count it if you said if I put the color image on a photocopier and turned it into grayscale.
+2:06:49
+Then that's luminance, right? That grayscale is the amount of luminance in each color.
+2:07:05
+Good. Then. Question number 13.
+2:07:15
+Which of these is not an imputation method? Linear interpolation.
+2:07:27
+Use of mean value. Pairwise substitution or linear regression.
+2:07:33
+So Imputation means that we have a missing value, and we somehow want to fill in another value for it.
+2:07:58
+Linear interpolation is one way to impute it. Now we take we take the value to the left of it and the value to the right of it.
+2:08:10
+We average them and then we use that average right. It's the same as use of mean value by the way.
+2:08:20
+If you take the mean value as the mean value between the two neighboring ones.
+2:08:29
+Right. You could also use the mean value of the overall data set and use that to impute linear regression.
+2:08:33
+Another imputation method I showed you here, you compute the regression line for the data.
+2:08:40
+And then whenever an observation is missing, you just use the value from the regression line.
+2:08:46
+Yeah. So that's for pairwise you have you have x and you have y.
+2:08:52
+If you are missing x then you just look for the same Y and fill in the x on the regression line.
+2:08:56
+If you have the missing y but you have x given, then you look for the x and you'll read off the y and you use that.
+2:09:04
+Yeah. So you kind of use one variable to kind of compute what the other should be.
+2:09:10
+You make a. Does that make sense. Yeah. Good. So that's the linear regression.
+2:09:17
+And there is no such thing as pairwise substitution. There is only pairwise deletion.
+2:09:23
+And pairwise deletion is an amputation method, not an imputation method.
+2:09:30
+So that's about removing data items. So those 11 of you you were really on top of your game here.
+2:09:35
+All really lucky questions. All right let's see where am I here.
+2:09:44
+Good, I think. Two more questions. Question number 14.
+2:10:02
+Completion items. Mantra over. First something something.
+2:10:11
+And then details on demand. Zoom and pan. Zoom and filter.
+2:10:14
+Drill down or explore further. Over your first zoom and filter details on demand.
+2:10:18
+You need to know that in your sleep, right when I wake you up at night.
+2:10:43
+Schneiderman mantra. You're like. Overview. First, zoom and filter details on demand.
+2:10:47
+Right? And then we can start discussing what does that actually mean and focus on context and overview in detail.
+2:10:51
+Right. But this is like I mean there's a reason why it's called a mantra, right?
+2:10:57
+It's a it's like at the, at the foundation of almost all visualization systems out there.
+2:11:02
+And as I've shown you also other UIs.
+2:11:11
+Yeah. Like the, uh, PowerPoint there with the overview and the details and so forth.
+2:11:15
+Questions about this. Mhm.
+2:11:21
+And final question. Not sure if metal can still be beaten there in histograms.
+2:11:33
+The bars can be reordered.
+2:11:46
+Should be spaced 50 to 75% of the bandwidth, can be cut on the y axis, or should correspond to the same bin sizes.
+2:11:51
+Yes of course. So of course in histogram you cannot reorder the bars because uh,
+2:12:10
+the x axis is actually a quantitative axis and the bars have an inherent order to them.
+2:12:18
+You cannot take them out of order because it is a quantitative axis that you have only cut into slices where one of these bins end,
+2:12:24
+the next one starts. So there should also be no space in between the bars.
+2:12:35
+You only do this for bar graphs, not for histograms. You can definitely not cut the y axis.
+2:12:42
+Whoever put this there please, you know, seek help. Come. Come to the office.
+2:12:48
+Our we need to discuss this, uh, and should correspond to the same bin sizes, of course.
+2:12:52
+Right. So otherwise you're comparing apples with oranges. Yeah.
+2:12:59
+All right. So let's see where we are here.
+2:13:05
+Oh, look at that. Oh, medal.
+2:13:10
+Who's medal? Over there. Congratulations. So I'll, uh.
+2:13:14
+I'll give it to you. Otherwise, I have to cut and blur the faces. And it's always a, uh, with the GDPR.
+2:13:21
+Things on these video recordings are ridiculous. Uh, but, yeah, I will get up to you.
+2:13:27
+So thank you very much. I hope you have now a good idea over the first half of the semester.
+2:13:31
+Um, and then we're going to talk about the exam a little more on Wednesday.
+2:13:39
+And if you have time already before Wednesday, uh, click that link for the mid-course evaluation and put in a bit of feedback.
+2:13:45
+That would be really helpful. Thank you very much. And of course, office hours are open later once I'm back in the office.
+2:13:53
+Bye bye.
+2:13:59
+And I have like a little mic. Good for you. Group number ten. So, uh, unfortunately, you're not here, so I guess we have to eat your make good.

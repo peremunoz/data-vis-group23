@@ -1,0 +1,2299 @@
+	
+Powered by Panopto
+
+oldvideos
+chevron_right
+lecture13
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Good morning everybody. Good to see you all here this morning.
+0:01
+The plan for today is, well, basically just one big lecture.
+0:05
+Uh, we have a a big topic to cover today, which is why I, uh, set aside these three hours, actually, to do so.
+0:11
+And that will be visual analytics.
+0:21
+Before we dive into visual analytics. The, uh, of course, obligatory, uh, quiz at the beginning.
+0:25
+So let me move my browser here.
+0:35
+Now cancel. And.
+0:40
+Here we go. I already got one notification that, uh, internet connection is unstable, so expect some hiccups along the way.
+0:47
+We'll see. Then let's get started.
+0:59
+Five questions. And the first. Is this one?
+1:05
+Which of the following is not a form of 3D data?
+1:12
+Volumetric data on geometric data point clouds or projection data.
+1:17
+Yeah. Well done. So volumetric data is of course 3D.
+1:33
+It almost is part of the name.
+1:39
+Yeah, that's what comes out of a CT scanner or an MRI scanner where you have a block.
+1:42
+Yeah x y z of voxels with density values.
+1:50
+Uh, depending on what kind of tissue. Yeah. Whether it is muscle tissue or bone or whatever it is.
+1:55
+Uh, the CT scanner finds there. So that's volumetric data.
+2:02
+That's inherently 3D geometric data.
+2:06
+That is CAD data. Yeah.
+2:10
+So if you have an architectural drawing of some 3D model of a new building, that's all geometry.
+2:14
+Yeah. So there are lines. There are curves. There are.
+2:22
+Yeah. So that's again 3D data. Geometric data point clouds.
+2:26
+Um. Stephanie had in her lecture.
+2:30
+The example from photogrammetry show where you basically have a 3D, uh, camera, a 3D scanner,
+2:34
+so that for each pixel in your image that this camera takes, you also get a depth value so that you know how far away from the camera it is.
+2:42
+Yeah. And that gives you then these point clouds.
+2:54
+She had this, uh, view of, I don't know, some building that she was kind of rotating a little bit and you could see the points, uh,
+2:57
+slithering around their projection data that is, uh, data that, uh, was 3D in the past, but has then been projected down into 2D.
+3:04
+Yeah, the simplest being. And, uh, Stephanie mentioned it as well, the orthographic projection.
+3:19
+That's the one that you use a lot in buildings because angles stay, uh, uh, the same as they were in 3D.
+3:25
+So they are then in 2D. Also, lines that are parallel remain parallel, etc.
+3:35
+Yeah. So, uh, that's where you actually have basically a 3D model and then you project that once to the side ones to the bottom and ones to the back,
+3:41
+so that you have all three perspectives, uh, of that, uh, I guess 3D image or 3D, uh, you know, 3D volume or 3D geometry,
+3:51
+depending on what it is projected into these, uh, three different projections.
+4:02
+So that's projection data. And that is inherently 2D.
+4:07
+Most of you knew that. That's wonderful. Questions about this.
+4:12
+All right. And let's see.
+4:19
+All right. Then question number two.
+4:31
+What is the 3D equivalent to a pan and zoom?
+4:42
+Is it contouring and tracing? Is it orbit and fly through?
+4:47
+Is it situation and immersion? Or is it shadowing and ray marching?
+4:50
+Yes. Orbit and fly through. Exactly.
+5:04
+So all would. Meaning you have your 3D object sitting in the middle,
+5:07
+and then your camera is orbiting that 3D object as a moon orbits the Earth so that you can kind of see it from the outside, from all possible angles.
+5:12
+That would be the equivalent to panning. The fly through is where you dive into your 3D model.
+5:23
+You fly through once. Yeah. So that's kind of where you go inside.
+5:28
+You look around and then you pass through it basically.
+5:32
+Yeah. So the others, uh, I guess, don't really have anything to do with, uh, interaction at all.
+5:36
+These are just words that I took from the lecture, but from like various pieces, some of them are about rendering, some about.
+5:45
+Yeah. So, uh, that's not really just words that I cobbled together.
+5:53
+Questions about this. Okay.
+6:00
+So every one out of the top ten. Knew that.
+6:15
+Let's move on then. Question number three.
+6:20
+Which mechanism maps a voxels density value onto color and opacity.
+6:29
+Ray tracing transfer function, marching cubes or Phong shading.
+6:34
+Yes. So that's the transfer function?
+6:50
+Yeah. The transfer function takes, uh, this volumetric data with the voxels we have inside.
+6:55
+As I told you already, that each voxel basically contains a density value.
+7:02
+Yeah. So if in that voxel that belongs to a bone structure, the density will be higher than if it would belong to some muscle tissue, for example.
+7:06
+Yeah. Then the density would be lower.
+7:19
+Now depending on what we want to bring out in our visualization, we now of course we can show this block of densities.
+7:21
+Right. So for example we mapped then uh the muscle tissue to transparent.
+7:30
+Yeah. Alpha value 255 so that it becomes invisible.
+7:38
+And we can kind of see through the muscle tissue and see for example, the bone structures or the vessel structures in there.
+7:45
+If we are interested in blood vessels or whatever is going on inside there.
+7:52
+Yeah. So that's what we use this transfer function for.
+7:56
+Now, I had this exchange with, uh, Stephanie last week about how to actually set this transfer function.
+8:01
+And it's not a, not a simple task here to kind of find the exact right values to make transparent and the others to turn into color.
+8:06
+Maybe you want the, uh, vessels you want in red,
+8:17
+because black blood is kind of reddish and you want your muscle tissue or maybe in some kind of a pink shade or whatever,
+8:21
+but you wanted a little semi-transparent so that you can still see it, but you can also see the vessels inside.
+8:29
+Yeah. So you are mapping all of this using this transfer function.
+8:37
+Ray tracing, uh, was also a popular choice here.
+8:44
+Ray tracing has nothing to do with that.
+8:49
+So once you have actually set that transfer function and now you need to generate an image, what you do is you have your camera.
+8:51
+And you have your. CT volumetric data block here.
+9:01
+And then what you do is you should race from that camera onto that block and the first voxel it hits.
+9:07
+That's the color and opacity it gets.
+9:16
+Of course if it's opaque then it goes further through until it's actually hit
+9:20
+something that has a color so that you know what to show in this 2D image.
+9:24
+Marching cubes was for extracting 3D ice for surfaces.
+9:32
+Yeah, so similar to the, uh, 2D contour lines that we discussed for Isuppli maps.
+9:37
+Yeah. Where we had our data distributed over the map.
+9:46
+And now we wanted to find regions in which the data has similar values.
+9:50
+I told you that we are kind of moving from pixel to pixel, walking this threshold and kind of tracing this contour line in 2D.
+9:56
+That was the marching squares algorithm. The 3D version of it is then the marching cubes algorithm, with which we can trace the blood vessels,
+10:05
+with which we can trace the bone structures, etc., and extract the surfaces.
+10:14
+And form shading or something. Uh, just to make 3D objects look more realistic and not as faceted.
+10:20
+With this, uh, mesh structure being visible, but that actually the ball that Stephanie showed that was actually shown as a ball,
+10:29
+and not just as if, I don't know, like a diamond.
+10:36
+Right. Which has all these facets. Uh. So transfer function.
+10:39
+Right answer here. Let's see if that's our top ten.
+10:45
+I'm not entirely. All right.
+10:52
+Next question. Question number four. Which of the following approaches are used to visualize volume data?
+11:02
+Volume rendering, point based rendering and splatting surface extraction and rendering, all via framing and texturing.
+11:14
+All right. So that was an easy one, of course, to show volume data.
+11:32
+You can do volume rendering. Volume rendering is exactly what I just told you.
+11:37
+With the ray tracing and the transfer function, right where you actually visualize the voxels,
+11:42
+all you do this ray matching where you are not just taking the first voxel you hit,
+11:47
+but you are actually following the path of the ray through the volume, and you're kind of aggregating all the voxels it hits in a particular way.
+11:53
+So that would be volume rendering. The other option is surface extraction and rendering.
+12:02
+Then the surfaces and then what's called indirect volume rendering.
+12:09
+Yeah. So this is where we actually use this marching cubes algorithm to extract the surfaces of
+12:13
+let's say the bone structures by walking along the density thresholds set so that we know,
+12:21
+okay, this will extract as exactly these bones and give us a nice geometric representation of that.
+12:28
+And then we just visualize that geometric representation.
+12:34
+Yes, point based rendering is of course only for this when you actually have a point cloud.
+12:39
+We are talking here about volume data, not about point based data. Yeah.
+12:44
+So. And wireframing and texturing is, uh, it's.
+12:49
+Yeah, it has nothing to do with it at all. Questions about this.
+12:53
+So that's an important distinction between direct volume rendering and indirect volume rendering.
+13:00
+Yeah. Here you use ray tracing ray matching. Here you use the matching cubes algorithm to extract the geometry and then visualize the geometry.
+13:06
+So basically turning your volumetric data into geometry data.
+13:16
+And then visualizing that. I look at that?
+13:21
+Good. Last question. Situated visualization shows data.
+13:38
+In its own environment, in virtual reality, by slicing the 3D volume or by combining 2D and 3D.
+13:53
+Yes. Situated visualization shows data in its own environment.
+14:10
+Is situated. Visualization would be if I had my smart glasses on.
+14:17
+Yeah, and I had an augmented reality view that above each of your heads I could see your GPUs.
+14:21
+Something like this. Yeah. Or how far you are with your course project.
+14:28
+Whatever it is. Yeah. That would be a situated visualization.
+14:34
+I see exactly the data tied to the objects to which they belong.
+14:38
+Yeah, that could be the same for, uh.
+14:45
+Yeah. Moving traffic. That could be the same in a factory scenario where you see the product, uh,
+14:49
+going around on the, uh, surveyor belts there and being assembled and whatnot.
+14:56
+So you have the data within that environment, and that's only possible in augmented reality.
+15:02
+In virtual reality, you don't see that environment anymore.
+15:10
+In virtual reality, you are in a virtual environment. You don't see the real environment anymore.
+15:14
+So you cannot really embed anything. You need augmented reality to do that, or extended reality as it's sometimes called as well.
+15:18
+Now what is a question? The environment.
+15:28
+There would be. Yes, that would be a form of, uh, so if you have this kind of pass through where you have a, uh,
+15:37
+camera that actually takes in the real environment and then renders it into the virtual, then I would still call that augmented reality, right?
+15:43
+Because you are not in a virtual environment. You still see the real environment.
+15:53
+Yeah. More questions. Good.
+15:58
+Nemo. Nemo in the room. Apparently not.
+16:22
+So Nemo is on zoom. Congratulations. Good.
+16:27
+That was our quick recap. From last week.
+16:37
+Any more questions about the lecture from last week? Something that came up while you were going over it again or reviewing it.
+16:42
+All right. Good. Then let's get started with visual analytics.
+16:52
+Visual analytics is a field that is very close to my heart.
+17:00
+I do most of my research in the field of visual analytics.
+17:05
+Um, visual analytics is a young field, so I think it was uh, it started up in 2004, 2005.
+17:09
+I still remember, uh, being a, uh, young student right out of, uh, the Masters, uh, that this suddenly became a thing during my master's.
+17:18
+This was still called visual data mining. And then suddenly there was visual analytics, and no one was talking about visual data mining anymore.
+17:28
+The idea is the same that basically what we are doing in this case here is that we are combining visualization with really advanced data processing,
+17:36
+and not just this little pre-processing step and filtering step that we have in our visualization pipeline.
+17:47
+No, we have the whole data mining pipeline knowledge, uh, discovery, uh, pipeline.
+17:54
+And we kind of intertwined with our visualization pipeline.
+18:02
+So visualization and analysis data mining are kind of tied together.
+18:08
+And you will see what that means in just a moment. So this lecture ties very much into.
+18:17
+For those of you who have heard or are currently hearing, uh, the data mining course or the advanced data mining course.
+18:25
+Uh, this is basically where the overlap is and where we come together.
+18:32
+Last year, uh, I had a student coming up to this lecture to me and said.
+18:39
+This is why I came here. This is. This feels so natural. This is how I always thought visualization should be.
+18:44
+And I couldn't agree more. To me, this is also kind of the natural evolution of visualization.
+18:50
+Yeah, visualization. Of course, you don't need this for creating a figure for the newspaper, right?
+18:57
+That's just plain old visualization. You take your data, you map it, you let people read it.
+19:04
+But here interaction becomes a crucial part going back and forth with that algorithm underneath.
+19:09
+So. That's what we are going to look at today.
+19:15
+You see here? Almost done. Next week there is a recap lecture, which by the way is a blackboard lecture again.
+19:21
+So, uh, if you have, uh, the chance to prioritize, uh, it makes a lot of sense to,
+19:29
+to come here and to think along while we are working on the blackboard for this.
+19:36
+Good. So this is Jim Thomas, who, uh, unfortunately, died a few years ago.
+19:45
+I still got, uh, to know him. And he is the inventor of visual analytics, you could say.
+19:53
+And here he explains in this little YouTube video what visual analytics is in or how he envisioned it when he invented it.
+19:59
+History of where we all started. And there are a lot of us in this community started in scientific visualization,
+20:11
+where we're working mostly with these nice science numbers, had a good science foundation.
+20:16
+Then we went into information visualization where we were doing dealing with abstract information spaces.
+20:21
+The reason that neither of these are addressing these is now we need to get into the decision sciences, the analytical sciences.
+20:27
+How do we actually make decisions when we're posed with all of this information.
+20:34
+And that requires different disciplines that are traditionally involved in these two core science.
+20:38
+It involves decision sciences, cognitive and perceptual scientists on a whole different degree.
+20:42
+But it also involves that the data base that folks and the knowledge engineering folks know.
+20:47
+How do you represent information?
+20:53
+How do you build knowledge structures that can then be used in order to in order to make decisions based upon these structures?
+20:55
+So it's a much broader science agenda. And so you'll see a lot more interdisciplinary, uh, teaming actually interdisciplinary.
+21:01
+There's going to be a, a contact sport, if you will, in terms of being able to do this.
+21:08
+And so we don't want to do this separate from these other communities, but we want to do is engage these other communities in order to do this,
+21:12
+is this science and technology will have an enormous impact on how all of us deal with masses of information.
+21:20
+Its time has come. Now's the right time to do it.
+21:27
+And we've used the phrase detecting the expected and discovering the unexpected.
+21:31
+That's really what we all want to do with our information spaces. We want to discover what we think is in there.
+21:36
+We want to detect what we think is in there. But also we want our information spaces to know,
+21:42
+to give us the clues that we can discover what may not be in our information spaces and give us that degree of insight.
+21:47
+And that's what this is all about. It's all about visual and analytics and insight.
+21:54
+So a couple of things to parse out here. One is that, uh, he clearly makes the connection to the decision making.
+22:01
+So this is not just visualization for its own right,
+22:12
+but it is visualization as a tool of visual analytics as a tool to support better decisions, data driven decisions.
+22:17
+The second thing that he mentions, and that's also important, is, um, this, uh, I guess thinking of working with data as a contact sport.
+22:25
+Yeah. So you are no longer detached from your data.
+22:39
+You're running the script, you're watching whatever comes out. No, you are actually in there.
+22:43
+You get your hands dirty, you're teasing the data part. You're looking at, uh, it's different aspects, different facets,
+22:48
+etc. we will see a couple of examples that illustrate what this means or could mean in just a moment.
+22:55
+And the third aspect was, uh, what he mentioned at the end, this, uh, I guess, catchphrases that they, uh, even, I think, trademarked, uh,
+23:02
+for, uh, for visual analytics of, uh, detecting, uh, the expected and discovering the unexpected, which is very much, again, what we want.
+23:12
+Right. We want to see. Okay. Yes. What I kind of think should be in the data is actually there.
+23:24
+But it should also bring out if anything is missing.
+23:33
+And that's actually quite a big. Challenge.
+23:36
+How do you visualize something that's not there? Know, there's no data point that you can map on to a mark and a channel because it's not there.
+23:39
+So how do you actually do that? Yeah. It's not uh, it's I would even say it's in many regards still an open research question.
+23:48
+Visual analytics. Um. Has.
+23:59
+Let me. Come on. Next.
+24:04
+Yeah. So here is the first definition they came out with.
+24:08
+Visual analytics combines automated analysis techniques with interactive visualization for an effective understanding,
+24:12
+reasoning and decision making on the basis of very large and complex data sets.
+24:20
+And, uh, this definition nicely brings together the automated analysis techniques.
+24:26
+So think data mining. Yeah. Uh, and or machine learning or whatever you want to call it.
+24:33
+And the interactive visualizations. So why talk about visual analytics at all?
+24:39
+Because visual analytics comes with some challenges that you may not necessarily have.
+24:48
+When dealing with, uh, visualizations per se.
+24:55
+One is. That when you combine these two sides.
+24:59
+Data mining, machine learning on one end, the back side,
+25:05
+basically the back end of visual analytics and interactive visualization on the front end, you run into an issue because there is a clash.
+25:10
+These data mining methods often take a while to process the data.
+25:19
+So it's not uncommon to issue a script or run a script and then go and fetch a coffee and come back five minutes later to then get the result.
+25:24
+But that's not how we used to work with visualization, where we kind of zoom in,
+25:34
+we select, we drill down, we filter, and we want to see changes immediately.
+25:39
+We don't want to make one little change and then go and get a coffee.
+25:44
+Then make the next mouse click. Go get a coffee.
+25:48
+That takes away all the immediacy of actually getting our hands dirty and getting in there with the data.
+25:50
+So kind of negotiating how to how to resolve this issue of the long running computations in the back end and what the user expects,
+25:56
+the fast moving analysis that the user expects from the front end.
+26:07
+That's something that we need to address in visual analytics.
+26:12
+The next one. Is that the visualization now? Suddenly. It does not only need to show the data.
+26:17
+And only the data. But it also needs to show something about the underlying computational processes.
+26:25
+Yeah. So if the data mining algorithm is still running and I'm getting like, let's say a first, uh,
+26:34
+a preview of the clustering results, it's not refined yet, but I already get some to see so that I can work further.
+26:41
+I need to be able to gauge how much can I trust my partner in crime,
+26:47
+the automated process that's running underneath while I'm doing the interactive data analysis.
+26:53
+The algorithm underneath is doing the automated.
+26:59
+Yeah. Number crunching. And I need to know up to which point I can trust the results.
+27:03
+Uh, and, and and how to steer and navigate with this, I guess, complex machinery in the back end.
+27:10
+And that needs to be shown somehow, right? I need I need this to be part of the visualization as well.
+27:20
+And then comes that, uh, I guess an important distinction is.
+27:28
+That we want to use visualization for problems that are ill defined.
+27:34
+Yeah, if they were crisply defined, we don't need the human user in the loop.
+27:41
+We could just run the algorithm, right, if we knew exactly what we were looking for.
+27:45
+Now there's no question about it. Yeah. We have an SQL query or we have whatever.
+27:49
+Something going on that gives us just that. We can code that.
+27:55
+But the moment it is ill defined it is not really, you know, generate some insight.
+27:59
+Yeah. Give me some insight in the data. What even is inside. What do I consider as insightful.
+28:04
+Yeah, that depends a lot on my mental map.
+28:09
+If you remember font wise model my knowledge about the data that I already have so that I can make this delta to the knowledge meaningful.
+28:11
+Gain some insight into the data. Visual analytics is also very much used for subjective tasks.
+28:21
+Analysis tasks. So you heard him say, confirm the expected and discover the unexpected.
+28:29
+What you expect. And don't expect that just in the eye of the beholder, right?
+28:35
+What I expect from the data. Uh, yeah.
+28:40
+If I look, let's say at the. Um, at the mass spectrometry data from uh, from my friends at and all uh, or at the Department of Food Science.
+28:43
+I mean, what do I know about mass spectrometry? Right? I mean, I have a very different expectation, and I get surprised much quicker.
+28:54
+Uh, then than the folks who actually know what's in the data and say, no, no, no, this is exactly how it should be.
+29:01
+Or no, this is not the, um, because they have background knowledge about the data that I don't have.
+29:07
+And so that is subjective visualization.
+29:12
+And the visual analytics process that works for me may not be the same as the visualization and the visual analytics process that works for them.
+29:16
+Often the aim of visual analytics is a moving target.
+29:26
+With each insight that we find our analysis coach.
+29:32
+So we say okay. We found something.
+29:35
+No. Why is that? Okay, so we have the next analysis question.
+29:39
+We need to find out. Okay. What may be the cause of that?
+29:42
+While we actually look for the cause of that, we see some other odd things that we need to kind of tag and follow along.
+29:44
+So it is it is kind of a never ending story.
+29:50
+While we are moving through the data, trying to find the answer to one question, three more questions pop up.
+29:53
+It's kind of side quest, so to speak, that we then go on, you know, and then while we do them,
+30:00
+we see another three questions popping up because we discover something else.
+30:04
+Yeah. So it is not something that you design once and for all, but where you need to constantly adjust the visualization.
+30:09
+It just also possibly the underlying data mining methods you're working with.
+30:19
+Or at least we parameterize them to follow up on your shifting analysis interest.
+30:25
+Think again about fun bikes model. The specification that generates our visualization is constantly adjusted depending on the knowledge I gained.
+30:33
+Then we go into the exploration step, which means a change of the specification, which again then yields a new visualization and so forth.
+30:45
+Yeah. And we also use visual analytics for, uh, analysis questions that are constrained in some form.
+30:53
+So for example, uh, we need two results.
+31:02
+And these results need to be ready within five minutes.
+31:07
+We don't care. We need the best possible result within five minutes.
+31:10
+Yeah. So one example is for example, um, disaster recovery.
+31:14
+You also have an earthquake somewhere. You have different data sources coming in.
+31:19
+You have satellite images, you have drone footage, you have, uh, social media feeds, you have all kinds,
+31:23
+and you have only a limited number of, I guess, personnel that you can send out of aid that you can kind of fly in.
+31:28
+So where do you get the most bang for your buck? Where can you save the most lives?
+31:39
+Yeah. And you cannot wait for two days to find the perfect decision.
+31:44
+But you have to make a decision in five minutes, and then it's go time.
+31:49
+Yeah. So that's also a situation where, um, visual analytics comes in where the human user needs to say, okay, yes, this is plausible.
+31:52
+I can do this. This is kind of out of the question.
+32:03
+I know that it may be an optimal solution for the algorithm, but it's not an optimal solution for the situation I have here in front of me.
+32:05
+Right. So they only can gauge what is possible and what not and which route to go through.
+32:13
+So all of these cases need the human user in the loop.
+32:18
+You need someone who actually has the background knowledge to, uh, to decide what is an inside, what is expected or, and expected.
+32:23
+What is the next step in the analysis workflow?
+32:35
+What is the side quest I want to go on? Yeah.
+32:38
+Or what are the constraints within which I'm working? So enough talk from my side.
+32:41
+Let me give you a couple of examples. This video clip is demonstrating the Pollux Cluster first system.
+32:47
+Uh, just as a recap, the computational pipeline here to generate this projection is we start with the set of weights,
+32:56
+which at the moment are all initialized to one, as well as the input data.
+33:03
+Here are all of the dimensions that are a part of this data set.
+33:07
+And we run, uh, K-means clustering on it, uh, a thousand times and take the best clustering result.
+33:12
+This is the best clustering result that's generated. And then we take that and project it down into this 2D space using some selected set of edges.
+33:18
+In this case I have the centroids connected to each other and the centroids connected to the nodes within their cluster,
+33:27
+as well as the nodes within the cluster are all connected.
+33:34
+And so that means that the distance between clusters currently matters, and the distance internal to clusters matters.
+33:38
+So two clusters that are closer together are more similar to observations that are closer together are more similar.
+33:45
+You can see that there's this details on demand interaction that pops up whenever I hover
+33:51
+over one of the states to show what the exact data is for each one of these variables.
+33:55
+So I want to replicate the usage case that was shown in chapters seven and eight.
+34:02
+Uh, and that usage case is trying to create a midwestern States cluster.
+34:07
+Uh, the goal is that this cluster here in the top left is going to be our Midwestern States cluster,
+34:12
+because it already has seven of the 12 necessary states.
+34:17
+And so the first interaction is to grab the state, Ohio, out of this kind of Southern and Middle Eastern,
+34:21
+uh, states cluster and pull it over into our Midwestern states.
+34:29
+When I do so, you can see that while this cluster expanded a little bit because it got something new and unfamiliar introduced to it,
+34:35
+um, and then all of the weights that are listed over here have updated.
+34:43
+So because we're using a first directed graph, the weights that are smaller have a greater impact on the clustering assignments.
+34:47
+And the weights that are larger have less of an impact. Uh, and so for example, the high school graduation rate is 0.456.
+34:54
+This is something that's very important to this interaction that we just performed.
+35:02
+Uh, and something that's not going to be so important to some larger value.
+35:06
+Uh, so for one example, the area of the state 1.324 is something that is not so important to this clustering assignment.
+35:10
+Right now Ohio is fixed in place. If I release it, it's going to get pushed toward the outside of the cluster because, well,
+35:19
+we've only given it one interaction so far, and the system isn't quite sure how Ohio is supposed to fit into this best.
+35:26
+So it's kind of pushed to the outside for the moment. Um, but no other, uh, observations were reassigned to another cluster at this point.
+35:32
+The second interaction is to grab Michigan and also bring Michigan up into this cluster.
+35:40
+So when I do that, well, now two other things are going to get assigned.
+35:46
+West Virginia gets pulled into this cluster of generally rural low population density states, uh, Maine and Arizona and Nevada and New Mexico.
+35:49
+And then also Minnesota got pulled in to our Midwestern States cluster, which, again,
+35:59
+is something that we wanted to happen because while Minnesota is a midwestern state,
+36:03
+the system is starting to learn some of these commonalities between the Midwestern states and pulling states and that meet those commonalities.
+36:07
+Uh, so I can release Michigan. Michigan gets pushed toward the outside, Ohio starting to fit a little bit better in the rest of the cluster.
+36:17
+We can move these states around a little bit and try to see just how best they fit inside of the projection.
+36:23
+Uh, in this case, I tried to move Ohio up to see if it was related to anything Nebraska, Kansas, Oklahoma.
+36:29
+It turns out it really isn't. It wants to be closer to Indiana in Michigan, which geographically makes sense.
+36:35
+Uh, the next interaction is going to be pulling Illinois up into this cluster, and that's going to change a whole set of things.
+36:41
+The important ones for this cluster here are it's going to grab Wisconsin and pull it into this cluster,
+36:48
+which is something we want because Wisconsin is a midwestern state, but it's also going to get Arkansas good.
+36:54
+You get the idea. Yeah, yeah, I know, I know.
+37:00
+Why is it stubborn? So you get the idea that basically the human user and the clustering algorithm are working together in concert.
+37:05
+You are the clustering algorithm trying to find commonalities and the human user
+37:14
+adjusting things instead of painstakingly adjusting these weights until finally.
+37:18
+The stupid machine in the back and knows what to group together and what not.
+37:26
+They work together. The human is just dragging things into the cluster out of some clusters,
+37:30
+kind of educating the system of what it is that they want, and then as a result, the weights are adjusted automatically.
+37:36
+So something that, uh, talking to to some of the um, PhD students, for example, from Department of Natural Sciences, chemistry,
+37:46
+biology, etc., where they spend days to actually find the right clustering method mechanism to get the results they want.
+37:56
+Here we train our clustering mechanism and tell it and within five minutes we are basically done.
+38:05
+Yeah. And we have then our clustering mechanism set up and can then see from the weights okay.
+38:11
+This seems to be important for this clustering of Midwestern states.
+38:17
+These are the characteristics that they share.
+38:22
+And that will then bring them together into this cluster. And also working together with the number crunching.
+38:25
+Yeah. This not running. As a preprocess.
+38:32
+And then I'm looking at the result. They are basically intertwined.
+38:35
+Yeah, there's a bit of clustering going on that I make a few adjustments, then there is more clustering going on.
+38:39
+I make another few adjustments here. More clustering. You see that then?
+38:44
+Uh, also the algorithm makes reassignments within these cluster structure.
+38:48
+The next video, uh, is again something that is not so much about clustering.
+38:53
+This is more about information retrieval. So the back end is information retrieval.
+39:00
+We are using the power of the computer to quickly bring up uh, and find related information.
+39:04
+And then you see the uh user working with that.
+39:12
+So let me go into that example here.
+39:16
+Yes. We present Pivot Slides,
+39:20
+an interactive visualization system for exploring faceted data sets which provides
+39:23
+not only efficient faceted browsing capabilities for implicit relations,
+39:28
+but also flexible analytical functions to reveal explicit data relationships.
+39:32
+The pivot slice interface contains the following components A search and operation panel,
+39:36
+a history panel, an information panel, a main canvas, and a cell relation panel.
+39:41
+Suppose that the user is a graduate student in the data mining group,
+39:47
+who is interested in visualization, and wants to find new research opportunities.
+39:51
+After loading the data set, Pivot Slice presents the entire citation network on the main canvas.
+39:55
+Just after the user types data.
+40:01
+In the search box, a dropdown panel appears containing a list of matched items where the keyword data mining catches his eyes.
+40:03
+So the user creates a filter with this keyword, which divides the data in two parts with smooth animation.
+40:11
+However, not a lot of papers are filtered.
+40:17
+Then he searches the visualization and drags a common term data visualization onto the existing filter by hovering over a node.
+40:20
+The user can access its attribute details on the information panel.
+40:27
+When a group of nodes is selected,
+40:32
+a summarization of their metadata is displayed by ranking the categorical attributes with frequency and showing the numerical attribute ranges.
+40:34
+The user finds that information visualization, user interface, and visualization technique are the three top general keywords in this domain.
+40:42
+So he drags them onto another axis and clears the previous filter about data mining.
+40:51
+Similarly, he finds that most of the papers are published at three conferences, including info viz Chi and West.
+40:57
+So the user adds them to a data filter and further divides the canvas into a two
+41:04
+by two query table to clearly see the paper distribution over the conferences.
+41:08
+The user changes the node layout by aligning them with the conference facet.
+41:14
+Now he is curious about the citation patterns between these conferences, as he wants to submit his work to a well cited venue.
+41:18
+So he splits the filter by double clicking it and modifies the layout to the matrix style view for more clarity.
+41:25
+By observing the crossing links between cells and the color maps on the cell relation panel,
+41:32
+he finds that papers in info viz say a lot of papers from Chi and West, but the reverse is not true, especially between info viz and West.
+41:38
+Next, the user wants to narrow down his exploration with more specific popular topics.
+41:46
+So he goes back to the original view using the history panel. He then selects all the publications in the three.
+41:51
+Okay. I just, uh, stop it there.
+41:58
+So try that with SQL queries. Yeah.
+42:01
+This rapid insight into a whole corpus of literature.
+42:05
+And by the way, a very nice use of, uh, the trellis plot, if you have noticed.
+42:12
+Yeah. Where they split the data up into subsets depending on which conferences they came from, which keywords they were exhibiting, etc.
+42:17
+Very, very slick. Yeah. So again. The human user with whatever they are after.
+42:25
+They were not really clear about their analysis goal up front, otherwise it would be easy.
+42:32
+Yeah, there would be one SQL query, but no, they just wanted to see okay, what might be a good venue for my upcoming paper.
+42:37
+That's of course a very specified analysis goal.
+42:44
+And with the help of actually, you know, getting your hands dirty, diving into the data,
+42:49
+slicing and dicing it in different ways, looking at what keywords pop up, uh,
+42:55
+pulling them over, etc. uh,
+43:00
+they kind of started to get an insight and make sense of this corpus of literature that otherwise would be would be very hard to get.
+43:03
+Yeah. And like an intuitive sense. Yeah. To kind of see okay.
+43:13
+How are the papers distributed across years across, uh, conferences, across keywords and so forth.
+43:16
+So I'm going to skip this, uh, example here in the interest of time.
+43:24
+Uh, don't worry about it. It's just yet another example of how the machine works together, uh, with the human user.
+43:29
+And before the break, I just want to go very briefly into the theoretical background of, uh, visual analytics.
+43:37
+And. The most important aspect here to remember is Kimes ability matrix.
+43:46
+So on the x axis you see basically what the human is good at.
+43:54
+And the human is very good at having common knowledge and being creative,
+44:00
+finding creative solutions, etc. not so good at numerical calculations and data storage.
+44:05
+That's what the computer is good at. And this, I guess realization has then led to.
+44:12
+Visual analytics, where we basically say, well, you know, why should the computer do something that the human is good at?
+44:23
+And why should the human do something that the computer is good at? Let's just intertwine both with each other.
+44:29
+So that everyone can do what they do best. And then we get quicker to the result.
+44:37
+And what's missing here is the visualization. Where in this figure is the visualization?
+44:46
+What would you say? I mean, it's called visual analytics, right?
+44:53
+So the visualization is an important part of it, but it's apparently not in here.
+45:05
+What it actually is in there. The visualization is that red line in the middle that you see.
+45:18
+And that red line is you could see the communication channel between the machine and the back end and the human in the front end.
+45:25
+So whenever the machine has generated some clustering result, it will be visualized.
+45:33
+And that visualization is taken in by the human. The human can use it as an interaction.
+45:40
+Canvas can adjust that visualization, as you saw in that Pollock's example, drag items into different clusters, whatnot,
+45:45
+which in turn triggers another computation, the back end, and then a new output is being generated and so forth.
+45:52
+So the visualization is, if you want this red line here in the middle.
+46:01
+And that brings me to a different, um, definition of visual analytics,
+46:06
+which I like a little better than the original one, which says visual analytics combines the strength of both worlds.
+46:13
+On the one hand, they take advantage of intelligent algorithms and vast computational power of modern computers.
+46:20
+And on the other hand, they integrate human background knowledge and intuition to find good solutions.
+46:28
+And that is exactly what visual analytics is.
+46:34
+This combination with the visualization being the communication channel and its interactive visualization.
+46:37
+Right? Otherwise it would be only a one way communication of the system to the user.
+46:44
+But of course the user needs to make adjustments and, uh,
+46:49
+change the specification to talk in front of X terms so that then the back end can recalculate and generate a new visualization.
+46:53
+There are two important. Uh, there are two important, I guess, theoretical foundations to visual analytics.
+47:05
+The first one is called information foraging.
+47:13
+Which is the theory that basically humans look for, um, information.
+47:18
+Yeah, like insights in the data in the same way as, uh, I guess our predecessors, uh, our ancestors, uh, were hunting for food.
+47:29
+So they are foraging. We are foraging for these inside.
+47:44
+We are we are kind of exploring and hunting through these vast information spaces to find meaningful, uh, information nuggets in their.
+47:48
+Here is a comparison. Yeah. So that's the. Here is a comparison of the two.
+48:02
+So what for the animals is food? Uh, for us would be information.
+48:07
+What they call here the pet show for the animal. That's the site where they are basically looking for the food.
+48:17
+For us, that would be a website or a database or data set or whatever.
+48:23
+Foraging would be searching for food or searching for information.
+48:29
+Scent is, uh, what the animal, I guess, uses to assess how likely it is, uh, to find food in a given direction.
+48:33
+Yeah, same for us. Which link in the Google results to click on, which is the most likely to give us the information we need.
+48:44
+And then the diet. Yeah, that's basically the combination of all the different food types for the animals.
+48:55
+And for us it's the different information sources and the multimodality of the different information we can find.
+49:02
+Why is that important? Because we want to build systems that support this foraging.
+49:11
+Yeah. You could almost say it is almost a form of gamifying.
+49:19
+The whole idea of finding information in these large information spaces and to kind of explore,
+49:26
+as I already mentioned, right side quests popping up, etc.
+49:34
+Right. So there is a there is something to that that makes looking for information in our data sets enjoyable.
+49:38
+Yeah. And ties into these deep rooted, um, I guess behaviorist, um, notions that uh, that we are then using to say,
+49:47
+okay, you know, try to find, try to, to get to the end of that string of information, see where it all leads.
+50:00
+That's the first part. The information foraging. The second part is what's called sense making.
+50:10
+And since making is you see here, it's called an active two way process of fitting data into a frame.
+50:19
+That frame would be the mental model and fitting a frame around the data.
+50:28
+Neither data nor frame comes first. Data evoke frames and frames.
+50:32
+Select and connect data. When there is no adequate fit, the data may be reconsider or an existing frame may be revised.
+50:37
+There is a nice example of what that means.
+50:48
+There's this wonderful article that I linked to here that I all encourage you to read, uh, which is about a,
+50:51
+um, particle accelerator in Italy, where a few years back they found a faster than light particle.
+51:00
+So their measurements showed that they had a particle that moves faster than light.
+51:10
+And they were going over it again and again and again. No, that's what the data showed.
+51:16
+So what to do now? Discard the data. Because we know that you can move faster than light, or revise our frame or mental map and say, okay,
+51:21
+you know, there must be some mechanism that actually allows particles to move faster than light.
+51:32
+What they did is they made in a very secret conference where they invited all kinds of scholars from all over the world,
+51:39
+where they revealed that discovery. And, uh, they were then going over each and every detail of the measurements and whatnot.
+51:45
+And it took them months to find out that, I guess some read had gnawed on some, uh, uh, wiring, uh, in one of the sensors.
+51:53
+And, uh, so they did not actually find the faster than light particle, but the question remained, right.
+52:02
+I have this in my data. Now what? And that's exactly what sensor making is.
+52:11
+So you have your mental model of how the world works, and then you have your data, as long as they fit nicely.
+52:17
+Perfect. The moment you get a mismatch, that's where it becomes interesting.
+52:24
+And, uh, incense making theory. There are five what they say cognitive triggers.
+52:32
+So things with, uh, scenarios where, uh, the data may not match up with your mental model.
+52:38
+Uh, and actually, it's four that are relevant for us.
+52:47
+The one is called, uh, making Connections.
+52:50
+So where you have a new piece of information and you combine that with other information that you already have,
+52:54
+and suddenly you see a pattern that was not visible before.
+53:00
+How does that work? Why does it? Why is it there? Right. And you start becoming curious and going down that road and ideally getting some insight.
+53:05
+Finding coincidences. Yeah. You where you spot a relation that you don't quite understand.
+53:15
+And I'm sure that just happened by chance. Or is there a pattern there?
+53:22
+Can I actually repeat this? And this will happen again or what's going on there.
+53:26
+So again that's something that you in your visualizations try to bring out.
+53:30
+Uh, so that discoveries like these can be made spotting contradictions.
+53:35
+That's exactly what I was just talking about before with the faster than light, um, particle.
+53:41
+Yeah. Puts our mental or computational model in question and creates doubt.
+53:47
+Emerging curiosities. A single event or data item provoking further investigation.
+53:52
+Creating wonder. That's often what you have an outlier detection right.
+53:59
+So outlier detection is a very powerful tool to facilitate sense making through these emerging curiosities.
+54:02
+Why is that point line there? You know, it has no reason to be there right out of the room.
+54:10
+And then he has this fifth there, Gary Klein, who says, uh, what also leads to insight is to be in a state of creative desperation,
+54:15
+basically the, I guess, uh, report deadline for the course project coming up, uh, in just a week.
+54:26
+And, uh, that requires some very unorthodox approaches to take.
+54:33
+Um, and that may actually lead to a breakthrough because you are trying something no one else has tried before.
+54:38
+Okay. So the last one is not something that we usually support in visual analytics,
+54:46
+but the other four we try to support with techniques and visualizations so that they actually lead to insights.
+54:52
+And the people working with them can actually see something new in their data.
+55:00
+There are a couple of guiding principles that are very close to what we already have for visualization.
+55:08
+The first one is the so-called appropriateness principle, uh,
+55:15
+that says visual analytics should provide neither more nor less information than that needed for solving the problem.
+55:20
+You know that already from, uh, effectiveness?
+55:28
+Yeah. We, of course, need to provide a visualization that is effective for the task that is effective for solving the problem.
+55:32
+If my problem is finding out how many stations I have to travel with the tram line, I don't need a highly detailed geospatial map.
+55:40
+That's what I need. The tailored Metro map that is abstracting from the real world to support exactly that particular task.
+55:51
+The naturalness principle. Visual cognition is most effective when the presentation most closely matches the information being represented.
+56:02
+Yeah. Here again, uh, an image that you already know from the time this lecture on.
+56:11
+Right. Where of course. Uh, depending on the mental map that you have.
+56:17
+About time either as a, I guess as something ordinal that you can see growing up like this or maybe even as something there is,
+56:23
+uh, I guess a trajectory. Your time is kind of running along a certain, uh, timeline,
+56:34
+and you map that timeline directly into your data as these three forms of connected scatterplots do here.
+56:42
+So that's very close to our mental map.
+56:50
+This one here is very far away from our mental map, because it does not even have this ordering of the time points in them anymore.
+56:53
+Matching principle. Visual analytics must match the task to be performed.
+57:04
+Yeah, again, an example from the lecture that you already know where I have reordered the bar graph.
+57:09
+Depending on the task whether I want to do a comparison task.
+57:18
+Yeah. Then I use this one. Or whether I want to do a lookup task.
+57:22
+Then I use this one. Apprehension principle.
+57:25
+The content of the representation should be accurately and easily perceived.
+57:31
+Yeah. So basically you want to favor this over this.
+57:35
+And that was my quick and dirty introduction into visual analytics.
+57:43
+And we now take a break of 15 minutes until 1035.
+57:49
+And then we dive into progressive visual analytics.
+57:56
+So 1035 progressive visual analytics. Good.
+57:59
+So then let's talk about progressive visual analytics.
+58:04
+Progressive visual analytics is you could see a modern flavor of visual analytics.
+58:09
+And it's maybe ten years old, uh, and still developing.
+58:16
+Um, we are going to talk briefly about fundamentals of progressive visual analytics,
+58:22
+how progressive visual analytics is used, how it's being realized.
+58:28
+And then if there is time at the end, uh, I will also give you a very quick outlook on, I guess, a,
+58:34
+an even more recent interpretation of progressive visual analytics, which is called transient visual analytics.
+58:42
+You can find a good overview of progressive visual analytics in this book, which is free to download.
+58:51
+Um, so it contains everything you ever wanted to know about visual analytics?
+58:59
+Uh, in their. Let's talk about the fundamentals.
+59:04
+So you've already seen. This image.
+59:09
+And the issue I have already mentioned is that in usual in in regular visual analytics,
+59:14
+we have very quick response times on this end of the visualization.
+59:21
+Right. The users end. So we make a click, we want to see immediate feedback.
+59:28
+And on the other end, on the back end we have these rather long response times these long computation times.
+59:33
+And this is I guess what started progressive visual analytics, even though it has found many more applications since then.
+59:42
+Now to understand what would be an ideal response time,
+59:53
+we can take a look at the literature and the literature report on so called human time constraints.
+59:57
+It has this time constraint, which is called task completion.
+1:00:08
+Right. This is what, uh, you usually have for command line interaction.
+1:00:12
+10s would be a nice, I guess, completion time there.
+1:00:17
+So if you run, uh, in your Jupyter notebook, a command,
+1:00:21
+you would like the result to be back within roughly 10s so that you can then issue the next command and the next command, etc.
+1:00:26
+You know, this is usually where you initiate some computation, can be a query to a database.
+1:00:35
+It can also be a complex filter operation. Then you have the immediate response, and that's already a little more snappy.
+1:00:42
+This is where we want. Changes to be visible within one second roughly.
+1:00:54
+And this is what we use for indirect interaction. So indirect interaction is where you have the visualization.
+1:01:01
+And then besides the visualization you have an interaction panel with I don't know dropdown boxes and sliders and whatnot.
+1:01:08
+Many of you are building something like this for their course project.
+1:01:16
+And when I make some changes here on the side, I want the visualization that sits beside it to update within roughly one second.
+1:01:20
+And also if I click something there, that's how I want the result to be there.
+1:01:28
+Yeah. And then you have what's called perceptual updates.
+1:01:33
+And perceptual updates should be even faster. Yeah, within the time frame of roughly 100 milliseconds.
+1:01:40
+And that's for direct interaction. That's for when I make adjustment.
+1:01:47
+Not in some panel on the side, but directly on the visualization I'm taking in it.
+1:01:52
+Data. I am dragging it into a different cluster.
+1:01:59
+Yeah. Then I want to see, uh, changes immediately.
+1:02:02
+I don't want it to stall even, not even for one second I have it.
+1:02:07
+I can't move my mouse anymore because, uh, or the mouse cursor is moving because it's doing a little bit of computation at the end, and.
+1:02:11
+Yeah, so it needs to be smooth. I need to be able to, to take an item and drag it over.
+1:02:18
+Uh, and the results should update continuously.
+1:02:23
+That's direct interaction.
+1:02:26
+We have not talked about indirect and direct interaction here in the lecture, but it was uh, in the reading material for the interaction lecture.
+1:02:28
+Yeah. And this is where we initiate computations through direct interaction.
+1:02:37
+Yeah. Take as an example a smart lens.
+1:02:42
+Yeah. So I have a lens that I move over my basic visualization.
+1:02:45
+And within that lens I compute something. Yeah maybe a histogram.
+1:02:49
+So I have a map as the base visualization. I have a lens sitting on top of that map.
+1:02:54
+I move that lens.
+1:02:59
+And within that lens I see a histogram of the population living in the area that the lens covers, so that I can move it about and I can see,
+1:03:00
+okay, here is a region where mainly old people live, and here is a region where mainly young families live and whatnot.
+1:03:09
+Right. This computation needs to be done in 100 milliseconds, otherwise your lens will kind of get stuck all the time, right?
+1:03:16
+It will be a very unpleasant way of interacting with your data.
+1:03:23
+There is research out there that shows if you violate these constraints.
+1:03:30
+It disrupts the user's analytic flow. And it reduces discovery rates and data coverage.
+1:03:36
+You sound tired. You just don't want to. It's just no fun.
+1:03:42
+Going information foraging with this such kind of tool.
+1:03:47
+Yeah, if it's just more of a bother then actually helping you.
+1:03:51
+Yeah. So what does progressive visual analytics do?
+1:03:56
+The idea is simple. We interact and what we do is then we are not running the full computation,
+1:04:03
+but we are running a little computation, maybe on just a small subset of the data that we subsample.
+1:04:10
+And we already output the computation result.
+1:04:17
+This intermediate result to the user.
+1:04:20
+Then if the user still doesn't do anything. Oh, we have time to do another computation round.
+1:04:24
+So we take a larger sample and update.
+1:04:29
+What do we show to the user if the user is still looking?
+1:04:34
+And that's actually interesting. We have time to do more computation work until we have computed it all.
+1:04:37
+So we give the user early intermediate results to gauge of whether to pause with the lens or whether to actually move it further,
+1:04:45
+because this is uninteresting. That's the whole idea behind progressive visual analytics.
+1:04:55
+There are two ways of going about this. So progressive visual analytics is this refinement of a processing results to be shown.
+1:05:04
+And we can do this either in an incremental way, which is also called data chunking.
+1:05:16
+And this incremental way works the following way. We just take, as I already mentioned, a small piece of the data that we actually want to compute.
+1:05:23
+Maybe it's a sample. Yeah.
+1:05:31
+We've learned about sampling in the data pre-processing lecture, and you compute a first draft result for this smaller data set.
+1:05:33
+That first draft result is already good to go. Right. This is uh, uh, there's nothing sketchy about it.
+1:05:44
+It's just not over the full data set. Just a small part of it.
+1:05:49
+Then in the next iterations, you take more data, a larger sample, and you get an intermediate result that gives you some more details.
+1:05:54
+And then at the end you have the full data set covered.
+1:06:05
+And you have the finished result.
+1:06:10
+The difference is that now the user sees the progression of these results and sees how the results are refining in the same way.
+1:06:14
+Think about it. As you saw in my slides in this video, the first directed layout algorithm doing its job.
+1:06:24
+You know, so in the beginning it was just all over the place. And then the simulated annealing kicked in and things started to stabilize.
+1:06:33
+And you. Yeah, at some point it was stable.
+1:06:40
+Imagine something similar only for clustering.
+1:06:45
+Yeah. You see, at some point. Okay. Yeah.
+1:06:50
+This is going in the right direction. This is actually interesting.
+1:06:53
+This is going to turn out interesting. I'm going to wait a little here and see how that goes.
+1:06:57
+So you see already after I don't know two three seconds okay.
+1:07:01
+This is completely boring I move on. Yeah. You don't have to wait for the final result.
+1:07:05
+So if you do this incremental, uh, progressive visual analytics, you are increasing the data quantity with each step of the progression.
+1:07:11
+The other type of doing this is the iterative progressive visual analytics.
+1:07:25
+And this is what we call and process chunking. So what you do here is you take the full data set.
+1:07:30
+But you are not running the full computation on that full data set.
+1:07:37
+You are only running a few simple first steps of an iterative algorithm, and you get a first draft result.
+1:07:42
+Doesn't look nice yet, but it kind of shows you already okay where it's going.
+1:07:50
+Then if there is time, you have more time to iterate and add a few more iterations over it, and you then get this intermediate result.
+1:07:54
+And then finally. If you give it enough time, it can iterate all the way until the result stabilizes and you have the finished result.
+1:08:07
+So here we are not increasing the quantity.
+1:08:19
+We are always working on the full data, but we are increasing the quality of the output.
+1:08:22
+That's the difference between the two. Usually you use one or the other.
+1:08:30
+I have tried in my research to combine them with each other.
+1:08:36
+It gets too messy, not only in terms of implementing this, but also in terms for the user to interpret this.
+1:08:40
+They need to know that at least one thing is true either.
+1:08:50
+I am looking at the full data set. It's just not beautiful enough.
+1:08:53
+You know, I give it a few more iterations, but it's still the full data set.
+1:08:57
+I'm not missing any data items, or if I'm not showing the full data set, at least I know that what I already see is already as nice as it gets.
+1:09:00
+That's already the final result. If you cannot trust either of the two so you don't know how much data you are looking at,
+1:09:09
+and you also not knowing at which kind of processing stage it is and how final the result already is.
+1:09:17
+You have, you make it extremely hard for the user to gauge how far the progression is,
+1:09:24
+and whether what you are currently seeing is just an artifact of the progression not being good enough yet,
+1:09:30
+or whether it's actually something that's in the data. So you need to hold one of them constant for the user to then be able to gather.
+1:09:36
+Everything else becomes super messy, super complicated.
+1:09:44
+I couldn't, uh, gauge the progression from that.
+1:09:48
+Yeah. So it's usually either one or the other, which doesn't mean that people haven't tried, but it's just not a good idea.
+1:09:53
+Progressive visual analytics works roughly in the following stages.
+1:10:04
+So after again, this, uh, at most 100 milliseconds, we want to have a first visual response.
+1:10:09
+We need our first result. It's called here the first meaningful partial result.
+1:10:19
+We want that after 100 milliseconds or after whatever time constraint is set.
+1:10:26
+If we are not doing direct interaction, only indirect interaction, then it would be after a second.
+1:10:32
+And from that point on. We can already do basic interactions and orient ourselves in our data space.
+1:10:39
+And the visualization gets increasingly refined.
+1:10:47
+More data gets added. Let's say, you know, these are what we call early partial results.
+1:10:51
+And then at some point we get to this point here where we say, okay, now we have accrued enough data to have our first trustworthy partial result.
+1:10:55
+So it's not just meaningful that we can use it to orient ourselves, but it's already trustworthy.
+1:11:08
+What we are seeing there is representative of the overall data set.
+1:11:13
+Any pattern that we are observing is meaningful, so we can already use that for data observation,
+1:11:18
+for exploring the data, for zooming in, for panning, etc.
+1:11:25
+But the, uh, progression doesn't stop there.
+1:11:30
+Right. It starts refining, it refines further, and then we get to have these mature partial results,
+1:11:34
+and then further and further until we reach a point that we call stable.
+1:11:40
+So this is the last significant partial resolved meaning yes, there is still data that has not been processed,
+1:11:44
+but it's not changing anything in the overall result anymore.
+1:11:53
+Yeah. So yes, it might change something ten digits after the comma, but I don't care for ten digits after the comma.
+1:11:57
+I have to make a decision now where to send my relief efforts for the disaster recovery or whatnot.
+1:12:04
+Right. I don't care about the exact result in a scientific sense.
+1:12:11
+I need a result that just is good enough to make my decision.
+1:12:17
+So that's this point here. Yeah.
+1:12:22
+Everything that comes after should not change anything anymore.
+1:12:26
+And then at some point we have this to complete the final result where all the data is being processed.
+1:12:31
+You see that when we have progressive visual analytics as opposed to what's called here, monolithic visual analytics.
+1:12:37
+So basically doing all the computation in one big step if you really need to complete
+1:12:47
+this will actually arrive later than if you had just computed it and had the user wait.
+1:12:54
+Because there is, of course, some overhead that this incurs.
+1:13:00
+Yeah, but the reason is you don't need to complete.
+1:13:04
+All you need is t stable. Maybe t reliable is even already good enough for what you're trying to do.
+1:13:09
+Yeah. And then you can immensely speed up your decision making process based on that data.
+1:13:15
+You're working with the data. I can already start exploring, panning and zooming.
+1:13:23
+At this point, I don't have to wait twice as long, uh, to get some visualization before I can then do, uh, the navigation in there.
+1:13:28
+Yeah. So that's roughly the, um, I guess, the process that progressive visual analytics follows.
+1:13:38
+Now here comes my definition for progressive visual analytics.
+1:13:48
+It's a bit wordy, uh, but bear with me.
+1:13:52
+So progressive visual analytics is a type of visual analytics where the computational analysis produces intermediate results.
+1:13:55
+As approximations of the final result.
+1:14:05
+So as to fulfill the human time constraints imposed by the visual interactive analysis and thus maintain the user's analytic flow.
+1:14:08
+That's what we have talked about so far.
+1:14:15
+And then there are two ways progressive visual analytics can be either an incremental process that subdivides the data,
+1:14:18
+processes a chunk by chunk, and thus yields intermediate results of increasing quantity or completeness.
+1:14:26
+Or it can be an iterative process that subdivides the computation, runs at step by step,
+1:14:33
+and thus yields intermediate results of increasing quality or correctness.
+1:14:39
+Right. So this kind of summarizes the slides that I've shown you up to this point.
+1:14:45
+There are various uses of progression.
+1:14:53
+So one is of course to overcome bottlenecks.
+1:14:56
+Anything that makes our processing in the back end long running.
+1:15:00
+This can be high algorithmic complexities that can be big data that just takes its time to get processed.
+1:15:06
+That can be a slow network connection if the data needs to be fetched from the cloud or somewhere.
+1:15:14
+It could also be a combinatorial explosion of the search space where you are trying to find the solution in.
+1:15:21
+It's also a way to make visual analytics.
+1:15:30
+What I put here resource conscious. So finding a good enough solution and saying, okay, this is good enough to make my decision.
+1:15:34
+Reduces not only the time to decisions so you can make your decision quicker, but it also reduces power consumption.
+1:15:44
+You don't need to run the full algorithm until it's. It's also sometimes used to adjust to available screen space.
+1:15:51
+Yeah. So. That means that I, uh.
+1:16:02
+I show more and more and more data until my screen is filled.
+1:16:08
+If that screen is a smartwatch, that cut off will be earlier.
+1:16:15
+Then having a cell phone as the screen.
+1:16:20
+Then the cut off will be a little later than having an actual screen in front of me.
+1:16:24
+Then the cut off will be even later.
+1:16:29
+So basically you use the same visualization mechanism irregardless of the device on which the user, uh, kind of uses the visualization in the end.
+1:16:32
+You just have different cut offs for the different devices and say, okay, if you are having a smart watch, I can only show you 5% of the data.
+1:16:44
+Then all the pixels are filled. Sorry. Now, if there is more pixels available, well then let's keep the progression rolling.
+1:16:51
+And have the cut off at, I don't know, 20% of the data. Yeah.
+1:16:59
+So this is what progression is mostly used for these days.
+1:17:04
+Now, how is progressive visual analytics being used?
+1:17:13
+And there are several user roles and tasks that these users fulfill.
+1:17:17
+I'm just going to talk briefly about these user roles without going too much into the tasks and these focus spaces and what else you see here.
+1:17:24
+The first user role is the observer. The observer is interested in the final result.
+1:17:36
+So they want to see the final outcome. But they also want to see how that final result came about.
+1:17:45
+They just don't want it magically appear, but they want to see how the algorithm is actually producing that final result.
+1:17:52
+So they use progressive visual analytics to first of all, stay informed about how far along the computation is,
+1:18:01
+uh, so they can see as it progresses and as it slowly stabilizes into the stable result.
+1:18:11
+Um. How far along it is.
+1:18:18
+You can see it as a I think I had it. Yeah. Down there, like a fancy progress bar.
+1:18:22
+Yeah. It gives them an indication of aliveness.
+1:18:28
+So no, I'm not sitting in front of the black screen waiting for my result to turn off,
+1:18:32
+not knowing whether the algorithm is sitting in an infinite loop.
+1:18:37
+And I can sit there for another hour or not. Uh, but I actually see that something is happening.
+1:18:42
+Something is running. It also helps the user to estimate how long it will take until it's done.
+1:18:48
+You know, just by see, okay, how much change is this still happening within a certain time frame?
+1:18:55
+And they can watch the algorithm working and see how the final results kind of unfold in front of them,
+1:19:01
+which allows them to, uh, or which instills trust in them.
+1:19:08
+And the final result, it's not something that automatically appears.
+1:19:13
+And then they have to trust what they don't know. They see exactly how it went all the way from the beginning to the end,
+1:19:17
+and then they can decide of whether that is something that they want to trust in.
+1:19:22
+The expectation of progressive visual analytics is that of a steadily improving output that arrives at a predictable end.
+1:19:27
+Yeah. So and you can think here of progressive visual analytics as a loading process or uh,
+1:19:37
+the visual part is, uh, as I already mentioned, a fancy progress bar.
+1:19:44
+And the requirement that follows from that is that the progression needs to be as stable as possible.
+1:19:48
+Yeah. So that there are no fluctuations.
+1:19:56
+Going back and forth so that I can actually use it to estimate the progress of the overall computation.
+1:20:00
+And what we also like to have, it's a pause and play possibility in case the user see something along the way.
+1:20:10
+They have a chance to hit pause so that they can then investigate an intermediate output, and then hit play again to go further from there.
+1:20:17
+Here's an example. These are progressive tree maps.
+1:20:30
+So you see how the tree map over multiple steps in the progression is filling up.
+1:20:33
+Uh. This again is deterministic.
+1:20:40
+So you have this loading process. It will arrive at a um predictable end result.
+1:20:45
+You can watch the visualization build up over time either to to better understand how it comes about, but also to have this aliveness indicator.
+1:20:53
+Yes, the algorithm is running. And particularly for tree maps.
+1:21:02
+This is interesting because it ensures that internal nodes of the hierarchy are visible at least a short while before.
+1:21:08
+Then the next layer of nodes are being placed inside.
+1:21:17
+Yeah. Now comes in the ability to pause and unpause the progression.
+1:21:21
+So if you actually see as the hierarchy blows up starting from the root and
+1:21:28
+then layer by layer hierarchy level by hierarchy level is being placed inside.
+1:21:32
+You see something that's interesting. You want to pause the thing before then.
+1:21:37
+The next layer is being placed inside it.
+1:21:42
+And then you can at your leisure, explore that intermediate layer before then clicking pause again and having more details being added.
+1:21:44
+That's the observer. It's the, I guess, simplest of the three user roles.
+1:21:55
+Then we have the structure. The searcher is interested in an intermediate result that they can trust.
+1:22:02
+An intermediate result that is good enough to solve a particular problem within a large search or information space.
+1:22:14
+Yeah, think about that. And these search spaces can be a data space.
+1:22:22
+It can be a parameter space. It can be a model space depending of where they are actually looking in.
+1:22:27
+So they are not interested in the final result like the observer was, but they just want something that's good enough.
+1:22:35
+How are they benefiting from progressive visual analytics?
+1:22:42
+Well, they actually get the intermediate results being shown.
+1:22:46
+As a fully interactive result that they can use as if it were already was the final result.
+1:22:51
+They can navigate in it, they can make selections in it, and so forth.
+1:22:59
+Based on what they are seeing, they can also cancel the running process.
+1:23:04
+You know what we call early termination? Saving the system a costly, exhaustive search saying, okay, I've seen what I came here for.
+1:23:08
+I now know what to do in real life. I know where to send the relief efforts.
+1:23:17
+They expect of progressive visual analytics to be this stepwise process that, you know, constantly updates results.
+1:23:25
+And that these results can be used in place of the final results.
+1:23:36
+And you can already run analytic operations or operators on these intermediate results.
+1:23:40
+You can think of it as, uh, a search engine, uh, doing product search on Amazon.
+1:23:49
+Yeah. So what you do there is if you are looking for, I don't know, a new laptop to buy.
+1:23:57
+Yeah.
+1:24:04
+You enter whatever you need to enter into Google or Amazon, and then you are not going to do an exhaustive search of the 30,000 hits you will get.
+1:24:04
+But you are looking maybe through the first I don't know.
+1:24:16
+Three, maybe five. Results. Pages.
+1:24:21
+And use that to make up your mind either to then, um, specify a better search term because you found out.
+1:24:25
+Oh, there is still this and this that. I don't even want this. Yeah. So you need to actually be more precise in your search.
+1:24:36
+You. So you might actually use it to refine your search or you actually find the product you are looking for.
+1:24:41
+Yeah, and that's exactly that. You are not interested in seeing all of them.
+1:24:49
+You just need a good enough reason, a large enough subset of the results to make your decision.
+1:24:54
+Your buying decision, let's say. The requirements for this are to make the progression.
+1:25:01
+As I say here. As useful as possible, as early as possible.
+1:25:10
+So if you already know what you are interested in,
+1:25:15
+there must be a way to communicate that to the system so that whatever you are interested in
+1:25:18
+can be prioritized in the progression that you are not just getting a random uniform sample,
+1:25:23
+which gives you all the riffraff that you don't need, but that first and foremost, you get all the data items that you actually care about.
+1:25:29
+And if then there is time, yes, you get some that you don't care about just to fill in the context.
+1:25:37
+Right. To kind of see. But mainly you want a prioritization strategy here.
+1:25:43
+Here's an example. There is this, uh, FAA database, uh, that when this paper was published here, contained 17.5 million entries of flight delays.
+1:25:50
+And you have a simple question on which they should I fly in order to minimize my risk of having a delayed flight?
+1:26:04
+So this database is huge. Querying it.
+1:26:15
+Yeah. There is, uh, it's rate limited, so you cannot just get millions of items back in in a matter of seconds.
+1:26:19
+It takes its time. So in this case, uh, what you see here on the left is that we already have 0.3 2% of the data in that database.
+1:26:27
+Shown here in this aggregated visualization.
+1:26:44
+So we see uh, for Monday, Tuesday and so forth.
+1:26:48
+And then the weekend days, uh, how large the percentage of delayed flies is or how many percentages.
+1:26:53
+I can't even make that out. But anyhow, so basically how likely it is that you have an A flight delay?
+1:27:01
+That's just a tiny fraction of the actual data in there.
+1:27:08
+Yeah, but you can already see immediately. Oops.
+1:27:12
+You can already see immediately that there is a pattern that apparently on weekends is a good time to fly.
+1:27:16
+There is less flight delays on weekends. Yeah.
+1:27:24
+Maybe also, Monday is still okay, but for some reason flight delays seem to get worse and worse over the course of the week.
+1:27:30
+So you can now use this in two ways either.
+1:27:38
+This is already a good enough result for you to book your flight on a weekend day,
+1:27:42
+or it is at least good enough for you to prune the search space and say okay,
+1:27:48
+for any future uh, data queries only include Saturday, Sunday, and possibly Monday.
+1:27:53
+Uh, and yeah, I'm no longer interested in Tuesday through Friday.
+1:28:00
+They are already no longer part of my decision space. I am not going to book a flight on those.
+1:28:05
+And now think again about prioritization. How would you make this query?
+1:28:11
+Yeah. In this database I don't know when it starts in the 1980s or whatever.
+1:28:16
+I don't care whether the flights were delayed in the 1980s.
+1:28:20
+Yeah. So of course you go backwards in time and you start querying your subsampling from the most recent time
+1:28:24
+point and then going back in time because it becomes less and less relevant for your decision today.
+1:28:32
+What has happened 20 years ago? Yeah.
+1:28:38
+So that's what I mean by, uh, prioritizing, uh, certain data points in your progression,
+1:28:41
+depending on their relevance to you and your analysis question.
+1:28:49
+That's the searcher. And then finally we have the explorer.
+1:28:55
+That's the most you could say, powerful, uh, role in all of this.
+1:29:00
+The explorers interest is not so much.
+1:29:06
+Uh, in the in in analyzing data or anything this more that they try to understand the data and the, the process that they use to analyze it.
+1:29:11
+By observing these intermediate results.
+1:29:25
+Think of it as a sensitivity analysis or a perturbation analysis.
+1:29:29
+You do they like okay, what happens if I run this clustering.
+1:29:34
+But I change this parameter a little. Would I get a entirely different result.
+1:29:38
+Or this basically is is the result pretty much, uh, independent of how I choose this parameter.
+1:29:43
+Does that even have an influence? How big of an influence does that parameter have on my on my computation?
+1:29:52
+So it's more of a meta level question to better understand.
+1:29:58
+Am I just cherry picking a particular result out of a huge parameter space or hyper parameter space?
+1:30:02
+Or is that result actually representative? Yeah.
+1:30:12
+So they are not really interested in the result itself, but they are interested in the processes that generate their results.
+1:30:17
+And how do these processes behave? How finicky are there?
+1:30:25
+Yeah. How much care do I need to take for selecting the right algorithm?
+1:30:30
+Uh, choosing the right parameters, etc.? So they use progressive visual analytics to put here,
+1:30:36
+orient themselves and decide in which directions to steer the tour through the data or the tour through the parameter space.
+1:30:46
+To swiftly adjust process settings at runtime.
+1:30:56
+Yeah. So you have the ongoing clustering saying okay, let's let's perturb this clustering.
+1:31:00
+Let's change while it is running. Let's adjust one of the parameters and let's see whether it starts to stumble or whether it just continues ongoing.
+1:31:07
+They, uh, another benefit is that they also use progressive visual analytics to branch off alternatives and say, okay.
+1:31:18
+While I make this adjustment to the parameters of the running clustering algorithm, let's say in the back end, I still want to maintain the original.
+1:31:28
+So in the same way as you would branch off in the um, in a version control system, they are branching off two analysis paths, progressive analysis.
+1:31:37
+And they can then see them develop in parallel and see okay, here's the original analysis.
+1:31:50
+Here's the other analysis.
+1:31:54
+Are they staying, you know, the same or are they starting to diverge and getting you completely different results after making this change.
+1:31:56
+That's sometimes called a multiverse analysis. Yeah.
+1:32:07
+When you're trying out different options, they expect progressive visual analytics to be a malleable process that they can kind of mold.
+1:32:10
+They can redirect it. They can re parametrize it. They can reprioritize what data is to be taken, and they can refocus it on different data subspaces.
+1:32:20
+They can interactively perturb it. Yeah. So that's what they need progressive visual analytics to be.
+1:32:30
+The analogy here would be something like a physics open world simulation,
+1:32:39
+where you just go ahead and build a bridge, and then the sense suddenly works different way centers.
+1:32:43
+Or what if analysis is another one, right? Trying out different options for them.
+1:32:50
+The requirement is to make progression as flexible and as interactive as possible.
+1:32:56
+And here's an example. Um. So this is a simulation system that's used for, um, simulating different responses to a flooding scenario.
+1:33:03
+So you have a river here and you see that there are levees to both sides.
+1:33:17
+There's a breach in this levee here, which would mean that, uh, then this part of the town would get flooded.
+1:33:22
+And then they have two different kinds of sandbags that they can drop.
+1:33:31
+They have small sandbags and, uh, large sandbags.
+1:33:35
+And they can now with this, um, simulation test out different configurations of where to drop small and large sandbags in order to minimize the,
+1:33:39
+uh, effected, uh, buildings, uh, by the flood.
+1:33:50
+This is how this then looks in 3D. So you see here the, uh, river coming in and you see here how they place the,
+1:33:57
+the different sand bricks and they can try out different configurations of sand bags and, uh, and see which one works better.
+1:34:06
+So that's what I sometimes call this a scenario based analysis.
+1:34:16
+So you can try different scenarios and pit them against each other and see which one works best up to which point.
+1:34:20
+You can then also increase the volume of water that's coming through, as well as the velocity of the water coming through to kind of see,
+1:34:26
+okay, so this solution seems to work well up to the point where the quantity of water doubles.
+1:34:35
+That's coming through in a minute. Then we need a different configuration or something like this.
+1:34:41
+You can adjust this at runtime.
+1:34:47
+So this simulation is running and while it is running in the back and you are adjusting these configurations and seeing what's the effect.
+1:34:49
+Yeah, you can adjust the parameters as I already set the speed, the volume of the water, but also the configurations of the sandbox.
+1:34:56
+You can branch out for the use of what if analysis to compare different scenarios against each other.
+1:35:05
+This is how it looks like. So this is how you can then this is your main, uh, run of the simulation.
+1:35:10
+And then they are branching out, making some adjustment here looking how well they have an early termination here.
+1:35:17
+So that's no longer pursued, but then they branch it off here etc.
+1:35:23
+So it looks pretty much like a, uh, branching timeline.
+1:35:27
+Yeah, that we discussed, uh, for the, uh, time visualization as well.
+1:35:32
+And then you can hover over certain points and, uh, you get in the configuration and see what's happening there.
+1:35:36
+So that is the explorer. Yeah.
+1:35:45
+So we have the observer who sees progressive visual analytics as a fancy progress bar.
+1:35:49
+We have the searcher who sees visual analytics to find a good enough solution like you would if you make a buying decision online,
+1:35:56
+you are not going through 30,000 different products, but you are looking only at the top matches and then make up your mind.
+1:36:04
+And we have the explorer who is really interested in fiddling around with the back end and trying different algorithms, different parameters,
+1:36:10
+different configurations to see if there are any fixed points, any stable points, any go to solutions for these kind of what if analysis.
+1:36:18
+And after the break, we are then looking into how to actually realize progressive visual,
+1:36:29
+interactive visual analytics in terms of interaction, in terms of visualization, and in terms of the software engineering required for it.
+1:36:35
+Yeah. So 15 minutes break until 1128.
+1:36:45
+Good. Then let's, uh, continue. So now that we know what progressive visual analytics is.
+1:36:50
+The next question is how can we, um, how can we make it happen?
+1:36:58
+And there are a couple of, um, I guess, facets tradition.
+1:37:05
+The first one is interaction wise. So given what you've just seen, what kind of interaction would the observer,
+1:37:09
+the searcher, the explorer need to work with progressive visual analytics?
+1:37:19
+And we were already mentioning, uh, a pause and unpause or pause and play capability in the same way as you would have it in a video player.
+1:37:25
+Only it's not a video player in there, but it's that progression.
+1:37:35
+In a good implementation of this, you could also move the playhead to a previous time point in order to revisit it again.
+1:37:40
+Yeah. Um.
+1:37:50
+There are more sophisticated ways of doing this. So, for example, uh, in the literature, you can find a pause, uh, capability for visual,
+1:37:54
+uh, for progressive visual analytics, which does not pause the progression.
+1:38:05
+It just freezes the visualization so that you are not losing time,
+1:38:09
+but that while you are investigating this intermediate result that you are currently looking at, the progression is already in the back end.
+1:38:15
+Computing further results for you. So that you don't have then to wait.
+1:38:24
+But the moment you hit play, uh, then you just get.
+1:38:33
+It jump to the newest, best result that has been obtained by them.
+1:38:40
+Um, sometimes this is coupled with an alert functionality.
+1:38:49
+So basically when you look at an intermediate result,
+1:38:54
+there is a process in the back end that compares the result you are looking at with the most recent that has been computed.
+1:38:57
+And if the differences are too large, you get an alert that says it's time to update.
+1:39:09
+You're looking at stale data. You know, we have meanwhile computed more data.
+1:39:16
+We have processed more steps of our iteration. We have something that looks completely different from what you are looking at currently.
+1:39:20
+Yeah. So that there is an alert for the user to kind of know whether what they are looking at is still valid,
+1:39:27
+or whether the progression has meanwhile yielded something that is much better than that and that they should change to that.
+1:39:34
+There's also always the, I guess, fear of missing out that when you do an early termination, when you say, okay, this result is good enough,
+1:39:43
+I'm going to take this intermediate result and I'm going to feed this as the
+1:39:56
+input into the next analysis step I'm going on and doing something else with it.
+1:40:00
+So I have clustered the cluster result looks good I take it I now take the clustering result.
+1:40:04
+And I use it, uh, to compare the medians with the uh, meteoroids with each other.
+1:40:09
+And uh, then I have, uh, create this visualization from that, etc.
+1:40:14
+So you have a analysis flow. And the analysis flow is based on an early termination of some long running computation at the beginning.
+1:40:18
+You still have this nagging.
+1:40:29
+Voice in your head says, if I had just waited a minute longer, the clustering result would have been completely different.
+1:40:32
+One, or the clustering result could have been even better than what I have gotten so far.
+1:40:40
+You never know because you did. Early termination. That's where progressive cards come in.
+1:40:45
+Progressive cards do the following. Instead, when you do an early termination.
+1:40:50
+It does not actually terminate the progression.
+1:40:56
+The progression runs further in the background, you go on with your analysis, etc. etc. etc. but you leave so-called Progressive Guards behind.
+1:40:59
+You say, okay, I'm basing the rest of my analysis on the fact that this analysis step has yielded four major clusters in my data.
+1:41:10
+Should that ever change because the progression is still running well, I already go ahead, notify me, let me know.
+1:41:21
+Yeah, there is a guard that you set, and that guard will alert you if a certain precondition that you specified no longer holds.
+1:41:30
+So you then go on and you do your follow up analysis steps, etc., etc., etc. on ten minutes, 15 minutes pass.
+1:41:40
+Still, the guard hasn't said okay, probably good enough, right?
+1:41:46
+But otherwise you have at least the I guess, uh.
+1:41:50
+Yeah. Then you can be sure that you would have been notified that you are not missing
+1:41:57
+out on anything if you had just waited a minute longer or something like that.
+1:42:02
+Yeah, that's of course, given that you have enough computational power to do all this,
+1:42:07
+or you run this in a cloud on different instances or whatnot, uh, so that it's not bogging down your machine.
+1:42:12
+There is also the possibility to couple the view space navigation with data prioritization.
+1:42:21
+And that's shown here. So while I'm still at the overview stage right here in the overview, first zoom and filter details on demand.
+1:42:31
+So when I'm still in the overview stage I look at the full data set.
+1:42:39
+Then there is random uniform sampling. I have the same probability for data being pulled.
+1:42:43
+Across that data set. The moment I zoom in to a particular region of that data set, as you can see here, then its probability will be upped.
+1:42:52
+And the probability for, uh, parts of the data space that are far away from that zoomed in region goes all the way to zero, and then it increases.
+1:43:04
+Uh, the closer it gets here. Yeah.
+1:43:17
+So the moment I zoom in, the more data items will also be added from that particular part of the data space that I zoomed into.
+1:43:20
+And when I then pinned, then of course, that will move my, uh, this window of probability.
+1:43:31
+And you'll see here that it also increases this probability window because, well, if I open this, uh, region or this,
+1:43:39
+uh, over here, then, you see, there's not a lot of data yet here because before it was the same as everywhere.
+1:43:47
+And then it had this lower sampling rate.
+1:43:57
+So in order to make up for this and to get as much data into it as possible,
+1:44:00
+it actually increases the sampling rate to, I guess, 75% or 80% or whatever that is.
+1:44:05
+So basically, uh, three out of four data items being pulled from the data base will be, uh, landing in this, uh, new focus area that I panned towards.
+1:44:11
+So this ties directly my user interaction with this prioritization strategies of which parts of the data space to sample from.
+1:44:24
+These are just a couple of the tricks that that we use in progressive visual analytics that you won't find in any of the other,
+1:44:36
+uh, visualizations that we talked about just because we now have this running process in the back,
+1:44:44
+and whether that process is a computation or whether that process is one that pulls data like from that flight database through is a very thin,
+1:44:50
+uh, network connection. Yeah, a slow network connection, etc.
+1:45:01
+That's the indirection. Let's talk about visualization.
+1:45:07
+When you want to have a visualization that can cope with these progressive updates.
+1:45:11
+There are two ways of doing this.
+1:45:19
+One is that you basically just add new data items as a new mark to your visualization.
+1:45:22
+That's being done here for the progress of three maps, right?
+1:45:33
+So for each node that comes in, you add another rectangle to the tree map.
+1:45:36
+There are progressive parallel coordinates out there for each data item you bring in.
+1:45:41
+You just add another polyline to your visualization.
+1:45:47
+That works really well for scatterplots. Yeah.
+1:45:52
+Every data item you bring in. Just becomes a new point in your visualization.
+1:45:55
+That's one way of dealing with progression.
+1:46:02
+And you can already see the drawbacks of this, that if the progression continues and continues on,
+1:46:06
+you get into the state of heavily over plotted, uh, visualizations.
+1:46:12
+Uh, same here to a certain point. The other option, if you don't want things to be over plotted, is where you aggregate data items.
+1:46:18
+So instead of showing each data item individually, you put them in bins.
+1:46:29
+So all you have to maintain is the numbers in these bins, whether this is, uh, here,
+1:46:35
+these bins that within the bars for our bar graph here or whether this is here, a binned scatter plot.
+1:46:42
+So instead of having an actual scatter plot, they have these bins in the scatter plot.
+1:46:49
+And all they have to now maintain are the counts of data items in each of these bins, and have to adjust the color scale accordingly.
+1:46:55
+But it is a very, uh, it is a limited amount of data that you have to hold, no matter how many millions or billions of data items are coming in.
+1:47:02
+Very rarely. There's only one example that I know.
+1:47:16
+You see both of them in combination. And here is a combination that's called visual sedimentation.
+1:47:20
+So you see data items. Individually, uh, here as these, uh, I guess, circles.
+1:47:28
+They come in this case from the top, and then they, uh, stack up.
+1:47:37
+You could kind of imagine them as adding pressure to the underlying layers so they become smaller and smaller,
+1:47:42
+more condensed, more condensed until they are condensed into individual pixels and then adding on top of these bar graphs.
+1:47:49
+This also works from the side. If you have a, um, a sunburst visualization or a pie chart, uh, where then the data items fly in from all sides.
+1:47:57
+And this is not a, uh, strange visualization.
+1:48:10
+Here is another one where you actually have this over different, I guess, time intervals.
+1:48:13
+And there is a chart that actually looks like this, which is sometimes called a snakeskin chart,
+1:48:19
+because these charts look like the left over skins of a snake that skinned itself.
+1:48:24
+Um, if you're interested. It's not something you need to know for the exam.
+1:48:31
+It's a bit of a strange chart. Uh, but I put the, um.
+1:48:35
+I put the, uh, the link here, uh, for you if you want to learn about snakeskin charts.
+1:48:39
+So how does that work in the plan? Yeah. You can check incoming data.
+1:48:46
+Tokens arrive at an entry point as some sound here, ball down into a deposit area,
+1:48:50
+then transform into an aggregated area which is constrained by walls in the ground.
+1:48:55
+Okay, so that's basically how it works.
+1:49:01
+The beauty is that you see the individual data items coming in.
+1:49:04
+Yeah. So you have this aliveness indicator. Yeah. You see there still stuff happening.
+1:49:07
+And then you see how they kind of stack up to these bars.
+1:49:12
+They're. So that's the visualization.
+1:49:17
+Two options. Yeah. Individual data items with.
+1:49:23
+You know the drawback of them potentially over plotting or aggregating.
+1:49:28
+But then you have the issue that you can no longer see.
+1:49:32
+I guess the individual data items only have tasks over these aggregates.
+1:49:36
+Now, how do we realize progressive visual analytics and the important, uh, I guess,
+1:49:42
+software architecture that underlies most of the progressive visual analytics systems is, uh, the multi-threading architecture.
+1:49:52
+What the multithreading architecture does is that it first and foremost.
+1:50:01
+Has an individual application thread that is only there for the event handling.
+1:50:07
+And that's important, so that you don't stall your system by having a thread that does some computation,
+1:50:15
+some rendering, some mapping, whatever it is, some layering.
+1:50:23
+And to that takes too long and the user can no longer click in the meantime.
+1:50:27
+Right. Your, uh, mouse cursor just freezes.
+1:50:31
+So you have the separate application thread and then you have each view in case it's a, uh, multi view.
+1:50:36
+Uh, setup has its own visualization thread, and these visualization threads do the progression.
+1:50:45
+They progressive progressively refine the view until either it's finished or canceled.
+1:50:53
+Yeah. Early termination. And here's how that looks like.
+1:51:00
+So here's an example. We have the user starting the whole thing.
+1:51:07
+The event handler here, this application thread running in parallel.
+1:51:14
+And then we have the visualization thread. And you see here the visualization thread.
+1:51:18
+Uh, processes the data in layers or in progressive visual analytics terms in chunks.
+1:51:23
+And it would then maybe lay out the first chunk, the first layer.
+1:51:31
+That takes a while. Yeah, hopefully not longer than 100 milliseconds.
+1:51:36
+And then we have the first chunk visualized.
+1:51:40
+It turns into green. And then it can start with layer number two.
+1:51:43
+Chunk number two. Visualize it. Fantastic work on layer three.
+1:51:48
+But while it is working on layer three, the user does something interacts with the system, which immediately stops the visualization thread.
+1:51:53
+And then once the interaction is done, it might actually invalidate some of the already visualized layers.
+1:52:05
+Say, okay, this layer is no longer valid. After having made this interaction, maybe the user has adjusted the color coding or whatever it is, right?
+1:52:15
+Um, we can still keep the first layer, but the second layer we cannot keep any longer.
+1:52:23
+So that is rolled back. And we start again with visualizing layer two.
+1:52:29
+And once this is done visualizing layer three. Once this is done visualizing layer four.
+1:52:35
+And then again the user interacts makes some adjustment changes something.
+1:52:40
+Once the interaction is over we again analyze, uh, what that means for our visualization.
+1:52:45
+And we see that it invalidates this layer three.
+1:52:52
+So we roll our changes, uh, for layer three back and then start re processing layer three, then layer four.
+1:52:55
+And then uh, in the end, uh, we can display that.
+1:53:03
+So that is in essence how this multi-threading system works.
+1:53:08
+Yeah. So you have uh, these threads that progressively go through these layers for each view independently.
+1:53:14
+Yeah. So if you have a multiple coordinated view set up, you will have one visualization thread per view in that setup.
+1:53:24
+Which raises other interesting questions, right? Uh, if, let's say one visualization in your multiple coordinate view setup is really easy to create.
+1:53:34
+Does not have a lot of computational overhead. And then you have another one that's really hard to create.
+1:53:44
+That has a lot of computational overhead. So I don't know embedding that you are doing from high dimensional into two dimensional space.
+1:53:50
+Do you want to keep them in sync? So should the fast visualization.
+1:54:00
+The fast view. Wait for the other one so that they always show the same data sets.
+1:54:04
+Or is it actually allowed to already progress ahead and to show more data that is not yet visible in the other view?
+1:54:10
+Yeah. So what does that mean in terms of consistency for your for your ensemble of of of different views.
+1:54:17
+What happens if you then do brushing and linking.
+1:54:24
+You select something up here, but you select the data items that are not even visible down here.
+1:54:27
+How do you deal with that? Yeah, you could do, for example, prioritization.
+1:54:32
+You could then use this to prioritize data items to also pop up in the next couple chunks
+1:54:36
+down here so that they become at least as visible as quickly as possible or something.
+1:54:42
+So interesting follow up questions there that are not part of the original multiple coordinated view, uh, discussion or setup.
+1:54:46
+The important aspect for this here is how do you actually.
+1:54:57
+Create these layers. You already know two ways of creating these layers.
+1:55:02
+Uh, one is, uh, to have these incremental layers.
+1:55:06
+Yeah. This is where we add more and more data.
+1:55:11
+Uh, and here it says level of detail layers. So for example you can first show the clusters.
+1:55:15
+And then within the clusters you embed the sub clusters.
+1:55:21
+And then yeah if you have a hierarchical clustering or an optics clustering or
+1:55:24
+something that gives you multiple levels of clusters embedded in clusters.
+1:55:28
+Um, on image level. Yeah. You could first do a rendering at low resolution and then at higher resolution and so forth.
+1:55:34
+But there's also the possibility talking only about the visualization here of these semantic layers.
+1:55:43
+So you could, for example, first render the background of the visualization.
+1:55:49
+Now let that be a map. Or let that be a grid.
+1:55:54
+If that is a scatter plot, let's say once you have done this,
+1:55:58
+you then visualize the coordinate axis with all the tick marks and the labels on them and whatnot.
+1:56:02
+Next, you'll visualize the data items you'll put.
+1:56:09
+Maybe if it's a scatter plot, you put the different points there. Once you have put all the points there.
+1:56:13
+You start labeling these items. Yeah. So what you usually want is that you want to sort these semantic layers by decreasing relevance.
+1:56:18
+So I can still get a good overview visualization without seeing the labels.
+1:56:30
+Or increasing effort. Yeah, you might recall labor placement is an NP complete problem.
+1:56:37
+So I'd rather push that off into the last layer.
+1:56:43
+Uh, because the user really has to wait a long time until the labeling is done.
+1:56:46
+Uh, so that's something that's, uh, sometimes.
+1:56:51
+Yeah, that, that we, uh, don't want to do at the beginning.
+1:56:55
+Also of course, that explains with this invalidation.
+1:57:00
+Right. So, uh, if I'm in the middle of actually, I don't know,
+1:57:04
+maybe I have already laid out my data items and I am now in the middle of computing the labels, and the user zooms in.
+1:57:09
+Suddenly my whole coordinate system changes.
+1:57:18
+Yeah, I have to invalidate not only the data items I have to already I have already placed,
+1:57:22
+but also the coordinate axis because I have now completely different scale that possibly also the grid or the map I have in the background.
+1:57:28
+So I have to go all the way back and then start for whatever region the user zoomed in to to redraw the image layer by layer by layer.
+1:57:36
+Yeah, other operations may not require a full roll back.
+1:57:45
+And I can maybe keep, uh, the background image.
+1:57:50
+I can keep the coordinate access, let's say the user adjusted adjust that the color scale.
+1:57:53
+Yeah. Then I just need to redraw the data items with the new color scale.
+1:57:59
+Yeah. Good.
+1:58:05
+So that is again, on a very high level, how we, uh, implement progressive visual analytics systems.
+1:58:09
+Now, finally. And I'm happy that we have these final ten minutes here.
+1:58:20
+Let's take a look at transient visual analytics.
+1:58:25
+So let's, uh, let's just think again of what progressive visual analytics does.
+1:58:29
+It basically, over time, adds more data and more data and more data and more data and more data and so on.
+1:58:38
+The issue with this is we already seen this when talking about the visualization options that at a particular point in here,
+1:58:47
+we either run out of memory or we run out of screen space or, you know, we get into a mess that's completely overdrawn or whatever it is.
+1:58:57
+And that's a problem. How do we solve this problem?
+1:59:08
+Well, you saw already this slide. Aggregation.
+1:59:11
+That's currently the only solution. Uh, that progressive visual analytics knows on how to solve this problem.
+1:59:16
+My issue with that is that when you only have aggregated views, you can only, uh, pursue analytic tasks on aggregates.
+1:59:24
+Tasks that actually require individual data items, say outlier detection or something like this no longer possible.
+1:59:37
+And there are colleagues in the field who say that's actually how it should be.
+1:59:47
+And progressive visual analytics is a technique for aggregate questions and whatnot.
+1:59:51
+I disagree. And this is how the idea of transient visual analytics was born.
+1:59:56
+So in progressive visual analytics, we are just having the data base, and we are moving data from that data base into our visualization.
+2:00:04
+And now what transient visual analytics does is it also starts removing data items from the visualization again.
+2:00:15
+Yeah. So? If. I.
+2:00:26
+Then to a certain region, I zoom in that region, I explore that region.
+2:00:31
+I want more data items to be shown in that region.
+2:00:36
+Data items from far away regions are probably not that relevant anymore.
+2:00:40
+So in order to make space for the data items, I actually you right now want to see in my analysis workflow,
+2:00:45
+I make space by removing some of the ones that have grown stale that are no longer of interest to my analysis goal.
+2:00:52
+So here is the difference. For progressive visual analytics we have these gradually maturing view that.
+2:01:01
+Slowly converges towards a complete view.
+2:01:11
+And it's also tailored to support a single analysis task.
+2:01:16
+Yeah. So this progression once set up, yes, I may be able to re parameterize it or whatnot, but apart from that.
+2:01:20
+It's going to run until it completes. Or at least it's stable.
+2:01:29
+That's different for trends in visual analytics and transient.
+2:01:34
+Visual analytics. The view, you could say, stays forever intermediate.
+2:01:38
+It's never complete. Because I'm always removing data again to make room for new data that is more, uh, relevant to what I'm currently wanting to see.
+2:01:43
+But it provides, at each point of time, the right portion of the data for the right.
+2:01:55
+Uh, for the current part of the analysis that I want to carry out, and the moment I move on to a different part of the analysis,
+2:02:01
+it removes parts of this data, again, because it's no longer relevant to make room for new data.
+2:02:08
+This way, it kind of the progression or the view changes and adapts in its content.
+2:02:15
+To kind of follow this, what I call here meandering and unflappable flow of analysis.
+2:02:23
+You recall at the very beginning, one of the criteria we had for visual analytics was that it had these shifting analysis goals.
+2:02:31
+The moment I find an insight. A new question pops up and I want to see, okay, why is that?
+2:02:40
+What's the relation? What if I bring other data in, can I see the same thing there as well, etc. etc. etc.
+2:02:46
+So the moment I have my answer, this is not the end of the analysis, it just triggers the next step in the analysis.
+2:02:52
+And then once I have found that I have yet the next step and transient visual analytics supports that,
+2:03:00
+it follows the user in this shifting interest in the data by removing data
+2:03:07
+that is no longer of interest and adding data that is currently of interest.
+2:03:14
+And here is the first prototype that illustrates this a little.
+2:03:21
+So you can see, uh, here, data is coming in.
+2:03:26
+And as we move now, we zoom out.
+2:03:33
+So you see that once we zoom in, data is being discarded.
+2:03:37
+That's the one in the dark blue regions outside.
+2:03:40
+And then the moment I pan in this room in view, the data needs to be reloaded again.
+2:03:44
+Uh, so from a, uh, I guess, software engineering perspective, this can be likened to a caching mechanism if you want.
+2:03:50
+Yeah. So that always the data that is relevant to my current.
+2:03:59
+Interest, which is defined by this region in the middle of this focus region.
+2:04:06
+That's what's being refined. Everything else.
+2:04:11
+If the space does not permit, it is being removed.
+2:04:16
+Yeah. That's the idea behind transient visual analytics.
+2:04:20
+Which is, I guess, the newest incarnation of visual analytics that's currently around.
+2:04:27
+So and that, uh, concludes today's lecture.
+2:04:34
+Any questions? Good.
+2:04:39
+If that's not the case. Uh, there is a course evaluation to fill out for you.
+2:04:45
+Uh, please make sure to to click on the brightspace.
+2:04:50
+I've put the link there. It's important.
+2:04:53
+Uh, this course evaluation, uh, uh, these evaluations are discussed by the study board and, uh, uh, department management, etc.
+2:04:56
+So this is, this is, uh, important that as many as possible of you fill this out.
+2:05:05
+I will also remind you again on Wednesday when we will be having our session where we look at.
+2:05:11
+How far here and if at all. And if so, how far?
+2:05:18
+Um, generative AI can help with visual and, uh, with visualization, uh, creation as well as with visualization, critiquing.
+2:05:23
+Yeah. So we will have, uh, we will play around a little bit with that.
+2:05:32
+Then thanks for today. I will be in the office later in case you have questions about your project.
+2:05:37
+Otherwise I'll see you on Wednesday for the session.
+2:05:42
+Have a nice week. Bye bye.
+2:05:46

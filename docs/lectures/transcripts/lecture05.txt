@@ -1,0 +1,1722 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture5
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+All right. Good morning everybody. Good morning. So the sound is back on.
+0:00
+Um, a quick public service announcement. Uh, maybe you've seen it already.
+0:05
+On the bright space. We will only be doing a two hour lecture here today.
+0:10
+The third hour, I had put out the Kent version of the visualization critiques again because, uh, our daughter is sick with 40 fever, uh,
+0:14
+at home, and I have to tech team with my wife, so I have to jump off also, that means that there won't be any, uh, office hour today.
+0:24
+Please come to me during the break and, uh, discuss if you have anything.
+0:33
+Uh, write me an email. We'll find a way. Yeah. If it's really urgent, we can do a zoom call or whatever, but I really have to head home right after.
+0:39
+Good. So the plan for this week is that we talk about visualization design.
+0:48
+Um, and a big part of visualization design is actually the data and task abstraction.
+0:56
+So to kind of find out what is our visualization problem for which we are seeking a solution and to be able to specify that problem.
+1:02
+And that's what we are going to talk about in the first half today.
+1:11
+Then I'm talking about a little bit about design processes. And on Wednesday we will then go through the five design sheet method.
+1:15
+We won't have time for all of the five design sheets. We probably only do three.
+1:24
+Uh, but that's good enough for you to get a feel of how this process runs.
+1:29
+So without further ado, um, as always, we start with our quiz and here we go and start presentation.
+1:35
+Good. So the code is on the whiteboard. On the slide here you can click the link on the bright space.
+1:49
+I give you a moment to join? All right.
+2:00
+Anyone who wants to join hasn't joined yet. Okay, then let's get going.
+2:14
+Let's see. 37.
+2:25
+38. Good. Then let's get going here. First question.
+2:32
+What is manipulated by pseudo haptics? Is the visual lens the path of zooming and panning the mouse cursor or brushing and linking mechanism.
+2:38
+Yes. So there was of course the mouse cursor.
+3:03
+So pseudo haptics was this haptic feeling that you get when you actually very thoughtfully manipulate the speed,
+3:06
+potentially also the size of the mouse cursor.
+3:17
+The example I gave you was this snap to grid functionality that you may know from PowerPoint or other, I guess drawing and design softwares.
+3:20
+Yeah. Where if you get close to a particular point, the cursor kind of accelerates and jumps right to it,
+3:30
+and you have to kind of kind of overcome a little bit of force.
+3:37
+You have to move to get kind of move out of this again. Right.
+3:41
+There is, of course, nothing that is really magnetic there, or it's just an illusion that is created by manipulating the speed of the mouse cursor,
+3:45
+and you can make similar illusions for other kinds of I guess.
+3:54
+Yeah. To, to to to highlight other kinds of functionalities. Yeah.
+4:00
+Visual lens has nothing to do with it. Uh, that was just the focus and context technique, right?
+4:06
+Where we had the lens inside of a, uh, a base visualization.
+4:11
+We manipulated the pattern of zooming and panning. Uh, we get to that in a later question.
+4:16
+I'm not going to take that away quite yet. And, uh, we have the brushing and linking mechanism that was for multiple coordinated views.
+4:23
+Yeah. So if you have multiple views, a dashboard, so to speak, then if you want to,
+4:31
+if you make one change in one view, it should reflect also in the other views.
+4:37
+Usually that is a selection of sorts. Yeah.
+4:41
+So you select certain data items in one view and you then want them highlighted also in the other views to kind of see where they land there.
+4:44
+So adjusting or manipulating the mouse cursor.
+4:51
+Questions about this. All right.
+4:57
+And let's see. Then let's move onwards from here.
+5:03
+And. We have issues connecting to the quiz.
+5:08
+All right. That's amazing. That is just splendid.
+5:16
+All right. You already saw the correct answer. But let's do it anyway.
+5:46
+So next question. How are these diagrams called? Are they called angular plots two and a half D representation sunburst or space scale diagrams.
+5:52
+And. Yes.
+6:09
+All right. So you already saw that. That's fine. Of course these are space scale diagrams.
+6:20
+Yeah. So we have our space here at the bottom.
+6:25
+And then we have the scale level. So basically our zoom level as the y axis.
+6:30
+The further top we go the further we zoom in, the further to the bottom we go, the further we zoom out.
+6:36
+And there was this two dimensional simplification of that 3D view frustum that I showed you.
+6:46
+And the others are just things, angular plots. Uh, I don't think there is something like this.
+6:53
+Uh, two and a half d representations. We already talked about this as kind of a compromise between 2D and 3D.
+7:00
+And sunburst is something we talk about later when we talk about tree visualization.
+7:06
+Graph visualization. Questions about this.
+7:12
+And let's take a look at the leaderboard if it comes in.
+7:18
+No nothing. Well let's move on then.
+7:25
+So next question. Question number three.
+7:31
+How do we call the combination of panning and zooming that's shown.
+7:34
+There is that view switching. Is that smooth navigation.
+7:38
+Is that brushing and linking or overview in detail. Yes.
+7:42
+So that smooth navigation that's this combination where we want to go from one place to another place without going over, I guess a bunch of.
+8:00
+Parts of the view space that aren't of interest to us.
+8:14
+And that would just make us lose our, uh, frame of reference because we don't see neither the source nor the destination anymore.
+8:17
+So instead of just panning across, what smooth navigation does it?
+8:27
+It starts panning. But at the same time, it also starts zooming out until both points are in view,
+8:32
+and then it starts zooming back in again so that at any point during this operation,
+8:37
+you see at least one of the two parts of the view space that are of actual interest to you.
+8:44
+Huh? View switching I made up rushing and linking we just talked about.
+8:52
+Yeah, that is when you have multiple coordinated views, you make a selection in one view, you want it reflected in the other.
+8:56
+And overview in detail is a general, I guess, combination, right.
+9:03
+Think mini map. Yeah. Uh that we had there questions.
+9:08
+And let's see I don't think anything is updating here. Doesn't matter.
+9:20
+No one is going to win today. Um, last no.
+9:27
+Question number four. It's not even a last question. Question number four.
+9:31
+Which of the following uses temporal separation to show the overview in detail?
+9:36
+Interactive lenses. Zooming, brushing and linking on the minimap.
+9:41
+Okay, zooming is the correct answer here. So Interactive Lens is not even an overview in detail technique.
+10:02
+It's a focus and context technique. Uh, brushing and linking again.
+10:08
+Uh, is has nothing to do with overview in detail. It is about when you make a selection in one, uh, view in a dashboard.
+10:14
+Then also the same data items get highlighted in other views.
+10:22
+The minimap is spatial separation of overview in detail.
+10:26
+So those of you who click minimap where I guess failed the closest right.
+10:31
+So yes, minimap is an overview in detail technique, but it is not temporal separation.
+10:36
+It is spatially separated. You have a certain part in space for the overview.
+10:41
+And you have another part of this of the drawing space that's dedicated to the detail.
+10:45
+Zooming is the one that uses temporal separation, right. You have the overview on screen.
+10:50
+You don't see any details. In order to get to the details you have to zoom in, zoom in, zoom in, zoom in, zoom in.
+10:55
+Time passes. Yeah. Temporal separation. Then you see the detail.
+11:02
+But now the overview is gone. If you want to go back to the overview, you have to zoom out.
+11:06
+Zoom out. Zoom out. Zoom out again. Time passes. Yeah.
+11:11
+Temporal separation. And then you see the overview again. Yeah. So that's temporal separation of the two.
+11:15
+Yes. I don't think so.
+11:21
+Because at least for the lens the detail is right there the moment you place the lens there.
+11:38
+Boom. It's there. Right? Uh, so it's it's not about the exploration as a process.
+11:43
+Right? That, of course, takes time. No matter which of these techniques you use, right.
+11:51
+To explore your data space, your view space, you will need to zoom in here.
+11:55
+Zoom in there. You need to pen here, pen there. You need to move the lens here.
+12:00
+Lens there. Right. Uh, also with the overview and detail technique with the minimap.
+12:04
+Right. You have to move the little square in the minimap a little to kind of expect everything.
+12:08
+So that always takes time. There is no question about it. Right. It's about how these two I guess views are stitched together.
+12:13
+And in the minimap case you have them at the same time,
+12:22
+only that they have dedicated space in the drawing space or dedicated drawing areas in the zooming and panning you have a not this dedicated space,
+12:27
+but instead you have one big view and then you have, uh, them dedicated at a certain point in time.
+12:40
+And as I've already shown you last time, of course you can combine the two, right?
+12:46
+There is no nothing to prevent you.
+12:52
+Let's say I can only use spatial separation or I can only use temporal separation.
+12:55
+That's actually how it's usually been done. Good.
+12:59
+The leaderboard is what it is. And.
+13:05
+Last question. Interactive lenses are realized using a brushing and linking mechanism,
+13:15
+a multiple coordinated view setup, parallel visualization pipeline or overview and detailed mechanism.
+13:23
+All right. So some of you are really fond of brushing and linking.
+13:44
+They click brushing and linking every time, whether it has something to do with multiple coordinated views or not.
+13:46
+So for the last time, brushing and linking only has to do with multiple coordinated views.
+13:51
+The moment you have a dashboard,
+13:56
+you have a bunch of different views and you select something in one view and you want that to be shown up in other views as well, right?
+13:58
+That's when we talk about brushing and linking. Interactive lenses have nothing to do with brushing and linking.
+14:04
+Interactive lenses have also nothing to do with multiple coordinated view setups.
+14:11
+Interactive lenses have nothing to do with overview in detail because they are focused on context technique.
+14:16
+Right? So they embed the detail view, so to speak, directly inside the base visualization.
+14:21
+There is no separation at all right. Overview. In detail they are separated either spatially or temporarily In focus on context.
+14:28
+They are combined. And yes, we realize interactive lenses through parallel visualization pipelines.
+14:37
+Why was that? Who remembers the reason? It was a very good reason for that.
+14:42
+Yeah, exactly. So that you can actually stack multiple lenses together to create a combined lens effect.
+14:48
+Good. And. Yeah. What? All right, who's Greg and I?
+14:59
+Just for the fun of it there. All right. Good.
+15:04
+Okay, so that was our botched quiz for today.
+15:08
+I hope it was still helpful. Any questions left over from last time?
+15:12
+Anything that was not warmed up enough in the quiz?
+15:16
+Good. That's not the case. Then let's jump back into the lecture.
+15:25
+So we are here. Um, almost ready to go on for a break.
+15:31
+Wonderful. And, uh.
+15:36
+Yeah. Visualization design. So that's the big topic of this week.
+15:40
+And the question is, why should we talk about visualization design, about data, about task.
+15:46
+And the question is let's in the end, how do we get from a visualization problem.
+15:52
+So we have data. We have a task. We know what our customer wants so to speak.
+15:59
+But how do we get from that to a visualization solution.
+16:05
+Not in a half assed way. Like I kind of tried this and I've tried that.
+16:10
+No, like in a structured way that allows you ideally to build your customer forward at the end.
+16:14
+Right. And so this is your visualization problem.
+16:21
+And what you want to end up with is a visualization solution like that.
+16:26
+So these are temperature data from some weather station.
+16:31
+How to do that? Well first we need to talk about the visualization problem.
+16:39
+So you need to be able to abstract from the concrete I guess description that your customer has
+16:45
+that someone like Jimmy has with his ice cream truck into an abstract visualization problem.
+16:54
+Say, oh, he actually wants to compare. Oh, he actually wants to find outliers.
+17:01
+Oh, he actually wants to find correlations. Oh, he has categorical data.
+17:06
+Oh, he has discrete data, etc. because only when you make this, this abstraction,
+17:10
+then you can look for visualization solutions that are already out there.
+17:16
+You can look through your lecture notes to see what have we usually used in these cases.
+17:23
+Yeah. you will not learn about visualization solutions for ice cream flavors here.
+17:29
+Yes, but knowing that ice cream flavors are categorical data will help you a lot to say.
+17:35
+Ah, okay, so what I need here is visualization for categorical data.
+17:40
+And of course this is a simple example.
+17:44
+But there are more complex data out there where it's really, you know, not that easy even to pinpoint what data type is that, right.
+17:46
+Is there an order and if so, is that uh, uh, is the linear order or do they have the answer?
+17:53
+So is that like a special kind of ordinal data or what are we looking at here.
+18:00
+Yeah. So that's the visualization problem. And then once we have defined that we look at the design processes to to take this problem into a solution.
+18:04
+And here we have the big picture. So the design activity framework and then in detail the five design sheet methodology.
+18:15
+And that's also what we are going to run through. Uh on Wednesday.
+18:25
+The five design sheets. Yeah. And very briefly, I will be talking about how to evaluate visualization solutions once you have found them.
+18:29
+Yeah. Good. So the visualization problem, data abstraction.
+18:38
+What is data. And uh, commonly data is perceived as, uh, I guess being part or the, being the foundation of this data information,
+18:45
+knowledge, wisdom, hierarchy where data are the underlying facts, measurements, observations.
+18:57
+Right. Whatever falls out of the sensors. Uh.
+19:06
+That's data. On top of these data sits information.
+19:11
+Information is about higher level, I guess patterns in the data.
+19:19
+You could see. Distributions. How is my data distributed?
+19:26
+I no longer care about the individual values, but like the big picture, how are my data related?
+19:29
+Yeah. Are there correlations. Are there associations among my data? Uh, possibly.
+19:37
+Uh, you also have to match or classify your data, uh, to certain sort of given given classes or categories that are out there.
+19:43
+So this would be then information. And then on top of information sits knowledge.
+19:54
+This is once you take these distributions and relations and whatnot.
+20:03
+And then you turn them into models into something that you can actually it can be a statistical model or a simulation model.
+20:08
+Right. Something that that captures or is kind of you could call it a digital twin, so to speak, of the system that produced the data.
+20:17
+Right. So you have some system on which you plug some sensors.
+20:27
+These sensors give you some values. From these values you extract these patterns.
+20:32
+From these patterns,
+20:38
+you start modeling something that can serve as kind of a digital twin of that original system that you were measuring about there.
+20:39
+Yeah. Parameters.
+20:48
+Yeah. Understanding which influencing factors govern this system?
+20:53
+Yeah. Is it actually CO2 that governs our climate system?
+20:59
+Right. So once we have a digital twin, we can start playing around with this and seeing, okay, does that hold up etc..
+21:04
+Limitations. Boundary conditions. Right. So under which circumstances does the system break down or does the model also break down.
+21:11
+Because of course it's still the model. It's not the real system. And then we have wisdom.
+21:18
+And wisdom is, um, where you use these models to make prognoses, to say, okay,
+21:23
+if I make a decision such and such, it will lead to this particular outcome.
+21:33
+If you do reasoning, yeah. If this leads to that, then of course, if I try this, this will likely lead to this other thing and adaptation.
+21:39
+Right.
+21:52
+So you have a particular situation and you can uh, that you are modeling there and you can use that possibly in other similar situations as well.
+21:52
+So these are these four levels. And when we say data visualization we usually refer to this lower level.
+22:04
+Sometimes also to this level above I will talk about this in just a moment.
+22:15
+Now, how do we get from data to information? This is what's sometimes called the phenomenological analysis.
+22:21
+So we take our phenomena or we take our data and we want to extract the phenomena or that's in the data.
+22:28
+What is there. Oh there is a correlation. That's that's a phenomenon I found.
+22:35
+Right. Basically the patterns. Right. Know what. What is in the data.
+22:38
+Then you have the know why the causal analysis. So if you have these phenomena that you found out about of course the question is why do they occur.
+22:44
+What makes them tick. Right. How can I prevent them if I wanted to.
+22:53
+And then wisdom is the know how. That's the actual analysis.
+22:57
+That's then what supports the decision making processes for the stakeholders, the politicians, etc..
+23:01
+Yeah.
+23:08
+So again, coming back to uh, I think it was Stuart Card's definition of visualization visualization is not just to make beautiful pictures, right?
+23:11
+It is actually to enable these analysis steps from one level to the next.
+23:23
+Finding out what is in the data. Are there correlations? Are there outliers, etc. finding out why they are there.
+23:30
+Right. What if I look at data from a different system?
+23:38
+Does that also show the same effects or does it not. What's the.
+23:43
+Yeah all the way up to this actual analysis. So again we are usually down there at the two lowest levels.
+23:46
+And here is roughly you could see the difference between visualizing data and visualizing information.
+23:56
+So here is a parallel coordinate visualization. We're going to talk about this right after the fall break.
+24:03
+Parallel coordinates you can imagine is where you have one um one axis here for each attribute in your data.
+24:09
+And instead of putting them orthogonal to each other like you would do in a Cartesian coordinate system, we just put them in parallel.
+24:20
+And then for each data item that we have, we just draw a polyline.
+24:28
+Right. So maybe one data item has a high value here, another high value there.
+24:32
+Then maybe a medium value here, a low value here and another low value here.
+24:37
+And then you would connect it with a line right. So in essence this is a very messy way of showing the data that's there.
+24:41
+It's not very informative. I guess you would agree.
+24:50
+Now that's the data level. If we instead visualize the information for example do some clustering up front.
+24:55
+Yeah. We're going to talk about data pre-processing next week. Yeah.
+25:06
+So if we do some clustering upfront and instead visualize those clusters we get a much clearer picture of what's going on.
+25:10
+Of course we lose fidelity, right? We don't see all the individual data items anymore.
+25:18
+We might see some outliers here that are still individual, but apart from that, we see the clusters.
+25:22
+And as I guess the width of this ribbon is how many data items are actually put into these clusters.
+25:28
+So the same data here only once shown on the data level like raw and then once shown on the information level.
+25:34
+And both are useful in our case. That's why you will also find the course that I am teaching here sometimes being called information visualization.
+25:43
+Yeah, there is a field. Do I have a slide on that?
+25:53
+No I don't. There is a field called knowledge visualization that goes even a step higher,
+25:58
+which is then about visualizing these models that kind of try to explain why these patterns happen.
+26:03
+Yeah. We are not not talking about this. This is a little out there.
+26:10
+It's not. I guess if you come across this, if you ever need this, you can apply everything you have learned here in the same way.
+26:15
+Um, but it's probably not something that that most of you will ever need.
+26:23
+Yeah. So data and information visualization is what we usually try to do here.
+26:28
+Yes. No.
+26:34
+Has nothing to do with that. Uh, knowledge is really in the sense of that pyramid that I showed you before.
+26:42
+Right? These are the models, uh, the simulation models.
+26:49
+Yeah. So instead of just showing the output of these models, etc., you do, for example,
+26:53
+you have these models and then you do a parameter space analysis or you do a perturbation analysis.
+26:59
+Right. If I just change one parameter a little, what does that do to my output.
+27:04
+Right. You can start playing around with this digital twin to kind of find out about the mechanisms behind it in the hopes
+27:07
+that it is a good enough copy or model of the original system to tell you something about the original system,
+27:15
+where you would never be able to make these kind of experiments with.
+27:24
+Right? Let's try to raise the CO2 to, I don't know, 40% in the atmosphere and see what's going to happen, right?
+27:28
+If you have a good digital twin, you can try to do that and see, okay, you know, how long would we survive?
+27:34
+What's going on? You know, uh, so so you can you can try this, you can find out these tipping points.
+27:39
+Right? Okay. Everything goes well, but only when I move the slider, like a little higher here.
+27:46
+Then everything breaks down and we get a completely different outcome. Something like that.
+27:51
+Yeah. So this is what you do in knowledge visualization. You analyze these these digital twins.
+27:55
+These models. Yeah. It's not called that way.
+28:01
+There are visualizations that are geared towards decision making and to help inform decision makers.
+28:11
+Yeah. So that's that's certainly there.
+28:20
+Um, yeah. But. No, it's not propaganda, but it is.
+28:24
+Uh, so when you have played around with these models, with the knowledge visualization enough,
+28:34
+then you will find out these tipping points, you will find out about, you know, these, these aspects.
+28:40
+And then you, of course, instead of giving to the policymakers the model and say, here,
+28:45
+play around with it yourself and find the tipping point for yourself, you of course,
+28:49
+then chart the tipping points out for them and say, okay, you know, if you make a decision like this,
+28:53
+yeah, like a best case, worst case, average case scenario visualization where you.
+28:57
+Yeah, kind of, uh, take all the outputs,
+29:03
+everything you learned from the knowledge visualization and you turn it then into something that allows them to say,
+29:06
+okay, this is the spectrum in which I have to make a decision. If I do it too much on this side, it's going to end like this.
+29:11
+If I'm going to do it too much to that side, it's going to end like that. So to find a compromise in between.
+29:18
+It can be interactive. Doesn't have to be. Yeah.
+29:25
+And often it is also meant to bring a, I guess, stakeholders who have different ideas of what they want to like to,
+29:28
+to the same table and have them find a compromise.
+29:41
+So they basically have then a visualization in front of them that they can use to discuss a compromise that hopefully will kind of fit all of them.
+29:43
+Yeah. But I've never seen it called wisdom visualization.
+29:53
+Good. The data space. Data space is divided in two parts.
+30:01
+On one hand, we have the data context. The data context is also sometimes called the data domain, the reference space or independent variables.
+30:09
+That is, the frame of reference in which a certain data characteristic was observed.
+30:22
+Yeah. So if I have a temperature reading or an air pressure reading or a reading of how much rainfall came down last night,
+30:30
+the frame of reference would be some indication of where that happened.
+30:40
+Latitude, longitude. It would also be an indication of the time point or time interval for the rainfall.
+30:45
+Right. But it could also if it's patient data for example the frame of reference could be the CPR number.
+30:53
+Right. That is kind of the frame of reference to which then all data is linked.
+30:59
+Yeah. the database. People imagine that that would be the key to your data record.
+31:04
+Um, important properties of this data context is the, I guess, what's called here extent of validity.
+31:13
+So that basically tells me a little bit of, um, how much I can generalize this observation.
+31:21
+Is that observation only only, um, I guess valid for the point where it was measured and doesn't go any any further.
+31:29
+Because if I'm going one step here, I could have a completely different measurement.
+31:38
+Or does it have a local extent? So there is a certain range around this measurement, uh, for which it is valid or maybe even global.
+31:44
+Huh. Topology grid type also comes on top of that.
+31:56
+So sometimes these measurements are related based on a certain topology that needs to be taken into account.
+32:02
+Yeah. Think traffic data.
+32:08
+You need to take into account the topology of the underlying street, uh, network to, to to truly be able to, to connect them and to appreciate them.
+32:10
+That's the data context. Yeah. Well, yes.
+32:21
+So so first of all temperature is part of the data content. Right. And temperature would probably be local.
+32:31
+We're going to talk about different things.
+32:37
+So if of course if I take a temperature measurement here it won't be much different from the temperature measurement here.
+32:38
+Yeah. Yes.
+32:45
+That would be global. Exactly. Yeah. Roundabout. Exactly.
+32:49
+Uh, but it is local in the sense that probably the moment I step out of this door, I will have a different temperature.
+32:54
+Yeah. So it's it's something that is, in this case, confined by the geometry of this or topology of this building.
+33:01
+Yeah. Sorry. Point is where something is only valid at a particular point.
+33:10
+So if I take, uh, let's say a, um, a reading of, uh, here.
+33:19
+Illumination, brightness. Yeah. How? Light is a particular spot? Then if I stand here, I will take a reading.
+33:29
+If I just move to here, I can already have a little shadow on top of it and things.
+33:35
+Yeah. So. So that would be something that is probably not local.
+33:40
+Or if it's not, not local, that would or if and only like I don't know, 30cm or something like around the spot I take the measurement.
+33:43
+Right. Uh. Could be.
+33:51
+Yeah. So that's the data context.
+33:57
+And then we have the data content. And these are the actual data values the attributes or the dependent variables that are
+34:01
+being measured at that point in space or time or whatever our frame of reference is.
+34:09
+So that could be temperature. That could be the CO2 concentration, that could be the wind speed and the wind direction, etc..
+34:15
+And here we have the data type as an important property.
+34:25
+Yeah. So you already know that categorical uh numerical.
+34:29
+You have a data structure. We're going to talk about this in a moment. And value ranges.
+34:34
+So that's the general distinction between uh, the attributes we have given the extent can have different forms.
+34:39
+So what's already talked about point means it's only valid at one particular point.
+34:51
+Yeah. And that, of course has repercussions for how you visualize that.
+34:58
+Then you can only actually show it at that point. You cannot interpolate it or anything like this.
+35:01
+Then you have the local extent. So here are narrow local extents.
+35:09
+And depending on whether it is discrete or continuous, you can either interpolate as you see here or you can't.
+35:15
+Right. You have just this one plateau that's valid for this particular region there.
+35:22
+Or you have broad extent. Yeah. Uh here discrete here continuous.
+35:28
+Yeah. That would for example, be temperature in this room. Right.
+35:34
+If I take all the rooms here on this level or one level above in this building, then each room would have a different temperature.
+35:38
+And the visualization, if I visualized that temperature by height would look something like this.
+35:45
+And then we have the global. Extent.
+35:54
+So the question now is.
+36:00
+How? Oh, I hate that. How?
+36:06
+When we if if we have data like this here, we want to show it like this.
+36:14
+Only the problem is that, well, we of course don't have continuous measurements.
+36:22
+We have a weather station here. We have a weather station there.
+36:28
+We have a weather station here. Yeah. We don't know what the temperature in between those weather stations is.
+36:32
+So in order to actually have a continuous visualization of the temperature, even though we have only discrete samples,
+36:39
+here is one and there is one and there is one, we need to find a way to make that happen, to take data that is like this and turn it into like this.
+36:48
+And that's what the inverse distance weighting does.
+36:58
+Or the shepherds method and the formulas look frightening.
+37:04
+You don't have to learn them or anything.
+37:08
+You just have to understand what it does and what the shepherds reading or the shepherds method does is it takes, uh, for,
+37:10
+for each point for which we want to get the, the temperature, let's say, for this point here in between these four weather stations.
+37:19
+Right. What it does is it takes the k nearest weather stations, let's say k equals three.
+37:28
+We take the three nearest weather stations, which is probably this one, this one and this one.
+37:37
+And it takes their three readings and then averages their readings in a weighted fashion so that those weather stations that are closer,
+37:44
+get a higher weight than those weather stations that are further away.
+37:54
+Now that's my inverse distance weighting.
+37:57
+It's not distance weighting, which would mean the higher the distance, the higher its influence on that weighted average.
+38:00
+No it's inverted right. The further away the less the influence on that weighted average.
+38:08
+And by using this inverse distance weighting you can then interpolate the points in between.
+38:13
+Even if there is no weather station can find out what is the temperature there by taking whatever
+38:21
+the three closest weather stations doing inverse distance weighting and finding that out.
+38:26
+And that gives you then this continuous field that you can also visualize such even though you have only discrete measurement points.
+38:31
+And depending on how you there are certain parameters you see here you have the k which is the number of weather stations you take into account.
+38:41
+Uh, there's also this power parameter p that you see here.
+38:50
+And you can see that the higher you choose P, the more, uh, it, I guess tessellata into, into something like, uh,
+38:54
+looks almost like a Voronoi tessellation, uh, where each weather station, uh, kind of sits in the middle of each of these regions here.
+39:03
+And then there is a clear cut boundary. Uh, yeah. So this I guess if we could not, uh, interpolate, we would put the, the p real high.
+39:13
+Then we get this. But, uh, we usually, at least for temperature, we can interpolate well.
+39:23
+So you would probably use something like this here. Yeah. So that's a parameter to play around with.
+39:27
+There is no golden rule of which how to set this P.
+39:35
+Yeah. Sensibly. And here is uh, just from the original paper, uh, how that looked back in the 1968.
+39:39
+Right. That was the computer graphics we had back then. Uh, and, uh, pretty pretty amazing actually.
+39:52
+Yeah. So you see the different weather stations you have here, one and you have here two and you have here.
+40:00
+Yeah. So and then, um, it's being interpolated. Good.
+40:05
+Data topology. Data context. Uh, so that is basically if the data lies on a particular grid.
+40:12
+Yeah. So sometimes you don't necessarily have let's say latitude longitude, but you have a grid structure underneath.
+40:21
+Yeah. Say in a uh, in a corporate environment you have a managerial hierarchy.
+40:30
+And that managerial hierarchy. Let it be this.
+40:39
+Yeah. Could be the data topology that you have.
+40:43
+So there is no latitude. Longitude? There is no.
+40:48
+But you know, this guy answers to this manager and then he is being managed by this guy all the way up to the CEO of the company.
+40:51
+Yeah. So that's what you ideally would have.
+41:00
+Then, as I guess, the structure in which your data resides and then you can kind of fill in the
+41:05
+observations you have for each employer employee in this managerial hierarchy.
+41:11
+And you can have kind of a frame of reference and how how they relate to each other.
+41:16
+Um. So that you already know our data types.
+41:22
+We've talked about them already. So of course data can have different types.
+41:31
+Uh, data structure. That's another one. And this one here is a scalar data.
+41:37
+And scalar data means you have only one magnitude.
+41:44
+So in this case, I guess it's number of transactions per day in this particular, um, trading environment here.
+41:48
+So you can see there's a lot of transactions where the calendar field is read and very few transactions if the calendar field is green.
+41:57
+Yeah. So that's one observation per in this case day uh, of uh three years.
+42:07
+Then you can have vector data. Vector data has one magnitude and one direction combined with each other.
+42:18
+So, uh, wind speed and wind direction is the usual example here.
+42:26
+Uh, they go together.
+42:31
+So if you measure wind speed and you measure wind direction and they come as a tuple, and you visualize them as a tuple in some shape or form.
+42:33
+Yeah. No, mathematics is the same. Well, then you would uncouple them.
+42:42
+Then you have no longer the information of. Yeah.
+42:52
+Oh, the wind is always stronger if it blows in this direction or something like that.
+42:56
+Right. I don't know.
+43:01
+So we get to. So that's vector data. One magnitude one direction.
+43:15
+And then there is tensor data which can be 3D but doesn't necessarily have to be.
+43:20
+And this is where you have n magnitudes and n directions. Yeah.
+43:26
+So basically for uh you you have a reading and that reading tells you how much in each of these n direction a certain force.
+43:30
+uh, kind of, uh, is is is exerted. Yeah.
+43:43
+So in this case here, uh, this is, uh, I guess from, from a, a heart.
+43:47
+Uh, so they have measured the blood flow in the heart and basically for each, uh, yeah, 3D position in that heart they have.
+43:56
+Then they can then look in the different directions.
+44:06
+How much is the flow in each of the different directions at different points in time while the heart is beating?
+44:09
+Yeah. Um, so this is very specific data.
+44:15
+Very complex data. We are not going to visualize anything like this.
+44:20
+Yes. You will find this in, uh, as you see here, medical visualization, uh, scientific visualization.
+44:24
+It's definitely out of bounds for, for this course.
+44:30
+But you need to know about its existence and you need to be able to spot tensor data when you see it.
+44:33
+Yeah. So that you can then go to Google and say, how do I visualize tensor data?
+44:39
+Because Hansjörg didn't tell us because it was not part of the course.
+44:44
+Good. So that's the data structure. What to gain from data abstraction?
+44:53
+Well, first of all, you gain a domain independent way to discuss your data.
+44:58
+As I mentioned before, you are no longer discussing ice cream flavors or whatnot, but you are talking about categorical data types.
+45:03
+It gives you a concrete set of visualization requirements.
+45:11
+Okay, I need to visualize this, uh, ordinal data together with, uh, I don't know, this numerical attributes.
+45:16
+They are embedded in this frame of reference, etc.,
+45:25
+and it helps you to create visualizations that are expressive of the underlying data and only the data.
+45:30
+And you have seen in the chart lecture examples where this was not the case, right, where the visualization did not match the underlying data,
+45:39
+where they have used here line charts or area charts to visualize across categories here, which of course is complete bogus.
+45:47
+Yeah. So it's not a not a match.
+45:57
+And if you know that this is categorical data and have made the right abstraction, you should also know not to visualize it in this way.
+46:00
+And with that, we should take our break. Would that be okay with you if we cut down the break to ten minutes today?
+46:10
+That would be extremely helpful for me. Thank you so much. Good.
+46:18
+So we meet back here 10:14. Uh, ten minutes from now.
+46:21
+Thank you. All right. Welcome back. So we've talked about the data up to this point.
+46:26
+Now how about the task? So that's the second part of the visualization problem.
+46:34
+What do we want our readers to do with our visualization?
+46:41
+And first, in the same way as we were discussing what is data, we need to discuss what is a task.
+46:46
+And we also have kind of a hierarchy here that starts with, uh, the why the goal.
+46:52
+So our big overall task may be to explore the data, to give the reader the ability to kind of slice and dice the data,
+47:00
+to filter, uh, to kind of find out for themselves what's interesting in that data for me.
+47:11
+And then once you have this overall goal, you break it down into the what?
+47:18
+That's the task. That's okay. What do we actually need to support for our readers to fulfill this task?
+47:25
+And here, well, it's usually a safe bet for exploration.
+47:32
+You should hopefully recognize Schneider Mann's mantra. Overview.
+47:37
+First zoom and filter details on demand now.
+47:41
+So bye bye, I guess. Supporting these three tasks, we allow our users to do exploration.
+47:45
+Yeah. They see an overview. They can zoom in, filter onto the parts that are interested to them.
+47:56
+They can inspect the details, they can zoom back out again, etc. and then these tasks map then further down into actions.
+48:01
+That's the actual how. Yeah.
+48:11
+So zoom zoom would probably uh, translate into uh, clicking on the mouse button, holding it down, dragging it and then letting go.
+48:13
+Yeah. Or maybe a pen or whatever. Right. So you have certain actions that then enable the particular task.
+48:26
+So task is this middle level between the higher level goal and the underlying actions that need to be fulfilled or carried out,
+48:34
+uh, to uh, to execute this task?
+48:44
+And yes, when we have certain sequences of tasks that usually are carried out in a particular order, then we speak of a workflow.
+48:50
+So overview first, yeah, there's a clear order here.
+49:01
+We don't do the overview last no overview. First zoom and filter then details on demand.
+49:04
+There's a clear, uh order in which these tasks are being carried out,
+49:09
+which is of course helpful to know because that allows you to design your visualization, uh, in a way to support exactly these tasks in this order.
+49:13
+So there are many, many, many, many, many tasks out there, that people have,
+49:26
+I guess, gathered here are the ones that I kind of collected from the literature.
+49:34
+Uh, there are more. And, uh, the interesting thing about these is to be aware of the distinction between unipolar and bipolar tasks.
+49:40
+And the bipolar task is one that has a natural opposite, whereas a unipolar task does not have them.
+49:52
+So this is an example of a bipolar task.
+49:59
+So if you have if you want to support adding something yeah.
+50:05
+In your visualization, maybe adding a particular attribute, the user can add an attribute, a data dimension to the visualization.
+50:11
+They should also be able to remove them. Or a classic.
+50:19
+Yeah. Undo of course comes together with redo.
+50:26
+So these are bipolar tasks. Locate and identify.
+50:34
+Oh, just a refresher. Data identification.
+50:40
+That's where we want to find the value of a particular data point.
+50:46
+So we are looking at a particular data point here.
+50:51
+And by its color we then want to read off the color and identify the value based on that.
+50:54
+Localization is the other way around. We go to the legend.
+51:02
+First we search.
+51:06
+We maybe brush a particular part of the legend that we are interested in a particular area of this value range that is of most interest to us.
+51:07
+And then these data items get highlighted in the view.
+51:16
+So here we go from the data item to the legend.
+51:22
+Yeah. From the data item to the value. Here we go from the value to the data item.
+51:26
+So these are natural opposites to each other. Yeah. What do we mean by generating.
+51:31
+A selection does not remove anything. So generating adds something.
+52:00
+Yeah. So I would probably like that would be more of a filtering or of a uh removal I guess.
+52:05
+Yeah. Yes. So it's just a matter of being aware of this, right.
+52:15
+That certain tasks come with a natural opposite. And if you support one, you also want to support the other.
+52:20
+There are task taxonomies out there. So people who have gone and tried to kind of systematize the tasks there.
+52:30
+The one that I particularly like is here, the one from Goats and Zoo, uh, because they have this nice distinction into exploration actions.
+52:39
+Don't mind them calling it actions, right? We called actions the actual clicks underneath.
+52:50
+Again, it's a bit of an overloading in terms here, but they have exploration actions inside actions and meta actions exploration actions.
+52:54
+They then further define into whether we actually explore the data space or whether we explore the view space.
+53:03
+So a filtering or a query that would be exploring the data space, which of course then is being shown and has repercussions in the view space.
+53:11
+But a brushing a Zooming and panning, etc. that is something that does not change the underlying data space, only the view space.
+53:22
+Then they have inside actions. These are actions that allow the user to actually, um, I guess work with the findings that they are making.
+53:34
+Yeah. So to maybe annotate a selection that they made.
+53:48
+So these are all the items that have the following common property or to bookmark a particular view.
+53:52
+Yeah. So they append and zoomed and pend and zoomed. And finally they found something.
+54:01
+They want to be able to bookmark that so that when they want to show this to their manager or someone else,
+54:06
+they don't have to go through the whole rigamarole again, but they can just click the bookmark and they are right there again.
+54:10
+Right. So these are inside actions that allow to, uh, I guess better work with these findings they make.
+54:15
+And then there are meta actions. These are actions that work on top of actions, right?
+54:23
+Undo redo. Undo is a task that works on top of the task that I have already carried out.
+54:30
+If I have zoomed in and I click undo, it will roll back that zoom in I have done before.
+54:38
+Yeah, if I have selected something and I click undo, it will roll back that selection.
+54:44
+Yeah. So it it works. On the task sequence I have carried out not so much on the data and view space.
+54:50
+These taxonomies are a nice way to kind of see whether you have covered your basis.
+54:59
+Yeah. So say okay, if you want a certain experience for your reader, you want them to be able to annotate their findings.
+55:07
+You want them to be able to undo. Uh, yeah.
+55:15
+Which in particular in exploratory scenarios is quite helpful because you're sometimes going down the wrong road and you need to be able to backtrack.
+55:18
+Uh, and undo redo allows you doing that so you can kind of puzzle together from these different parts
+55:28
+what you need for the visualization that you are building and what your audience might expect.
+55:37
+The task Framework by Andrea Engle. It's actually not just Andrea Angle, it's Andrea Angle and Andrea Angle.
+55:47
+I always, uh, yeah, they are married, uh, Gennady and Natalia, uh, and, uh, they wrote this a wonderful book in 2006,
+55:52
+in which they proposed a task framework where they have what I call the potato notation and the potato notation.
+56:00
+You see here we have these two potatoes. One potato is called R.
+56:11
+It's what they call references. That would be our data context. So that's our frame of reference in which the data is being measured.
+56:15
+And then we have the characteristics. That's the data content.
+56:24
+These are the actual values that are being measured.
+56:28
+And then they say there is a functional dependency between these references and these characteristics.
+56:33
+And we can then define our task visually in these potatoes.
+56:39
+So here is a lookup task on a given date. What is the price of the Apple stock.
+56:45
+Right. So data context would be the date. Data content would be the price of the Apple stock.
+56:50
+Huh. So you have a known reference and an unknown characteristic here.
+56:57
+And what. Yeah. So this would be what we called an identification task.
+57:04
+Yeah. So we have a particular data point and we want to look up its value.
+57:14
+Then we have the localization task. This is where we say on which date was the price of the Apple stock at $200.
+57:20
+So we have a known data characteristic and we want to do a reverse lookup or what
+57:27
+they call an inverse lookup to find out all the dates on which this happened.
+57:33
+Right. And this would be our localization task that I showed you before.
+57:37
+Right. So in my color legend I would select the range around $200.
+57:41
+And then I would see where in the timeline, uh, spots pop up where this happened.
+57:48
+Huh. Now, these are the basics.
+57:56
+Yeah. So exactly. Identification, localization or location task.
+58:00
+Now you can do more complex, uh, can formulate more complex tasks with this as well.
+58:06
+So if you have two references, you can look up their values and then you can find the relation of these two values.
+58:12
+So how did the Apple stock price change from ten years ago to today.
+58:23
+So we look up today. We look up ten years ago whatever that was.
+58:29
+We look up the two values and then we find the relation in which they stand.
+58:34
+Comparison task. Inverse comparison task.
+58:41
+Here we have two values given. And now we want to find out the relation between the time points at which these happened.
+58:47
+So how much time went by from the Apple stock price hitting $100 the first time and then doubling that.
+58:56
+So we have $100. We have $200. And we look up when was the first time it hit $100.
+59:07
+We look up when was the first time it doubled that and then we can find the difference.
+59:17
+Like how much time went by between these two time points?
+59:23
+Yeah, that would be our inverse comparison. So we do a comparison in the data context not in the data content here.
+59:26
+Relation seeking task. It's also interesting the relation is given called s.
+59:38
+And we want to find first the values. And uh then the um then the reference.
+59:45
+So the example is when should I have bought and sold Apple stock to triple my investment.
+59:54
+So I have here a relation tripling the stock price.
+1:00:02
+I look up all the points in time where this happened and then I can answer.
+1:00:08
+Okay. When should I have bought and sold if I wanted to triple my investment on Apple stocks?
+1:00:13
+And this can also be two relations for example here.
+1:00:21
+When when did the Apple stock price increase by 10% from one day to the next.
+1:00:27
+So we have our relation as two.
+1:00:33
+This is an increase by 10%. And we have our relation as one which is one day to the next.
+1:00:37
+So these are two consecutive time points two consecutive days. And we want to find all the instances in which this occurred.
+1:00:45
+Huh. Now would be an interesting I guess uh um, you could say exercise to build a visualization that brings out the answer to a,
+1:00:54
+I guess, a rather involved task like this one. So these are the basic tasks?
+1:01:05
+Yeah. What, uh, Andrea calls elementary. Elementary because they relate to individual data elements.
+1:01:15
+But often our tasks are not about individual data elements.
+1:01:23
+They are actually about the bigger picture, about the patterns that we see.
+1:01:27
+And this is what they call synoptic tasks. And, uh, was there no for some reason.
+1:01:32
+So synoptic task means that basically for every elementary task you also have a synoptic equivalent, only they don't call it the same for some reason.
+1:01:42
+I don't know why. Yeah. So instead of calling it synoptic lookup they call it pattern definition.
+1:01:54
+So when the elementary task was on a given date, what was the price of the Apple stock?
+1:02:01
+Right. So we looked up a date in the data Context. And we were looking then for the value in the data content.
+1:02:06
+The synoptic equivalent would be during a given time interval.
+1:02:13
+What was the trend of the Apple stock price? So we are no longer having individual elements, but we are having a set of elements, the time interval.
+1:02:17
+And we want then to make a reading over this set of elements to find something out, like a trend.
+1:02:27
+Is there a trend and if if so, in which direction did it go?
+1:02:34
+And there are a couple other examples here just for completeness.
+1:02:40
+So for every task I've showed you before. Elementary lookup.
+1:02:45
+Inverse lookup comparison inverse comparison I have here a synoptic equivalent all the way to the relation seeking.
+1:02:49
+Yeah. So with two relations the elementary version was when did the Apple stock price increased by 10% from one day to the next.
+1:03:01
+The synoptic task would be how frequent are Apple stock price increases by 10% from one day to the next?
+1:03:10
+So it's asking not about individual elements.
+1:03:20
+It's not about returning individual elements,
+1:03:23
+but it's about looking at these instances and looking at how frequent they actually occur and returning that as kind of a synoptic,
+1:03:26
+uh, insight over the entire data set that we have.
+1:03:37
+So that actually happened quite often, or it happened more often recently than it happened in the, uh, in the past or something like that.
+1:03:42
+So that's the Andrej Engle framework.
+1:03:54
+And the beauty of the Andrew Angle framework is why I'm showing you this, is that it ties in directly with our data abstraction.
+1:03:57
+If you recall the data abstraction, we have the data content and the data context.
+1:04:07
+And here we have these two potatoes, each of them actually representing one part of that.
+1:04:11
+So that makes it a nice tie in. So these are not um independent of each other.
+1:04:18
+You first do your data abstraction. And once you know what your data is and what your data context and content is,
+1:04:24
+then you can define your tasks based on that using Andrey Anchor's framework, if you choose to do so.
+1:04:29
+Why do we need a task abstraction? Well, it gives us a domain independent way again to discuss analytic tasks.
+1:04:40
+Yeah. So if Jimmy comes to you and says, I want to find out when I have to restock my ice cream, that, of course, is not an abstract.
+1:04:50
+What does that mean? Is that a comparison? Is that no, it's not a comparison. It's a I guess in.
+1:04:57
+You didn't know it. Probably a localization task. So you basically look at when has he restocked ice cream in the past,
+1:05:06
+at which point and tried to find out commonalities and try to say, okay, are these conditions hit right now?
+1:05:14
+So you can translate these concrete tasks from your client into abstract tasks that help you out and say, okay, this is a comparison task.
+1:05:23
+This is an outlier detection task. Are they just want to explore something?
+1:05:32
+Right. I better go with Schneiderman there. It, um, helps you with requirements engineering to ask the right questions.
+1:05:36
+Because if you are unclear of what the abstract task yet is, then you have not asked long enough for your customer yet, right?
+1:05:46
+It's not clear in your head what they actually need or want there.
+1:05:54
+And it gives you a way to make your visualizations effective.
+1:06:01
+Yeah. So the data abstraction is for creating expressive visualizations, creating visualizations that show the data and only the data.
+1:06:07
+The task abstraction is for creating effective visualizations that support the task.
+1:06:16
+You see here, for example, uh, three different ways in which you can support a comparison task.
+1:06:23
+Yeah. From the, uh, paper by glider in 2018.
+1:06:30
+So you can juxtapose two time series.
+1:06:35
+You can superimpose them, or you can actually compute their difference and only show the difference between the two time series, uh,
+1:06:38
+explicitly so that the user does not have to go through the mental gymnastics of having to kind of do that in the head themselves.
+1:06:48
+So you can do that if, you know, it's a comparison task that I need to support, then you can look up this paper.
+1:06:57
+Yeah, go to Google Scholar and see. Okay. What do I have for comparison visualization for comparison task.
+1:07:06
+And it will spit out this paper and you'll see okay, these are my three principal I guess, um, solutions that I have.
+1:07:11
+And then you can work with them. So that's the task abstraction.
+1:07:18
+Any questions about this? These two abstractions, data abstraction and task abstraction now form the basis for visualization design.
+1:07:25
+And here I want to familiarize you first with the design activity framework, which is a structured process of creating visualization designs.
+1:07:37
+And I will be abbreviating design activity framework frequently as Daph in the future,
+1:07:49
+just so that you are aware of that the design activity framework consists of four steps.
+1:07:54
+And the first step is what we have just done is to get these abstractions to understand what is our visualization problem.
+1:08:02
+So the motivation of the understand step. The first step is to gather and research the needs of the user.
+1:08:11
+As methods we have interviews, surveys, usage scenarios,
+1:08:19
+and of course our abstractions that you just learned about and the outcome are our visualization requirements.
+1:08:23
+Once you have gone through the understand step comes the ideate step.
+1:08:34
+So this is where now that we know our visualization problem, the question is what might be a good visualization solution?
+1:08:39
+And the ideate step. You usually try to sample the solution space as wholesome as possible so that you don't overlook a possibly good solution.
+1:08:49
+Yeah. So you're not just going all in and say, okay, I have this problem, then I have to do it like this.
+1:09:00
+No. You first. You try different options and you weigh them against each other.
+1:09:06
+So you want to generate good ideas for supporting these requirements.
+1:09:11
+The methods you use here is sketching potentially lo fi mockups.
+1:09:16
+And the outcome is a set of externalized visualization ideas.
+1:09:21
+So you have them on paper, you have them sketched down. You have a bunch of different options there.
+1:09:28
+Once you have come up with options, you you identify one that you want to try out first.
+1:09:33
+And you then go into the make step. The make step does not yet mean that you build the visualization you are building here.
+1:09:39
+A testable hi fi prototype. Yeah, something quick and dirty.
+1:09:49
+Yeah, there is no login screen. it's probably not tied into the actual back end.
+1:09:53
+It just has a sample of the data as a CSV file hard baked into it, or something like this,
+1:09:58
+just so that you have something that you can test out on the user.
+1:10:04
+Say this is not your life data. This is not. But you know, try this out, see if that already meets your needs.
+1:10:08
+So your concrete ties your ideas into a tangible prototype.
+1:10:13
+And for this you use a visual design algorithm design.
+1:10:17
+You try to work your way around okay. So how can this sketch that I made in the IDE in the IDE eight step?
+1:10:21
+How can that look in real life? And yet you have this testable hi fi prototype and that already is a big hint there.
+1:10:29
+Yes. Then you go and test that. Yeah, there is no actual step in here, uh, that says to test it.
+1:10:37
+But of course, this is where you throw it in front of your users and say, okay, look at this.
+1:10:43
+You know, work with this, see whether it actually solves your problems that you have.
+1:10:49
+Give it to your Jimmy. Whoever your Jimmy might be. Yeah. And if it comes back successful, then and only then, you start to deploy.
+1:10:53
+This is where you actually take that prototype and you bring it into a real world action.
+1:11:07
+Yeah. This is where software engineering comes in. This is where you need to get your back end ready.
+1:11:13
+Uh, yeah. So that you get a usable visualization system in the end.
+1:11:18
+And of course, this is not a stupid waterfall, but you can always link back to the previous step.
+1:11:22
+If your test comes back and you notice, okay, the prototype I developed didn't work at all.
+1:11:31
+You of course, go back to the drawing board, maybe even all the way back to the understand step.
+1:11:37
+Maybe you misunderstood something about the visualization problem you design for comparison problem where Jimmy needed something completely different.
+1:11:42
+Yeah. Maybe it's good enough to go back to the idiot step and say, okay, I, I put everything on the wrong horse here.
+1:11:50
+Let's go with some other ideas I have already sketched out. That's the overall framework in which visualization design happens.
+1:11:58
+Um, there are worksheets. Uh, I think there is a link at the, at, uh, in the last slide here to help you facilitate these steps.
+1:12:09
+We're not going through these worksheets mainly because of a lack of time.
+1:12:20
+Uh, we will only go through the five design sheets, uh, on Wednesday, but, uh,
+1:12:24
+it may be useful for you to actually go through the worksheet for the understand step before coming to the to session on Wednesday,
+1:12:30
+so that you have a clear picture of what the visualization problem is that you want to solve.
+1:12:39
+So a few more detailed remarks. Understand steps.
+1:12:47
+How do we actually get visualization requirements?
+1:12:51
+Well, this is not a big, uh, surprise to anyone who has taken an HCI class or participatory design or whatnot.
+1:12:53
+You have, of course, a chance to do semi-structured interviews.
+1:13:02
+Yeah, the pro of that choice is you only, uh, set it up once with your interviewee, and you have a dedicated time slot.
+1:13:07
+They are sitting down with you. You usually have a higher response rate. Uh, the con is, of course, that there is still structure in this interview.
+1:13:18
+So the interviewer structures the interview and by that already biases or potentially leads the interviewee.
+1:13:26
+If you want to take all bias out of it,
+1:13:35
+you have the chance of doing user observations like fly on the wall studies where you just, you know, follow around, uh,
+1:13:38
+someone working, you would just follow Jimmy Through his day to kind of see how does he make use
+1:13:45
+of his data to facilitate his decisions now and see how can I improve that?
+1:13:51
+This is more realistic because here the participant is in control of what happens.
+1:13:58
+Uh, the problem is, of course, that it does not allow you to ask any questions.
+1:14:06
+You're just a fly on the wall. So the moment something complex is happening and you're trying to better understand it,
+1:14:12
+you're trying to go down a corner case that might not happen in the particular day that you are observing, but only happens every now and then.
+1:14:18
+You won't be able to ask that question and go down that round.
+1:14:25
+Finally, there are questionnaires, uh, here you can actually reach a lot of participants, um,
+1:14:32
+also potentially participants with time constraints who might not be able to meet with you,
+1:14:39
+but you have an issue that these surveys or questionnaires are usually non-committal, so you might not have a lot of feedback.
+1:14:44
+Only 10% of the service you send out coming back, and also you have no control over who actually filled it out.
+1:14:55
+Was it filled out by the person you sent it to,
+1:15:03
+or did they just pass it down to some helper or some secretary and say, here, take care of this for me?
+1:15:05
+Finally, Focus Groups is an interesting, uh, version.
+1:15:13
+I've worked with focus groups when working with SAP research.
+1:15:18
+This is where you actually get customers, uh, to to come in and discuss with you, uh, without having any gatekeepers.
+1:15:21
+Uh, any. Yeah. One from the manager management hierarchy in there.
+1:15:33
+But it's just you and the customers, and you discuss their problems with them.
+1:15:39
+Um. It's helpful if you have discovered inconsistencies in your interviews or your observational
+1:15:43
+studies that are hard to reconcile with the people you have as participants there.
+1:15:52
+Um, the problem with focus groups is that they may not necessarily be eager to share criticism or personal views.
+1:16:00
+Yeah. So at least in the focus groups we did with SAP research, uh, the participants in the focus group, they came from customers all across.
+1:16:07
+And they, of course, were hesitant to say something that might, you know,
+1:16:17
+some competitor who is also sitting in the room might be using to leverage against them, etc..
+1:16:24
+So it was sometimes a bit of an awkward, um, atmosphere there.
+1:16:30
+And you, you have a hard time getting people to open up. Once you have your requirements.
+1:16:35
+The next question is then of course how to come up with ideas.
+1:16:44
+Five design sheet method we are going to talk about in just a moment. That's what we'll be using.
+1:16:48
+But you can also use simpler methods. Brainstorming mind mapping are probably well known.
+1:16:53
+Um, another one that is actually not very much unlike the five design sheet method, only it has a little less structure.
+1:17:00
+Is this a scamper method where you have some inspiration?
+1:17:10
+Right? So you go to Google Image Search, or you go to one of these books which have a lot of visualizations in them,
+1:17:14
+and then you take suitable visualizations from them and put them as kind of a ground material that you have, and then you start substituting them.
+1:17:22
+You take one element out of one and substitute it with one element from the other.
+1:17:32
+You combine them, you adapt them, you modify them a little. You take something and put it to another use it was never intended for.
+1:17:36
+Yeah, you eliminate options that don't work, you reverse them,
+1:17:43
+etc. so there are different ways of than modifying and enlarging this set of
+1:17:50
+potential solutions into more and better fitting solutions for your problem.
+1:17:56
+This is this scamper method. If you're interested, just look it up here.
+1:18:01
+Find something about it. Again, we are going to do the five design sheet method, mainly because it has been designed specifically for visualizations.
+1:18:05
+All the others are not necessarily specific to visualization design.
+1:18:16
+Once you have your ideas, then the question is how to produce a low fi or a high fi prototype.
+1:18:23
+And here you have different options VGA light.
+1:18:32
+For those of you who who know it is a A grammar that allows you to specify
+1:18:36
+visualizations and also interactions so you can I guess it does not scale very well,
+1:18:42
+right?
+1:18:49
+You cannot use it for big data, but uh, to just whip up a quick prototype, um, it is uh, just a few lines of code that allow you to work with that.
+1:18:49
+Uh, most of the current, um, APIs that I have encountered are very good at VGA light up to the point where I actually threw in a PNG from a book,
+1:19:01
+uh, that I scanned and said, okay,
+1:19:13
+I want a chart in VGA light that, you know, reproduces the chart shown in this PNG, and, uh, it did in a phenomenal job,
+1:19:16
+uh, of doing this, I only few things I had to manually then fix myself, but it was amazing.
+1:19:24
+So VGA light is, uh, is a good option to just quickly whip up something, uh,
+1:19:30
+in particular something interactive that you want to test out another one if you are, uh,
+1:19:37
+if you don't like visual IDE or whatnot, there is a, a tool called raw graphs that you can also use,
+1:19:44
+uh, which is uh, a web based tool, but it runs locally in your browser.
+1:19:51
+So, uh, you can upload your data and then choose different visualization options just to kind of try them out and see, you know, try them for size.
+1:19:59
+So before you actually go ahead and implement something you can see okay, does it make sense.
+1:20:07
+Does it does it feel right for the data I have. Does it show something that otherwise would be invisible etc..
+1:20:13
+Good. So that's about the design activity framework.
+1:20:23
+Real quick about the five design sheet method. Again we're going through it on Wednesday, so we don't have to go into too much detail now.
+1:20:27
+But the idea is well that you have five different design sheets worksheets, so to speak.
+1:20:34
+And the first one is the brainstorm sheet. And this is where that you the sheet that you use to create as many possible ideas as you can write,
+1:20:40
+similar to what we've done in last Wednesday's Ta session,
+1:20:49
+where we tried as many possible ways to create visualizations for these two numbers only in this case,
+1:20:53
+it's not for two numbers, but it's for the data set that you have, and it works in the following way.
+1:21:00
+You first, uh, put down 15 to 20 small ideas that you have can be partial.
+1:21:06
+You don't have to sketch if you're not into sketching.
+1:21:12
+You just write something describing them so that, you know, a bar chart showing this and that or whatnot.
+1:21:14
+Then once you have this foundation of your further process, you then filter.
+1:21:20
+So you strike out those that clearly don't work.
+1:21:27
+Yeah, that do not fit your visualization problem, which may be leaves then 10 to 15 in the end.
+1:21:32
+From these then actually would work. You categorize them.
+1:21:39
+You group them into similar clusters. I say all the radial techniques, all the ones that use Cartesian coordinates, all the ones that are.
+1:21:43
+Use a timeline, all the ones that use maps or whatnot.
+1:21:51
+And then you take visualization techniques from these different categories and you do a combine and refine step.
+1:21:55
+So you take one aspect from this one and one aspect and say, okay, this is actually interesting.
+1:22:03
+What if I put a little maps on my timeline?
+1:22:07
+Or what if I put timelines into my map or whatever, right.
+1:22:10
+So you try to kind of combine the ones that the ideas you have to generate even more solution possibilities there.
+1:22:13
+And then in the end, once you have done this,
+1:22:22
+you ask yourself a question which three ideas are the best ones to carry forward into the next design step?
+1:22:24
+So out of all the different options that you looked at, you are now singling out three ideas that you think are the most promising.
+1:22:32
+And then you have then this is sheets 2 to 4.
+1:22:40
+So for each of these ideas, you then make uh, in a detailed sheet, the alternative designs where you have the overall layout.
+1:22:44
+You talk a little bit about the interactions, if there are any, uh, you have here a panel, uh,
+1:22:54
+that's called Focus and Zoom here or this is really about, uh, a, a unique do I have here?
+1:23:01
+Yes. So I have textual data. The big picture, the functions here.
+1:23:11
+This is where you have your unique selling point in your visualization.
+1:23:16
+So what is there something in your visualization that no other visualization has, uh,
+1:23:19
+for this particular iris so that you bring that out explicitly and then you have a discussion of pros and cons.
+1:23:25
+So what speaks for this solution and what speaks against it?
+1:23:32
+Now that you have sketched it out in detail and you do this three times for all of the three,
+1:23:36
+uh, candidates that you chose in the, uh, to session, we will only do two for time constraints.
+1:23:43
+And then once you have done this, you again asked yourself the question, which of these three designs,
+1:23:51
+now that I have looked at them in detail and thought them through in detail.
+1:23:57
+Do I want to carry forward into like the Final Solution?
+1:24:01
+And that's the design realization sheet that looks pretty much the same, only here.
+1:24:07
+Instead of a discussion of pros and cons, it now has a bunch of details like what algorithms should be used,
+1:24:12
+what libraries would you need, etc. and if you had to, uh, realize this, huh?
+1:24:19
+So the five design sheet method goes broad.
+1:24:27
+You can imagine it like a funnel. So it tries to come to.
+1:24:31
+To really look at the solution space comprehensively and see all the different options in which you can solve your visualization problem.
+1:24:35
+And then it narrows it down more and more until you come up with the final solution that you then,
+1:24:42
+uh, carry over into the make step and into user testing.
+1:24:49
+So here is an example. That's an idea sheet.
+1:24:57
+Yeah. So you see here a bunch of ideas. And then they filtered and categorized and combined and refined.
+1:25:01
+And then from those that they uh, ideas that they have here, they made three, uh, three designs that they carried through.
+1:25:07
+And then interestingly, in the realization sheet, you see that in the realization, you do not necessarily have to pick one over the other.
+1:25:16
+So what they did is they actually liked the map and this visualization a lot.
+1:25:26
+Uh, that, uh. Come on. Uh, so here they have, they have a map visualization here, and they have this, uh, I guess a bidirectional bar graph here.
+1:25:31
+And they like both of these so much that in the realization sheet, they actually, uh,
+1:25:41
+combined these two into one visualization approach, and then, uh, they made a in.
+1:25:46
+Yeah, a figma or whatever. This is some kind of a, a prototype to, to test with the user's.
+1:25:53
+Most importantly, guiding design principles. So, um, when we design visualizations, we follow these for, I guess, guiding principles.
+1:26:05
+The first one being functional design. We first and foremost want to create something that is useful.
+1:26:17
+And only once we have that, then we make it more beautiful. Right.
+1:26:25
+So don't start with, uh, making something that looks esthetic and then trying to somehow make it functional afterwards.
+1:26:29
+Right. The other way around, deliberate design. Don't include any visual feature without justification, purpose, or reason.
+1:26:36
+This is a big one for the exam, right? Because for anything that I see in your visualization, I should be able to ask, why is that there?
+1:26:46
+Why did you choose it to be exactly that way? Yeah. And there should be a reason behind everything.
+1:26:56
+Intuitive design. The visualization should not be more complex than the underlying data.
+1:27:03
+And finally, ethical design. Do not visualize to deceive the reader or viewer.
+1:27:09
+These are the four, I guess, tenets by which we, uh, design these visualizations.
+1:27:15
+So the last few minutes very briefly about evaluating the resulting solution.
+1:27:25
+And here I'm going to present to you monstrous nested model.
+1:27:34
+We're going to revisit Monstrous Model again in our recap lecture.
+1:27:37
+So monstrous model looks like this. And it asks the question what do I evaluate in what way?
+1:27:43
+Saying that if you have, for example, in the implementation of your visualization,
+1:27:54
+you have a slow algorithm that's not something that you find out by user testing it.
+1:28:00
+That's something you'll find out by benchmarking it whether an algorithm is quick enough or not.
+1:28:06
+That's a benchmarking problem. That's not a user problem.
+1:28:12
+Yeah. Whether you have chosen an ineffective encoding, That is something you test on the users.
+1:28:17
+Yeah. You. Hopefully after the misstep, not after the deploy step.
+1:28:26
+So for different aspects of your visualization, whether it's the implementation, the algorithm, whether it's the encoding,
+1:28:31
+whether you actually understood the the domain situation right and have the right data and task abstraction,
+1:28:38
+you have to employ different ways of evaluating for these.
+1:28:45
+Benchmarking. Again, the algorithm step, uh, when you want to have a comparative benchmark, you uh, can compare, for example,
+1:28:54
+different algorithms for the same layout problem to see which one is the one that fits,
+1:29:05
+uh, best with your, uh, visualization problem, the constraints you have.
+1:29:11
+How quickly do you need to get the visualization out there? How much does it have to scale?
+1:29:16
+You can compare different implementations of the same algorithm,
+1:29:22
+or you can also compare different numbers of CPUs or GPUs on which to run the same implementation.
+1:29:27
+So how much to parallelize the computation? One important aspect here is that you, of course must run these on the same data set.
+1:29:34
+If they are on different data sets. You are comparing apples with oranges and doesn't help you at all.
+1:29:43
+And you can find suitable visualization benchmark data sets here in this.
+1:29:48
+I hope this URL is still alive, but yeah, there is this visual Analytics benchmark repository.
+1:29:55
+You can do a result image analysis.
+1:30:05
+This is about uh, not so much about the algorithm, but about the quality, not how quickly the algorithm runs, but about the quality of the output.
+1:30:07
+So you can, for example, count in the resulting visualizations.
+1:30:18
+The percentage of pixels with more than one plotted point.
+1:30:23
+The over plotted percent measure.
+1:30:28
+Because, you know, if there is a pixel that has more than one data point in it, one must have been over drawn by the other at least.
+1:30:31
+You can also look at overcrowded percent. The percentage of plotted points that are in over plotted pixels.
+1:30:40
+So how many points do share the same pixel with others?
+1:30:47
+Other data items. Also, as a measure of how much information did get lost along the way.
+1:30:52
+For graph visualization, we'll be talking about this in the second half of the semester.
+1:31:00
+You would look at something like the number of edge crossings in your layout, the number of edge bends, the crossing angles.
+1:31:05
+And you can use this to kind of quantify how good the resulting layout is.
+1:31:13
+So the fewer number of edge crossings, the fewer the edge bends.
+1:31:20
+Uh, the, um, the the smaller the angle of the crossing edges, the better the layout.
+1:31:24
+Yeah. So you can compare these resulting images against each other.
+1:31:33
+There's a question. You.
+1:31:38
+Know, you you you take the output and you actually have an algorithm that counts the number of, uh, pixels or crossings or whatnot.
+1:31:52
+And, uh, you do this for different layout algorithms to find the one that gives you for your data set, the best output in the end.
+1:32:01
+Um, so there's a different form of benchmarking, right?
+1:32:10
+You do not benchmark the runtime or the memory or whatever.
+1:32:14
+You are used to benchmarking, but you are benchmarking how good the resulting image looks based on these quantifiable criteria.
+1:32:18
+Then you have the lab study. This is where you look at task completion time.
+1:32:30
+So is Jimmy in the end quicker with your visualization than he was before?
+1:32:36
+Basically. And how much so? And if he is what's the error rate.
+1:32:42
+Yeah. Does he screw up more often his, uh, ice cream orders or not?
+1:32:48
+Yeah. No he is actually he is quicker. And he actually nailed the orders.
+1:32:54
+Now it's much more precise because he has better information.
+1:33:01
+User satisfaction. Yeah. User experience. That's also something you can measure.
+1:33:06
+You use questionnaires for that. I put some Uh, of the common questionnaires here for you to use if you want them.
+1:33:11
+And then finally you have the field study.
+1:33:19
+This is basically for visualizations where you don't really you can't really compare to anything in a, in a decent way where you say, well,
+1:33:22
+what Jimmy has done before was just so, uh, so improvised, that there is no question that my visualization will be better than, uh, whatever he had.
+1:33:34
+Right? There is no need to run a lab study, because it's just obvious that, you know,
+1:33:46
+having a visualization versus having no visualization is just going to be better.
+1:33:53
+Right. And then you can go for this field study where you take a usage scenario and you, uh, show, for example,
+1:33:58
+that with your visualization you can find or reveal patterns in the data that otherwise would go unnoticed that you can't bring out.
+1:34:08
+If you used any of the visualizations from the Excel charting wizard or whatever, right.
+1:34:18
+But that actually only come out with the one that you designed. That is something where Jimmy will say, oh, that's money well spent.
+1:34:22
+That's that's a really cool solution I have here. Right?
+1:34:30
+Uh, or you show the possibility, uh, how this visualization integrates into a particular workflow that they might have had,
+1:34:34
+which was not possible with the Excel charting wizard,
+1:34:48
+where they always had to copy export this data into a CSV file, load that CSV file into Excel, get the chart there.
+1:34:51
+Then the chart was sitting there. They had no means of getting the chart back into whatever software they came from, etc., right?
+1:34:58
+So you can also show how much easier life now is with your visualization.
+1:35:04
+Integrating so much better into whatever they had. Yeah.
+1:35:10
+So that's an option. And in particular for your, uh, course project, I suggest the first one here.
+1:35:15
+So if in your presentation in the exam, you can show us with our visualization we found in the data the following pattern,
+1:35:24
+the following interesting, uh, correlation or whatever it is.
+1:35:33
+Uh, and that has not been documented before. That's not visible in all the other visualizations.
+1:35:37
+I mean, that's a how can I argue with that, right?
+1:35:43
+Your visualization brought something out that was not visible before.
+1:35:46
+I mean, that's a yeah, that's, that's that's an incredibly hard selling point for your visualization that you created.
+1:35:50
+Okay. One last thing. Monstrous nested model actually ties in with the design activity framework.
+1:36:02
+So the understand step takes the domain situation and creates this data and task abstraction.
+1:36:08
+The EDA step takes the data task abstraction and creates ideas for the visual encoding and interaction idiom as a sketch.
+1:36:18
+And then the next jump is a little more awkward. You have this make and deploy step, which are kind of two jumps going.
+1:36:29
+Then from this idea of the visual encoding and interaction idiom all the way to the algorithm stage.
+1:36:36
+Yeah, the make being kind of an intermediary so that you don't put too much effort into coding something that the user in the end doesn't like.
+1:36:42
+So you have this high fi prototype that you test first before you then do the actual deployment.
+1:36:51
+Good. That's it for the design.
+1:37:00
+We're going to get our hands dirty On Wednesday about this.
+1:37:05
+Um, for the reading for next week, we are going to talk next week about data preprocessing, data analysis.
+1:37:09
+Um, and since there is no decent chapter in the book that we are usually following on this topic, I, uh, chose this chapter from, uh, this book here,
+1:37:16
+making sense of data called Preparing Data Tables that I found is a nice orthogonal view to what I'm going to show you next Wednesday.
+1:37:25
+Uh, in next Monday. Yeah. So here are the, um, the links and that's it from my side for today.
+1:37:33
+So thank you very much. And thanks for accommodating me.
+1:37:43
+Uh, with uh, or actually my sick daughter, uh, and, uh, yeah, we'll see each other on Wednesday for our design exercise.
+1:37:47
+Yeah. Make sure to bring a good visualization problem as well and as crisply formed out as you can for Wednesday.
+1:37:56
+Have a nice day. Bye bye.
+1:38:04
+The third hour, I had put out the Kent version of the visualization critiques again because, uh, our daughter is sick with 40 fever, uh,

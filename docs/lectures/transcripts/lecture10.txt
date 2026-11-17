@@ -1,0 +1,1476 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture10
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Good morning. Welcome to Data Visualization. The plan for this week is that we are going to talk about geospatial visualization for about two hours,
+0:00
+and then have two more visualization critiques.
+0:12
+And on Wednesday for the session we will have our industry guest coming in, uh,
+0:16
+so you can practice your requirements engineering and your visualization design skills on an actual customer, someone who is not a computer scientist.
+0:24
+Yeah. So all of this, of course, uh, to hone your skills of not just having seen your own project and thought through your own course project,
+0:36
+but actually kind of a breadth of different projects, not only Jimmi,
+0:47
+but also this project you had to design the Black Hat exercise, etc.,
+0:51
+so that we had the color and design exercises so that when I ask you at the visualization critique in the exam,
+0:57
+how would you improve this visualization? You have a pretty good idea and can shake something you know, out of your sleeve.
+1:06
+Uh, some good idea of how to actually do better because you have trained this a bit.
+1:13
+Uh, public service announcement. We will start with the project presentations next week.
+1:21
+So you can go on to Bright Space and grab one of the presentation slots.
+1:29
+I forgot how many I made for each. I think we have 90 minutes I may have made.
+1:35
+I think I made eight presentation slots per session, so usually that's more than plenty.
+1:41
+Not every group wants to present their project, but those who actually want to get feedback have their a good chance of of doing so.
+1:48
+And of course, also seeing other projects and thinking along and seeing what others are doing and what could be improved there.
+1:58
+Yeah. So if you want one of these presentation spots, then one of your group, just sign up for them.
+2:06
+Right. Not everyone. Because then you are basically occupying multiple spots for your same group.
+2:14
+Yeah. Just one of you needs to sign up, and then you're good to go.
+2:19
+All right. Then let's get started.
+2:24
+And as always, we'll start with our quiz about last week.
+2:28
+So let's, uh, get this going here.
+2:34
+The mentee code is on the blackboard as well as on the.
+2:39
+You can click the link on Bright Space. I give you a few moments to join.
+2:44
+Then let's get started. First question about last week's lecture.
+2:51
+Contents. Question number one. Yes. Go ahead.
+2:56
+Horizon graphs are used to show what multiple events.
+3:05
+Multiple time intervals. Multiple time granularity or multiple time series.
+3:09
+Right. Interesting. Yes. So horizon graphs if you recall where these um yeah.
+3:29
+Graphs that where we use this trick of coloring the area underneath the line and
+3:38
+then inverting the negative ones to the positive and squishing them into to get a,
+3:45
+uh, height reduced display of that particular line chart, and that allows us to actually show a lot of them on one screen.
+3:51
+Yeah. So this is for multiple time series, multiple time granularity.
+4:00
+This is what we call a calendar. So that would be a calendar view that is usually used for that multiple time intervals.
+4:05
+Think Gantt chart for example. And for multiple events I showed you for example the outflow technique or this time map the
+4:13
+scatter plot where we measured the distance to the previous event and to the next event,
+4:23
+and then map that onto the scatter plot. Yeah. So horizon graphs for multiple time series questions about this.
+4:29
+Next one. Which one is not a time arrangement.
+4:49
+Logarithmic time. Cyclic time. Linear time or branching time?
+5:00
+Yes. Very good. So a cyclic time was one of the, I guess, time topologies or arrangements, right?
+5:21
+When we wanted to look at, uh, recurring, um, occurrences periodicities.
+5:32
+Then we used cyclic time seasonal patterns. Yeah, that's what we used.
+5:40
+Cyclic time. Linear time is our regular, I guess, mental map of time as being on a on a.
+5:45
+Yeah. On a time. Uh, yeah. Uh, in a linear fashion, from past to present to future and branching time was,
+5:52
+uh, this version history graph, right, where you had branches and merge actions.
+6:02
+So logarithmic time is, does not fall into this category.
+6:10
+Yes. I'm not saying it doesn't exist.
+6:15
+It's just not a time arrangement. It has nothing to do with the topology. It's just how you scale your cyclic or your linear axes.
+6:25
+Right? Uh, so no, no, they they well, logarithmic time not real.
+6:31
+But but there are scale breaks where they in particular for showing history.
+6:39
+Uh, they use different time resolutions for different epochs,
+6:46
+and then they make a cut and then show a different, uh, resolution or a different scale there.
+6:51
+Yeah. Good. And next one.
+6:56
+So what shard is this? The one that you're seeing there? Is this a ternary plot, triangular model, a population pyramid or a trilinear plot?
+7:14
+Yes. Very good. So that's the triangular model that we use to map events.
+7:39
+Yeah. So we have the timeline on the x axis.
+7:45
+we have the time intervals. Excuse me. Not events, time intervals.
+7:48
+Yeah. So we have the timeline at the x on the x axis, the duration of the time interval on the y axis.
+7:52
+And then we place the point representing that time interval centered over the time interval on the x axis.
+7:58
+And then with the height of the duration. And it allowed us to do these, uh, really nifty visual queries in the visualization.
+8:09
+If you recall, a ternary plot is this scatter plot,
+8:18
+this triangular scatter plot with three axes where you had where they have to add up to 100% or two one in order to place them.
+8:27
+Right. So if you recall silt, sand and clay.
+8:34
+Yeah.
+8:39
+Uh, had to kind of if you take a, uh, a probe and uh, of soil, then they have to add up to 100%, and then you can kind of position them in this space.
+8:39
+The trilinear plot is just an advanced version of the ternary plot.
+8:52
+It's basically a different name for that Piper diagram that I showed you, where they have added even more, um, more dimensions to the ternary plot.
+8:56
+And the population pyramid is something completely different altogether.
+9:06
+This is basically a population pyramid is nothing but a bidirectional histogram, right?
+9:10
+So you have different age brackets here, right?
+9:16
+From, I don't know, 0 to 10 and from 10 to 20 and from 20 to 30 and from 30 to 40 and so forth.
+9:20
+And then you have male and female, and then you have just how many are within these brackets.
+9:29
+Right. And they are called population pyramids because they, they tend I mean, people tend to die off, right?
+9:40
+So you have you have fewer and fewer people in these, uh, uh, in these upper bars.
+9:47
+So that's why it creates this pyramid like shape.
+9:53
+Yeah. Population pyramid. Questions about this.
+9:58
+Okay. Then next one.
+10:11
+Question number four. Which of these is not a principle way of mapping time.
+10:27
+Time to space. Time to pixel. Time to time or small multiples.
+10:36
+All right. So there are only two principal ways of mapping.
+10:57
+Mapping time. One is to map time to space to display space.
+11:01
+And that is also called small multiples. Yeah.
+11:08
+So they are identical. And then we have mapping time to time to display time.
+11:12
+That's what we call it an animation.
+11:19
+Yeah I've shown you examples last time where we saw the bubble plot, where the bubbles of the countries were moving in an animation like way.
+11:21
+So that's animation and time to a pixel. There is no such thing. Yeah, it's not one of the principal ways of of mapping time.
+11:31
+It's just something I made up. Questions?
+11:39
+Right. Good.
+11:47
+And then the last one. Question number five.
+11:57
+We use spiral plots to identify what sequences, trends, periodicities or intervals.
+12:06
+Yes. So clearly for periodicities, I showed you that when you align the spiral, uh, with the period,
+12:29
+then you can actually see these patterns emerge because they line up every time it goes around, you will see a certain pattern emerge.
+12:37
+So, um, that's that's what it's for.
+12:47
+It's not for trends, sequences or intervals you cannot spot or you would have a hard time spotting those, let's put it like that.
+12:50
+I'm not saying that you cannot see them at all, but that's not what this chart is made for.
+12:58
+So, um, spiral plots are first and foremost meant for finding periodicities.
+13:03
+Questions about this. Good.
+13:13
+Then let's see whether thinkI won the thing.
+13:19
+Looks like it. Perfect. Who's thinkI think in the room?
+13:27
+Yes. Congratulations. Good.
+13:31
+Any other questions left over from last week. Good.
+13:37
+Then let's move on to geospatial visualization.
+13:47
+Let me get my thing on here. Yeah. Good.
+13:53
+So we are here. Uh, next week we're going to talk about graph visualization.
+13:58
+And then there are two, I guess, more advanced lectures on 3D data visualization and visual analytics.
+14:06
+And then our semester is already over. When I talk about geo visualization.
+14:14
+Um, you hopefully recall from our second lecture our marks that I was talking to you about.
+14:22
+So we had points, we had lines. And where's my cursor?
+14:31
+here. Points, lines and areas. It just turns out that visualization has stolen these marks.
+14:37
+You could say from cartography the cartographers. But first, and if you think about it, makes perfect sense, right?
+14:47
+On a map you have points. Points of interest. Or maybe cities or whatever.
+14:55
+You have lines, roads, railroads, uh, rivers, etc. and you have areas, countries, bodies of water and so forth.
+15:00
+So these have in geospatial visualization, our marks have actual real correspondences there.
+15:13
+Yeah. And the cartographers were the ones who came up with this first. And they have codified it for cartography.
+15:22
+And then visualization came along and thought, oh, that's actually a nice framework.
+15:28
+Let's just take that. And we've been using it ever since.
+15:33
+So here's another reason why we need to talk about geospatial visualization.
+15:40
+Because in geo visualization, you will have a hard time of creating an expressive visualization.
+15:47
+You cannot, unless you are in 3D and you are actually putting it on the globe.
+15:58
+But the moment you are doing a map projection, you will incur some form of distortion.
+16:04
+That's just the way it is when you try to map the surface of the world onto a plane, a 2D plane.
+16:13
+So here a common issue that you will find.
+16:23
+You see that, uh, this uh, diameter, if I would call it that, uh, of,
+16:28
+of Africa is much larger than the diameter of Russia, even though the map suggests otherwise.
+16:34
+And then, of course, um, geospatial visualization is very political.
+16:44
+So here are a couple of different options showing um election results in the US.
+16:52
+And the question is which of these maps is the right one?
+17:03
+And I guess depending on what message you want to peddle or which uh, I guess, yeah.
+17:08
+Party you, you are affiliated with, you may have, uh, more of a tendency of choosing one of these over the other.
+17:15
+At the core of geo visualization lies in issue that's known as the Modifiable aerial unit problem, has a nice Wikipedia article on it.
+17:28
+I'm not going to go into too much depth about it, but just so that you know what it's about,
+17:40
+the problem is what you sometimes read as, uh, land doesn't elect people.
+17:47
+People elect people. What does that mean?
+17:55
+That means that if you look at this map here, who would you say has won this?
+17:59
+Uh, what was that? The 2012 presidential election in the US.
+18:06
+Which party is obviously the winner if you follow this visualization?
+18:12
+Yeah. Yes.
+18:19
+So it's overwhelmingly read. So looking at the map with a quick glance, you would say, okay, it was the Republicans.
+18:23
+Um, but if you actually adjust the map so that the areas of the,
+18:32
+of the states are actually counties that's used here is proportional to the people living there.
+18:43
+And by that, to the actual voting power, then you arrive at this representation.
+18:50
+And here you can clearly see Obama won. Uh, it's uh yeah, it's it's more blue than red.
+19:01
+Or at least they are close to being on par.
+19:08
+It's not as overwhelmingly red as here, simply because here we have a bunch of very large counties where almost no one is living.
+19:10
+Yeah. So if the five people living there all weld red, this big chunk of land is colored red,
+19:22
+even though it does not have a lot of power in the overall, I guess.
+19:27
+Vote count. Yeah. And here you again see our fundamental problem between expressiveness and effectiveness.
+19:32
+Or actually here it's about expressiveness and expressiveness. So you have to choose whether you want to be expressive of the data context.
+19:42
+So do you want to show the the underlying map as truthfully as possible.
+19:53
+And then you just put the data content in it.
+20:00
+So the in this case the winner of the vote.
+20:03
+Or do you want to be expressive of the data content showing as truthfully as possible the different amounts of votes?
+20:08
+But in order to do so, you're losing the expressiveness of the data context of the underlying map.
+20:20
+You're completely deforming it. You cannot have both.
+20:26
+At least not with these kind of choropleth maps. So another trade off.
+20:30
+You may need to make in particular when dealing with geospatial data because the map is simply fixed.
+20:38
+You don't have as many degrees of freedom as you used to have in other visualizations.
+20:44
+So what are we going to talk about? We will, uh, talk very briefly about spatial statistics, then about map projections,
+20:51
+um, how to put data on maps, how to adjust the map to mimic the data,
+21:02
+and briefly about, uh, spatial temporal visualization, a little bit about interaction and spatial visualization beyond the geo space.
+21:08
+So it's a large, um, yeah, mix of different things that I brought to the table today.
+21:18
+Let's start with spatial statistics.
+21:26
+Because descriptive statistics over geospatial variables work slightly different than they work for other kind of variables.
+21:28
+For the spatial mean it's easy enough. So you have an Excel.
+21:40
+You have a latitude and longitude coordinate. You can just use them, uh, as they are.
+21:44
+So you can compute the spatial mean. You have to make sure though to use um, circular or spherical statistics.
+21:50
+Right. Because if someone something is lying at a 355 degrees and the next point is lying at five degrees,
+21:58
+it's actually only a ten degree difference between them and not a 350 degree difference if you go the other way around the globe.
+22:08
+Yeah. So you have to pay attention that you are using statistics that actually takes that into account,
+22:16
+that you have this turnover, but otherwise you can just compute the spatial mean as you're used to.
+22:24
+You can also compute something like a weighted spatial mean. So if all of these points that you have there, um, have different weights,
+22:33
+different importances, maybe different accuracies that you want to weigh in to all of these.
+22:41
+Yeah. Um, then you can also use weights again in the very same way as you would use for spatial mean.
+22:48
+Only you do it here now for both of the coordinates. It gets more interesting for oh that's the spatial median.
+22:56
+Yeah. That's of course more interesting.
+23:04
+And there you have these, uh, you may know this from a data mining class that you have different norms or distance functions.
+23:07
+Euclidean distance, Manhattan distance to actually measure, uh,
+23:15
+the the pairwise distance between these points so that you can then determine the median.
+23:20
+The one that I guess minimizes its pairwise distance to all of the other points in the point cloud.
+23:27
+It gets interesting for standard. It's not standard deviation but standard distance now.
+23:38
+And the standard distance is a. Yeah it's something like a circular I guess circumference around the mean that
+23:45
+you can compute of the spread of the points in that geospatial point cloud.
+23:57
+And here you have the, the formulas. You don't need to know these formulas by heart for the exam.
+24:04
+Right. It's good enough to know if I'm dealing with geospatial data I have to pay attention to or use the right kind of statistics.
+24:09
+Yeah. And even more interesting.
+24:17
+The weighted standard distance. Uh, if you have weights.
+24:21
+And this is the one that I like a lot. Um, the standard deviation of ellipses.
+24:25
+Uh, so that is no longer just a circle that spreads in the same way in all directions, but it gives you an ellipses and the, uh,
+24:31
+I guess how this ellipses is oriented in space gives you a bit of an idea in
+24:41
+which direction the points are spreading more than in the other direction.
+24:47
+So you get kind of a. Yeah. I mean, if it's very pronounced, it could even be something like a geospatial trend.
+24:53
+Right? So you see that the points are all kind of going in this direction, but not so much in this.
+25:00
+Yeah. So again, this is, uh, complicated stuff.
+25:05
+Um, don't uh, yeah. You don't need to know all of this.
+25:12
+You just need to know that it exists and how it in principle works.
+25:16
+Uh, that it gives you this orientation. Yeah. Good.
+25:21
+So that's, uh, for the descriptive statistics. I have a, uh, a reference on the last slide.
+25:26
+If you want to read up on this or ever need more information on this, there is, of course, textbooks, uh, that, that deal with this kind of stuff.
+25:34
+Now, let's leave that behind and let's go to the visual side of things.
+25:44
+How to actually create a map. So the easiest way is, of course, to not create a map at all, but to to map the data on to the actual 3D sphere.
+25:49
+Our globe. Yeah. Now of course, anyone who ever, I guess, read up on this will know that also,
+26:03
+the globe is an abstraction that our earth is actually more like a potato shaped kind of thing.
+26:10
+It's not like a perfect sphere or anything, but the globe is good enough, right?
+26:16
+I mean, the error we get on the globe, uh, is, uh, is small enough to, I guess, allow looking at distances, etc. um, with reasonable accuracy often.
+26:21
+Of course, you don't have the luxury of a 3D visualization, because we know 3D visualization has all kinds of drawbacks.
+26:35
+Uh, we have perspective distortion, uh, and we have, uh, of course, occlusion.
+26:43
+In this case, the occlusion is apparent. We only see one half of the globe.
+26:49
+The other half is in the back. Yeah.
+26:54
+Often what you will find is that you have actually two globes sitting side by side, one showing you the front side and one showing you the back side.
+26:56
+And both of these are linked with each other.
+27:05
+So the moment you turn this globe, the other one will also turn so that it always shows you exactly what the other one does not show you,
+27:08
+so that you have at least the full picture. Um, but you run into this issue, so you also need interaction to work with these kind of globes.
+27:15
+Yeah. It's not something that you can print and then expect people to to see things because of course they well suffer from all the issues 3D uh,
+27:25
+visualizations suffer from. So more commonly we have these 2D projections which are called maps.
+27:37
+Now how do we create a map from the globe?
+27:49
+And to give you a bit of an intuition. Here is how it goes.
+27:53
+So the map projection basically takes the latitude longitude coordinates on the globe and transforms them
+27:59
+into coordinates in our Cartesian coordinate system x and y to map this onto our screen or our display Area.
+28:06
+How is that done? So the idea is that here's our globe.
+28:15
+Yeah. So you see this dotted sphere here?
+28:21
+And inside that globe is a light source. And outside of the globe.
+28:25
+Is this what I call a toilet paper roll?
+28:32
+So you have this toilet paper roll sitting on the outside. You have the sphere.
+28:36
+The globe sitting inside. And in the middle of that sphere is a light source that kind of shines outwards in all directions.
+28:41
+And what we then do is we trace the light rays as they start here,
+28:48
+pass through the surface of the globe, and then end up on the inside of that toilet paper roll.
+28:57
+And it picks up the color, whatever is the color of the globe here and puts that color onto the pixel here.
+29:04
+And then once we have done this for all pixels, we unroll our toilet paper roll into a beautiful map.
+29:13
+Now this all sounds very sketchy. Let me show you a video of this.
+29:23
+So let's see. So you see, there is our globe and the toilet paper roll is not a toilet paper roll yet.
+29:28
+Let me fix that. There's our light source there. You see the yellow point going up and down.
+29:38
+And we want to position it right in the center.
+29:44
+And then we take this, uh, little sheet of paper there, and we wrap it around in the toilet paper style that I showed you or explained to you before.
+29:48
+So we. Yeah, you can see how the surface of the globe is then mapped onto this outer surface.
+30:02
+And then when we are happy, Okay, here's our toilet paper roll. There it is.
+30:10
+This is. We can. Then there is our globe inside, right with the light source in the middle.
+30:14
+And then we can unroll, unfold our toilet paper roll. And there is our map.
+30:19
+There it is. Look at that. Isn't it a beauty? And then we can do funny things.
+30:24
+We can. I mean, that can stay the same. Or we can just move the light source a little.
+30:30
+And then you see how the map distorts in different ways.
+30:34
+So you can try that out yourself. There is the link there through the guitar map projector.
+30:38
+You can play around with this. It's a lot of fun. That is, I guess, the intuition of how map projections work.
+30:43
+Of course, more sophisticated map projections can no longer be modeled in this.
+30:52
+How shall I say, naive way. Uh, but at least for the Mercator projections and some of the classics, they can easily be modeled in this particular way.
+30:58
+Yeah. So here you can also see maybe on this one here why you have here for example for the Mercator projection,
+31:09
+this incredible distortion towards the poles.
+31:22
+Because you can see that this little I guess area here close to the pole is projected onto quite a bit of surface here on the toilet paper roll.
+31:26
+Yeah, it covers quite a bit. So, so the distortion is kind of built into this, uh, this form of projection.
+31:39
+And this is also what brings me to the next part of what what makes a good map projection.
+31:48
+What do we ideally want from a map projection. And there are three things that we can want from a map projection.
+31:56
+The first one, and that's what the Mercator projection does well, is preserving angles.
+32:02
+So a 30 degree angle on the globe will also be a 30 degree angle on the map.
+32:11
+Why would that be important? Or for which kind of tasks would that be important.
+32:23
+For trajectory. So in general for navigation tasks. Yeah.
+32:39
+So that's why the Mercator projection is so famous.
+32:43
+Because back in the olden days. Right. You could use that to navigate across the oceans.
+32:47
+Because a straight line on the map was a straight line on the globe.
+32:53
+That's, of course, important. Right. You put the ruler there, and then you end up in North America or wherever you want to go.
+33:01
+So that's an important aspect. If you want to navigate, you use the Mercator projection.
+33:08
+And we still do. So if you look at Google Maps, Apple Maps, yeah, they all use the Web Mercator projection.
+33:18
+Because if they didn't, then the straight highways in the US would suddenly be curved.
+33:28
+And that would be kind of an awkward thing, right? You drive straight, but on the map it looks like you are taking this curve, which you don't.
+33:35
+Yeah. So for navigating, you want a mercator projection or another angle preserving, uh, projection.
+33:42
+Then we have area preserving the model.
+33:53
+The projection is preserving areas.
+33:58
+So the area that is covered by Denmark on the globe will be exactly the area that is covered by Denmark on the map.
+34:01
+That's, of course, also useful if you have to deal with tasks that involve areas.
+34:16
+You have to judge how much of the area of a country is being used for agriculture,
+34:23
+how much of that area is actually covered in buildings and and roads and whatnot.
+34:30
+And so you can kind of, uh, yeah, do this. So for areas this is important.
+34:39
+And then we have the third one preserving distances.
+34:45
+And that's a strange one. Um, because in principle it is not you cannot preserve distance between all pairs of points on a globe.
+34:49
+All you can do is you can create a projection like this funny looking Vernor projection here,
+35:04
+where you preserve the distance to one reference point on the globe.
+35:11
+Here they chose the North Pole. North pole.
+35:18
+So the North Pole lies here at the center of the heart, if you want, and then all the other points on the globe,
+35:20
+if you measure them to the North Pole, this is exactly the distance they will also have on the globe.
+35:29
+But if you measure here from South America over to Africa, the distance is distorted, right?
+35:35
+So you can only preserve distance to one particular point, which may be an interesting option.
+35:41
+Right. So you are, I don't know, the, um, tourist bureau of Paris.
+35:47
+And you want to create this wonderful map that shows how far away all the other places in the world are from Paris.
+35:52
+Then you put Paris as the reference point in the middle, and then you can measure the distances from all these other points to Paris.
+35:59
+What do you think? Is it possible to have all three of these?
+36:09
+Um, yeah. Of these qualities in one map?
+36:16
+Well, no. A map is a map. So, yes, of course, the globe, uh, of course, uh, has all of these built in.
+36:25
+Right? It's about how can we preserve these aspects of the globe in 2D as well?
+36:32
+And, uh, spoiler alert, it is not possible.
+36:38
+So you have to either make a choice.
+36:42
+I want angle preserving like they did in Google Maps, Apple Maps saying, okay, angle preserving.
+36:47
+Above all, we don't care about areas. We don't care about distances too much.
+36:53
+Uh, but it's really important that what straight is straight and add so forth, and you can find out what a map projection does.
+36:58
+And the way you do this is you use something that's called to source,
+37:10
+indicate traces to source indicate traces are a very awkward term for a very simple principle.
+37:15
+What the source indicators is do is they place little circles on the globe, as you can see here.
+37:27
+And then. They look at the same circles on the map.
+37:36
+What happens to these circles after the projection. And you can easily see here that for the Mercator projection.
+37:43
+All these circles that have the same size no longer have the same size anymore.
+37:53
+Yeah. So you can see that they are heavily enlarged towards the poles, which is one of the characteristics of the Mercator projection.
+38:01
+But they are still all circles. None of them has been squished or something into an ellipsoid.
+38:11
+So the projection is angle preserving. A circle still stays a circle, but it is not area preserving.
+38:17
+And here are other options.
+38:29
+So for example you have here the Molitor projection in the middle where you see, okay the circles don't stay circles anymore.
+38:32
+They become elongated, they become elliptical, but they all have still the same size.
+38:42
+These ellipses have the same cover, the same area as the original circle did.
+38:47
+Yeah. So they are angled. They are area preserving but not angle preserving.
+38:52
+And you can read that off from these, uh, from these circles.
+38:57
+Now, what you will usually find is that people don't go all in and say, okay,
+39:07
+it's, uh, angle preserving all the way or it's area preserving all the way.
+39:13
+But what you will usually find also hanging around in the classrooms these days, uh, are so-called compromise projections.
+39:18
+Uh, the Robertson projection being one of the most famous, uh, compromise projections that try to find, well,
+39:28
+kind of a mix of these three properties that, you know, does not go overboard on any of these, but it's not.
+39:36
+So this is not angle preserving. This is not area preserving. This is not distance preserving, but only to a certain degree.
+39:44
+Yeah, but it also does not violate any of these too much.
+39:52
+And that is a bit of a, I guess how you strike this compromise is a bit of a political choice.
+39:59
+Um, these days, uh, it is, I guess the, the, the political notion is very much about area preserving.
+40:07
+Yeah. So we need to show how large Africa actually is.
+40:17
+Uh, and get rid of these, uh, uh, Eurocentric maps that, uh, yeah.
+40:21
+So you will find projections like the equal Earth projections, etc., which, uh, yeah,
+40:28
+are much more heavy on the area preserving and trading some of the angle preserving and distance preserving, uh, for that.
+40:34
+So that's a choice that you need to when you use maps.
+40:46
+Yeah. But also in your visualization project. When you show data on the.
+40:52
+For the world, you need to make a conscious choice of which projection to use.
+40:57
+Most of the visualization frameworks offer you a large variety of different, um, projections.
+41:04
+D3 has I don't know, it doesn't two dozen or something like that built in.
+41:12
+Uh, so it's quite a quite a number you can choose from. And you can then choose the one that suits your, uh, visualization problem best.
+41:20
+And if you have a map, then you should expect a question about which projection you chose and why.
+41:30
+At the exam. Huh? So now that we have a map, let's put data onto that map.
+41:39
+And the easiest way.
+41:51
+And I've already talked briefly in lecture number three about dot maps is to just wherever you have an observation, you just put a dot on the map.
+41:52
+So you put little point features there for each occurrence or event or instance or whatever that is.
+42:05
+And if you have too many of those. Just think back of the different things that you could do if you had an over plotted or overcrowded scatter plot.
+42:13
+You can do the very same things here. So you can create heat maps, you can create binned maps, etc..
+42:25
+Sometimes you don't have individual instances or points, but you have you have something like this.
+42:34
+So you have a flow map where you want to show connections, in this case all the air traffic connections in the US and well,
+42:45
+it of course makes sense to then use line features instead.
+42:57
+Right. So we had point features before. Now line features. The only issue here, of course, you run into over plotting really, really fast.
+43:01
+And this is where you need to do something clever.
+43:10
+You can either use, uh, one of these flow maps that only, I guess, um, that tries to summarize the most important flight directions in these arrows.
+43:15
+Or you can bundle the map so all of these different, uh, flight paths can be bundled together to kind of clean up this visualization.
+43:30
+I've already shown you bundling for parallel coordinates here now for maps.
+43:40
+And it then kind of shows you okay, There is this highway of basically, uh, East coast, West coast, uh,
+43:46
+and there are some flight paths that are more northward bound here than others that fly more on the southern side.
+43:55
+Here is another corridor that people are using. So you can kind of see.
+44:04
+No, of course the reality is more messy than that, but you get the gist of, uh, you know, where people are flying a lot.
+44:08
+Yeah. Also up and down the East Coast here. Uh, quite the, uh, quite the pattern.
+44:15
+You can also easily see the hubs, um, of larger airports.
+44:21
+So point features, line features.
+44:29
+And then of course, remember our marks.
+44:34
+We of course also have area features. And this is one that you will see very often.
+44:37
+And the so-called choropleth map The choropleth map takes areas that are defined by the data context.
+44:45
+So in this case, the states of the US and color coded them in according to some value that has been measured for that particular frame of reference.
+44:53
+So here we have temperatures. And for each state they color code the temperature then.
+45:05
+Now that is of course.
+45:16
+Not really accurate because temperatures don't tend to obey state borders.
+45:22
+Right. It's not that the moment you cross the border the temperature drops or increases.
+45:26
+So for this particular data, you actually might want to use an ISO map.
+45:31
+And an ISO map doesn't really care about the areas that are defined in the data context,
+45:39
+but it extracts areas of similar values from the data content and colors them in.
+45:47
+So that's what you sometimes see as these contour lines. Uh, yeah.
+45:56
+Different different values that are being shown. So that's an ISO map.
+46:02
+Now you can see that the states are still shown kind of in the background.
+46:08
+I would have liked if they were a little more accentuated because they but the actual areas that are filled in are now extracted here from the data.
+46:14
+So you see this ISO line, uh, kind of circumnavigating the area in which we observe this particular temperature range.
+46:23
+And then we have another ISO line that circumnavigated here, this area of uh, another temperature range, etc..
+46:33
+And by the way, this is not the same data. It's very hard to find examples that actually show the exact same data.
+46:41
+Um, but it gives you an idea. So choropleth map versus ISO map.
+46:48
+Choropleth map uses the data context. ISO map uses the data content.
+46:54
+Just to recap. So here different variants of Australia.
+47:03
+We had the dot map are if we have instances, individual instances, if we have a lot of instances,
+47:11
+we might want to aggregate into a heatmap that you see here as well.
+47:18
+Then we have the flow map down here with line features.
+47:23
+And we have the choropleth map where we color code different political regions in this case.
+47:31
+But it could be other regions right. We color code them according to some value.
+47:37
+And then we have the ISO map where we color code according to these values.
+47:42
+So we extract the regions of similar values and then show those.
+47:47
+And then a map that we have not talked about is the coral chromatic map.
+47:53
+The coral chromatic map is in essence just an ISO map.
+47:58
+But for categorical variables. So where we have here numerical and numerical attribute that we show as colors, here we have categorical attributes.
+48:03
+I think in this case it's something about the soil which type of soil we have, in which area of of Australia.
+48:15
+And again we outline the area of similar soil types and then color coded according to in this case this color legend here on the side.
+48:24
+Yeah. So coral chromatic map. Just the you could say the qualitative variant of an ISO map.
+48:36
+And I'm sorry for the names, but for some reason they chose to to name these different maps in a Greek way.
+48:45
+So this is all Greek and I don't know, I don't speak Greek, I have no idea.
+48:54
+I just, uh, use these names. Right. But if you look them up, uh, and there are, of course, more.
+49:01
+Right. I'm just giving you, like, the, the easiest or simplest one, but, uh, there are others.
+49:06
+Good. Then the question, of course, arises, and we have talked about this already before.
+49:13
+If we have multiple attributes that we want to put on the map, how do we do that?
+49:20
+And you've already seen that. So we can use glyphs to embed into the map.
+49:26
+Yeah. Here a star glyph uh, that they used uh, for six different attributes, I guess, for different regions in France to kind of show.
+49:34
+Yeah, it actually works because the regions are all large enough to embed this kind of glyph in there.
+49:46
+I think other countries may not.
+49:54
+Um, for this, it may not be such a good fit.
+49:58
+Yeah.
+50:02
+You may need to do like the, uh, educational investment map where they actually slightly distorted the map to to put the glyphs into each area there.
+50:03
+And then you can, of course, do, uh, something like a, um, trellis plot.
+50:16
+Yeah. Where you here? They actually have different variables.
+50:26
+So they have see this, um, they have the income levels here.
+50:30
+Then they have. I was already mentioning it last time again.
+50:36
+This, uh, strange mix of, uh, ethnicity and religion, uh, here, uh, but also in all voters kind of row.
+50:39
+And then they have this map, and in each map they have a little choropleth map where they indicate, uh, some, some numerical value.
+50:52
+Right. And then you can see how this breaks down on this particular issue of school vouchers, whatever that is.
+51:01
+Uh, and you can see, uh, how certain I guess groups of the society are, uh, for this or against this or whatnot.
+51:08
+Yeah. So that's also an option to just use small multiples in this kind of way.
+51:19
+Uh, and break it down in this, uh, trellis plot manner.
+51:27
+Finally, just, uh, to show you something crazy.
+51:33
+You can also put the map inside the chart.
+51:40
+So instead of putting the chart inside the map or the data inside the map, what they have chosen here is to plot something like a scatter plot.
+51:43
+But instead of putting points into the scatter plot, what they have done is they have put the shapes of the states into the scatter plot.
+51:51
+Now that of course only works, eh?
+52:02
+If the shapes are discernable enough from each other and are well known so that you can actually make out which state is what.
+52:05
+Right? I mean, here for the US, I guess. I mean, we can see California, we can see Texas, we can see Florida.
+52:13
+So some of them are more pronounced than others. Um, and of course they need to be separated.
+52:21
+Well, if they are all overlapping each other, then it becomes a mess.
+52:27
+And you cannot do this anymore. So I have only seen this as a screenshot.
+52:32
+Someone did this. I've never seen this in the wild. Anyone doing this?
+52:38
+Yeah, it's a bit of a crazy idea. Good.
+52:42
+And now we take our break until. What is that?
+52:48
+Uh, 1022. Yeah.
+52:52
+And 22. And then we'll talk about how to actually deform the map to exhibit the data.
+52:57
+Back here at 1022. All right. Welcome back.
+53:05
+So in the first half we have talked about how to create a map and how to put data on a map.
+53:09
+Now the question is can we also adjust the data to adjust the map to reflect the data.
+53:18
+And I've already shown this in the introduction.
+53:27
+We can I guess, resize the areas.
+53:32
+The regions in the map to be proportional to some underlying value, and these are called area cartographers.
+53:36
+So they distort the areas on the map to be proportional to a certain numerical data attribute.
+53:47
+Usually population, but it doesn't have to be. So here you see two maps of Germany.
+53:56
+On the left you have the regular undistorted map, a choropleth map.
+54:04
+On the right you have a an area cartographer that distorts the map according to the population.
+54:11
+Right. So you see that Berlin and Hamburg and Munich are much enlarged in this map, whereas,
+54:19
+uh, for example, the the state of Mecklenburg-Vorpommern, where I come from, right?
+54:28
+No one is living there. So you see, it's kind of, uh, squished into this, uh, yeah.
+54:33
+Tiny band here. Almost. Right. So giving importance to different areas here also, of course, the the Ruhr region with a lot of people living there.
+54:39
+So that gives a unique, I guess, visualization of, of this, uh, data.
+54:52
+But it of course distorts the map. How is this done?
+55:02
+Um, that's not something that you want to do by yourself. There is a lot of computational geometry being involved in this.
+55:08
+Uh, you should either find a library that does that for you, or even better, uh, find shapefiles, uh, that already come pre distorted, so to speak,
+55:15
+so that instead of filling out the areas of the regular map,
+55:24
+you just then fill out the areas in this distorted map to give you an intuition how to create area cartography.
+55:29
+So assume we have two regions which are these, um, square regions here on the left.
+55:37
+And what we do is then in these regions, we embed in this case a circle that is proportional to the value we want to show.
+55:44
+And you see that one value is small and the other value is large that we want to show.
+55:55
+And we then attract the boundaries of these square regions so that they have roundabout similar,
+55:59
+I guess distance around this, uh, around these objects you put inside.
+56:12
+So you see how the boundaries bend inwards towards this smaller, uh, region to get close to it.
+56:18
+Here The boundaries are too close, so they are actually being pushed outside by this.
+56:27
+Um, yeah. By this force that that tries to have enough space between the object inside and the boundary outside.
+56:35
+Yeah. Again, just an intuition. The reality is more complex.
+56:47
+And there are, of course, more than one algorithm to do this.
+56:51
+Another one that you will find quite often, uh, is where the underlying drawing space is imagined to be, like a rubber sheet.
+56:55
+And you can then locally stretch that rubber sheet or push that rubber sheet together to squeeze or stretch certain areas.
+57:06
+Yeah. Um, that's another, um, I guess, way of, of, of, of doing this more of a continuous way than this area by area.
+57:17
+Discreet way of doing things again. This is algorithmically quite involved.
+57:27
+I don't want to bore you with it. Uh, it's not the main, I guess, aspect of this, of this lecture to go into all these algorithms.
+57:33
+Uh, but it's not uninteresting. Right. So if you are a computer scientist, uh, and you feel compelled to look this up, um, please do so.
+57:43
+Right. It's, uh. It's actually quite interesting. What you will see more often, even though, is that they use not distort,
+57:51
+do not distort the area of the underlying map, but that they try to rebuild the map from rather homogeneous areas,
+58:03
+whether it's circles that we call it a Dorling Cartographer or whether it's a squares, as you see on the right,
+58:13
+it's a cartographer where the area of these, um, of these objects is again proportional to some underlying value, like a vote count or whatever.
+58:20
+Yeah. So and then they try to position these objects so that they are, I guess, close to where they used to be on the map,
+58:35
+but also adhere to some other properties, for example, having the same borders to neighboring states if possible.
+58:44
+How is this created? Um, again, just to give you an intuition of an underlying algorithm.
+58:55
+The idea is to turn this into an optimization problem,
+59:03
+and this optimization problem tries to find a positioning of all these different objects to minimize a particular cost function.
+59:08
+And that cost function has multiple terms.
+59:22
+So the first one is maybe the most important one is uh, the discrepancy in area.
+59:26
+So we want the area of that shape to be as close as to, well,
+59:35
+either the original area or maybe the area that would be proportional to a particular value or whatever that desired area is.
+59:43
+The second cost function or the second term in the cost function is the unused drawing space.
+59:53
+So do we want to penalize unused drawing space?
+1:00:01
+Do we want a space filling visualization that fills out the entire drawing space,
+1:00:05
+and makes it use as best as possible of all the pixels we have or not?
+1:00:10
+Is it okay to actually leave some of the drawing space blank?
+1:00:16
+The next one is a quantification in the discrepancy of form.
+1:00:22
+Imagine you have California as a state.
+1:00:31
+California, we all know as a state that is, you know, kind of like this has an aspect ratio like this.
+1:00:36
+If you suddenly have a shape that goes more like this, you will have a hard time wrapping your head around, oh, this is, of course, California, right?
+1:00:42
+So you want to find a shape that, you know, at least mimics the aspect ratio of the original,
+1:00:51
+um, of the original state or region, um, to a certain degree, topology violations.
+1:00:58
+This is about neighboring, uh, or adjacent regions.
+1:01:08
+So if you have, um, let's say the state of Oregon, you know that it borders on Washington is in the north and on California in the south.
+1:01:14
+So you don't want, uh, I guess states that don't border in real life to border on the shape in the Carter gram.
+1:01:29
+Again, how important is that to you? You can then adjust the weight of that term in the cost function.
+1:01:42
+And finally we have the displacement. How far away from its original position can we move a particular shape.
+1:01:49
+We would usually expect California to be somewhere in the bottom left of our picture.
+1:01:58
+If suddenly California was moved to the top right of the picture,
+1:02:05
+we would have a hard time identifying it as California, even if it has the same aspect ratio and whatnot.
+1:02:09
+So we want to penalize Displacement of states.
+1:02:15
+And you see that we have these five terms. And we can then adjust the weights depending on what is important to us.
+1:02:22
+And then the solver for the optimization problem finds different solutions for this.
+1:02:28
+So here you see for example one solution on the left that penalizes white space and says okay it should fill out the entire drawing space,
+1:02:36
+even if that means that there are topology violations, that there are violations,
+1:02:48
+uh, in terms of displacement, uh, that there, uh,
+1:02:54
+I guess the proportionality of the region is not 100% to the underlying value that I want to show, but I'm using the space as best as possible.
+1:02:59
+And then you have here another option. It says, okay, white space.
+1:03:10
+That's fine. You know, waste waste away. Yeah, Uh, I don't care if, uh, there's white space.
+1:03:14
+And that, of course, gives the algorithm, the optimizer, more freedom to actually move the states where you would expect them.
+1:03:20
+So you see Florida down here, which is easy to find.
+1:03:29
+Try finding Florida here. Now you see new Jersey down here where you would actually expect Florida.
+1:03:32
+Right. Because Florida has been moved somewhere here. So it's a little strange.
+1:03:37
+You have here California bordering directly on washing.
+1:03:42
+Yeah. Again, something that does not happen here where you have clearly Oregon wedged in between.
+1:03:46
+Yeah. So depending on how you adjust these weights, you get different outcomes, uh, from this, from this algorithm here.
+1:03:52
+Then there are gridded or mosaic diagrams.
+1:04:06
+They are my favorite for us election results For the very reason, because they actually visualize election results in the unit that matters.
+1:04:10
+And that unit is the number of members in the Electoral College, because in the end,
+1:04:24
+the US president is not elected by the people, but is elected by the members of the Electoral College in the US.
+1:04:31
+So each state has proportional to their population, a number of members in the Electoral College.
+1:04:40
+And this is nicely represented here in these mosaic cartographers where you
+1:04:47
+see here California has a certain number of votes in the Electoral College,
+1:04:55
+and so does Florida and Texas and so forth.
+1:05:01
+Yeah. So this again, is algorithmically extremely complex to generate these, um, these gridded cartographers.
+1:05:06
+So that's something that you either want to leave to some library doing this for you,
+1:05:15
+or you find a shapefile that already has these regions predefined for you so that you can just color them in.
+1:05:22
+Now we have so far looked at how to adjust the map so that it best fits the data.
+1:05:34
+Sometimes it's not so much about the data, but it's actually to adjust the maps so that best fits the task.
+1:05:43
+And that is the idea behind the metro map layout that you are probably aware of.
+1:05:50
+So here we have two maps. We have the public transport map of Mexico City, as one would see it if it was displayed in actual geo space.
+1:05:59
+The Metro map layout abstracts away from the actual geo space,
+1:06:13
+and lays it out in a way that increases its usefulness for quick reading and tracing
+1:06:18
+the path of the different lines and navigating this public transport system.
+1:06:27
+Um, and in doing so, it, uh, violates the, the underlying, um, the underlying geo space.
+1:06:34
+Right. So this is no longer representative of the underlying geo space.
+1:06:43
+But honestly, usually that doesn't really matter. You are in the underground anyway.
+1:06:47
+You don't care. You know, you are just counting and stops. Okay, I have to go to, uh, uh, get off because, well, there's nothing to see there.
+1:06:52
+There's no actual, I guess, um, notion of distance or anything.
+1:07:00
+It's just, you know, I have to get off, uh, in two stops or three stops from now, So it makes a lot of sense.
+1:07:06
+How are these metro maps created? There are a number of considerations to go through.
+1:07:13
+The first one is the angular resolution.
+1:07:20
+So if you have two lines that cross each other, you want to increase the angular resolution so that they can be told apart and traced easily.
+1:07:23
+And that it's not hard to kind of say, okay, which line is going where, etc..
+1:07:34
+So they increase the angular resolution.
+1:07:41
+They also balance the edge length. So if you have two stops that are close by here, and then there is a longer distance to the next stop,
+1:07:46
+they will actually put this stop here also into the middle, so that it's easier to kind of look at it in an equidistant way.
+1:07:56
+Okay. Of of three stops or four stops or five stops or whatever it is, even though there is maybe a little more time that elapses in between.
+1:08:08
+And that, of course, also helps for labeling the stations or stops, right?
+1:08:19
+If they are too close, you will have a hard time placing the labels. If you space them out nicely, that surely helps.
+1:08:23
+Then octave linearity. So instead of allowing all possible angles in which the lines can go, you say, okay, we are only allowing,
+1:08:33
+uh, eight possible directions right north, northeast, east, southeast, south, and so forth.
+1:08:45
+There are different ideas about this. So you can see octave linear is not necessarily.
+1:08:57
+So. This would be the octave linear map down here. This one is uh, I guess the, the actual map, but the lines are not the actual lines here.
+1:09:03
+Right. So they have been curved to allow for easier reading, but this is still the original geo space here.
+1:09:16
+But you can also have here they actually adjusted the geo space so that they spread out the stations a little better.
+1:09:23
+Here is a variant where they use concentric circles.
+1:09:32
+I don't think it makes a lot of sense for this particular layout, but there are,
+1:09:36
+uh, public transport systems that that are designed in a circular fashion.
+1:09:41
+And of course, for them, it would make sense to, uh, also use this, uh, circular drawing, um, drawing style multilinear.
+1:09:45
+This is basically any angle goes, here's the octa linear, here's a hexa linear.
+1:09:57
+So here we only allow uh, six different directions to go.
+1:10:01
+So again, the better libraries for them is just the parameter you set.
+1:10:06
+And then you get this out. Yeah.
+1:10:13
+For the concentric circles. Well that is when you have a public transport system that is inherently, you know, circular.
+1:10:24
+Um, so I would, for example, be interested in seeing this for the public transport system in Berlin,
+1:10:32
+which has this circular line that just goes around and round. Uh, yeah.
+1:10:40
+And I think it could make sense to actually use this style for,
+1:10:44
+for the Berlin public transport system, but I would need to see it, whether it actually makes sense.
+1:10:49
+But it's a hunch, right, that if you have this designed in circles, some public transport systems.
+1:10:54
+Ah, then I would also use a representational style that reflects that.
+1:11:00
+Instead of imposing, I guess, straight lines and hard corners where there are none.
+1:11:06
+Yes, exactly how readable it is. And I mean, but I mean,
+1:11:28
+it really helps as kind of a mental landmark to have the circle of mind and then kind of relate everything else to this circle.
+1:11:33
+Right? So, so I think it could actually provide useful of doing to do that.
+1:11:43
+Um, but again, I, I don't know, I have not, I don't have a picture of that.
+1:11:48
+Um, yeah. I think yeah.
+1:11:54
+That's true. In Copenhagen we also have a circular line.
+1:12:00
+Yeah. True. Mhm. Mhm. Good point.
+1:12:04
+And we have line straightness. So that is you see this here.
+1:12:13
+So we have actually two lines one that is going up to station B and then going in a different direction.
+1:12:22
+And we have another one that's coming up in station B and then going further on here.
+1:12:29
+And if you draw it this way it's extremely hard to tell these lines apart.
+1:12:33
+Yeah. Because uh, you could also say okay if you are not careful.
+1:12:38
+Yeah. You kind of just trace the line in this manner.
+1:12:43
+So what a metro map does is it kind of peels them apart in this way so that you cannot just kind of trace it along as if it's a straight line.
+1:12:47
+But you see immediately that there is this, I guess, a merging of the two lines in point B, and it's not hidden in any way.
+1:13:00
+And finally, label consistency. Yeah. So this here is inconsistently labeled.
+1:13:11
+Usually you want the labels all on one side so that you can just go and find the right station you need to go to.
+1:13:16
+Uh that does not always work. Again. This is again usually um, criteria for an optimization problem.
+1:13:23
+You say, but I want this, you know, to be fulfilled as best as possible.
+1:13:30
+Yeah. And if there are a few violations here or there, uh, then so be it.
+1:13:35
+Maybe it also requires a little bit of manual tweaking afterwards, but to have,
+1:13:41
+like a first draft layout with which to start, you use these, uh, algorithms.
+1:13:45
+And there is map schema ization. So here using arcs.
+1:13:55
+What you need to know about maps is we have these. Again these shape files.
+1:14:01
+So basically this is just a polygon right. For each region we have this polygon that says okay draw a line from a coordinate this to coordinate that.
+1:14:05
+And then another line here and another line here and another line here, etc. all the way until it reaches the, uh, the original starting point again.
+1:14:13
+And that's fine.
+1:14:23
+But of course, most geographic regions have all these nooks and crannies, and it's very detailed and ragged, this outline, and maybe unnecessarily so,
+1:14:26
+um, maybe for what we want to show, we don't need this, I guess as close as possible to the original underlying region, um, drawing as.
+1:14:41
+Yeah, it's something more schematic. It would also also work.
+1:14:54
+So there are algorithms that reduce the number of these arcs or lines, right.
+1:14:58
+So here's the input. This is um 238 arcs.
+1:15:03
+And then you see a reduction to 100 arcs is barely noticeable.
+1:15:09
+Uh, but then once you're down to 35 arcs, you can clearly see, uh,
+1:15:14
+that the details are gone and you can actually represent the territory with only or this,
+1:15:20
+this particular, these regions with only six arcs if you wanted to.
+1:15:28
+But then, of course, it's barely noticeable anymore or barely recognizable. It's the right term, uh, as the original map.
+1:15:31
+So here is an example, uh, for the Netherlands, where you see the original geographic map.
+1:15:39
+Then you see the abstracted geographic maps with this, uh, only 54, uh, circular arcs.
+1:15:47
+And then you see this map being used in a choropleth kind of way?
+1:15:55
+Yeah, I like it a lot. I've had students sitting in here from the Netherlands who were very much opposed to this map.
+1:16:00
+I still don't quite understand why, but, um, they I don't know, they felt violated.
+1:16:09
+Seeing this map, I don't know. I mean, it's from two Eindhoven, right? It's the Dutch people who made this.
+1:16:16
+I didn't come up with that. But I still like the idea. I think it's a it's possible to create very unique maps using this, uh, if, if you like.
+1:16:21
+It's not a cartographer. Right. So we have not adjusted the area in any way.
+1:16:31
+We have just made a more schematic version of the map that is easier to read and absolutely fine for the purpose here, right?
+1:16:35
+We don't need the geographic fidelity of the borders in this particular case.
+1:16:44
+So if you're from the Netherlands, now's a good time to speak up and set me straight.
+1:16:50
+Uh, good. And, uh, feel free to do so during the exam.
+1:16:55
+Um, good. Spatial temporal visualization.
+1:17:02
+So sometimes you don't just have geo space, but you also have time that you need to somehow show.
+1:17:07
+And the classic way of doing this is the so-called space time cube.
+1:17:14
+So you have the geo space as your base representation at the bottom.
+1:17:21
+And then time goes in the third dimension from the bottom to the top.
+1:17:26
+And you have already seen a space time cube.
+1:17:32
+When you think back to the two and a half D visualization that I showed you with the trajectories of the car, uh, going to work every day.
+1:17:34
+Yeah. So we had time going there into the third dimension, and we had the space at the bottom.
+1:17:42
+And, uh, you can see this here. So we have, I guess, a trajectory over time, so different positions and different time intervals have elapsed.
+1:17:48
+So you can see, okay, next position, the next position, next position, etc. all the way to the end.
+1:18:01
+And you can also project that downwards.
+1:18:06
+You see here into a 2D trajectory which of course then lacks the the duration which you can only see from the different heights.
+1:18:10
+So that's the, I guess, a very common way of adding time to, to a map that you will see.
+1:18:21
+Yeah, I'll show you another one in just a moment. And then we have these, uh, travel time maps or so-called ISO crones.
+1:18:31
+Right. Again, thinking about the, uh, I guess that that, uh, cartographers like the Greek terms.
+1:18:41
+Right. So ISO crones. So we have regions of similar time.
+1:18:50
+And in this case it is a map that shows you in London how long it takes you to reach a certain destination from the London city center.
+1:18:55
+So if you are starting here, uh, you can see, okay, it's actually depending on the public transport,
+1:19:06
+you can reach this place far out here quite quickly, as quickly as you can reach any of the neighboring regions here.
+1:19:14
+But there are others that are harder to reach right where there is maybe no, um, train station around and you have to hop on the bus as well, etc..
+1:19:23
+So again, it uses the this, uh, duration.
+1:19:34
+It needs you to reach a particular point to then find regions of similar duration.
+1:19:41
+Yeah. So it is a particular variant of a of an ISO map in this case called an ISO clone map,
+1:19:50
+because we are not just showing any attribute, but we are showing time, right?
+1:19:59
+That's why Crone ISO crone map. So you will see those.
+1:20:04
+Uh, quite. I don't know how useful they actually are for doing something with them, but,
+1:20:11
+uh, I've seen them on the social medias and they crop up once in a while.
+1:20:18
+These ISO Crone maps, they're quite pretty, actually. Uh, even if you don't use the rainbow color scale, it's still pretty interaction.
+1:20:23
+Um, here is one that's called Fade on zoom.
+1:20:34
+So you see a binned map. And what you will see is that usually when you have maps, you have discrete, Levels of granularity.
+1:20:39
+And what they do here in this video is that they fade out one level of granularity to fade in, the next one,
+1:20:51
+all the way to the bottom, where you actually do no longer see the binned version but the actual data points.
+1:20:59
+Yeah. So it also has a semantic zoom in there that, depending on the zoom level, adjusts the representation.
+1:21:06
+So on a when you're zoomed out you see one representation.
+1:21:14
+And then as you zoom in it switches to a different representation.
+1:21:19
+That's called a semantic zoom. Yeah.
+1:21:23
+So it's not just enlarging and making the end shrinking, but it actually switches the representation along the way.
+1:21:25
+So here let me just play this for you.
+1:21:33
+There we go. So you see how one layer of granularity is faded out and the next one fades in
+1:21:38
+and then all the way until we have here the actual data points at the bottom.
+1:21:50
+Yeah. So that's something that, uh, that you will see in geo visualization.
+1:21:57
+Another one, it's called spatial probes. So here we have a geo visualization.
+1:22:07
+You see there is something color coded here, whatever that is.
+1:22:15
+Um and now they want to do analysis over these data points.
+1:22:20
+And what they do is you will see that they are kind of putting probes into this map representation.
+1:22:24
+Yeah. Probes in the sense of, uh, they are putting something in there at a particular point and saying,
+1:22:32
+okay, I'm interested not only in this point, but in a certain radius around it.
+1:22:40
+Please summarize the data you can find at that point with the radius around it in a particular panel.
+1:22:45
+So let me just, uh, play this off so you have the map here, and then they have this probe that they can move freely in the map,
+1:22:51
+and then they can adjust what is shown in this detailed panel that is associated to that probe.
+1:23:02
+And they can, of course have multiple probes that they put in there.
+1:23:09
+And you can see that of course also lends itself to multivariate visualization.
+1:23:13
+Also temporal visualization. Um, and they can also adjust I think it's coming in just a moment.
+1:23:17
+Uh, the radius uh, of the probe. Right.
+1:23:25
+So yeah, now the radius grows and grows and grows. I hope you see that there in the back.
+1:23:28
+Yeah. So depending on how much data around the probe they want to include in that, uh, panel that, uh, is shown there.
+1:23:32
+Yeah. So, uh, a very nice and interactive way of probing this geospatial data.
+1:23:40
+If it has a lot of different attributes and facets that you want to display.
+1:23:49
+And then here is another one about, uh, time, which I, which I like.
+1:23:59
+So you will see that, uh, here it's called uh or I have called this, uh, the person who put this out,
+1:24:06
+um, has not really given this a name, but I called it interactive eccentric display.
+1:24:14
+So here they are investigating a line feature.
+1:24:19
+So this is a road, uh, in the UK, and they are investigating traffic accidents along that road.
+1:24:23
+And these traffic accidents are then shown as this kind of.
+1:24:32
+Yeah. You could call this a histogram I guess, uh, on the, on the side.
+1:24:36
+Right. So you have not directly on the road, but slightly to the side.
+1:24:41
+They have this extra display that shows you okay.
+1:24:46
+There is a large number of accidents here and here, and there's another peak here, and there's no accidents whatsoever at this particular point.
+1:24:49
+And then they can also filter the time of the day as well as which years to include.
+1:24:58
+So you'll see that in a moment. So they zoom in and you see how that adjusts and when they.
+1:25:05
+Are so it kind of sneaks around there. And then you can of course look exactly at the position that belongs to a particular bar.
+1:25:15
+It's done quite well I have to say. It's very nifty how they did that.
+1:25:25
+So you can investigate. Where do these, uh, accidents occur, see how the binning adjusts also on the zoom level.
+1:25:30
+Then we can adjust the time of the day we are interested in with this widget there,
+1:25:40
+and we can also adjust start and end year to see, okay, what out of all the data which is then shown in blue.
+1:25:50
+Uh, what is uh, yeah.
+1:26:00
+So that's, that's actually quite interesting to see. Did it improve over time or not.
+1:26:05
+Yeah. So a very nifty display I, I like it a lot.
+1:26:09
+Um, in a similar way. Um, I call it again interactive.
+1:26:14
+And by the same guy here now he doesn't want to investigate line features but area features in this case countries.
+1:26:21
+So he has this lens. You could say that he's moving over the world map.
+1:26:31
+And then you see that the country in the center of the lens gets highlighted,
+1:26:37
+and then you see on the side population pyramids showing you certain demographic aspects of that country,
+1:26:42
+and you can then explore them, change the year as you see down there.
+1:26:50
+Yeah. So what's really interesting about this and to a certain degree, also about the one that I showed you before is that here.
+1:26:56
+So you have kind of a lens effect. So you use a lens that you move over the base, uh visualization you have.
+1:27:06
+But within the lens nothing really happens so much.
+1:27:13
+But it's really that the, uh, the outside of the lens, the context area,
+1:27:18
+which is not as important and is kind of, uh, only semi transparently shown then here, uh,
+1:27:24
+that's then being used to show the actual bulk of the visualization or
+1:27:31
+information in the same way as for the road before you were looking at the road,
+1:27:35
+but the actual more there was just the. The geospatial frame of reference.
+1:27:39
+The actual interesting data was then shown as this histogram on the site, or in this case as these population pyramids on the side.
+1:27:44
+So very, very interesting ways of interacting with with space here.
+1:27:51
+Finally, before concluding this lecture, let's take a look at spaces that are not geo spaces, because it turns out everything that I have told you,
+1:27:59
+or most of it maybe not so much about the map projections, but everything except for the map projections also works for just spatial visualizations.
+1:28:12
+So here is a heat map that's been done for basketball visualization.
+1:28:25
+Yeah. So you can see here is here's the basket.
+1:28:31
+And this is a particular player,
+1:28:35
+and you can then see how successful the player is at shooting from certain positions and how often the player shoots from which positions, etc..
+1:28:37
+Uh, and usually I've had a student team once doing this for their course project.
+1:28:48
+You should be able to see something like handedness.
+1:28:55
+So is the player left handed or right handed because they favor a particular side from which to shoot at the at the basket, etc..
+1:28:58
+So this the playing field of the basketball field is of course a spatial frame of reference.
+1:29:08
+And you can use that to do all the visualizations that I showed you only with respect to the basketball field then.
+1:29:18
+So if you want to have a flow visualization that shows certain paths that players take, right, You can use edge bundling.
+1:29:29
+Use all these things that I showed you. You can use here as well here for indoors.
+1:29:36
+Yeah. This is a flow map. An evacuation map that's being I guess generated from from an evacuation exercise.
+1:29:43
+And uh, again, this is a spatial frame of reference and you can put data into that.
+1:29:53
+Uh, it does not have to be the map of a country or some, some geo space in that sense.
+1:30:01
+Yeah. Games here. Chess. The chessboard is a spatial frame of reference.
+1:30:10
+And you can, uh, do flow visualization on top of a chessboard, uh, to visualize how the different pieces are being moved.
+1:30:16
+Yeah. Here we have a Counter-Strike map. Yeah.
+1:30:26
+Counter-Strike go or something like that.
+1:30:30
+So you can see within that, uh, map of the computer game level that gives you a spatial frame of reference, and you can show things in there.
+1:30:32
+Yeah. So here they use the dot map to do this.
+1:30:43
+Whether this is the right way is a different question,
+1:30:46
+but you can see that everything I've told you for regular maps usually also works on these more abstract or non geo spaces if you want.
+1:30:50
+Yeah. Good. Here are resources.
+1:31:02
+And uh, any questions from everything I've thrown at you today?
+1:31:09
+Good. If that's not the case, then let's take our break until 11:15.
+1:31:20
+And then we do two more, uh, visualization critiques, 11:15 back here.
+1:31:26
+Good morning. Welcome to Data Visualization. The plan for this week is that we are going to talk about geospatial visualization for about two hours,

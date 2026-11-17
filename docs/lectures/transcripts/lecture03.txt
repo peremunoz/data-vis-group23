@@ -1,0 +1,1490 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture3
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Welcome to this. Uh, I guess, uh, a bit unusual lecture today.
+0:00
+Yeah. For those of you who were there on Monday. Uh, yeah. You know, we were sitting there in the dark room, uh, without any power suddenly.
+0:05
+So we have to make do. What I, uh, plan on doing is to give you the first two hours of the lecture, as I had planned them for Monday.
+0:13
+Now, the third hour, which was dedicated to doing visualization critiques, I can't do live.
+0:25
+I have, uh, so you will find on Bright Space, you will find the two examples that I was going to critique with you.
+0:33
+And for each of these examples, I have uploaded a slide deck and a video that I had prerecorded in 2023, in case things go wrong.
+0:40
+Yeah. So I can always kind of have these canned versions of me, uh, that I can put online.
+0:50
+So for these first two, I guess visualization critiques.
+0:57
+You have to make do with these canned versions of me. What you should do is you open the visualization.
+1:02
+You look at it by yourself for five minutes or so, think about, you know, what's wrong with this?
+1:09
+And then you watch the video to see what I have to say about it and see whether that matches or not.
+1:15
+As for the contents that I had actually planned for this to session, today we will have another visualization critiquing session.
+1:20
+I think in the second half of the semester, and I will try to infuse at least a little bit that you have at least heard about the live factor,
+1:30
+which I was going to talk about today once and maybe computed it once.
+1:38
+So I'll try to merge it in somewhere there, not at the length that I had originally planned.
+1:43
+So you're not missing out on anything. It's just a bit of a rigamarole.
+1:49
+Then I have a public service announcement.
+1:54
+It has come to my attention that a few of you have been sharing lecture recordings with outside of the class.
+1:56
+Please don't do that. Yeah, if someone is interested in the subject, they are very welcome to take this course.
+2:05
+Uh, but what's on bright space should stay on bright space?
+2:11
+This is our space. We should be able to fool around and do all kinds of stuff.
+2:16
+And I don't want to censor myself in, you know, saying things as bluntly as I'd like.
+2:20
+Uh, but for that, I need our videos to stay inside this walled garden.
+2:26
+Yeah. And the same goes, of course, for you. I want you to be able to speak up and to to to voice whatever you want to voice.
+2:31
+So please. Yeah, I am not holding anything back.
+2:38
+But if they want to be part of that course, they should take the course or any of the other courses that I teach.
+2:42
+Yeah. Good. Then let's start with our multimeter quiz.
+2:49
+And there is this code and it's really tiny. So I'm putting it up here.
+2:57
+It's 387. 38709305.
+3:01
+So go to enter this code 45 already there.
+3:13
+That's great. All right.
+3:19
+Anyone who wants to join hasn't done so yet.
+3:33
+Yeah okay. I give you ten more seconds. All right then.
+3:40
+Let's get this going. Question number one.
+3:58
+So what is not a property of a good color scale?
+4:13
+Perceptual distance increasing luminance contrast convergence or colorblind safety.
+4:19
+My. Good I feel like that's good.
+4:33
+So we want our color scales to be perceptually equidistant,
+4:44
+meaning that the same change in the underlying data should result in, I guess, roughly the same change perceptually.
+4:48
+If a delta of one changes from one color you to another color you,
+4:56
+then it should do so all over that color scale and not just in one place and in another, not increasing luminance.
+5:00
+Yeah. Think of, uh, of course, if someone prints out the visualization in grayscale,
+5:09
+but also think about, uh, if, uh, like this example that I showed you with this,
+5:17
+uh, evapotranspiration across the US, we had looked as if there is this dividing line in the middle of the US, which there really wasn't.
+5:24
+Right. It was just an artifact of a poorly constructed color scale.
+5:32
+So increasing or monotonously decreasing luminance, whatever it is.
+5:37
+But it should be going one way or the other. Color blind.
+5:42
+Safety. Of course, we want colorblind safety if possible. Right.
+5:46
+So that our readers with vision impairments. Uh, can also decode the data.
+5:49
+Contrast convergence. I don't know what that is. Is I made that up.
+5:59
+Yeah. So, uh, uh, those of you who, uh, I guess the the 26 of you who thought this is a thing.
+6:03
+Uh, sorry. Questions? Pretty straightforward.
+6:12
+Right? Good. Then let's see. Doctor centipede.
+6:18
+All right, let's see. Next one.
+6:26
+Yes. What data type is private?
+6:32
+Corporal. Sergeant general. Admiral. Is it ordinal data?
+6:39
+Categorical data? Nominal data or discrete data? All right.
+6:43
+Yes. So that's ordinal data. These are categories that have an inherent order in them.
+7:07
+Not that I would know I never served, but there is some order between them.
+7:14
+Right. So, uh, I guess a general is worth more than a private.
+7:19
+At least that's I know. Yeah. So, so so they are not on par with each other?
+7:22
+Yeah. Ordinal data, categorical and nominal.
+7:29
+You recall where, for all practical purposes, at least for the scope of our course here, we consider them to be the same.
+7:33
+Uh, slight difference, but, uh, in the McKinley's chart, he called it nominal and we called it categorical.
+7:41
+We just equate these two with each other and discrete? Certainly not discrete would mean something quantitative where we could actually subtract.
+7:48
+Yeah, subtract a general from a corporal or something like this.
+7:57
+It doesn't make sense to get a private or. Yeah. Okay. So questions about this.
+8:01
+All right. Next one.
+8:10
+Oh not sure what that, uh, figures there.
+8:31
+The shown color scale is what is a two tone pseudo color scale a bivariate color scale, a histogram equalized color scale or a divergent color scale.
+8:34
+I say? Yes.
+8:49
+All right. Of course, it is a bi variate color scale because we have two variables inactivity and obesity.
+9:00
+Yeah. Bivariate. Not univariate, not tri variate, but bivariate.
+9:10
+So that's what it is a two tone pseudo color scale.
+9:16
+Who records what that was? Yeah.
+9:21
+I believe you're talking about the right thing, but I don't think that anyone knows what you mean.
+9:35
+Uh, so a two point pseudo color scale was where we discretized our color scale.
+9:41
+Yeah. So we first made them into discrete color use.
+9:48
+And then we tilted these color use.
+9:51
+Yeah. Like this. So that when we had a value let's say this one is zero and ten and 20 and 30.
+9:56
+So when we had a value of 15 it would be marked by half of this color plus half of this color.
+10:08
+And that allowed us to better pinpoint exactly what the value was.
+10:19
+Yeah. So I showed you these temperature. Um, yeah.
+10:25
+Visualizations that use this, uh, two tone pseudo coloring.
+10:30
+Then we have histogram equalized color scale. Who records what that was histogram equalization.
+10:35
+That's when we have outliers that squish our main part of the data into a very small portion of the color scale,
+10:45
+so that we can no longer tell them apart. And in order to stretch that squishing we have a histogram equalize them said okay.
+10:54
+We use percentiles. Yeah. So we use the top 10% of all points.
+11:05
+And then the next 10% of all points, etc.. And then we have mapped them into their, I guess, local part of the color scale individually.
+11:10
+So that one point cannot squish, uh, the, the rest of them into a tiny interval.
+11:20
+Huh. And then we have divergent color scale.
+11:27
+That's easy. What's in the version? Color scale. Anyone?
+11:30
+Yeah. Instead of having like, segments, it's like, no, that would be so.
+11:45
+So this is a that would be a continuous color scale. This one is a discretized color scale.
+11:52
+Right. So that has nothing to do with it. It can be both a diverging color scale can be continuous or discretized.
+11:58
+But what is the diverging color scale. Yeah. Great.
+12:05
+Yes. Where you have a neutral middle point or something like this.
+12:11
+And you want to indicate that the values go either in one direction or the other direction away from it.
+12:14
+Yeah. Think temperatures, think, uh, bank statements whatnot.
+12:20
+Right where you have we will come back to that in a, in a moment in the lecture where you have I guess zero is usually the neutral.
+12:24
+Consider the neutral middle point for whichever reason. Uh, yeah.
+12:35
+And then you go in both direction so they diverge. And yes, this can then be either discretized or continuous.
+12:39
+There's yeah, there's a different design choice. Questions about this.
+12:46
+All right. And let's now let's uh centimeters.
+12:54
+Such a finicky thing. See.
+13:00
+Okay then. Next question.
+13:06
+Yes. Start. Marks are defined.
+13:16
+By what? By their perceptual precedence, by the expressiveness, by their dimensionality, or by the Gestalt principle.
+13:25
+All right. So we had marks and we had channels.
+13:50
+Marks where the geometric objects and channels where their visual properties and geometrical objects can have different dimensionality.
+13:54
+They can be zero dimensional. We call them points. It can be one dimensional and their lines can be two dimensional.
+14:04
+And they are areas. And as I mentioned in AR, VR, maybe we also have three dimensional marks which would be volumes.
+14:11
+So marks are defined by their dimensionality.
+14:21
+And then we have the channels the position of these marks, the size of these marks, the color of these marks,
+14:28
+the shape of these marks that we can modulate to, uh, to, to show the data that we want to show with them.
+14:36
+Huh. So marks are defined by their dimensionality, uh, not by perceptual precedence.
+14:46
+That was what I said, that, uh, certain channels can be perceived better than others.
+14:54
+Right. So you recall, McKinley's table position was the channel that we perceive best and fastest, and then comes.
+15:02
+Then we have color and size, and all of these expressiveness has nothing to do with this.
+15:09
+We have talked about channels in relation to expressiveness, to find channels that are expressive of the underlying data.
+15:16
+So think categorical data.
+15:24
+We wanted to use color U or forms or an identity channel that does not allow to read of any order where there is none in the data.
+15:26
+And the Gestalt principle was about encoding something across multiple marks a group relationship that they belong together.
+15:38
+Yeah. Clustering relationships. Yeah. Questions about this.
+15:48
+Okay. Let's see who the lucky eight were.
+15:58
+All right. Last question.
+16:06
+Non anchored points. Non anchored points are pre attentive cues.
+16:17
+A form of labeling an optical illusion or problem of 3D visualizations.
+16:24
+Okay. Yes. So most of you remember the 3D scatterplot that I showed you where we had no idea where this point cloud really sits.
+16:42
+Right. Because we have no depth cue that allows us to gauge anything about this point cloud really.
+16:51
+So it's a problem of 3D visualizations.
+16:57
+Questions. Good.
+17:03
+Let's see if anyone caught up with doctor Sandy. Pete. All right.
+17:08
+Who's the doctor? Yeah. Congratulations. Okay.
+17:21
+So any other question regarding last week's Lecture that we should be talking about.
+17:29
+Before moving on to the next lecture. Where am I?
+17:38
+Ah. Come on. Yeah.
+17:43
+Just what you can do, right? They're not ordered as McKinley.
+17:49
+No, they are not ordered. No no no no. Precisely. Yeah.
+17:54
+Good point there. Good. Then let's see.
+17:58
+Basic chart types. So we are here.
+18:03
+Lecture number three. Week number three. We are almost through with the basics.
+18:07
+And uh, yeah. Last time we have looked at the individual building blocks, the marks, the channels, all of that the colors.
+18:12
+Now we look at the bigger picture because many of these building blocks have been, I guess,
+18:19
+cobbled together in ways that have stood the test of time, that are serving as kind of templates.
+18:28
+You are not always rethinking. Okay, I have this kind of data.
+18:35
+Should I actually use a zero dimensional mark or one dimensional mark?
+18:39
+And how should I encode know you have this template of a scatterplot that is well known,
+18:43
+that makes use of marks and channels in a particular way, and the same for bar graphs, the same for pie charts, the same for line charts, etc..
+18:47
+Right. So we have these chart types as kind of time tested.
+18:55
+Combinations of marks and channels that people have somehow agreed on are a good idea on how to use these in concert.
+19:02
+Yeah, you don't have to.
+19:10
+You can make up your own charts, but then people need to learn how to read them and everything for a scatter plot and line chart.
+19:12
+Hopefully most people will know how to read them. And you don't have to have like a huge onboarding thing and explain what this
+19:20
+means and how they should work with that particular chart that you build.
+19:27
+So usually that is these templates is how, I guess layman encounter data visualizations.
+19:31
+In part of this, uh, as part of these, uh, charting wizards that, uh,
+19:41
+your favorite spreadsheet software will certainly have where you choose one of these templates and then you map some of these columns onto the,
+19:45
+uh, attributes it has. And then it's supposed to be good and dandy.
+19:56
+Yeah. Uh, so it's good to know about these different chart types and what you should actually consider in all of them,
+20:01
+because there is much more to consider than the few things that you can, uh, parameterize in these wizards.
+20:10
+Also, these standard charts are often used as building blocks for more complex charts.
+20:17
+Yeah. So we have here so-called glyphs. Yeah, each I guess region in the UK here has a little glyph in it, which in itself is a little bar graph.
+20:28
+You may like this or not. That's not the point. But you should be able to create such a chart.
+20:42
+And for that you need to to know what basic charts you have.
+20:47
+Or here a scatterplot matrix that combines bar charts or actually histograms with uh, with individual scatter plots.
+20:52
+We will talk about them after the fall break. So individual charts are important.
+21:00
+And we are going to look at these today.
+21:07
+Scatter plots line charts, area charts bar charts.
+21:11
+And then in a single slide there are radial variants. So let's get started.
+21:15
+This scatter plot. This scatter plot is the best chart ever, right?
+21:21
+I mean, if you want to like, I guess have an easy go at the exam.
+21:25
+Make a scatter plot in your project. Why is that?
+21:32
+Because scatterplots are extremely versatile. You can see all kinds of different patterns using scatter plots.
+21:38
+You can see correlations whether they are linear like these two, whether they are strong or moderate.
+21:49
+You can also see nonlinear correlations. You are able to spot clusters so you can spot different densities in them.
+21:57
+You can see whether there is a gap suddenly appearing where there should be none.
+22:08
+You can find outliers. They are like whatever task you have.
+22:14
+For many tasks. Scatterplots are a really, really good choice.
+22:19
+On top of that,
+22:23
+we know from last lecture that you can't do any better than a scatterplot because it uses position twice in the x dimension and in the y dimension.
+22:24
+So our strongest channel that we have is being used to the extreme in scatter plots.
+22:36
+There is no other plot that does that. Scatter plots are amazing.
+22:43
+So bad scatter plots get abused. So you first should ask yourself does a scatter plot make sense?
+22:49
+Here we have an example where it doesn't make sense because the x axis is not continuous but discrete, which leads to these awkward patterns.
+22:58
+Yeah. So this is a the standard car's data set cylinders versus miles per gallon.
+23:10
+And of course that plot should instead be this plot.
+23:16
+Yeah. So to show you the actual statistical Distribution of the miles per gallon for the individual cylinder count.
+23:22
+So this is one of the rare examples where I'd say, okay, that was not the right answer.
+23:32
+Yeah, you should probably not have used the scatterplot for this, but otherwise always use scatter plots.
+23:38
+So next question. Once you have established okay a scatter plot is a good idea.
+23:46
+The next question to think about is how to scale the scatter plot.
+23:52
+And there is this issue that with the zoom factor, you can actually make the scatter plot appear differently.
+23:57
+You can either zoom out to get a really strong correlation, or you zoom in to get like, you know, a loose correlation at best.
+24:08
+So the zoom level plays an important role in actually assessing these patterns that you see in the scatterplot.
+24:19
+If you zoom out enough, all the outliers will just collapse with whatever else you have and be just one.
+24:28
+Yeah. So you need to probably think about the right zoom level for your data.
+24:34
+The next one is about the aspect ratio for the data that you see here.
+24:43
+For that data set, which is the right aspect ratio.
+24:49
+What you say would you use the aspect ratio one, the square one or what you use the the rather elongated aspect ratio.
+24:52
+Which one would you use? Which one do you think is the best to show that data? Just from from a gut feeling.
+25:00
+Your gut feeling. What's your gut feeling, doctor.
+25:09
+Centipede. The the square one.
+25:13
+Yes, the square one. Exactly. So the square one is best.
+25:18
+Here's a different data set. which?
+25:22
+Aspect ratio is the best here? It's the other one, right.
+25:26
+So there is no silver bullet here that I can tell you.
+25:33
+Always use aspect ratio one or something like this. This is actually a super hard problem.
+25:37
+Uh, there is a paper that I've cited down here, uh, that, uh, looks at that and they have built, again a huge machinery,
+25:43
+deep learning whatever to kind of make a prediction which aspect ratio might be the right one to bring out certain aspects in the chart?
+25:52
+Uh, but you have to basically try out and see, okay, for this particular data set, this particular aspect ratio is best for another data set.
+26:02
+It might be a different aspect ratio. So important to be aware of this right.
+26:11
+Because Excel is not aware of that. How to place the tick marks on the axis.
+26:18
+Who of you has ever thought about this? There are. Yeah.
+26:25
+Good. Doctor centipede has thought about it. So it is. It is a question that, uh, entire research careers have been built upon.
+26:28
+PhDs are being written about this. So traditionally, we have hepatitis variant, as you can see here.
+26:40
+It's all nice, but it wastes a lot of space.
+26:48
+So that's why R came along with its pretty algorithm, which, uh, uses the space better.
+26:53
+So it's not as much whitespace there. But what's the issue with ours?
+27:01
+Pretty algorithm. What would you say?
+27:06
+Yes. So it can happen that you only get one tick mark.
+27:19
+But in order to actually establish a scale, you need two tick marks at least to be able to to read this off.
+27:22
+Right? You have no idea. Is this down here? Is that like 15 or is that 1500?
+27:29
+You know where this is impossible to know. So that doesn't work.
+27:34
+Then came, uh, Leland Wilkinson, and he made this, uh, algorithm, which takes care of it.
+27:40
+What's the issue with Wilkinson's tick mark algorithm? Yeah.
+27:47
+Exactly. We don't have nice numbers, as it's later called.
+27:58
+So we have these awkward offsets of nine, which is something that we as humans have a very hard way of actually wrapping our heads around.
+28:02
+So then came the extended Wilkinson's algorithm, which has a beautification step that tries to actually,
+28:13
+I guess a yeah, move the tick marks to these nicer numbers multiples of five, ten, 20, 25, 100, etc..
+28:25
+Um, yeah. And that's the current state of the art, the current gold standard to use the the extended Wilkinson.
+28:35
+Next question. Should you add grid lines? This is not so much a question of the data.
+28:45
+This is more a question of the task that you want to support.
+28:53
+If you want your readers to be able to read off values as accurately as possible,
+28:57
+even if the dot they want to read the values of four is at the far end, and they would have to somehow find their way over.
+29:04
+Okay, what does that mean on this axis then? Yes, you add these helper lines if that is not the case.
+29:12
+If you or, for example, want to show clustering or something else, or correlation that does not rely on reading of individual values,
+29:18
+you don't add them because they add visual clutter that is not needed in this case.
+29:28
+So it is very much a task based decision of whether you want to support this reading task or not.
+29:33
+That what you makes you add helper lines or not.
+29:39
+Also, grid lines don't necessarily have to come in this particular form.
+29:45
+They can also come in this wonderful form. I've already talked to a few of you about this visualization.
+29:49
+It maps movie ratings on Rotten Tomatoes versus IMDb,
+29:56
+and then they have added two helper lines here that show the average of all the rotten tomato ratings, and the average of all the IMDb ratings.
+30:02
+And what these helper lines do is that they suddenly form quadrants in this plot.
+30:13
+And we get a way to talk about this plot in terms of these quadrants, because, of course, boring, right?
+30:21
+I mean, low IMDb ratings, low rotten tomato ratings, whatever.
+30:30
+Right. High ratings are also boring. They're really interesting stuff happens in these off diagonal quadrants here.
+30:34
+Quadrant two and four, where these two websites do not agree with each other,
+30:40
+where you can find movies that have a high IMDb rating, but a low Rotten Tomato rating.
+30:47
+And here a high Rotten Tomato rating, but a low IMDb rating, which is of course,
+30:52
+much more interesting to explore because it tells you something about the users and their differences that frequent these websites.
+30:57
+So these are nice helper lines that bring out these patterns better.
+31:06
+Yeah. You mean?
+31:11
+Okay, I see what you mean. Yes. Uh, yeah.
+31:24
+Good question. They are. They are interrelated. They are interrelated.
+31:28
+Um, once you have established the scaling, I mean, you can still, of course, decide what should be the right offset for my tick marks, etc..
+31:31
+Right. Uh, but at least the min and max, uh, the value range is is bounded.
+31:40
+It's clear. Right? Yeah, yeah. But how you subdivide that range is, is not set yet.
+31:47
+Mhm. Good.
+31:53
+Next one should you add a trend line. Same explanation here.
+31:57
+Yes. If the trend is something that you want your readers to observe and you want them to help with that and gauge the trend in particular,
+32:04
+if it is not, as I guess, clear cut as it's shown here, then you might want to add a trend line.
+32:11
+I would probably not add a trend line as visually prominent as this.
+32:20
+I would either gray it out or have it a dot it or something like this to make clear that this is only a helper
+32:25
+line that this line does not in no way is in no way on par with the actual observed values that that you have.
+32:33
+There is blue dots. There's a question. Yes, I think I have one here.
+32:42
+Yeah. Yes. What's what's your question about that.
+32:52
+What can I say? Um, yeah.
+33:17
+Yes. You do. I mean,
+33:21
+a trend line in the end is a mathematical construct that you can create and put there how meaningful or valuable that mathematical construct is.
+33:23
+Remains up to the observer, and I guess also to the field from which the data stems.
+33:34
+So what may be acceptable in one domain may be completely unacceptable in another.
+33:41
+Um, I guess that's. Yeah, but I would shy away from putting a trend line here as well.
+33:48
+But they didn't. But that's just my personal feel, right?
+33:54
+Um, yeah. If there is a trend, it is extremely weak.
+33:59
+Are. What shape and size should the dots have?
+34:11
+I love this visualization.
+34:16
+What could be a good reason for instead of putting dots there to put these squares there, or actually rectangles would be even better.
+34:18
+What would be a good reason? What would you say? Yes to imply uncertainty.
+34:28
+So imagine you have two different sensors. You have a pressure sensor and a temperature sensor or something like this.
+34:33
+And, uh, you know, you didn't have the money to buy the, uh, the really good sensors,
+34:40
+but you bought them from Alibaba, and you get these sensors that have kind of a,
+34:47
+you know, they are they are in an accuracy interval of plus minus one centigrade and I don't know, plus minus one atmosphere or something like that.
+34:53
+Right. So you don't know about your, uh, temperature readings and your pressure readings.
+35:01
+Yes, they come out as exact numbers, but they really aren't right.
+35:10
+There is a plus minus around them. So the number, if it comes out as 21 centigrade, the actual temperature lies somewhere between 20 and 22.
+35:13
+And you may want to signify that in your chart. This uncertainty.
+35:24
+And you can do so by using rectangles.
+35:29
+Yeah. To actually indicate the interval in which the point lies, instead of showing an accuracy that is not really given in the data.
+35:35
+Yeah. I.
+35:45
+Am the last one to argue with your feelings. Uh, but, uh, yeah, that's one way of showing the, uh, the transparency, the the uncertainty.
+35:59
+Right. And transparency is another way of potentially doing that.
+36:11
+Yeah. I don't know.
+36:15
+No. It's a that's your opinion and that's, that's that's absolutely fine.
+36:29
+And you can encode it in a different way. Absolutely. Yeah.
+36:34
+It's not the only one. If you look at the literature on uncertainty visualization, for which there's quite a bit of,
+36:37
+uh, yeah, we are not going to talk about visualizing uncertain values.
+36:44
+That would be a lecture in its own. And we don't have time for that. But there are certainly literature out there that you can consult for that.
+36:47
+Yeah. Yes. Yeah.
+36:53
+Yes, yes they could. Exactly. So what I would maybe argue with.
+37:10
+Is this a thick black line around it? Because, uh, I guess there is a of course, at least you if the measurement comes in as kind of a, uh,
+37:15
+normal distribution, you would assume that the measurement value is more likely to lie around the center point than.
+37:26
+Yeah, but it makes the the boundaries so prominent.
+37:34
+And that is something that, you know, you could kind of, uh, argue against or use transparency instead.
+37:38
+Uh, but, but yes. Uh, so, so you can put more thought into this.
+37:46
+I'm just saying that you are not fixed in a scatter plot to doing dots.
+37:51
+Yeah, you can do other things if the scenario requires it.
+37:56
+Just opening up your thinking about scatter plots a little.
+38:00
+What if the plot is heavily over plotted? Yeah.
+38:08
+So you have dots sitting on top of other dots somewhere and you don't know.
+38:12
+I mean, is this just a single dot, or are there actually a thousand other dots underneath?
+38:17
+So one way of dealing with it is using transparency and jittering.
+38:22
+Transparency already helps to a certain degree where you instead of making these dots, let's say, uh,
+38:29
+black with a 100%, uh, alpha value, you just make them a little transparent so that they become gray,
+38:38
+and the more of them stick on top of each other like these here, then it becomes one gray on top of another, gray on top of another gray.
+38:47
+So eventually they all turn black.
+38:54
+So there's a lot of gray dots being stacked on top of each other here, whereas there's only a singular one probably here.
+38:56
+Yeah. So that's one way of dealing with it. You can also add jitter.
+39:02
+Oh, that's before that. Let's talk about.
+39:08
+This does not necessarily solve your issue. Yeah. Because if you have a data set like this I like this very much.
+39:12
+It kind of is a good counterpoint to using transparency.
+39:19
+What it does is in those areas where you have the heavy upper plotting,
+39:23
+you will still have heavy upper plotting because just too many points there, no matter how transparent you set them.
+39:27
+But if you're interested in the outliers, they become barely visible. And that might not be what you actually intend.
+39:32
+Yeah. So jittering on top of that or instead of that is one option where you do not put the point exactly at its location,
+39:41
+but you add like a small random offset to it.
+39:53
+Very small. Yeah. Not too much. Just so that you can kind of see.
+39:57
+Oh, okay. There's just not just a single point, but there is kind of a cloud of points, something like this.
+40:01
+But you have to be careful not to make that offset too large.
+40:07
+Uh, as you can see here, then you are distorting the data.
+40:12
+So jittering is allowed in a tiny amount.
+40:17
+That is. Yeah. What jittering is.
+40:23
+Yes. So instead of placing the points exactly where they, where they would be in x and y,
+40:28
+you add a small random number to these so that they are displaced just a tiny amount,
+40:36
+a few pixels to the left, a few pixels to the right, etc., so that the points are not drawn exactly on top of each other.
+40:44
+But you can kind of see that there is more than one point, uh, by this, uh, by, by this jittering.
+40:50
+Right. It's a standard technique. I'm not a particular fan of it because I think it's.
+40:58
+It really messes with the truthfulness of the visualization, but you will find that in statistical graphics, etc. you will find that you do lots.
+41:04
+You should know about that. That's over plotting.
+41:12
+That's one point sitting on top of another. The next issue that can happen is overcrowding.
+41:16
+Here we don't have one point sitting on top of another, but we have a lot of points.
+41:25
+We actually have so many points that it's extremely hard to see anything in this graph.
+41:29
+There's no other plotting going on. It's just that, you know, we have a lot of points being placed here.
+41:34
+What do you do then? And this is where binning comes into play sometimes also called two dimensional histogram where you bin,
+41:39
+you subdivide the area of the scatter plot into into smaller areas you tessellated.
+41:49
+You can use hexagons as they do here.
+41:56
+And then you encode, hopefully not with a rainbow color scale because you know it's not perceptually equidistant,
+41:58
+it's not colorblind safe, it's not luminance. It's just bullcrap.
+42:04
+Right? But if you use an actual good color scale, you can make a really good, uh, heatmap here that then indicates to you are up there.
+42:08
+Actually, there's a lot of points in there, right? You would be hard pressed to see that, uh, just by looking at this mess of points.
+42:17
+You, uh, of course, then have other additional considerations.
+42:30
+Once you start binning, you have to think about what's the right bin size for my tessellation.
+42:38
+Am I using smaller bins or larger bins, depending on the patterns that you want to bring out?
+42:44
+Uh, you have to think about what's the right shape of my areas of that tessellation.
+42:51
+Oh. Come on. And, uh, that.
+42:57
+That means that you can have, uh, squares or hexagons, etc..
+43:09
+Right? And, uh, we take our break now. Believe it or not.
+43:14
+15 minutes until 1:17. So again, it can be either hexagons.
+43:19
+It can also be squares. It depends on you how you tile that space. Usually for geometric reasons, I'm not going into here.
+43:25
+Hexagons are considered to be more truthful to the underlying point distribution.
+43:33
+So if you have the choice of doing one or the other, I would probably stick with the hexagonal tiling.
+43:38
+Um, yes. No, I've never seen I mean, we we will look at the.
+43:46
+It does make sense, for there are certain triangular plot types that we will cover in the second half of the lecture of the semester,
+43:57
+and for them we have experimented with them.
+44:07
+But I wouldn't say that they yield good results and they make things awkward the moment you start selecting something,
+44:10
+because then the selection boundaries,
+44:20
+which are usually rectangular, uh, they map not really well onto a triangular area that you want to select within that triangular plot.
+44:22
+Yeah. So selection in triangular plots is, I would say, an unsolved problem.
+44:33
+So if any one of you is looking for a master thesis topic, right. That's something where, uh, we're really.
+44:39
+I guess we could use some help. Um, now, what's going on here?
+44:45
+I guess I've clicked on the wrong thingy. Good.
+44:50
+Let's try that again. Here we go. Another option that you have is the so-called splatter plot.
+44:56
+So we have the scatter plot here with the individual points.
+45:02
+You see here two different point clouds or two, I guess, categories of points, the orange and the blue ones in the bin.
+45:05
+Scatter plot. If you want to show this, you run into issues.
+45:13
+You need a bivariate color scale to show the distribution of the orange versus the blue, and then you kind of mix them up accordingly.
+45:16
+Right. The splatter plot offers you a way out.
+45:24
+What it does is it tries to find and outline regions of high density of orange dots and blue dots, and instead of showing the dots.
+45:28
+It then outlines only that region so that you can see, okay, here are regions of high density of blue dots.
+45:40
+And then you have the outliers being shown as still as individual dots.
+45:47
+Yeah. So that's another, I guess, option of how to, uh, of how to visualize this.
+45:52
+There are also continuous ways of doing this. Uh, the heatmap of course, where you use, I guess, a density kernel,
+46:03
+depending on how large that kernel is or how much of the neighborhood it, it kind of, uh, aggregates over what you usually do is.
+46:10
+So I have a pixel here, and then I look at my neighborhood pixels, and I sum up all the number of points that are within me and my neighborhood.
+46:19
+And then I indicate that number as a color for this particular pixel.
+46:27
+And then I step aside to the next pixel and I do the same, and I step aside to the next pixel and I do the same.
+46:33
+And depending what kind of neighborhood you consider,
+46:39
+whether it's just the immediate neighborhood or you actually look two pixels in each direction or whatnot,
+46:41
+you get a different heatmaps that smooth out the individual features more or less, depending on the granularity of that.
+46:47
+Um. That kernel? Yeah. So that's also a possibility.
+46:59
+Again, please use a better color skill than they did here. The beauty of what of this is everything I've shown you so far also works for dot maps.
+47:03
+Dot maps. Ah, if you want just scatter plots where instead of x and y we have latitude and longitude.
+47:16
+But otherwise same thing. Yeah. So here you see a dot map over the US.
+47:23
+So whenever there is an instance of something I don't know, a crime, a traffic accident, something you put a dot there.
+47:29
+So if you have a lot of overcrowding over plotting you can bin that map.
+47:38
+You can make heat maps out a dot maps. Yeah. So everything I've just shown you works for dot maps in the very same way.
+47:46
+The only thing you need to be aware of is that for dot maps, you need to normalize them by population density.
+47:55
+Otherwise, if you just show the absolute numbers, you will always just get a population map, right?
+48:08
+If you want to see oh, where are the most accidents? Oh wonder what?
+48:16
+Wherever they are the most people, they're also the most accidents. Where are people?
+48:20
+Where are the most pets? Oh wonder, where are the most people? They're also the most pets.
+48:25
+Uh, where are the most divorces? Oh, wonder where there are the most people?
+48:30
+There are also the most divorces, right?
+48:35
+You get a nonsensical map if you do not normalize by population density or population count in these particular areas.
+48:36
+Yeah. So that's a very common mistake. We will see Covid visualizations and whatnot that all make this mistake.
+48:45
+Uh, and we will. You will see a couple of examples throughout the semester, but be aware of this also for your own, uh, visualization.
+48:54
+Again, coming back to my secret, actually not so secret love of scatterplots.
+49:07
+There is this wonderful paper out there that somewhat cheekily asks, why shouldn't all charts be scatter plots?
+49:13
+And, uh, I tend to agree. Uh, if you don't know how to chart your data, if you don't know what your data looks like,
+49:19
+if you are out of ideas, try a scatter plot, look at what you find, and then go from there.
+49:27
+And then you can still switch up this, uh, the plot type to something else, right?
+49:33
+Also. Oh, there is actually a correlation there. Or I have a better way of visualizing this.
+49:38
+Oh, there's actually a clusters there. I have a better way of visualizing. Oh, there's actually whatever you discover.
+49:42
+Right. Dot maps or dot maps or scatterplots are amazing tools.
+49:48
+In particular, as a first go to visualization. If you don't quite know what the data is about or what to look for, etc..
+49:53
+Yeah, so make them a really a strong part of your toolbox.
+50:01
+The line chart. First question as always.
+50:10
+Yeah. Does the line chart make sense? Line chart.
+50:15
+Uh, usually I'd say these are from a a publication.
+50:22
+I did not put this citation here. I don't want to embarrass the colleagues.
+50:28
+Right. Uh, but, uh, you should only use line charts if you have something of a at least semi continuous x axis.
+50:32
+If you have something like this here. Number of threads.
+50:45
+It doesn't make sense to use a line chart simply because there is no 3.5 threads or something like that.
+50:49
+Yeah, you can't have that. Threads only come as discrete numbers, so actually having a line going through this is absolutely deceiving.
+50:57
+So this would be not expressive of the underlying data.
+51:08
+Here's another example where you should definitely not use a line chart.
+51:15
+You will see that a lot on the internet right. What's the issue with this exam.
+51:22
+Yeah. They are categorical.
+51:28
+And that means. If they are categorical they they have no inherent order I can order them to have an increasing trend.
+51:33
+I can reorder them to have a decreasing trend. I can reorder them to have whatever trend.
+51:48
+And what makes this even more egregious is actually this trend line that they put in here.
+51:53
+Right? This dotted line, which is, yeah, it doesn't make sense at all.
+51:57
+Yeah. You will see that a lot in business graphics. Yeah.
+52:03
+So the business intelligence students here who are the big power BI champions, be on the lookout for these very common.
+52:06
+So we already talked about this. How to scale the y axis.
+52:14
+Please cut the y axis so that you actually bring out what's in the data.
+52:18
+And you do that uh, together with deciding on the aspect ratio and the aspect ratio.
+52:26
+Here we consider kind of a rule of thumb.
+52:36
+It is it's called banking to 45 degrees. That means that you want your line shot, whether it goes up or down or whatever, it doesn't really matter.
+52:40
+But if there is some kind of movement, you want it to be roughly oriented at around 45 degrees, not steeper, not flatter than that.
+52:50
+Yeah, 45 degrees.
+53:02
+There have been perceptual studies allow readers to best pick up on the different, I guess, features of the line, uh, that are worth picking up on.
+53:04
+This is a rule of thumb if, for whatever reasons, you end up with 40 degrees or 50 degrees, that's also fine, right?
+53:15
+But, uh, it's not a kind of a dogma or anything, but it's a good starting point again.
+53:23
+Yeah. Uh, yeah.
+53:32
+This is also not. yeah. Again it's not a it's not a dogma.
+53:40
+Right. So if you have a very long time series you may possibly also subdivide it in individual.
+53:46
+So if you have a part that goes down and a part that goes up, etc.,
+53:53
+you subdivide them and you try to find a scale so that each of these individual parts comes as close as possible to 45 degrees or something like that.
+53:57
+Right. Should you use grid lines?
+54:07
+Same as before. If you want your readers to read off individual values.
+54:15
+Absolutely. If it's more important to just show like here, uh, when one, um,
+54:20
+I guess line overtook the other, it doesn't really matter what the actual numbers are.
+54:26
+Then you leave them out. Yeah. So this is more of a comparison task here,
+54:32
+whereas this is more of a identification task where we want to identify the individual values associated with the visualization.
+54:37
+There are also other options, for example, only using grid lines in one direction as they do here.
+54:48
+So they use grid lines for the time axis.
+54:53
+But for the whatever percentages they have here, they do not use grid lines.
+54:58
+And for certain points that are somehow, I guess interesting because they show a deviation from what has happened before,
+55:06
+etc. they then indicate this with a direct label. Also notice again the direct labeling here on the side.
+55:16
+Yeah, no legend, just the line and then the label there.
+55:24
+Very nicely done. Should you add a trend line again as before, right?
+55:30
+If the trend matters to you, then you should.
+55:40
+If it's not something you want to necessarily bring out, then you don't because it adds visual clutter here.
+55:43
+Even more so as in the scatter plot example,
+55:48
+make sure to dot the trend line or grayed out so that no one can mistake it for the actual line that is the line chart.
+55:51
+So there should be a clear visual hierarchy that puts the trend line in the background as a helper line,
+55:59
+and has the actual data being as prominent as possible in the foreground.
+56:04
+Which line style to choose? Of course. Yeah.
+56:13
+Do you connect with a straight line doing a linear interpolation mix, for example, stands for I don't know, maybe temperatures.
+56:17
+Yeah. You can interpolate there. You have a room that goes from 18 centigrade to 25 centigrade.
+56:27
+You can you can roughly think about that process as a linear process that I guess heats the room up to that particular temperature.
+56:34
+At some point it must have passed through all the intermediate temperatures. You can also use these curved lines.
+56:42
+What's interesting are these flat lines. Yeah.
+56:51
+These are for data where you cannot interpolate.
+56:55
+There is a there is a very nice data about a formula one racing.
+57:01
+I forgot how many gears such a formula One car has, but it's a lot like a dozen or so.
+57:06
+And whenever they you want to show the gears in which they are driving, you should show this in such a diagram,
+57:12
+because there is no intermediate between here number four and then switching up to gear number five and switching up to gear number six,
+57:21
+etc., but you switch instantaneously from one gear to the other.
+57:27
+Yeah. So if you have these instantaneous switches then you need.
+57:32
+Instead of a line chart, you need the step chart that uses only flat lines and makes instantaneous shifts to to different levels.
+57:37
+Yeah. Um.
+57:45
+It's a stylistic choice. It's not really necessary. I wouldn't say that anything curved necessarily evokes always the notion of a trend line.
+58:04
+Uh, you can find, uh, line charts that use this kind of, uh, curved style.
+58:14
+The main issue with it, this is if you don't use the right kind of curve,
+58:22
+they will overshoot potentially the points and have, uh, peaks that appear much bigger just to make it curved.
+58:27
+Um, then actual in the data. So you need to be careful which kind of, uh, splines to choose.
+58:35
+But usually the graphing software does that for you. You don't have to dig deep into the computer graphics for doing that.
+58:41
+In which order to plot multiple lines. So this is a spaghetti plot, right?
+58:53
+We have multiple lines on top of each other. And it matters in which order you plot these lines.
+58:58
+Yeah. The general idea is you plot these lines in an order from those that have, I guess,
+59:07
+the highest, uh, second derivative first, because they have a lot of ups and downs, etc..
+59:14
+Right? So they, they will cover they will cover a lot of pixels by going all the way back and forth, back and forth, back and forth, back and forth.
+59:21
+And then you have at the end those lines that have only very low second derivative that are well behaved and do not cover as many pixels.
+59:29
+If you do it the other way around, then these lines that cover a lot of pixels will over plot the finer details of these well-behaved lines.
+59:40
+But these well-behaved lines do not over plot the the others.
+59:49
+Uh, the lines that that are very violent and fluctuating.
+59:54
+So much so in order to get a good picture, you want to order your lines in,
+59:59
+I guess, descending, uh, descending with respect to their second derivative.
+1:00:07
+So this is one of the rare examples where it really where we get into the plotting part.
+1:00:15
+Right. It's a it's makes usually the graphing libraries.
+1:00:19
+They don't consider this. So you may actually they just take the lines in the order you give them.
+1:00:25
+So you can thus do this computation yourself and reorder them accordingly, so that the charting libraries plot them out in the right way.
+1:00:32
+Again, Excel certainly does not put this amount of finesse to their line charts or spaghetti plots.
+1:00:44
+How to deal with noisy data. Well, the first option is not to deal with it at all, right?
+1:00:55
+I mean, the data is the data. We have a truthful representation.
+1:01:02
+Garbage in, garbage out, noisy data in, noisy visualization out.
+1:01:07
+Yeah. So if your customer gives you noisy data, then they get a noisy visualization.
+1:01:10
+You are not hiding anything away from them. You show them if they have messy data.
+1:01:16
+Here you get a messy visualization. Okay, so that's the first step.
+1:01:20
+And say okay, we pay you extra if you make this look nice. Good. And then you have a couple of options, of course.
+1:01:26
+You can smooth the data using, uh, a, a moving average, uh, an aggregation pretty much similar to what we had with the two dimensional heatmap.
+1:01:32
+Right?
+1:01:45
+You look at the neighborhood of each time point and you average over those, and then you just plot this average instead of the actual value there.
+1:01:45
+If that's still too noisy in the background with the actual data,
+1:01:55
+you can also use this kind of envelope that then on top of the average also computes something like the standard deviation.
+1:01:58
+And then you show that standard deviation in both directions.
+1:02:05
+Uh, so that you, the reader, gets a bit of an idea of how much the actual observations coincide with that average or how much they spread around it.
+1:02:08
+There's then, of course, the question when should you use line charts and when should you use scatter plots?
+1:02:22
+The again, rule of thumb recommendation is here.
+1:02:29
+The less noisy the data is, the clearer the trend is.
+1:02:33
+Then line charts are recommended. So here you would use the line chart on this end of the spectrum.
+1:02:38
+The more noise there is, the clearer the trend is.
+1:02:45
+Then scatter plots are recommended. So here on this end of the spectrum you would usually attend towards the the scatterplot representation.
+1:02:49
+Um. And then there is the combination of the two.
+1:03:00
+The connected scatter plot. What the connected scatter plot does is you basically have a scatter plot of two variables.
+1:03:06
+So here we have the gas price on the y axis.
+1:03:17
+And we have the miles driven per capita each year.
+1:03:20
+And then on top of each data point. We also have a time point, in this case the year.
+1:03:25
+Given so we have one of these tuples per year. And that means that we can plot these points in here.
+1:03:32
+And then we can connect them in the order of the years forming this trajectory in
+1:03:40
+this two dimensional space from when they began to collect this data in 1956,
+1:03:46
+all the way to 2010, when that article in The New York Times came out where they had this, uh, uh, this chart in.
+1:03:53
+Yeah. And you can see certain, uh, events here, you see, uh, here in the 1980s when,
+1:04:00
+when, when the gas prices were really high, the Gulf crisis and so forth.
+1:04:08
+So but you see also that over the years, uh, people tended to drive more and more and more and more.
+1:04:13
+There's only starting in 2008, there is a slight backwards direction.
+1:04:20
+And you can kind of read off this trajectory in this two dimensional space.
+1:04:25
+Yeah, this sometimes works. It doesn't work if your trajectory is too random, right?
+1:04:30
+If it's like looks more like a random walk that goes all over the place. Uh, I would not use this kind of visualization, but it's worth a try.
+1:04:37
+It might bring out patterns that you otherwise would not be able to see.
+1:04:46
+So that's the connected scatter plot bringing in, uh, the time.
+1:04:50
+Uh, and then connecting these, uh, dots in the scatter plot up.
+1:04:56
+Area chart. So, you see, we have gone from scatter plot, right.
+1:05:05
+Zero dimensional marks, line chart, one dimensional mark.
+1:05:10
+Now we have area chart. Two dimensional mark. And basically we have two types of area charts.
+1:05:14
+Area charts are these. These are basically line charts that have been filled out.
+1:05:24
+Underneath you could say, um, you have the ordinary area chart where you in the sense of a spaghetti plot,
+1:05:27
+you just have these areas overlay each other. And then the top line is what we call the silhouette.
+1:05:35
+The top line of that chart always gives you the max at a particular point in time.
+1:05:46
+In a stacked area chart, instead of overlaying them, you.
+1:05:53
+Well, as the term says, you stack them. You add them up.
+1:05:58
+So the silhouette here does not give you the maximum value out of all these areas, but it gives you the sum over all these areas.
+1:06:01
+So that only makes sense for values that you can actually sum up.
+1:06:12
+So if you have a Looking at the, I guess, the revenue of a company and the company has different divisions,
+1:06:21
+then you can look at the revenue of all these individual divisions,
+1:06:30
+and you stack them up to kind of get them as the sum, as a meaningful silhouette, uh, the revenue of the overall company.
+1:06:34
+I have a picture. Let me see if I can briefly find that the resolution isn't good, but it's funny.
+1:06:42
+So let me bring this up. Uh. Yeah, it's coming up.
+1:06:51
+Just a moment in there. Where do I have this?
+1:06:59
+Here? Yes, I think that was the the one that I liked so much.
+1:07:03
+Uh, where's my browser? Let's do this.
+1:07:13
+Yes. Let's see if I can move that up here.
+1:07:23
+So unfortunately, this is not very. Come on, come on, come on, come on, come on.
+1:07:29
+See if I can make this larger. Oh.
+1:07:41
+Go away. Yes.
+1:07:45
+So look at that beauty. Right.
+1:07:53
+So they have taken for each day they have a minimum temperature and a maximum temperature.
+1:07:59
+And how did they decide to visualize that?
+1:08:06
+By adding them up. Right is absolutely bullcrap, right?
+1:08:10
+I mean, what does this. Okay. There was a 60 centigrade. What does that even mean?
+1:08:17
+Right? I mean, this is. This is not, uh. Yeah.
+1:08:22
+This is just, I don't know, my, uh, bowled by by Cirque fusion.
+1:08:26
+Right? Don't buy their products. Uh, am I?
+1:08:33
+Uh, my hunch is that this, uh, technical documentation is AI generated, and this is just something that they are.
+1:08:38
+Well, yeah. If you subtract the min from the max.
+1:08:45
+Yeah, exactly. And it wouldn't be an area chart anymore. It would just be show you the, I guess, variance of temperature for each day.
+1:08:59
+Yeah, exactly. Yeah. So these cases exist, right.
+1:09:07
+So be wary that you are not falling into the same trap. Uh, and since we are on it, uh, it's not just, uh.
+1:09:13
+Let me show you. It gets even funnier. Uh, it's not just related only to, uh, two stacked area charts, but.
+1:09:21
+Here is another one. How to create stacked bar charts.
+1:09:37
+So same here. Right. So they have two temperatures, the process temperature and the output temperature.
+1:09:44
+And what they do is they just add these temperatures. I mean temperatures can't be it doesn't make sense no matter how you look at this.
+1:09:49
+Right. So anyhow, uh, just to give you a glimpse, you need to have values that can actually be that have a meaningful sum there.
+1:09:58
+So does it make sense? I've already shown you examples where it doesn't make sense.
+1:10:17
+Same example as for the line chart here, right? We have categories uh on the x axis.
+1:10:22
+And then instead of having a line they just make an area chart over this which is complete bogus of course.
+1:10:28
+Right. You cannot do this for a categorical x axis.
+1:10:33
+So the most important aspect I've already talked about this very briefly in the first lecture is the order.
+1:10:40
+Um, so because depending on the order you bring out different features.
+1:10:47
+And if you have a massive change in one of the lower layers here, that will translate to the other layers like you see here.
+1:10:53
+Right? It looks as if they all have a peak in this, uh, in this spot, but that's actually not the case, right?
+1:11:02
+So if you reorder this data into this, uh, going for what we call flatness.
+1:11:09
+trying to flatten out as much as possible. These.
+1:11:16
+These layers. Then you will see that yes, there is a peak, but only for a very few that are sitting there on top.
+1:11:22
+Yeah. But there is more to these orders.
+1:11:27
+So for example, one issue that you may have is that you will, depending on the order, you will get these discontinuities.
+1:11:35
+So you see for example, that this green layer here seems to end here.
+1:11:44
+And then start again a little further up, simply because there is a new layer being introduced here that just pushes it up in this case.
+1:11:50
+Right. And then the same thing happens here again. Yeah.
+1:11:56
+So you can reorder them also to reduce these or to remove these discontinuities which are also not nice to have.
+1:12:00
+Yeah. So another criterion to watch for.
+1:12:10
+And then we have cognitive distortions. Line with illusion.
+1:12:15
+Sign. Illusion. So the illusion being that it looks as if the ribbon here is not as wide as it is in the,
+1:12:19
+in its peak and in its bottom there, even though the length of these lines is always the same.
+1:12:31
+And that comes from the problem that we as humans, we tend to read of the width of the ribbon perpendicularly to,
+1:12:39
+uh, to its its course, instead of reading it off like from the x axis.
+1:12:52
+Yeah. So it just gives this overall visual impression.
+1:12:59
+And that is also something that happens in stacked area charts.
+1:13:04
+So you have here these are hotel bookings and you have like a whole bunch of bookings in this blue hotel, whatever that is.
+1:13:12
+And then you have this, uh, point in time where it looks as if there is not as many bookings anymore,
+1:13:18
+where this ribbon becomes seemingly thinner and then it becomes thicker again.
+1:13:26
+But the issue is that we are just reading it up this way instead of we should have read it of that way,
+1:13:31
+but that's not how our perceptual system works. So by making yeah, there is the algorithm.
+1:13:36
+I'm not boring you with that. Oh yeah. That's also by the way the didn't I.
+1:13:43
+Wait a second. Yeah. Here. No, this is the here is where I want to go.
+1:13:48
+Right. So if I reorder this to to reduce these strong inclinations, then you see that this is actually pretty smooth.
+1:13:52
+Ribbon. Uh, that does not have this strange narrowing, uh, that comes out here.
+1:14:01
+Yeah. So the question is how to get such an ordering. This is again.
+1:14:08
+This was a master thesis, by the way. Uh, the algorithm that does this and that we developed here.
+1:14:14
+And it turns out our algorithm has been tested last summer by a research group from A to Vienna.
+1:14:20
+And they found that our heuristic so far is the one that is the world leading one.
+1:14:28
+The one that creates the best stacked area charts. Right.
+1:14:34
+So. But of course it's not in Excel.
+1:14:37
+Or why would they. Right. I mean, they already have the market cornered. Uh, they don't need to spend more money on making good, uh, charts.
+1:14:42
+The bar chart real quick as a as a final chart for today.
+1:14:50
+We've already briefly I mentioned this already.
+1:14:58
+If you are a nitpicker, you can call these here column charts.
+1:15:02
+And these one would then be bar charts. Yeah I sometimes call them column shots, but sometimes when I say bar chart, I usually mean both.
+1:15:06
+Yeah, as kind of a family. Um. The question here is, does it make sense?
+1:15:18
+And that's, of course, a matter of how many bars you have, how many observations you want to squeeze into it.
+1:15:27
+You see already here, uh, they have this nice. Yeah.
+1:15:34
+So for 40 bars, they say it's already pushing it. 60 bars start to shimmer, 80 bars become a blur, and 100 and more bars.
+1:15:38
+They say this is clearly not a bar chart anymore.
+1:15:47
+Uh, so it, of course, only makes sense if you have a reasonable number of bars that you want to display there.
+1:15:50
+It does not scale too well. We've already talked about this.
+1:15:58
+Never cut the y axis on a bar chart. Right.
+1:16:04
+And if you have data on different orders of magnitude.
+1:16:09
+This was one of the options I gave you. This, uh, perspective, uh, distorted, uh,
+1:16:13
+bar graph that actually breaks the bar graph down into two panels and connects them up with this little
+1:16:18
+visual trick here to indicate that this is set into the backwards and thus due to perspective distortion.
+1:16:28
+Yeah. This is smaller. Yeah. Than than the one that is closer to the reader.
+1:16:35
+Yeah. So. Next question is about the aspect ratio.
+1:16:40
+Uh, aspect ratio is given here for the individual bar, not for the overall chart.
+1:16:49
+And you want your individual bar to be greater or equal aspect ratio 10 to 1.
+1:16:56
+So you take your smallest bar. and you make this smallest bar.
+1:17:05
+Well, I don't think that this is ten times as long as it's wide, but I guess this one, this one certainly is.
+1:17:11
+So maybe they take the medium that the middle bar and then just scale it around that, right?
+1:17:18
+This one is way too squished. Yeah. So the the bar is only two times 2.5 times its width here.
+1:17:24
+And here it's 30 to 1. That still works.
+1:17:31
+It looks a little elongated, but still you can still compare the values.
+1:17:35
+Actually, the difference in these two values comes out quite nicely here.
+1:17:40
+Here. Also here you would be hard pushed to to spot that difference.
+1:17:44
+Now the next question is about how far away to space these bars.
+1:17:50
+The rule of thumb here says you want to space them around 50 to 75% of your bar width.
+1:17:57
+So if if this is your bandwidth, then this.
+1:18:04
+Here the gap is 50% of that width. That's the minimum. That's 100%.
+1:18:09
+That's already pulling them quite far apart.
+1:18:15
+And this is even further apart. So 5,275% in white space between the bars.
+1:18:19
+Another important consideration is here how to order the bars.
+1:18:32
+Again we have categories. So we are free to order them any way we want.
+1:18:36
+And usually you order them to or according to the reading task that you want to support.
+1:18:39
+So here is the same data. This one is ordered alphabetically to support a lookup task.
+1:18:49
+Yeah. If I want to know I don't know what's the population in Romania.
+1:18:56
+I know where r in the, uh, alphabet S, and I can clearly find that and then read off this value.
+1:19:01
+If I'm want to support a comparison task, then I go for an order like this.
+1:19:11
+Yeah. Because if I see here Finland and Denmark are actually F and D, they are not too far apart.
+1:19:20
+But if I take, let's say, a Slovak Republic and Denmark, I would be hard pressed to say which one is higher because they are so far apart.
+1:19:27
+Right? I would maybe could put a ruler there, but still it's very hard to compare these two.
+1:19:37
+But here I can just, uh, look at it and see, okay, Slovak Republic, Denmark.
+1:19:41
+Not only are they closer, but since I've ordered them according to their size, I also know that they must be smaller in population than Denmark's.
+1:19:46
+Yeah. So think about the reading task you want to support and then order according to that to support that best.
+1:19:55
+Yeah. Think effectiveness talked about this last week.
+1:20:03
+The shape of the bars. Nah. You don't have to use these, uh, rectangles.
+1:20:09
+You can use what's currently very much in vogue. These, uh, lollipop charts, for example.
+1:20:15
+What I like about lollipop charts. I like lollipop charts, for example, for, uh, uh, if before you put temperature values into a bar,
+1:20:25
+because temperature is not an amount that stacks up. So the bar metaphor is not really a valid metaphor for temperatures.
+1:20:35
+I like to represent them as a point. And then I consider the stem of the lollipop more as a leader line that connects it to its label down here.
+1:20:43
+So this becomes more like an eccentric labeling of this scatter plot, if you want.
+1:20:52
+Yeah. You have grouped and stacked options.
+1:20:59
+Grouped column charts.
+1:21:08
+Uh, if you have, let's say we were talking already about, uh, the, the earnings and revenue of different divisions of a company.
+1:21:10
+If you have that for multiple years and you want to put them side by side, right, you would use a grouped column chart.
+1:21:21
+You could also use a stack column chart because, uh, these different divisions of course, stack up to the overall revenue of the company.
+1:21:27
+Sort of kind of show whether that overall revenue went down or up.
+1:21:36
+You could also use a stacked version of that.
+1:21:39
+And then you have, uh, these, uh, bar charts that go into bidirectional bar charts that go in two directions.
+1:21:42
+Right. Uh, and can be horizontal. Can be vertical.
+1:21:50
+Uh, they exist in, in all shapes of forms.
+1:21:55
+Uh, here, for example, as a comparison between whatever Tom and Jack did, their push ups or whatever in each month.
+1:21:58
+Uh, so you can then put them side by side for comparison purposes.
+1:22:06
+We've already talked about this on the whiteboard. Difference between histogram and uh, and bar graph.
+1:22:14
+Yeah. So this is a bar graph with categorical values on the x axis.
+1:22:22
+This is a histogram with a numerical values on the x axis.
+1:22:28
+And uh, most of the considerations except for the gap in between the bars hold for the histogram as well.
+1:22:32
+For histograms, it becomes important to look at the different bin sizes in the same way as we had it for the uh, for the binned scatterplot.
+1:22:42
+Also, having smaller or larger bin sizes will Result in different shapes and there are different formulas to compute the optimal bin size.
+1:22:54
+Excel uses the square root, uh, formula, but there are other packages out there that use other formulas to,
+1:23:07
+I guess, make a suggestion for an optimal bin size there.
+1:23:15
+Yes. And of course, we already had this in our Ta session last, uh, Wednesday.
+1:23:23
+When doing a histogram, make sure that the bin sizes are the same.
+1:23:29
+Yeah. Otherwise you cannot compare. Uh, and, uh, the visualization is garbage.
+1:23:33
+Yeah. So this one here obviously doesn't work because they have a five year interval here.
+1:23:40
+And then here they have two year intervals. Right. So it's not comparable.
+1:23:47
+Apples and oranges. Finally radial variance For all the visualizations I just showed you,
+1:23:52
+there exist radial variants, so there is a radial scatter plot you could call it, right?
+1:24:01
+That's some things. What you maybe know from the movies where there is the submarine, right?
+1:24:08
+And the radar is going around and it beeps whenever there is a the other, uh, submarine coming up.
+1:24:13
+You have here a radial line chart.
+1:24:20
+That's what at least in the past, they had in the, uh, in the big trucks when they were doing the, the the long hauls.
+1:24:22
+Right. And they had to show to the police that they were keeping to their breaking schedule and not going,
+1:24:29
+uh, over the allowed time of being behind the wheel.
+1:24:37
+Then they had these, uh, radar charts as kind of radial area charts, if you want stacked radial area charts.
+1:24:40
+Right. Make a lot of sense. Radial charts also for, uh, directions.
+1:24:48
+Yeah. East. West. north south racetrack plot.
+1:24:54
+You might know this from the Apple Watch. So this is a radial bar graph.
+1:25:01
+Another radial bar graph. Depending on whether you map onto the angle or whether you map onto the radius.
+1:25:06
+Uh, here the coxcomb I like this a lot because here we have basically the also as a radial variant,
+1:25:14
+the the time with the day hours and the night hours being shown.
+1:25:23
+And this one here, just to show you, you don't have to use the full circle.
+1:25:27
+And it makes a lot of sense for a bar graph because in particular down here there is nothing to see.
+1:25:32
+Here all the bars are the same until they appear.
+1:25:38
+So you actually where it matters where these bars differ.
+1:25:42
+This is where you give them more space to draw. And down here where they are not differing, you're squishing them together and not showing up.
+1:25:46
+Not showing, uh, the wrong direction.
+1:25:54
+Uh, not showing any details because there are no details to show you.
+1:25:59
+Right. So that's why I like that. Good. And that concludes it.
+1:26:04
+Some resources here in case you're interested. Uh, thanks for being here.
+1:26:08
+Uh, today we'll have another lecture, then next Monday in the hopefully fixed eye nano building with all the power that we need.
+1:26:14
+Uh, also next Monday, I will be short on the office hours, so I'll have to leave at around one.
+1:26:23
+So my suggestion would be to do the office hours, just like I did this Monday.
+1:26:31
+I just go upstairs and I Nano, and we find a table there.
+1:26:36
+And whoever has a question can then ask me, uh, for the coming hour.
+1:26:40
+And then around one, I have to leave, uh, for a faculty meeting.
+1:26:45
+Yeah. Good. Thank you very much for today. See you on Monday.
+1:26:49
+So we have to make do. What I, uh, plan on doing is to give you the first two hours of the lecture, as I had planned them for Monday.

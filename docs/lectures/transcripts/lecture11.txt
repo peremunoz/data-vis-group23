@@ -1,0 +1,1716 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture11
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Right? Yes. Good.
+0:00
+We'll come another week. Another data visualization lecture.
+0:05
+Uh, the plan for this week is that we are going to talk about graph visualization.
+0:12
+And then in the third hour we have another two more visualization critiques second to last.
+0:19
+So I think next week we have yet another visualization.
+0:28
+Uh, two more visualization critiques. And then we are through with all of them.
+0:32
+Um, and then on Wednesday we have the project presentations.
+0:36
+Yeah. The first batch of them. There are still slots available. So, uh, make sure to sign up if you want to present your project this Wednesday.
+0:41
+Good. So the plan, as always, is that we start with a little quiz about last week's lecture contents.
+0:52
+And you can find the code on the blackboard.
+1:02
+The link on bright space or also down here is the code.
+1:06
+I just, uh, I guess I can. No, I can't. Either way.
+1:11
+Good. So I give you a few moments to join.
+1:17
+Then let's get started with the first question. So question number one.
+1:22
+Here we go. The Mercator projection preserves what areas, angles, positions or distances.
+1:32
+Yes.
+1:56
+So the Mercator projection was the projection that preserved angles, meaning that a straight line on the map equates a straight line on the globe.
+1:56
+Yeah. That's why it's so important for the, uh, navigation.
+2:08
+Uh uh, an area preserving projection.
+2:14
+Who can recall one? I showed you the the wider projection.
+2:18
+Yeah. That would be one distance preserving projection.
+2:24
+Anyone? What's the Werner projection?
+2:29
+Right. This heart shaped projection where you can preserve the distance to one point on the globe, but not, uh, pairwise distances.
+2:33
+And there is no such thing as a position preserving projections.
+2:41
+Right? So it's either areas, angles or distances. Questions about this.
+2:46
+So the Mercator projection is one of the most important projection.
+2:54
+Most common projection? Yeah. I told you that, uh, Google maps, Apple maps, they all use the Web Mercator, uh, because of the US highways,
+2:57
+so that straight lines stay straight lines and don't suddenly become curved on the map.
+3:06
+Yeah. Good. And let's see. All right then.
+3:12
+Next question. ISO maps encode regions defined by the data content, the data type, the data context or the data scale.
+3:26
+Okay. So If you recall, there was this slide where I contrasted Icer maps with choropleth maps.
+3:51
+Choropleth maps is where we used the predefined geographic regions.
+4:01
+Yeah. The example I gave you this where the US states and then we color coded into these US states a particular value.
+4:10
+So the regions I saw choropleth maps encode regions defined by the data context, the frame of reference, the geospatial frame of reference.
+4:19
+Yeah. So that would be choropleth maps ISO maps where the opposite because I said well,
+4:30
+many in particular natural phenomena, they don't stop at a political boundary.
+4:37
+Right. Just because there is a border doesn't mean that the temperature drops or anything like that.
+4:43
+So this is where you use ISO maps and ISO maps.
+4:47
+Take the data content so the measured values temperatures and then extract from these
+4:51
+measured values the regions of similar I guess values of similar in this case temperatures.
+5:00
+Yeah. So the regions that you see on ISO maps are not defined by the data context.
+5:12
+They have nothing to do with the geo space. They are defined by what is being observed in that data context.
+5:19
+Yeah. So the data content. And of course in order to do this we need a particular technique that we spoke about.
+5:25
+Right.
+5:38
+Because when I have when I want to do in ISO map for temperature, I don't have temperature readings at each individual point And possible geolocation.
+5:38
+There is not, uh, so many, I guess, uh, weather stations around.
+5:52
+I only have a few weather stations sprinkled across the strait, the state in this case.
+5:59
+So how do I create a continuous field of data values of temperature readings?
+6:05
+Which technique would you use for that to do that?
+6:14
+Just from the sparse number of points, you cannot extract an ISO contour to kind of, uh, outline that region, that area.
+6:27
+Yeah. You need to somehow fill in the points that you are missing.
+6:38
+How are we doing this? Here.
+6:42
+Yeah. And which form of interpolation are we using? That's a good question.
+6:49
+Right. That would be the the exam question.
+6:56
+No, it's not a linear. We use inverse distance weighting.
+7:01
+Yeah. So you remember that for each point where we don't have a data point,
+7:08
+we look at its k nearest neighbors and at the distance to these k nearest neighbors.
+7:14
+And then we take the values of these k nearest neighbors. And we weigh them inversely to their distance.
+7:20
+So those neighbors that are further away have less of an influence on that average that we compute that weighted average.
+7:27
+Then those neighbors that are closer by. Yeah. Inverse distance weighting questions about this.
+7:34
+So in data type and data scale have nothing to do here. Right. So but data content ISO maps.
+7:42
+The regions in an ISO map are defined by the data content by the actual measured values, not by the frame of reference.
+7:48
+That's the choropleth map. And the same is, of course, true for the chromatic map that I showed you,
+7:56
+where we were basically plotting an ISO map only for qualitative and quantitative attribute.
+8:06
+Yeah, not a quantitative one. So you need to brush up your Greek and get the hang of this.
+8:16
+What is this 4 or 5 different map types? Yeah ISO crones ISO lengths.
+8:24
+Coral chromatic. Choropleth. Yeah, I think that was already it.
+8:29
+Uh, good. Then let's see who the four lucky ones were.
+8:33
+Then question number three. Carter Grams prioritized the expressiveness of the data content, the data type, the data context, or the data scale.
+8:50
+Okay, so the data content is the right answer because Carter Grams do not care about the data context anymore.
+9:20
+They actually distort the data context, the geospatial frame of reference.
+9:30
+Yeah. And turn what has been a map into just a collection of bubbles or a collection of squares or rectangles
+9:35
+in order to truthfully and faithfully encode the values that we associate with these regions.
+9:44
+Yeah. So in the examples I've shown you, these were mostly election maps.
+9:54
+And uh, they are the values that were encoded were mostly population or the number of the, I guess, representatives in the Electoral College,
+9:58
+so that you get a truthful representation of the importance of a particular state,
+10:09
+not of its area, which has nothing to do with its political importance.
+10:14
+Yeah. So the data content is king in a Carter gram.
+10:20
+That's exactly what we do. We take in numeric value and we adjust freely, very freely.
+10:25
+Often the geospatial frame of reference to match.
+10:32
+First and foremost this value. And yes, if we can in the turn in in the process preserves some of the properties of the map.
+10:37
+Yeah. So that I told you, we don't want California to move all the way to the top, right?
+10:47
+For example, or we don't want, uh, California to suddenly be, uh, a rectangle that is, uh,
+10:52
+just a very horizontal and flat because we would not really associate the state with that.
+10:59
+Yeah. We have a certain idea of the aspect ratio of that state, etc..
+11:05
+So, um, then of course we take that, but this is uh, yeah, this is kind of a secondary concern because if,
+11:10
+if it was our primary concern to create something that is faithful to the data context,
+11:20
+to the spatial geospatial frame of reference, then we would use a map in the first place and not distort it into a cartographer.
+11:26
+Questions about this? All right.
+11:35
+So that was, uh, I guess, someone else. Question number four.
+11:50
+Which of these is a visualization approach for spatial temporal data?
+12:03
+ISO maps, space scale diagrams. Time maps or space time cube?
+12:07
+Yes. So when we have time and space together, this is where we often see the space time cube where we have space as the base visualization,
+12:22
+the 2D visualization, And then time goes into the third dimension, which is usually from bottom to top.
+12:37
+The time map was something entirely different, even though it carries the term map in it.
+12:45
+Uh, there was something I showed you for events showing events in the time oriented lecture there and there was this a scatter
+12:51
+plot where we take an event and we measure how long did it take from the last event to this particular event and how long,
+13:00
+uh, of a time will it take from this event to the next event?
+13:07
+And then we use these two durations to plot the event in a scatter plot.
+13:11
+And I showed you two examples, one from Obama's Twitter account, uh, where you had these, uh, patterns appear, and also from this, uh,
+13:16
+Twitter bot where you had suddenly these strange lines showing up that were completely outside of how a human would usually tweet.
+13:26
+Yeah. So these were time maps. Yes. it has the map in it, but it has nothing to do with anything.
+13:34
+Geospatial space scale diagrams always case space scale diagrams.
+13:40
+Who recalls that first half of the semester?
+13:46
+These were the diagrams that we use to reason about zooming and panning.
+13:58
+Yeah. So in the interaction lecture, I showed you space scale diagrams where we had the space, and then we had the scale.
+14:02
+So the zoom level as kind of an additional axis.
+14:09
+And then we could use this diagram to not only, uh, kind of plot zooming and panning in it,
+14:13
+but we could also then plot more advanced navigational techniques like this,
+14:21
+uh, smooth navigation from Nwi and Van Wyck in it,
+14:27
+where they combined zooming and panning into this parabola shaped trajectory in the space scale diagram.
+14:32
+So again, has nothing to do with geo space and ISO maps.
+14:40
+Ah, of course, these travel time maps that basically show me from one particular point, uh,
+14:45
+to all the other points in the map, it color codes how long it does it takes me to get there.
+14:52
+Yeah. Questions about this. Okay.
+14:57
+Good. And the last question. Question number five.
+15:12
+The simplification of maps is called map equalization, grid mapping map schematic or thematic mapping.
+15:20
+Yes. So that was map schematic. Yeah.
+15:38
+So if you recall, I had, uh, this, uh, example of, I believe, the Netherlands and it consisted of this and that many arcs.
+15:41
+Uh, if you would actually plot every little nook and cranny of its coastlines and its borders, and for many visualizations, that's not necessary.
+15:49
+You don't need that level of detail for the geospatial frame of reference.
+15:58
+Right. So this is where they then, um, I guess, simplified this, this map, uh, using this map schema by reducing the number of arcs.
+16:03
+And then it gave this really unique look and feel, uh, maps with a unique look and feel for, I guess, public communication questions about this.
+16:16
+Okay, then let's see if anyone still beats and Elmo.
+16:32
+No good. So who sent Elmo? Congratulations.
+16:39
+Good. Any other questions about last week's lecture? Yeah.
+16:46
+Do we have anything? No. Good. All right, then, let's move on to graph visualization today.
+16:52
+So. Graph visualization.
+17:04
+Another important, I guess family or subfield of visualization.
+17:10
+And, uh. The question is why talk about graph visualization?
+17:18
+Mainly because. Well, it does not really fit our regular data type taxonomy that we had there, right?
+17:27
+It's neither ordinal nor categorical nor quantitative or anything.
+17:39
+If you have suddenly relations between data points.
+17:46
+So in order to accommodate these relations between data items and to, to show them,
+17:51
+um, we need a special form of visualization and that is graph visualization.
+18:00
+Or if that relation between data points is hierarchical, meaning that we don't have cycles in there, then, uh, it's also tree visualization.
+18:05
+And this we have this a lot. Yeah. Social networks when we want to show them computer networks in a software where we have call graphs.
+18:17
+Right. So which method is calling which other method to kind of, uh, debug large software systems, traffic networks,
+18:26
+etc. you can think of graph visualization as being on the, uh,
+18:34
+on the other end of the spectrum from uh, you could here say value visualization, right?
+18:43
+So we have here, uh, we have here for each author in a co-authorship network.
+18:51
+So these are people who have written stuff together.
+18:59
+Yeah. And each of these authors, they have a certain number of papers that they have written, and, uh,
+19:03
+they have a certain numbers of, uh, coauthors with which they have, uh, I guess, collaborated in the past.
+19:12
+And you can plot this in a scatter plot like this to get an overview, you would probably want to add a bit of jittering,
+19:21
+because there's a lot of authors being plotted on top of each other who have the same characteristics here.
+19:27
+Now, in order to actually show which of these authors have collaborated with which other author,
+19:34
+you could take this scatter plot and just add the edges that signify these relations between the authors on top of them?
+19:41
+Huh. But that would still kind of, uh, prioritize showing these numerical features.
+19:54
+So there is a meaning of this point being, this node being drawn all the way down here and this point being drawn all the way up here.
+20:03
+Or you could say, okay, screw those, uh, numerical values altogether.
+20:12
+I'm just interested in the topology of this co-authorship network.
+20:18
+Who is working with whom? That's what I'm interested in.
+20:22
+And whether, uh, these authors have a lot of papers or whether.
+20:26
+Yeah, these are all secondary ideas or notions that I might maybe on demand by hovering over a node or clicking on a node, I might kind of bring up.
+20:32
+Yeah. And then you get into the realm of this network visualization where you lay out data purely based on their interrelations with each other.
+20:42
+And this is what our lecture today concerns itself with.
+20:54
+Right. Because everything else you can already do, you can already do a scatter plot.
+21:01
+I just put a few extra lines on top of it. Maybe if you need to bundle these lines, if they become, um, I guess too cluttered.
+21:06
+Yeah. So that's not a challenge. But this one here we have not talked about how do we deal with data that is just pure relation and nothing else.
+21:14
+And in order to do that, we need to look at a few fundamental terms just to get on the same page here.
+21:26
+So in network visualization we often don't call data items data items.
+21:34
+We call them nodes. And these relations between data items we call them edges.
+21:40
+And the number of data items that are related to a particular node.
+21:46
+So basically how many edges a data item has a node has.
+21:53
+That's called the degree of that node. In case we have given numerical attributes for these nodes and edges.
+21:57
+So a relation may have um different strength for example.
+22:06
+Yeah. And that is of course encoded as in numerical weight.
+22:11
+Uh on top of that edge that connects, uh, whatever it connects.
+22:16
+Yeah. So let's say this is a a computer network.
+22:21
+Then we have maybe a wireless network. Then we have different signal strength, uh, for the different connections.
+22:27
+And these can be associated as weights.
+22:34
+Or if I take my email inbox and I visualize everyone I am in, uh, in an email conversation with, uh, as a big network,
+22:38
+then I could use the number of emails I sent these persons in a certain amount of time as the weight of the connection between us.
+22:52
+So with some people, I exchange more emails than with others. If we have a graph or network without cycles, we call it a tree.
+22:59
+And if there is a dedicated central node in that tree, that's what we call the root.
+23:08
+Um, yeah, there's a bunch of other things, uh, that, um.
+23:17
+I guess the data item, A being closer to the root, has an edge to data item B,
+23:23
+which is further from the root than we call a the parent and b the child.
+23:29
+Uh, if two nodes have the same parent, then they are siblings.
+23:34
+If nodes have no children, they are leaves of the tree, and the average number of children in a tree is the branching factor.
+23:38
+Yeah, just a few terms to get us started with.
+23:45
+Uh, if you are a computer scientist, this should not scare you.
+23:50
+Uh, but if you come from a different domain, this might be important to understand what I'll be talking about, uh, in the coming, uh, lecture.
+23:55
+So what will we be talking about for things?
+24:06
+We'll be talking about node link diagrams. So how to actually, uh, visualize these, topologies that I just showed you.
+24:10
+We talked about matrix visualizations, implicit tree visualizations, and the visualization of partially ordered sets.
+24:20
+Yeah. Or, uh, another term for partially ordered sets would be a directed acyclic graph.
+24:27
+So let's get started. Node link diagrams. What makes a good node link diagram.
+24:34
+And what you see here is actually not so different from what we looked at for visualizing,
+24:39
+uh, these, um, metro layouts that we had for, for the, uh, geo space last time.
+24:46
+Yeah, these Metro maps. So we would like our edges to be straight if possible, or, uh, polyline if that's not possible.
+24:56
+Yeah. Um, so that, uh, that they are if, if I cannot draw them straight that they use only particular angles.
+25:09
+Yeah. So you can see this here for example. Yeah. So here only 90 degree angles are allowed.
+25:19
+And then you get this kind of graph. We want to minimize edge crossings.
+25:24
+So whenever we have the chance to um to root an edge so that it does not cross another edge, then we would like that.
+25:29
+Yeah.
+25:41
+Because edge crossings tend to create visual clutter, tend to make it harder to actually follow the edge from one node to another kind of seeing.
+25:41
+Okay. Where does this edge end up. So minimizing edge crossings is an important factor.
+25:51
+We want to maximize crossing angles. So when two edges cross we want ideally that they cross 90 degree angle.
+25:58
+Yeah that they stand orthogonally on top of each other because that makes it if they have to cross
+26:09
+That makes it at least easy to follow this one in this direction and this one this direction.
+26:14
+If the angle is too acute, then it might become harder to actually follow which edge goes where.
+26:18
+So we want to maximize crossing angles in case we cannot.
+26:27
+We don't have a planar graph and cannot draw it without any edge crossings.
+26:31
+We want to minimize edge bends. Yeah. So again a straight line is better as a line that has some curves or corners in it.
+26:37
+We want to minimize the aspect ratio.
+26:48
+Ideally we don't want a drawing that is like very elongated and requires a lot of effort of going back and forth,
+26:50
+but something that is more more square. And that makes a lot of sense.
+26:59
+Um, because that would also mean that our edges become shorter because everything is closer by everything else.
+27:06
+So I don't have a node here and a node there, but it's if I put it in a square, it's kind of all close by each other.
+27:15
+Which also means that ideally there is less chance for edges to cross each other.
+27:23
+Yeah, because the longer the edges, the more chance that they actually cross another edge.
+27:30
+I want to minimize the drawing area goes in the same direction, maximize symmetry.
+27:38
+So if there are symmetries in the network I want to bring them out ideally maybe maintain a uniform edge length.
+27:44
+So if I can I would like all edges to have a similar length.
+27:51
+Yeah very reminiscent of the Metro maps, what we discussed and so forth.
+27:56
+There's a bunch of other things. The issue now with all of these criteria is that so often we cannot fulfill them all.
+28:00
+We have to find a compromise between them. And you see an example down here.
+28:12
+This is the same graph. And here I have prioritized the minimization of the number of edge crossings.
+28:19
+So this is actually a planar graph.
+28:29
+I can draw this graph without any edge crossings, but at the expense of having this one very long edge going from one direction to the other.
+28:31
+If that's something I do not want to have, I want to have something more of a uniform edge length.
+28:42
+Then I get this drawing, but of course at the expense of now introducing an edge crossing to do so.
+28:47
+Yeah. So that's the big issue with these, um, with these criteria.
+28:55
+Now, how do we still generate a good or a reasonably good graph layout.
+29:02
+And I'm going to show you one technique to do that.
+29:10
+Here you see a random graph layout.
+29:16
+If I just threw the nodes randomly onto the drawing space this is what it looked like.
+29:20
+And here you see a rather tidied up version of that layout where the clusters are being pulled together, etc..
+29:25
+So how do we do this? And the trick behind this is, as so often in data visualization, we have stolen something in this case from physics.
+29:34
+Yeah. And what we do is we take our graph, we throw it randomly onto the drawing space, the nodes.
+29:45
+And then we imagine that each edge is a spring, a spring coil that attracts pulls together the Nodes that it connects with each other.
+29:54
+And what we do is then we run a physics simulation until this system stabilizes,
+30:10
+and the different forces that pull in different directions kind of come to an equilibrium.
+30:17
+And then we use this output as our graph layout.
+30:24
+This is not optimal, but this is much better than what we had before.
+30:31
+And in order to do that we need two ingredients.
+30:41
+The first one is well of course, this attractive force, this pulling of the spring.
+30:47
+And for that we use Hooke's law.
+30:53
+Uh, as you can find it on Wikipedia, this is the classic physical law for springs and how springs pull things together, and then we use another force.
+30:56
+And that force has nothing to do with springs at all.
+31:13
+This is Coulomb's law. So this is about electrostatic repulsion.
+31:17
+And we use this repulsive force as an expander between all pairs of nodes.
+31:22
+These are the two ingredients. So why do we need this Coulomb's law.
+31:32
+Why do we need this repulsive force on top of this spring?
+31:36
+The attractive force who has a good idea why that might be the case?
+31:41
+Yeah. Exactly.
+31:47
+Because otherwise the layout would collapse into a single point.
+31:53
+Yeah. Then this is kind of satisfied. All the springs have pulled as much as possible together.
+31:57
+all the nodes and this will then be a solution to that optimization problem.
+32:03
+But that's of course none that we like. Yeah. So we need a repulsive force that at the same time not just pulls the nodes that are connected together,
+32:10
+but pushes all nodes apart from each other so that the layout is still spread out and does not collapse into a single point.
+32:20
+And of course, we need to do that not just for the nodes that are connected with each other, but between all pairs of nodes.
+32:31
+Also, the unconnected nodes need to be pushed away from each other.
+32:40
+Yeah. And again, physically speaking, these two laws have nothing to do with each other.
+32:45
+They just come in handy to kind of model this behavior that we want.
+32:53
+Yeah. We just use these, uh, uh, formulas to do our bidding.
+32:58
+Even though this makes, physically speaking, this makes absolutely no sense.
+33:03
+Right? To have a four springs and a combined spring forces with, uh, electrostatic repulsion.
+33:07
+Yeah. So let's take a look how that works.
+33:14
+First, we need to initialize our layout.
+33:23
+Um, this is very often done randomly, so the nodes are just thrown somehow onto the drawing space onto the canvas.
+33:26
+Or sometimes not very often, but, uh, what are some approaches that are a little more clever do is they use a so-called pre layout.
+33:34
+What does a pre layout do? Well, I already hinted at you that we will have clusters in the end.
+33:46
+So nodes belonging together somehow they are clustered together.
+33:52
+What these pre layouts do is they kind of put nodes of the same cluster that we hopefully will have also close by in the end,
+33:57
+already into kind of the same rough region of that pre layout,
+34:07
+so that they are not all scattered about, but that they are kind of all together in the same region.
+34:12
+And that speeds up the processing of this algorithm later.
+34:19
+If you do like a very pragmatic heuristic of just putting nodes that somehow belong together
+34:24
+and that we expect to end up together also already from the beginning in a similar spot,
+34:31
+once we have done that, we do a bunch of iterations, and these iterations now do exactly what I just mentioned.
+34:38
+So we for all node pairs, we basically compute this repulsive force.
+34:46
+And there is our Coulomb's law. Here we have a repulsive constant that basically tells us how much to push these apart from each other.
+34:53
+There is a distance between the two nodes, and then what we have here are charges.
+35:03
+Um, you can imagine charges also as uh, just being the weights of these nodes.
+35:10
+So if there are numerical attributes to these nodes you want to take into account, then you do that.
+35:16
+So for example, if you have a larger node and a smaller node, you don't necessarily want that smaller node to push that larger node out,
+35:22
+but you want that larger node to push that smaller node out. So you can kind of, uh, mimic these behaviors, uh, through these charges.
+35:32
+Once you have computed this force between two nodes,
+35:41
+then you just move you and V these two nodes apart from each other by a distance that is proportional to that force that you computed.
+35:46
+And you do this for all pairs of nodes. Now after you have kind of expanded the layout and pushed everything outwards.
+36:00
+The next step is that for only the edges, not all pairs of node, but only the edges.
+36:09
+You now compute an attractive force. Why? Because we want nodes that are connected to each other also to end up close to each other.
+36:17
+We don't want two nodes that are connected to to each other, kind of on opposite ends of the of the drawing.
+36:26
+That would only create a very long edge, and that very long edge would cross a lot of other edges.
+36:32
+But if it's close together, we get a short edge. Uh, we get this kind of neighborhood.
+36:38
+So nodes that are connected to each other kind of end up in the same region.
+36:44
+And these short edges, of course, have a have less of a likelihood of crossing other edges.
+36:48
+So in order to do this, we compute the attracting force between these two nodes.
+36:54
+And here we use Hooke's law. That looks a little different.
+37:00
+We have a spring constant that again gives us a bit of the um, uh,
+37:04
+like allows us to kind of steer how much we want to attract these nodes to each other.
+37:10
+And then there is this, uh, factor X, and that is the difference between the distance u and v between these nodes and the length of the spring.
+37:17
+So if the spring has a certain base length of, I don't know what, ten pixels or something like this.
+37:28
+Uh, then you would, uh, subtract them from the distance u and v.
+37:35
+And now once you have computed that force,
+37:40
+you move these two nodes u and v closer to each other again by a distance that is proportional to this force.
+37:42
+Any questions about this? It's important for the exam that you understand this.
+37:55
+Yes, please. Both notes are usually.
+38:02
+It depends a bit how you want to do this.
+38:27
+You can basically either just move both notes, move apart at the same or you again take into account these charges to say okay,
+38:30
+it's usually if there is a big note and a smaller note, you want the smaller note to be moved further than the bigger note.
+38:38
+And you do the kind of split this distance kind of proportionally between these two or inverse proportionally, right,
+38:45
+so that the smaller node is repelled more from the larger node than the larger node is repelled from the smaller node.
+38:52
+Yeah. But, uh, these are then this is then fine tuning.
+39:00
+Yeah. Of of how exactly you, you fiddle around with with with these movements.
+39:04
+Yeah. But but the principle is exactly as you describe. Yes.
+39:08
+Mhm. Yeah.
+39:12
+Yes it does. Um, which is why this is often done in a randomized fashion so that you are not doing it in the same order every time,
+39:26
+but you are going through these pairs of nodes in a random fashion,
+39:36
+so that sometimes a pair of nodes is uh, uh, is very early in this process, and sometimes it's very late, so that it kind of evens out over time.
+39:40
+Again, this is just this does not have to be like accurate, right?
+39:50
+This is not a physics simulation that needs to hold water or anything.
+39:55
+It just needs to look nice in the end. Uh, and for that usually this is good enough.
+39:59
+Yeah. Mhm. Good questions. More questions about this.
+40:05
+Then I have a question. What's the drawback of this approach.
+40:18
+Yeah. It's not so much about the readability.
+40:29
+That is of course a in an issue that also appears.
+40:44
+But if I have a lot of notes. What? What happens?
+40:48
+Yeah. Yeah.
+40:52
+But you could say okay, this is expressive, right? I mean, if the graph is very dense, then also the visualization will be very dense, right.
+41:03
+So in a sense, uh, it may not look pretty, but, uh, okay.
+41:09
+But what is the issue if I have a lot of notes here? Say I have a couple of million nodes.
+41:16
+Yeah, exactly. Uh, it's the computational complexity that we have to compute here for all node pairs.
+41:29
+Yeah. So it, uh, uh, it takes a lot of time, So let's take a look.
+41:40
+This is how it looks. I throw a bunch of notes on the canvas, and you see how the physics simulation slowly but steadily untangled this mess into.
+41:48
+Yeah, you could say an untangled mess. It does. Not really.
+42:01
+Because at some point I need to stop this. Right? I cannot wait until.
+42:05
+Until this becomes pretty, because that could be ages. So what do we do to fix that?
+42:10
+Two things. The first thing is yep.
+42:17
+Let's move on here to the next slide. Come on. So that's the result.
+42:22
+We add first and foremost simulated annealing to the mix.
+42:27
+That helps uh this simulation to converge earlier.
+42:31
+So you see our initial algorithm there in black.
+42:39
+And then I've added a few steps and that's the simulated annealing.
+42:43
+Simulated annealing. Annealing is the process of hot metal.
+42:48
+Uh, that's, uh, so hot that it's, uh, fluid.
+42:53
+Yeah. And then if it cools off, that's called annealing.
+42:57
+Simulated annealing is of course then the simulation of that again,
+43:01
+something that we stole from the real world without really we are not dealing with hot metal.
+43:05
+This has nothing to do with hot metal at all. It's just a process that kind of works well to model what we want.
+43:11
+And how do we do this? Well, we are not only initializing node positions here, but we are also initializing a velocity.
+43:18
+That velocity is one at the beginning.
+43:27
+And then in our iterations we say as long as the velocity is larger than 0.0 or one or some other threshold that we set,
+43:30
+do the following and we do our computation of the repulsive force.
+43:40
+Now only we multiply. The resulting force with that velocity.
+43:44
+So in the beginning this velocity is one. So we get just the force as it was before.
+43:52
+And we do the same also for the attracting force here we multiplied with the velocity.
+43:59
+And then before ending that loop we multiply our velocity with a cooling rate and say okay, let's lower that velocity a little by a factor of 0.95.
+44:06
+So the next time this loop runs, this velocity will be slightly lower, and there will be slightly lower next time around, etc..
+44:19
+And that forces our algorithm to converge whether it wants or not,
+44:28
+because it just over time becomes cooler and cooler and the particles cannot move as much anymore.
+44:34
+They can only move in a certain local neighborhood. And that's what you're going to see in the next video.
+44:42
+So I again throw the nodes there.
+44:47
+You see, in the beginning the nodes still move all over the place, right? They are like jumping all over.
+44:51
+And then you see in the end now they are only locally kind of trying to optimize finding locally
+44:55
+and optimal position with respect to their neighbors because they cannot move as much anymore.
+45:01
+They cannot jump to the other side of the, uh, of the drawing anymore.
+45:08
+So that generates already a layout that is much better spread apart than what we had before.
+45:12
+But that's the simulated annealing. Now, if it's the case, as I mentioned at the beginning, that we have a graph that is pre clustered.
+45:28
+So we have somehow clusters computed in this graph over these nodes.
+45:40
+Then of course we want these clusters to be close to each other, whether they are connected or not.
+45:45
+Yeah. So the topology is of course one aspect. But also we want these clusters to be observed somehow.
+45:51
+What can we do. Well we can just add more forces.
+45:58
+We can add as many forces to this visual to this simulation as we like.
+46:02
+And here we add an additional attracting force that moves clusters nodes of the same cluster together.
+46:06
+What do we do for all clusters. So we cycle through the clusters and then we cycle through all pairs of nodes.
+46:16
+And unless uh these nodes are the same,
+46:24
+we compute an additional attracting force between nodes of the same cluster and move them even closer by this additional detracting force.
+46:28
+So it's not just we don't just move them closer to each other.
+46:38
+If they have an edge between. But also we move them closer to each other if they belong to the same cluster.
+46:42
+Although the result is still a little underwhelming. Yeah, if you kind of squint your eye, you could say, yeah, okay, I can kind of see that.
+46:53
+Maybe here there is a lot of yellow and green, which is kind of.
+47:02
+But otherwise this has not really done the trick yet. And that very often happens in these kind of simulations.
+47:05
+And the, um, the solution is usually you add yet another force.
+47:13
+So we are not just pulling those nodes together that belong to the same cluster,
+47:19
+but now we are also pushing apart the nodes that do not belong to the same cluster.
+47:26
+So when we look at computing this repulsive forces, we compute the repulsive force as usual.
+47:31
+And then we check do these two nodes for which we just have computed the repulsive force.
+47:39
+Do they belong to the same cluster? If so, we just move them apart as usual.
+47:44
+If not, they belong to different clusters.
+47:53
+We move them apart by ten times that distance, so they are being pushed much further apart than if they belong to the same cluster.
+47:55
+And if you do that, then you already end up with a visualization that is that is very much better in the sense of keeping the clusters together.
+48:07
+Yeah. So you can use this force based layout as a tool.
+48:19
+You just have to, I guess, formulate what you want.
+48:27
+What do you want to be close to each other.
+48:31
+And what don't you want to be close to each other as additional forces into this physics based framework, so to speak.
+48:34
+Now let's come back to the issue that we still have this quadratic complexity that we have.
+48:46
+For the repulsive force, we need to compute, uh, between all pairs of nodes.
+48:53
+Uh, the forces to push them apart. How do we get around this?
+48:58
+Well, I already told you it does not have to be accurate. It's good enough if it looks nice.
+49:04
+And one way to do that is the so-called Barnes hat optimization.
+49:09
+What Barnes hat does is, uh, when we have our nodes in here, we, uh, construct in a quadtree as a spatial index over these nodes.
+49:14
+And the further a way nodes are from each other?
+49:30
+The higher up in that quadtree we go.
+49:34
+So for example, instead of if we have these two nodes five and six, we do not compare them individually to node one,
+49:36
+to node two, three and four and compute the individual repulsive forces to them.
+49:44
+But we say, well, you know, they are so far apart. It doesn't really matter that much.
+49:50
+Anyway. Uh, we will just kind of aggregate all the nodes in this region into one bigger node.
+49:54
+Make this computation once to this one bigger node and multiply the repulsive force by four, because that's how many nodes we have aggregated in here.
+50:03
+And then just move these apart from each other by this factor four so that we do not have to do it like individually for all these tiny nodes.
+50:12
+But we can. The further apart it is, the the more we aggregate and say, okay, you know, it's good enough.
+50:19
+It's, it's at the other end of the drawing. Right.
+50:26
+There is not much force Anyway because they are already so much apart from each other, so we might as well just glob them together.
+50:28
+That's the ban's hot optimization. Uh, that really brings a lot of speed up into this, um, into this computation.
+50:37
+As I mentioned before, whenever you have something that you want to, um, keep together, then you formulate that as an additional force.
+50:50
+So, for example, if you have networks that change over time, you get, yeah,
+51:03
+you have maybe a network here at time point one and another network at time point
+51:11
+two and another network at time point three and another network at time point four.
+51:17
+In order to visualize those, maybe as an animation, you don't want to lay Layout.
+51:22
+Each network at each time point individually.
+51:29
+Because then the nodes end up all over the place at one time point.
+51:32
+Its here. Next time point it's there, then it jumps over here, etc. but you want them.
+51:36
+If it's once laid out in this area,
+51:40
+you want it to kind of stick around that area so that the user does not have to kind of follow all these jumping nodes,
+51:42
+but that it's reasonably stable. And you can then see only the changes from one network time point to the next time point.
+51:48
+They will then kind of jump around. How do you do that?
+51:58
+Well, again you add additional forces. So you see here that we have our networks.
+52:02
+And then in between the time points, whenever a node persists from one time point to the next,
+52:08
+we also have an additional kind of a force between them.
+52:15
+We add these inter time slice edges that pull these nodes together.
+52:20
+So this node in the next time point will not be laid out over here because it's still pulled to the position of this node here.
+52:25
+So that's what you have here, that nodes that existed before have an added attracting force to the previous position.
+52:35
+So whenever you lay out the next time step, you also have this additional force that you put in.
+52:44
+You can also do something what is called pinning uh where we say okay, the node can only move so much.
+52:51
+And the longer a node has stayed in a particular position, the less it can move.
+53:01
+So over time it kind of anchors in its point in its space.
+53:10
+Yeah. If it's only been there for one time point or two, it's still pretty flexible.
+53:14
+It can move about a little bit, right? But if it's been there for ten or 12 or 20 time points, then it's more or less fixed,
+53:18
+it might be able to move 2 or 3 pixels in either directions, but otherwise it cannot do much right.
+53:25
+So that over time, node positions stabilize. Uh, if the node sticks around for longer.
+53:30
+Yeah. So again, you can use these velocity and edit forces to do your bidding and encode what you want to have when when you have cases like this.
+53:37
+Finally nodes can have attributes sometimes also multiple attributes.
+53:52
+Yeah. Here is an example. Yeah. Don't uh, mind the really ugly, uh, graph layout in the background.
+54:00
+So this, uh, is not about the graph layout, which is really bad.
+54:08
+But you can see here what they have done is they have in each node they have embedded a little glyph.
+54:12
+Yeah. So you in this case they show I think four different attributes for each node.
+54:19
+And you can then look at these glyphs and you can immediately see that that this one and this one and this one, they all have the same shape.
+54:26
+They kind of jump out as being similar attribute wise to each other.
+54:34
+Yeah. So that really helps if you have uh, well, maybe not too many attributes.
+54:40
+I wouldn't push it to a dozen, but maybe for, for 3 or 4 of these kind of glyphs still work quite nicely.
+54:46
+Good questions about false directed layouts.
+54:54
+Node link layouts. This is just one technique, but it's, I think, the most versatile and most, uh, understandable.
+54:59
+The others tend to get a little more mathematical. Uh, and, uh, I don't want to bother you with those.
+55:07
+Um, but this one is quite intuitive. If you think about it in terms of these forces.
+55:13
+Good. Then let's take a break until 1025.
+55:21
+And then we'll talk about matrix representations 1025 back here.
+55:26
+Good. All right then let's get started again.
+55:32
+So we've talked about node link representations. These are probably the most well known visualizations of networks.
+55:40
+We have nodes and kind of edges in between. There are also matrix representations.
+55:48
+I guess for computer scientists this is not a big surprise that of course each graph can be represented as an adjacency matrix,
+55:54
+meaning that whenever I have a node, I can kind of show its um, I can show its incoming and outgoing edges in a matrix.
+56:05
+So for example, uh, you can see here in this, uh, in this, uh, matrix here that B has uh, this is from so the rows are from the columns are two.
+56:15
+So there are edges going from B to A, C and D.
+56:28
+So I have here B edge to a edge to c and h to be a d.
+56:34
+Yeah. Um so this is how it's kind of um shown in these matrices.
+56:39
+You can also see that on the main diagonal, uh, you would have these, uh, uh, what, what they call these uh, self edges.
+56:46
+Yeah. So if a was connected to itself somehow you could encode that on the main diagonal.
+56:55
+But that's not happening here. Now this is another way to represent graphs.
+57:01
+Why would you use this.
+57:08
+Well there are a couple of I guess, reasons why you might want to use these matrices, even though they may not be as common as the node link diagrams.
+57:09
+One is that they serve as very compact representations if you have dense graphs, or as it's shown in this particular example here, dense subgraphs.
+57:20
+So here they use a node link layout overall and then for denser subgraphs, basically graphs where you have a lot of edges present.
+57:35
+They instead embed matrices there. And the matrix is is a nice representation for dense subgraphs.
+57:45
+Because imagine you have a cluster. Yeah. Where you have, I don't know, 20, 40, 50 nodes.
+57:54
+Each node is connected to each other node.
+58:02
+So exactly, uh, what Alison was referring to before we have this hairball of just edges, edges, edges, edges, edges.
+58:05
+Yeah, it's basically Indecipherable. Except it's not a full click, meaning there are maybe two edges missing.
+58:14
+So we have all the edges for all pairwise connections except for two.
+58:26
+Try finding these two in the hairball.
+58:32
+Try identifying which two nodes are not connected to each other.
+58:36
+In the matrix you immediately see. Okay, it's fully covered, except this cell.
+58:43
+And that cell is still empty. Yeah. So you can see at one glance.
+58:49
+Oh, look at that. Yeah. This is a very dense graph, except for for these two edges that are missing.
+58:55
+To make it a full clique. Yeah. So it allows you to make observations that the node link visualization does not.
+59:01
+Another reason why you may want to use Uh, a matrix visualization is what I call edge centric displays.
+59:10
+So node linked layouts are node centric.
+59:20
+So we have the node and the node has a certain area. And in that area we saw I can embed a glyph and do all kinds of crazy things.
+59:27
+And then I have kind of lines in between. What can I do with lines.
+59:35
+Not much. I can maybe give them a color. I can make them a little wider or a little thinner, but that's about it.
+59:39
+What I can do for lines. But if I want to actually analyze these lines, if the lines are the most important aspects,
+59:45
+I don't care so much about the nodes, but the lines is what I'm interested in.
+59:52
+Then you need a display that gives these lines a little more drawing space than just a line.
+59:57
+And that's what exactly what the matrix does.
+1:00:04
+So the edges the relations are no longer one dimensional lines that you can adjust only a tiny bit,
+1:00:08
+but they become little drawing spaces in themselves, little two dimensional areas in which you can.
+1:00:16
+As you can see here, embed glyphs, for example. You can't do that in the node link diagram.
+1:00:22
+And these glyphs can then show. For example again connection strength over time.
+1:00:29
+So you can then see here okay the connection started out strong and then it petered off.
+1:00:35
+And then I have for this this edge here it's it started out weak.
+1:00:40
+And then it grew and grew until it became higher etc..
+1:00:45
+So you can kind of see for example here a development over different time steps of a certain attribute of that edge,
+1:00:49
+or you can embed whatever else you like. So this is what I call an edge centric display.
+1:00:57
+The nodes are just squished into these labels here. There is not really much you can do with the nodes here, right?
+1:01:03
+But the edges take the center stage of this visualization.
+1:01:09
+They take up most of the drawing space instead of the nodes. So these are two good reasons to consider a matrix display.
+1:01:13
+Now with matrix visualizations you need to learn how to use them or to read them in the same way as we also did for parallel coordinates.
+1:01:24
+So if you have a star pattern in the node link display,
+1:01:37
+this would appear as like a solid column in this case here, depending on how you, uh, encode to and from.
+1:01:42
+So it could be a column or it could also be a solid, uh, row.
+1:01:51
+And that shows that this node X is connected to all these other nodes.
+1:01:56
+And you can see down here this is a bipartite graph.
+1:02:04
+So we have two nodes, A and B connected to three other nodes C, d and e, C, d and E among themselves have no connections.
+1:02:09
+A and B among themselves have no connections, but these.
+1:02:21
+This subset of node and this subset of node are fully connected among each other, and this shows them up as this block in the adjacency matrix.
+1:02:25
+All right. So what can we do with adjacency matrices. One thing that you will see is uh and that comes to the scalability.
+1:02:37
+Yeah. So of course you have maybe not just a few dozen nodes, but you might have a few thousand nodes or a few hundred thousand nodes.
+1:02:47
+What do you do then? You cannot show a matrix that large.
+1:02:58
+What is usually done is that you do some kind of an aggregation.
+1:03:03
+So you find a way to aggregate over these nodes?
+1:03:08
+Yeah. You could again do a hierarchical clustering if you want it, or you have some other form of aggregating these nodes by the semantics to say,
+1:03:13
+okay, I'm no longer looking at these nodes individually, but I consider them as being one cluster.
+1:03:21
+And I just say okay within this cluster. So I have within cluster connections from this cluster I to this cluster I,
+1:03:28
+I have actually five connections from I to J, I have only one connection and so forth.
+1:03:38
+And then you color code them accordingly.
+1:03:45
+Yeah. And then there's the question. Of course you see here that we have uh, different grays for the same value.
+1:03:50
+Yeah. So how do you color code them.
+1:04:02
+You can of course, color code them either by the absolute value or as it's done here, by the percentage of covered cells.
+1:04:04
+Right. So here it is. One out of nine cells is being covered.
+1:04:13
+And here we have one out of six cells being covered. Yeah.
+1:04:18
+So you can have also relative encoding there in the in the colors.
+1:04:22
+And now comes the big trick. Um often these absolute numbers are worthless.
+1:04:29
+They just show you what you would have kind of expected to find in the data anyway.
+1:04:37
+Oh, there is a lot of connections. Yeah. Who knew? Of course, there's a lot of connections, because I don't know.
+1:04:44
+Uh, there is a lot of flight traffic in the US or whatnot.
+1:04:50
+Yeah. So, yes, of course, there is a lot of, um, a lot of colored matrix cells there from US airports to US airports.
+1:04:54
+So one trick to get a bit more or to to.
+1:05:06
+To tease out a bit more of uh, I guess the underlying patterns there is,
+1:05:11
+instead of showing the absolute number of connections, you show the deviation from the expected number of connections.
+1:05:18
+What does that mean? Well, we for a row let me sketch this.
+1:05:32
+So if we have a matrix here. 234.
+1:05:39
+So we have a matrix like this. And then we want for this for this cell here we want to compute the number of expected connections.
+1:05:49
+How many connections would we expect? Let's say this side here is from and this here is two.
+1:06:01
+Well, we first compute the probability of any edge originating in.
+1:06:10
+What is this here. Let's say this is x and this is why.
+1:06:21
+Of any edge originating in this node x.
+1:06:27
+How do we do this. Well we sum up. This whole row.
+1:06:33
+Yeah. So this would be uh. This is what I call here X out.
+1:06:44
+And we can then compute the probability for an edge originating here by saying well p x out equals.
+1:07:02
+X out over all edges. If all edges originate in x, well then there would be 100%.
+1:07:18
+So this gives us this first probability.
+1:07:33
+And then I actually I brought my colored chalk.
+1:07:38
+Let's use that. So that would be.
+1:07:42
+That would be X out. And then let's look at y n.
+1:07:50
+So that's the probability for any edge to land.
+1:07:55
+In node y. How do we do this? Same as here.
+1:08:03
+Now we sum up the number of edges that end in Y.
+1:08:07
+So we have. We have that sum here.
+1:08:12
+And that's what we call y in. And once we have that y in we can also compute.
+1:08:17
+We can also compute the probability for y in.
+1:08:27
+And that's of course y in over all of our edges.
+1:08:34
+Now we have two probabilities. The probability for an edge originating in X and the probability for an edge terminating in Y.
+1:08:45
+And now we can compute using these two probabilities we can compute the combined probability.
+1:08:58
+So what about an edge that starts in x and ends in y.
+1:09:07
+So we say p x y.
+1:09:15
+Equals then. The probability of x out times the probability of y.
+1:09:21
+And then once you have that probability you can multiply that p x y times the number of edges we have overall.
+1:09:37
+And that gives you a edge x y expected.
+1:09:48
+Yeah. So it gives you an expectation of how many edges out of all the edges you would expect to end up in this particular cell,
+1:09:55
+just based on the statistics of this row and this column.
+1:10:05
+And once you have this number, this expected value, then you look at how many were actually observed.
+1:10:11
+Do we observe many more than this or do we observe less than we would expect statistically based on this computation.
+1:10:21
+And this is then when the magic happens. So in our particular case, I'm going to show you just a little video in a moment.
+1:10:31
+For example here for these flight patterns you will suddenly start seeing, uh, language patterns appear.
+1:10:42
+You will see that there are way more flights between Portugal and Brazil.
+1:10:50
+Then you would expect. Statistically, when you look at their overall flight patterns.
+1:10:56
+Yeah. And that of course makes a lot of sense because they both speak Portuguese.
+1:11:04
+And you can then also find, uh, a cluster of Scandinavian countries.
+1:11:09
+There's way more flights among the Scandinavian countries than you would expect from just looking at the, um, at the statistics.
+1:11:14
+So instead of showing the absolute number, which is like math.
+1:11:24
+Yeah. I mean, yeah, it's a small country, of course, it has only a few flights, etc..
+1:11:30
+The moment you start looking actually at these distributions and these probabilities, this is then where the interesting patterns come out.
+1:11:34
+Yeah. So when you deal with edges or with matrices,
+1:11:42
+that is one trick that you could use to make them more useful and actually tease out some of these underlying aspects.
+1:11:46
+So let me show you the video that I have on this.
+1:11:54
+Here we go. You see here we have a mirrored cursor because this is a mirrored matrix.
+1:12:00
+So the value above the uh, main diagonal is also the value below the main diagonal.
+1:12:07
+And here you see we see the deviation from the expected. And now let's move into North America.
+1:12:13
+You see that this matrix this clustered matrix, you can then zoom in and go to the next level and go to the next level if you like to.
+1:12:21
+Yeah. So let's move into Europe I believe it's my next move here.
+1:12:29
+So red cells are the ones where we have fewer flights than we would expect.
+1:12:41
+No, it's actually where we have more flights than we would expect. And blue is where we have fewer than we would expect.
+1:12:48
+So on there, I'm looking at the German airports and whatnot. So you'll get an idea of how a decent, um, matrix visualization works.
+1:12:56
+And then it gets into the more experimental features.
+1:13:11
+I spare you those, uh, because you, of course, a matrix cell does not necessarily have to have the same size all the time.
+1:13:13
+You can actually, like a carto gram, uh, map the value onto the size of the cell if you wanted that.
+1:13:20
+But it becomes a little awkward to read. Good.
+1:13:28
+So that's an important trick, uh, to put in your toolbox that I don't think many people know, uh, who work with matrices.
+1:13:33
+Another important aspect of working with matrices is that you need to mind the ordering of the rows and columns.
+1:13:45
+That's not something that I did in the example I just showed you.
+1:13:56
+It would probably be even more informative if I had known about the Robinson Matrix back when I did this project.
+1:13:59
+So here you see the same data, and you see a random order on the left side,
+1:14:10
+and then you see a deliberate order on the right side that actually brings out these three clusters that you see there along the main diagonal.
+1:14:15
+To form. These three clusters are completely invisible on the on the left side.
+1:14:24
+Yeah. And please don't mind the rainbow color scale. I did not put that there.
+1:14:30
+So how do we create a matrix that is as clean and informative as this one?
+1:14:37
+Yeah. Alison. It's even easier than that.
+1:14:43
+And the mechanism behind that is so-called Robinson matrix and a Robinson matrix.
+1:15:05
+Here it gives the definition. Here a matrix is called Robinson.
+1:15:16
+If the elements in its rows and columns do not increase when moving away horizontally or vertically from its main diagonal.
+1:15:20
+So meaning if I take a cell here in the main diagonal, let's pick this one and I go vertically in any direction,
+1:15:32
+in this direction or in this direction, or horizontally in this direction or in this direction.
+1:15:39
+The values should stay the same or drop they should not increase.
+1:15:46
+Now that cannot be guaranteed for all kinds of data.
+1:15:54
+So that's why usually matrices aren't perfect Robinson matrices,
+1:16:00
+but they are near Robinson matrices where you try to minimize these increases and there are multiple ways of doing this.
+1:16:05
+Usually this is done as a optimization problem.
+1:16:18
+And this optimization problem as any optimization problem needs a cost function.
+1:16:22
+We've already seen this last time for the RAC map algorithm, where the cost function had these different terms.
+1:16:26
+Uh, the cost function in this case is any of these three.
+1:16:34
+And I don't want you to learn any of these. You just need to know, you know, how to what they mean.
+1:16:38
+What what how, what would you count or what would you, um, what would you pay attention to when computing the cost?
+1:16:44
+So the first cost function just sums up the number of Robinson violations.
+1:16:52
+So it goes along the main diagonal and looks horizontally, looks vertically.
+1:16:57
+And whenever the Robinson criterion is violated, plus one plus one plus one, that's the easiest you can do.
+1:17:03
+And then you try to find an order that minimizes this number of Robinson violations.
+1:17:14
+Now clever people came about and said, well, you know, there is kind of a difference if I have a Robinson violation that where only yes,
+1:17:23
+there is an increase in value which we don't want to have, but that increase is tiny.
+1:17:32
+It's like only 0.1 or something like this, right.
+1:17:36
+On the other hand, here we have an increase of, I don't know, 200.
+1:17:40
+We want that increase to be penalized much more than the one of 0.1.
+1:17:45
+So this is then where you use the second, uh, cost function here.
+1:17:52
+That is a little more complicated. That takes this into account.
+1:17:59
+So instead of just counting the numbers of Robinson violations, it actually weighs them.
+1:18:02
+By how much does it violate the Robinson criterion?
+1:18:08
+Is it just a little or is it a lot? And then even more clever people came about and said, well, you know,
+1:18:13
+I'm sitting here at my main diagonal and I'm going in this direction and it all looks dandy.
+1:18:23
+And oh, it's all Robinson, all Robinson, still all Robinson.
+1:18:29
+And then boom, I have a violation that should count much more because I have kind of, uh, I had this streak of Robertson or Robertson.
+1:18:32
+Robertson. Robertson. Robertson. Boom. Violation. That is much worse than just having gun Robinson and then the violation.
+1:18:45
+So you should take into account also the distance to last violation.
+1:18:53
+Yeah.
+1:19:00
+So if I, if I have to violate the Robertson criteria I want to do it like close by and then have like my long streak afterwards so that it's not,
+1:19:00
+uh, that I don't have a spike at the end or something like this.
+1:19:09
+So this is what this, uh, third cost function takes into account as well.
+1:19:13
+It weighs not only by, uh, the, I guess by the magnitude of the deviation, but also the index difference, uh, of this violation.
+1:19:21
+And that gives you these nice orders without doing any clustering.
+1:19:36
+The clustering will fall out of it kind of, uh, as a as a byproduct, so to speak.
+1:19:43
+Good. Just, uh, as a pointer, a matrix does not necessarily have to look like a matrix.
+1:19:52
+So here are two examples where we have a matrix display that actually uses a node link.
+1:20:04
+Kind of look and feel for showing these connections, of course, at the expense of having quite a number of, uh, of edge crossings.
+1:20:11
+Yeah. But this is absolutely possible to, to use it like this.
+1:20:22
+Uh, or also as it does in this case, where they actually turn the matrix so that you can a little more easy read the labels, right?
+1:20:28
+You don't have the label sitting here on the. And you have to turn your head in order to read them.
+1:20:37
+Yeah. So that's of course also a possibility, but that only works if the matrix is rather sparse, right?
+1:20:41
+So for the case that I mentioned before where we use the matrix to show dense networks,
+1:20:46
+this won't work because it would just be too many, uh, too many crossings here and too many edges.
+1:20:52
+Yes. Yes they are.
+1:20:59
+You can see there's a tree view here. And this is a tree view. And here they also have little pluses that you can click uh, to.
+1:21:04
+Yeah. In the same way as I just showed you for the, for the other matrix, uh, with the,
+1:21:11
+with the flights, right where we zoomed into North America and back out again.
+1:21:16
+Or we could zoom into them further from North America into the, uh, individual countries or states or whatnot.
+1:21:20
+Right. So the same would be possible here. Yeah. So of course, somehow you need this to to scale up and having these, uh,
+1:21:26
+trees on the side or making them collapsible is is a common way of of dealing with this in matrices.
+1:21:36
+Mhm. Good. Let's move on.
+1:21:43
+These are matrices. Implicit tree visualizations.
+1:21:49
+Let's talk about implicit layouts first. So what does that mean.
+1:21:56
+So far you have seen explicitly out explicit layouts mean that you have edges that are explicitly shown as edges.
+1:22:00
+There is a line uh, or there is a matrix cell that represents that edge.
+1:22:08
+Implicitly I would go the exact opposite direction. So there is nothing anymore that represents the edge.
+1:22:15
+Edges are represented by how the nodes are being positioned with respect to each other.
+1:22:22
+I have here two very common examples.
+1:22:30
+The first one is an interval graph where you take.
+1:22:34
+So this is our interval graph. And in order to represent this graph in an interval representation you have intervals here.
+1:22:38
+And whenever two intervals overlap or intersect then there is an edge in between.
+1:22:48
+So you see that A has an edge with b and e. Let's say A has an edge with B and E.
+1:22:54
+Yes. Perfect. Yeah. The, uh, I guess interesting aspect of these, um,
+1:23:00
+interval representations is that the algorithmic challenge is to find one that is that of minimal height.
+1:23:11
+Yeah. So you want a compact representation and you can see that this here is not as compact as this one,
+1:23:18
+which represents the very same graph, but it only needs a height of three stacked intervals to do so.
+1:23:25
+Who knows, uh, where interval graphs are being used.
+1:23:35
+The bioinformatics among you. If there are any in the room. Yeah.
+1:23:41
+Again? Yes, exactly. So this is for, for for sequence alignment.
+1:23:49
+So basically when you do DNA sequencing, there is no technique out there that can take the full length of a DNA strand.
+1:23:54
+But what has been done is these trends are kind of chopped up into little pieces of I don't know what the current state is there,
+1:24:03
+let's just say a hundred different base pairs round about each, and they are being sequenced individually.
+1:24:10
+And then you have these strings of 100 characters, so to speak.
+1:24:17
+And you from these you need to puzzle together the original sequence, as it were, and the algorithms that do these puzzling.
+1:24:22
+They use interval graphs or probe interval graphs to do this.
+1:24:31
+Another example. Permutation diagrams. So you see here our explicit representation.
+1:24:37
+So this is our graph. And this is the permutation diagram for this graph meaning that we have here all our nodes in a row.
+1:24:43
+And then we have here a uh permutation of the order of these nodes.
+1:24:53
+And then we just connect them with each other. So e is connected to E and a is connected to A and so forth.
+1:24:58
+And then whenever two of these lines intersect that means that they have an edge together.
+1:25:05
+So you can see again that A intersects with a line E and D.
+1:25:10
+So that means A has an edge with E. And so let's take a look a has an edge with D and E.
+1:25:16
+Yes. Yeah. So this is a permutation diagram.
+1:25:21
+Again it uses the positioning of the nodes to signify whether they have an edge or not with each other.
+1:25:25
+That there is an issue with these, and that is not all networks have an interval representation or have a permutation representation.
+1:25:36
+That is, only interval graphs have an interval presentation.
+1:25:46
+Only permutation graphs have a permutation diagram, so these are not general purpose representations that can be used on any kind of network.
+1:25:50
+That's a little different for trees. Yeah, there's a question. I don't know whether there is a use case, honestly.
+1:26:01
+Uh, it is something that, uh, the graph theorists, uh, look into, uh, and that, yeah, it's more of a algorithmic and, uh, uh, Interest, but.
+1:26:15
+I don't think that I have to read up on this. I don't think there is a real world use case.
+1:26:30
+I might be mistaken. Uh, but, uh, yeah, I can.
+1:26:35
+I can take a look. This is all just a precursor to show you the following.
+1:26:39
+And that is for trees. So again here we have a small little tree.
+1:26:45
+Here's our root node. And here are four leaves dangling from that root node.
+1:26:53
+So these nodes stand in a parent child relationship a is the parent.
+1:26:56
+And these are the children. This is the explicit variant.
+1:27:01
+So we have lines showing here our edges and how they connect to each other.
+1:27:04
+Now the implicit uh representation is then uh to use how these nodes are related to each
+1:27:09
+other or positioned with respect to each other So that we can infer that they have an edge.
+1:27:19
+So for example, if one node overlaps another, we can say these nodes are children of the parent down here.
+1:27:26
+Or if one node is adjacent to another, we could say, okay, you know, this adjacency reflects a parent child relationship.
+1:27:37
+Or if one node is included in another, this reflects a parent child relationship.
+1:27:46
+Again, there is no edges shown anymore. It's just about how I position these nodes.
+1:27:53
+And this principle is visible in a lot of different representations right.
+1:27:59
+So here the icicle plot using adjacency. So you have the root node at the top.
+1:28:06
+And you have the leaf nodes at the bottom here or in the outskirts.
+1:28:13
+And then you can kind of see whenever this node is adjacent to this, this means this is a child to this.
+1:28:16
+And then this is a child to this, and this is a child to this, and this is a child to this and so forth.
+1:28:21
+Yeah. So no edges anymore. Just the notes.
+1:28:27
+The beauty of this is, of course, that we have now a lot of space to that is assigned to the nodes.
+1:28:32
+We can encode a lot of interesting aspects here. Yes.
+1:28:38
+And here is the original, uh, I guess Ascii art diagram from the paper where Kruskal and Lund were introduced, the icicle plot in 1983.
+1:28:41
+There's a question. Is this an icicle plot?
+1:28:52
+Yeah, the starburst is on the next slide. Yeah. Or sunburst? Um.
+1:29:04
+Theoretically, maybe, but not in terms of visualization. So Here you have in, uh, inside out arrangement, uh, the sunburst.
+1:29:14
+So here the icicle plot has, of course, a clear left to right orientation.
+1:29:27
+So if you have a particular order of the nodes, that is something that you can put, uh, can encode here.
+1:29:34
+That is not as easily done here where you don't really have a start or end point.
+1:29:41
+What you have here, though, is that, of course,
+1:29:48
+with each layer you get more drawing space as the circumference becomes wider and wider and wider with each layer.
+1:29:50
+So given that, you can expect more and more and more nodes with each layer, this scales very nicely in that regard, which the icicle plot does not.
+1:29:58
+It always assigns the same, um, the same width to all layers, no matter how many, uh, how many nodes there are.
+1:30:08
+Yeah. Unless you use something crazy like the Space reclaiming icicle plot or something like this.
+1:30:17
+Yeah. Yeah.
+1:30:24
+So you can envision this like this?
+1:30:44
+Yeah. So this is for adjacency. Yeah.
+1:30:49
+So here we have adjacency in, in practical uh use.
+1:30:52
+And then we have inclusion. And that's our tree map.
+1:30:59
+Yeah. Here using the slice and dice algorithm meaning that in order to show this, uh,
+1:31:04
+this tree that you see here on the side, um, it first subdivides into these, uh, I guess, uh, vertical areas.
+1:31:13
+So we have one subdivision, another subdivision, another subdivision and another subdivision.
+1:31:23
+And then it swaps direction, as we did for the mosaic plot, if you recall.
+1:31:28
+Yeah. So the next subdivision is then in this, in this and in this direction and in this direction.
+1:31:35
+And then it swaps again and subdivides vertically again.
+1:31:42
+Yeah. Here. Vertically this, this and this. And then it swaps again subdividing horizontally again etc..
+1:31:47
+And each subdivision, it scales the area so that they are proportional to whatever value you are encoding,
+1:31:53
+or maybe the number of nodes being shown there. Um, in the interest of time.
+1:32:00
+Yeah. This is the slice and dice algorithm.
+1:32:09
+The slice and dice algorithm suffers from the, downside is that it creates these very elongated, thin regions and that becomes very hard to read.
+1:32:11
+And as a alternative to that, uh, Van Wyck, uh, Bowles and Van Wyck have introduced this verified tree map.
+1:32:28
+I'm not going through the algorithm here.
+1:32:41
+Um, but, uh, what it does is basically it tries to optimize the aspect ratio so that it hopefully prevents these elongated, uh,
+1:32:44
+subdivisions, but at the expense of being slightly more expensive, uh, computationally, because you have to kind of test things out.
+1:32:57
+Um, the computational complexity of this is n log n, because this is a greedy algorithm that's clarified tree map algorithm.
+1:33:07
+So you have to first sort all the nodes that, uh, that you want to lay out in a particular area.
+1:33:16
+And you start then with the largest node first. So you take the larger and then you squeeze in the smaller nodes at the end.
+1:33:23
+Yeah. And then you can of course do this recursively.
+1:33:30
+So once you have laid out this level then you can then take this drawing space and lay out the children inside and so forth and so forth.
+1:33:33
+That's the square tree map layout.
+1:33:46
+You will find that in most visualization libraries, you don't have to concern yourself too much with how it's constructed.
+1:33:49
+And then finally we have the cascaded tree map that uses overlap.
+1:33:57
+So you can see that in terms of the subdivision, it uses, uh, this clarified layout,
+1:34:02
+but it does not just subdivide the area, but it kind of, uh, overlays it.
+1:34:07
+So. So there is, uh, it's always kind of a, uh, how shall I say, shift it a little bit so that you can still see the underlying parent,
+1:34:13
+which is an issue in the tree layout, because there once you you have a drawing space,
+1:34:24
+you start subdividing the drawing space and put the children in.
+1:34:33
+Then nothing of that parent is left anymore because you use that space for the children.
+1:34:37
+So usually this clarified tree layout is a very nice way of looking at all the leaves, but it's very hard to see the internal nodes of the tree.
+1:34:41
+And that's what the Cascada tree map tries to kind of remedy, if you're interested.
+1:34:50
+Uh, I might already have mentioned it. Uh, my my hobby website, a tree net where I collect different tree visualizations.
+1:35:00
+You will find a bunch of different tree maps on that website as well.
+1:35:10
+Some of them my own doing. Uh, so you can can take a look at all the different variants of tree visualizations that are out there.
+1:35:16
+Good. Now to the last part, which is not that long about partially ordered sets or directed acyclic graphs.
+1:35:27
+When do we need this? Well, common examples are these food webs.
+1:35:41
+If you want to lay them out,
+1:35:48
+there is a particular structure to these networks where you have the apex predators at the top and you have the usually some plankton or whatever.
+1:35:50
+Right. Uh, the, the, the basis that always gets eaten and doesn't eat anything themselves at the bottom.
+1:36:00
+And then you have in the middle, uh, the animals that that eat other animals and get eaten by larger animals.
+1:36:07
+Yeah. So here you have a, uh, you have a particular hierarchy that you want preserved in any network layout.
+1:36:15
+The first directed network layout. Can't do that.
+1:36:28
+It cannot take this into account. It cannot show these hierarchical relations to each other and maintain them.
+1:36:32
+That's what the Sugiyama framework for layered graph drawing does.
+1:36:38
+And that framework has a bunch of different steps.
+1:36:45
+The three most important steps that I want to get across to you are layer assignment crossing reduction and horizontal coordinate assignment.
+1:36:48
+So the layer assignment is the first step. And that is what I sometimes call the producer's a hanging.
+1:37:01
+So you take all the apex predators, all the, uh, things that that where the network stops.
+1:37:08
+No one else is kind of eating them anymore. They belong at the top of that drawing.
+1:37:16
+And you take these, and then all the other nodes kind of fall in place right under it.
+1:37:21
+That's the hanging you create. And then once you have this layer assignment, so you have all the nodes at the right level,
+1:37:28
+then you start swapping them around to reduce edge crossings.
+1:37:37
+And then finally you keep the order.
+1:37:42
+But you might want to adjust the horizontal coordinate to create edges that are a little more favorable than others.
+1:37:46
+So let me show you what I mean by that. The layer assignment works the following way.
+1:37:53
+Again, I take all the the top nodes here And I put them at the top level, and then I let the other nodes hang from them.
+1:37:59
+And you see that sometimes you need to introduce these dummy vertexes vertices.
+1:38:11
+Because if this node is connected via an edge to this node,
+1:38:18
+and this is connected by an edge to this node, but this node is also connected directly to this node.
+1:38:24
+But I cannot put this on here, because then I would have an edge on the same level.
+1:38:29
+And that's not allowed. Right. So it's either, uh, an edge to the level above or an edge to the level below, but never on the same level.
+1:38:34
+So in order to remedy this, I need to introduce a vertex, a dummy vertex here that is added so that this node kind of falls in place down there.
+1:38:43
+And then we have the sink nodes down here. Yeah. So that's the layer assignment.
+1:38:57
+Now we have all our nodes on the right layers.
+1:39:01
+And now the question is how do we need to order them so that, for example, this edge crossing these three other edges, uh, does not happen anymore.
+1:39:06
+Or this here to minimize the number of edge crossings. And what we do here is and that is proven in the,
+1:39:18
+I guess through heuristics or through benchmarks in the literature to use so-called barycentric optimization or the barycentric method.
+1:39:28
+What do we do? We basically take, uh, we go level by level.
+1:39:38
+First we go down or up doesn't really matter one direction. And we assign these nodes numbers.
+1:39:44
+So this is position one, position two, position three.
+1:39:50
+And then these nodes get a number assigned that is the average of all the nodes they are connected to.
+1:39:54
+So for example, this node here is connected to one and two. If I average them out this node gets the number 1.5 assigned.
+1:40:04
+Yeah. This one node here is connected to node one and three.
+1:40:12
+If I average them out then this node get the number two is signed.
+1:40:16
+Huh. So I can do this. I can, uh, average all the, uh, form all these averages and assign them to the nodes.
+1:40:21
+And then I reorder these nodes based on these averages.
+1:40:31
+So I start with 1.5. Then these are all in good shape here.
+1:40:35
+I would swap these two because 2.5 is smaller than three.
+1:40:38
+And you see immediately that this would get rid of this edge crossing here.
+1:40:41
+And then once I have done this then I do the same for the next level.
+1:40:48
+So I take this level I assign them.
+1:40:53
+This would then be position one two, three, four. I have swapped these two notes.
+1:40:57
+So this would be five and this would be six. And then I again compute these numbers for the layer below again as the averages.
+1:41:02
+And I rearrange them based on these numbers. And then I move another layer down and another layer down all the way until I'm at the end.
+1:41:10
+And once I'm at the end, I move up again.
+1:41:17
+So now I'm taking the positions I have here.
+1:41:20
+And now I compute the averages on these here.
+1:41:25
+So I look okay. This one here. Let's say this one here is connected to this and this one.
+1:41:29
+So it would get an average based on these.
+1:41:34
+Yeah. So I'm kind of percolating going down going up going down going up going down going up until the order more or less stabilizes.
+1:41:38
+And that gives me an order on each level that is close to optimal.
+1:41:50
+Now this is a heuristic Uh, but it works really well.
+1:41:55
+And then. Oh, this is botched. Um, the third the horizontal coordinate assignment does bend minimization.
+1:42:02
+What does bend minimization mean? That means that, for example, if I have.
+1:42:11
+So this should connect here and here it doesn't really matter.
+1:42:16
+So the issue is here that I have this orders now.
+1:42:20
+And I see that there is an edge going from this, uh, node to this node, which means that I need to draw an edge that has these two edge bends.
+1:42:23
+But if I move that node over here onto this other position, which is still free, then I can actually connect from this node all the way down here.
+1:42:34
+So from this node all the way down here, uh, and have no edge, uh, bends at all, only straight edges.
+1:42:45
+Yeah.
+1:42:52
+So I'm basically keeping the order but I'm moving the nodes a little bit around in one direction or the other, uh, so that I minimize edge bands.
+1:42:53
+And that gives me then the final layout. Huh.
+1:43:03
+So this is the Sugiyama layout in a nutshell. Much of the Sugiyama layout is also been reused.
+1:43:08
+So for example, we have used uh, this, uh, barycentric method in a completely different context because it also works in other kind of context.
+1:43:15
+It's quite handy to know about these stages, because you might want to reuse the particular algorithm,
+1:43:24
+uh, in, in a different, uh, for a different problem layout problem you may have.
+1:43:32
+So what we had there was, uh, we had a bipartite graph. So we had, uh, two node sets that were connected with each other.
+1:43:37
+And we wanted to, uh, minimize the edge crossings of these interconnections of one node set being shown as a list here,
+1:43:45
+and the other nodes set being shown as a list here.
+1:43:53
+And in order to do that, we also use the barycentric method, reordering these lists to reduce the number of node sets.
+1:43:56
+You can use that. And that's what we did uh, for uh parallel sets.
+1:44:03
+For example, you remember parallel sets. You have categories on the axis and categories are freely reordered.
+1:44:09
+So if you want your ribbons not to cross as much with each other,
+1:44:19
+you can use the barycentric method to reorder these categories so that you minimize the number of ribbon crossings.
+1:44:23
+Now any questions. Then let's go into the break until 11:30.
+1:44:32
+And then we do our two visualization critiques 11:30 back here.
+1:44:47
+Right? Yes. Good.

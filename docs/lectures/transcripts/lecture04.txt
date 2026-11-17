@@ -1,0 +1,1612 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture4
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Good morning everyone. So it's going to be one of those lectures where the audio doesn't work.
+0:00
+So I'm going to pipe up and I'll see how to, I guess, merge the different uh, uh,
+0:05
+audio streams and video streams in the post-production tonight with my glass of red wine.
+0:11
+It's always a bit of a hassle. So great to see you all here.
+0:17
+We have a different presentation software today, even if it's as crappy as the old presentation software.
+0:22
+At least this one is for free. I don't pay money for it, so there is already an upside.
+0:28
+Even if we get the same number of crashes as before, we'll see how that goes.
+0:32
+The plan for this week is as follows.
+0:36
+We're going to, of course do our multimeter quiz first.
+0:40
+Then we're going to talk about interaction and data visualization so that you have all the puzzle pieces together to.
+0:43
+Then next week talk about visualization design and do the big design exercise for your course project.
+0:50
+Yeah. So that also means that by next week it would be good if you had set it on a data set and on kind of,
+0:58
+I guess, a direction from which to look at that data set, what to bring out of this data set.
+1:06
+What particular is your particular interest in the data set, etc., so that you can make best use of that design exercise.
+1:12
+So we're going to talk about interaction.
+1:20
+And in the third hour today we are going to talk about or have three two visualization critiques we are going through.
+1:22
+Yeah. So basically the same thing that you saw the canned version of only in a more interactive manner.
+1:30
+And on Wednesday we are going to, I guess,
+1:36
+ramp our creative juices up by doing some color and visualization design exercises so that when next week it's about your project,
+1:40
+you, I guess you are in the in the creative mood of doing this.
+1:51
+You have done this a bit and flex your muscle there a bit.
+1:55
+Yeah. So that's the overall idea for today. Um, office hour today?
+1:59
+I already posted it on Bright Space. Uh, I won't be able to make it back to the office and talk to you all.
+2:05
+So since I actually liked it last week where we talked upstairs in the foyer.
+2:11
+Uh, let's do that again. So right after I'm done with my lecture here, I will be upstairs there.
+2:17
+Uh, grab a table or something, and you just come in for about an hour and then around at 1 p.m..
+2:23
+I have to leave for that, uh, faculty board meeting.
+2:28
+I have to attend. Yeah. Alrighty. Oh.
+2:31
+One more thing. Uh, I know that we have a few new faces, so, uh, we are now well past the three digits in the number of participants in this course.
+2:35
+Uh, there are still students coming into this course.
+2:47
+If you are new to this course, uh, make sure to reach out to me, uh, so that we can discuss maybe any questions you may have.
+2:51
+Also, please make sure to sign up for an exam slot. Otherwise, you will have a problem at the end of the semester.
+2:59
+Good. So without further ado, let's do our menti meter quiz.
+3:07
+The code is on the blackboard. You can also use the link in the on bright space that I posted there.
+3:12
+And where is why is there is. Ah okay. And let's start this.
+3:20
+Good. What is this. Go away. So week number three.
+3:28
+Everyone who wants to join has joined or someone needs more time.
+3:33
+Mhm. All right. Then let's get started.
+3:40
+Where are you? There. 3036.
+3:47
+That's a low number. People you have, uh, I don't know where the remaining two thirds of our class are, but, uh, we need to beef up.
+3:57
+This is, uh, one third. Participation is not a good number, so let's get going.
+4:05
+Line charts are scaled according to which principle is it tilting to 35 degrees,
+4:14
+banking to 45 degrees, sloping to 25 degrees, or binning to 55 degrees.
+4:21
+And here we go. Banking to 45 degrees. Yes.
+4:39
+Most of you knew that. Exactly. So that's what we ideally want from our line chart.
+4:42
+If it is tilted that we want to align that tilt roughly With a 45 degree angle.
+4:47
+Again, it does not have to be like a global thing. You can also chop the line up.
+4:56
+If it is a fluctuating more and then kind of scaled so that each individual part is round about.
+5:01
+Uh, yeah. That you have kind of a good, uh, good angle there.
+5:09
+Yeah, we saw that. Otherwise it gets either to steep or to flat, which makes it hard to perceive certain aspects of the line chart.
+5:15
+And the other three options I just invented. Any questions about this?
+5:24
+Yes. Was it approximate? Yes. Roundabout.
+5:31
+Yeah, exactly. So there's no need to get hung up on the 45 degrees.
+5:35
+But it is something that, you know, if possible, you want to try to make your chart look like this.
+5:41
+Good. And let's see 33 is the magic number.
+5:49
+Let's see. Okay. Question number two.
+5:56
+And here we go.
+6:06
+Which of these charts requires the data to sum to a meaningful whole grouped area charts, stacked area charts histograms or group bar charts.
+6:12
+Yes. So for stacked area charts, you remember we had these individual layers that are being put on top of each other.
+6:37
+Usually the x axis is time, and then you have some other quantity that you measure over time.
+6:48
+Yeah. And I was giving the examples, the standard example where you have a company and that company has a bunch of different divisions.
+6:54
+Each of these divisions has a certain amount of revenue they make at each point in time.
+7:02
+And these different revenues, they stack up to a meaningful whole.
+7:08
+That silhouette at the top of the chart, then, is the overall revenue of that company.
+7:12
+Yeah, that wouldn't make sense for I know if you have something that's completely unrelated.
+7:19
+Yeah. Uh, I don't know the what was what could we do?
+7:25
+The grades that each of you is getting over the course of the exam season or something like that.
+7:31
+Right. Stacking them up doesn't make any. Doesn't make any sense.
+7:37
+There is nothing meaningful to that silhouette or anything like that.
+7:42
+Yeah. So stacked Area charts. Another chart for which this is of course true would be stacked bar charts.
+7:46
+Yeah. So the moment you are stacking layers or boxes or areas or whatever it is on top of each other,
+7:54
+one mark on top of the other, that stacking needs to make sense, needs to be meaningful.
+8:01
+For group area charts, we don't have no stacking histograms. There is no stacking group bar charts.
+8:08
+There is no stacking. They are just side by side. Yeah. And there you can actually.
+8:14
+They're actually there to compare apples with oranges. Yeah. Okay.
+8:18
+How many apples. How many oranges. Oh yeah. So questions about this.
+8:22
+Okay. Next question.
+8:29
+All right. Which cognitive distortion affects stacked area charts.
+8:55
+Is it perspective distortion? Is it the line with illusion the anchoring bias or perceptual distance.
+9:03
+Okay. So perspective distortion can be because perspective distortion is something that only happens in 3D where we have a 3D perspective.
+9:23
+So stacked area charts aren't at least not naturally a 3D version, unless you kind of put it in 3D and tilt it or whatnot.
+9:36
+Then you can of course introduce perspective distortion, but by design there is no perspective distortion in them.
+9:44
+Anchoring bias.
+9:50
+That was what I showed you in the Ta session, where they were giving two different groups of participants different visualizations to look at first,
+9:51
+and then ask them how well are the clusters separated in this visualization thereafter?
+10:01
+And depending on what they saw before, they were judging this visualization very, very differently.
+10:06
+That is the so-called anchoring bias or priming bias.
+10:13
+Now, because they were primed individually by different visualizations and used that as an anchor to then compare,
+10:17
+kind of put the other one in relation and in relation to the first visualization they saw.
+10:24
+Well, it either looked as if the clusters were, well, better separated or less good separated.
+10:29
+Yeah. So that was the anchoring bias. Perceptual equidistant is of course no bias at all.
+10:35
+This is something that we want from our color scales a good color scale, or actually any scale?
+10:40
+A good scale should be perceptually equidistant. Yeah.
+10:45
+We will see other examples of scales that are not color scales that are not perceptually equidistant throughout the semester.
+10:49
+Perceptual equidistant, meaning that if I have the same delta in the underlying data, I also want to have a similar visual effect.
+10:57
+Yeah. If I have a delta of one and it goes from one color you to another color you, then that should be the case throughout the entire color scale.
+11:07
+So that leaves the line with the illusion. And the line with illusion was roughly.
+11:16
+And I'm trying to sketch this here was when we had our, um, uh, in our stacked area chart.
+11:21
+We had a layer like this, and that layer would have like a sharp increase or something like this at times.
+11:28
+And then you have this. And then of course, this is a bad sketch,
+11:35
+but then the idea was that it looked less wide in this area where there was actually the increase then where it was rather horizontal.
+11:41
+And the reason is that we as humans tend to read off with as this, uh.
+11:53
+As this. Even though we map, of course, when we have the time axis down here, we have one time point here,
+12:03
+then it would actually be this would be the width that we mapped onto it.
+12:10
+Yeah.
+12:18
+So what we do is that we try to order the layers so that they are ideally as I guess straight as horizontal as possible so that this doesn't happen.
+12:19
+There are other visualizations in which this can happen. Sankey diagrams, parallel sets.
+12:33
+We will talk about them a little later in the semester, and there are actually packages out there that, uh, accommodate for that.
+12:37
+So they, they enlarge this a bit, uh, so that it appears as if, even if you read it off like this, as if they have the same width.
+12:48
+Yeah. I will show you an example later in the semester. Questions about this.
+12:57
+So that was one of the reasons why we did all of this rigamarole with reordering the, uh, uh, the layers in the, in the stacked area charts.
+13:07
+What other reasons were there for reordering the layers in the stacked area charts?
+13:20
+I gave you two more. So this was one to reduce the effect of the line with illusion.
+13:25
+Yeah. Uh, one caused continuous data to see about, It starts and stops.
+13:32
+Exactly. So to remove discontinuities, right.
+13:40
+When a new layer was suddenly appearing, then it would disrupt all the layers above and would kind of rip them apart.
+13:44
+And it would stop here and it would kind of continue up here. We don't want that.
+13:50
+That was the reason number two. And there was a third reason. Wasn't that to move like fake peaks?
+13:53
+Exactly. Because, uh, the behavior of underlying layers kind of, uh, transports over or kind of carries over to the layers, your stack on top.
+14:00
+So if you have a layer, uh, at the bottom that has, that has a peak here, then even if you only put straight layers,
+14:13
+straight layers on top of that, they will all appear as if they have a peak there, even though they don't have a peak, right?
+14:27
+They have actually, they are very straight. It's just that they, uh, they they mirror the peak that's underneath them.
+14:34
+Right? So you want these straight layers to go further down, uh, so that, uh,
+14:41
+and those that are more volatile and have these peaks to be further up in the stack of your stacked aerial charts.
+14:48
+Yes. These were the three reasons. Very good, very good questions.
+14:54
+All right. Good, then.
+15:01
+Come on. So. The chart you're seeing here what chart type is that.
+15:21
+Is that a line chart a racetrack plot an area chart or a connected scatterplot.
+15:30
+Yes. Okay. That was easy. I'm happy. Yes.
+15:47
+This is of course a connected scatterplot. This is not a line chart right.
+15:50
+Line charts usually don't come a kind of a circle back on themselves.
+15:55
+Right. They can't because you just have usually a time on the x axis.
+15:59
+And then you have one observation per time point. And then you just connect these observations with each other.
+16:04
+They cannot circle back like it's the case here.
+16:10
+Right. This this cannot happen. Or here. This swing back here. This can't happen in a line chart.
+16:14
+Yeah. So it's not a line chart. A racetrack plot.
+16:19
+That was one of the radial visualizations that I showed you.
+16:23
+That is, in essence, a circular bar graph.
+16:27
+That's what you know from the Apple Watch, right where you have your activity tracker and it kind of looks like this.
+16:31
+Right. So this would be a racetrack plot and it's not an area chart.
+16:43
+We have just spoken about area charts. Area charts are just line charts where you color the the area underneath the line.
+16:50
+Yeah. You can think of them as continuous bar graphs. Yeah.
+16:57
+Which also means, by the way, that you should not cut the y axis on in area chart because you no longer have just a line in the middle of nowhere,
+17:00
+but you actually have in an amount you color up this area.
+17:11
+And if you cut that, you get into the same troubles as you get with cutting the y axis for bar graphs.
+17:14
+Yeah. Questions about this. All right.
+17:21
+And let's see. Here we are. Okay, last question, I believe.
+17:29
+Yes. And here we go.
+17:45
+How to deal with overcrowded scatterplots. Use transparency.
+17:51
+Use heatmaps. Use jittering or use binning. Okay.
+17:58
+What was the difference between overcrowding and over plodding?
+18:21
+Who recalls. What would you say overfitting is when there's several points on the exact same spot,
+18:26
+and over time is when there's just too many points for me to make sense of it.
+18:44
+Exactly. So over plotting could be that you only see one.
+18:48
+One point was there actually a million dots being drawn on top of each other?
+18:53
+This would be a heavily over plotted, uh, visualization, but it's not overcrowded.
+18:59
+It's still plenty of space here. Right. Overcrowding is where you don't necessarily have over plotting, but where you just have points everywhere.
+19:06
+So many points that you basically don't see, uh, the tree for how do they say the, the, the word for all the trees or whatever that, that saying goes.
+19:16
+Right. So, so so basically you can't really make sense of it.
+19:26
+You don't know what's going on. It's full of dots. They might even be side by side.
+19:30
+So you have entirely dark areas here or whatever. It's impossible.
+19:36
+And for this overcrowding case. Right. This is where we either use binning.
+19:41
+So these were these two dimensional heat two dimensional histograms where we
+19:48
+subdivide the drawing area either in this tessellation of hexagons or squares.
+19:54
+And then we just count how many points are falling into each of these hexagon.
+20:01
+And we color code that ideally with something else that's not the rainbow color scale.
+20:05
+And there is a you can. Think of a heatmap as kind of a continuous version of that.
+20:11
+Right. So where in the binning you have these discrete areas that you color code.
+20:20
+The heat map then goes pixel by pixel so that you have this smooth, I guess interpolation between dense spots and less dense spots.
+20:26
+Jittering and transparency. This is what we used. For over plotting.
+20:34
+Yeah. To kind of untangle the precision a bit by adding a random offset and having having points.
+20:41
+Yeah, kind of in the same vicinity here. Not too much, but just so kind of.
+20:51
+And then we use transparency. So instead of drawing the points in an opaque manner, we had like I don't know,
+20:56
+alpha value of 30 or 40% so that you could see, okay, here is a light gray dot.
+21:03
+That means there is probably not that many other points being put on top of it.
+21:10
+But if you put a lot of these, uh, semi-transparent points on top of each other,
+21:14
+they will become darker and darker so that this gives you a bit of a visual indication, right?
+21:20
+And it's certainly easier to do this than to compute a heat map or such.
+21:26
+If the libraries do that, all for you. But if you had to do it by hand, then, uh, just jitter it a bit.
+21:31
+Yeah. Questions? Everyone's happy.
+21:37
+Good. Then. It looks like Miller is the winner.
+21:46
+Mill in the room? Yes. Congratulations. Good.
+22:00
+Then let's move on. Any any other leftover questions from last lecture?
+22:08
+Good. And let's try a look with this.
+22:17
+So indirection we are.
+22:24
+We are here. Yeah. So we have talked about the basics.
+22:31
+Now we are going into uh the building blocks and processes in interaction today, then the visualization design next week.
+22:35
+And then we look a little bit into data pre-processing. Um, not so much because I think that's like a super important topic.
+22:45
+Many of you are data scientists and know more about data preprocessing than the lecture will cover.
+22:54
+But just to get everyone up to speed, after all, in our visualization pipeline, there is this analysis step right?
+23:00
+And you need to be able to at least know a little bit about the different ways
+23:08
+in which you can analyze data and put operators into this analysis step.
+23:12
+Right. And that's what we're going to do then. Um, right before the recap lecture.
+23:17
+So interaction today. Uh, I hope many of you read the chapter from the book.
+23:23
+If you haven't, uh, I strongly recommend you do that because Christian Tyminski, uh,
+23:29
+one of the coauthors there from the book, he is actually an expert in interaction in data visualization.
+23:36
+So he does a lot of research in this area. And I consider this chapter probably the gem of the book.
+23:42
+It's really it really shines through that. He knows what he's talking about.
+23:48
+In this case, it's a very well written chapter. Uh, and I had a hard time cutting it down to a reasonable number of pages,
+23:52
+because there's just so good, and it goes on and on, and it becomes better and better.
+23:58
+So, uh, it's a strong recommendation to, to read this, this chapter.
+24:02
+You will rarely find such a good write up of, uh, interaction in visualization.
+24:08
+And this chapter is why should we talk about, uh, interaction for data visualization.
+24:14
+Well, there are a bunch of different reasons.
+24:22
+One is that, of course, you may want for your visualization to add the possibility for the reader to adjust the visualization.
+24:24
+So they go from being a passive viewer or recipient of the visualization to becoming an explorer and actually trying.
+24:35
+Okay, what if I zoom into here? What is going on there, what's with that outlier over here, etc..
+24:44
+Right. So they can kind of, uh, uh, start drilling into the data by themselves, which is of course,
+24:49
+also a nice way to convince your readers that you have nothing hidden from them.
+24:57
+Yeah, that you have not cherry picked a view on the data, right?
+25:02
+Remember the scaling issue for the scatter plot that we had?
+25:06
+Right. Depending on how much you zoom in or zoom out, you can make a correlation appear more or less, uh, tight.
+25:10
+So, uh, leave it to the user and say, here is my my view that, you know, from my.
+25:18
+And if you want to explore that for yourself, just click the link. And that comes in interactive version and have fun with it.
+25:23
+Yeah. I'm not hiding anything away from you. Um, it also allows us to potentially, um, formulate visual queries.
+25:29
+So instead from typing, uh, that filter step in the visualization pipeline and saying, okay,
+25:41
+I'm only interested in horsepower greater than 75 or whatever you can actually through making an interactive selection,
+25:49
+uh, or sometimes also sketching is allowed.
+25:59
+I'm not going into that. Um, you can refine your data in a visual, interactive manner.
+26:03
+It gives you a possibility to enhance your visualization.
+26:14
+Yeah. So, uh, instead of having just a static screenshot to, I guess, document a result or an outcome, you can have this,
+26:19
+I guess, uh, user driven animation that they can go through, uh, to just look at it and convince themselves.
+26:30
+And finally, uh, it allows you to cater to diverse users and tasks.
+26:40
+Sometimes it's very hard for us to, uh, to estimate what the users will want to do with the visualization.
+26:46
+And we need to give them options. And that options require, um, interaction.
+26:54
+Sometimes if you do visualization, you will run into the issues of people saying, but we have a corporate identity,
+27:02
+you cannot just use whatever colors you like or we have certain traditions in our field.
+27:13
+We always use the rainbow color scale, etc. you cannot win the argument against that.
+27:18
+You cannot. It doesn't matter how much you show them the papers that you know, the rainbow color scale is bullcrap.
+27:24
+Uh, it's been studied to death. They won't believe you.
+27:30
+This is how we've always done it. This is right. And you are criticizing my whole field.
+27:34
+I'm not going to stand for that. Yeah, so what you need to do is you need to, of course, fulfill your customer's wishes.
+27:37
+But knowing that they are not optimal, you might have, you know, a little toggle or like a selector for people to choose other color scales, etc..
+27:45
+Right. Just in case they are not happy with the corporate design,
+27:55
+just in case they are not happy with the rainbow color scale so that you can say, okay, you know, I did not hide away anything.
+27:58
+I did not create a visualization that is subpar knowingly. Uh, but yeah, I gave both options.
+28:06
+So we're going to talk about visual information seeking for most of the lecture overview and detail techniques and focus and context techniques.
+28:16
+We talk briefly about multiple coordinated views and brushing and linking and then very briefly about tangible interaction for data visualization.
+28:28
+So here it goes. Overview and detail is this famous mantra by Ben Schneiderman.
+28:38
+Those of you who had taken have taken the Bachelor HCI course, he and all who will have seen this before and Ben Schneiderman.
+28:45
+The mantra is overview. First zoom and filter, then details on demand.
+28:55
+And that's not something that he invented or that he said, okay, this is how we should do it.
+29:01
+It's not a dogma, but he just has gone around and mid-nineties and looked at all the different visualizations and visualization systems out there,
+29:06
+and he said, okay, is there some commonality to all of them?
+29:14
+And he said yes to like a very, very large portion.
+29:18
+They all work for some reason. Using this workflow, you could say.
+29:22
+First, they present an overview of the of the data set.
+29:28
+Then they allow to zoom and filter in to kind of isolate the parts of the data set that are of interest.
+29:32
+And then you have the chance for details on demand,
+29:39
+which is usually kind of a tooltip thing or something where you click on a particular data item and you then get,
+29:43
+uh, get more details shown about that.
+29:49
+And that appears so often that there seems to be this seems to be some kind of a UI pattern in visualization that he codified into this mantra.
+29:53
+The two important aspects here are overview and details.
+30:07
+So this is all about at the same time giving the big picture and also allowing for the for the detailed picture, the small picture to arise.
+30:13
+How do we do this. And there are two different ways of doing this.
+30:24
+The first one is where you have overview and details separated from each other.
+30:28
+So you have one visualization that is the detail and one visualization that gives you the overview.
+30:34
+Huh? Here. Here's an example.
+30:40
+The so-called mini map where you have the overview visualization, the detailed visualization there in big.
+30:45
+And then you have an overview visualization that shows you the entire scope of the data.
+30:53
+Where's my mouse here, here the entire scope of the data.
+31:00
+And it has then this red triangle that shows you where within that overview, the detail view lies.
+31:03
+That's the first way where you have them separated from each other.
+31:15
+And then there is the combined version where you put the details inside the overview.
+31:18
+And this is then called focus and context. So you have a contextual area where the data is squished and abstracted away because it's not as important.
+31:26
+And then you have the focus area where you have the um, where you have your main contents that you are interested in.
+31:38
+Here is an example. Right? Again, a map. Right here we have a focus area in which we can see all the buildings and everything in detail.
+31:48
+And then it gradually becomes more and more abstract as we go away from the focus area into the into the context area.
+31:58
+And of course, the important aspect here is that you can move that focus area.
+32:08
+Yeah, this is interactive. So if you are becoming interested in a different region of that city, then you just move that around.
+32:14
+The different ways in which you can embed, uh, the detail region or the, the focus region into the context.
+32:28
+Here are three different transfer functions that you can use in particular with
+32:36
+respect to the border where the focus region kind of meets the context region.
+32:40
+You can just cut it away as you see here on the left.
+32:48
+This would be more like a magnifying glass, right? You put this in at the border of the magnifying glass.
+32:52
+Then something else appears, right. So there is no continuity between the focus and the context area.
+32:58
+Then you have a fisheye. This is where instead of having a, I guess, a linear distortion throughout the entire focus region you have,
+33:07
+you can imagine it as if kind of a semi sphere sitting there on top of the underlying base visualization.
+33:17
+So it, it gradually, uh, it gradually merges with the context area.
+33:24
+But in the center of that focus area it gives your highest detail.
+33:31
+The issue with the fisheye, of course, is that it heavily distorts, uh, the, the underlying visualization.
+33:37
+Yeah. So it introduces this fisheye distortion that's not really there.
+33:45
+So that's why here in this particular paper, they then came up with this combination where they have a region in the center that is flat,
+33:51
+so to speak, right where we have all the same distortion, and then they have like a,
+34:00
+a region around that flat region that then kind of smoothly, uh,
+34:06
+interpolates towards the context region so that you still have this continuity, but in the center you don't have that distortion.
+34:13
+Yeah. So there are different ways of going about this.
+34:22
+And when you do a focus and context visualization, this would be one of the design decisions to think about.
+34:25
+How do you want to actually scale this focus area.
+34:34
+Good. Let's talk about overview and detail techniques first though. So we have overview in detail.
+34:43
+We have focus on context overview and detail. You remember the mini map.
+34:48
+Yeah we have overview and detail separated from each other.
+34:53
+They are not embedded into each other. And now there are two ways in which the separation can happen.
+34:56
+The first one is spatial separation. That's what I just showed you, right?
+35:05
+This is an overview in detail. Have different views, different visualizations.
+35:09
+For example that mini map. And that is a very common UI technique.
+35:14
+Here in the presentation software you'll see that I have a mini map right.
+35:20
+So I have here my overview on the side. And then I have here my detail view.
+35:25
+Yeah the same for gaming right here.
+35:32
+Strategy game. Uh you have an overview down here.
+35:36
+And you have the detail view here. Spatial separation.
+35:40
+What's important is that you do not necessarily have to use the same visualization technique for overview and detail.
+35:46
+So here you have in the detail view in network visualization, right?
+35:55
+Nodes and edges connected with each other.
+36:00
+The overview visualization is a pie chart, though, that gives you an overview of all the different things that happen here.
+36:03
+And then you can, I guess, select and click on some of these to kind of bring these nodes or clusters out or whatever it is.
+36:10
+Right. So you can be playful with this. You don't have to uh, kind of stick to the same visual metaphor even.
+36:17
+That's one that's the minimap. The other one is the temporal separation.
+36:31
+So here we also have overview and detail. But they are not separated spatially, but they are separated in time.
+36:38
+And that's what we call zooming. So you look at the big picture.
+36:46
+And then in order to get to the detail view Zoom in.
+36:53
+Zoom in. Zoom in. Zoom in. Zoom in. Zoom in. Time passes.
+36:58
+Oh, you see the details? But then the overview is gone. If you want to go back to the overview.
+37:02
+Zoom out. Zoom out. Zoom out. Zoom out. Zoom out, zoom out.
+37:08
+The overview spec. But then the detail is gone. Yeah. So you have a temporal separation between the two instead of a spatial separation.
+37:11
+These are the two different ways in which you can realize overview and detailed techniques.
+37:20
+So zooming uh, is uh, I guess not really.
+37:27
+Uh, for those who have never seen a zoom, I brought one, but, uh, it is uh, uh, I guess, uh, in this day and age, a little self-evident.
+37:32
+So this is what you do. Usually the zooming is combined with the panning I'm going to talk about this is now.
+37:42
+So in order to think about zooming and panning.
+37:52
+Uh, for now. And Peterson came up with this kind of diagram, the space scale diagrams.
+37:57
+So on the, I guess, x and Y plane, you have your view, your screen extend x and y as you would draw your visualization.
+38:06
+And then in the vertical direction the z axis here it's called the p axis or z axis.
+38:17
+I'm not really sure what what this is all about doesn't really matter. It's not about the, um, the letters there.
+38:24
+Right? That's your zoom level. Yeah.
+38:30
+So you can zoom out, zoom out, zoom out, zoom out.
+38:33
+Then you at the bottom. Yeah. Things become really small because you have zoomed out so far.
+38:37
+Or you can zoom in, zoom in, zoom in, zoom in, and things become really large.
+38:43
+Uh, that's what you have at the top. So we can use these diagrams now to position our zooming and panning operations.
+38:48
+So let's say this is our view frustum. This is our screen space that we are currently seeing.
+38:58
+So we're seeing this portion of the visualization there of this view I can zoom out to see more.
+39:05
+Yeah. So you see that the view can then capture more of the underlying visualization because it becomes smaller and we can fit more into the screen.
+39:15
+So zoom is a translation of the viewing window along the v axis.
+39:25
+And a pen is a translation of the viewing window along some vector along this u1 u2 viewing space.
+39:35
+When I guess. Working with zooming and panning.
+39:49
+We don't really like to draw these 3D diagrams, which is why there are these, I guess, very common simplifications in 2D.
+39:54
+So the x axis is your old u1 u2, right?
+40:07
+This is your drawing space. And then the axis that goes uh, the y axis you could say is then your zoom level.
+40:11
+So a pen would stay on the same zoom level, and you are just moving the view from one side to the other.
+40:19
+A zoom would, uh, translate the viewing window along one of these rays there that comes, that shoots out of the origin.
+40:26
+Now, why am I telling you all this? Because now you have the building blocks to build something really phenomenal.
+40:40
+And that is called smooth navigation.
+40:46
+And what smooth navigation does is now that we have the way to reason about zooming and panning, we can do cool stuff.
+40:52
+For example, we can combine the two into one and that's what they do here.
+41:02
+So one issue that they came up with and that's kind of highlighted here is so they want to go
+41:09
+from this this view space here or this this this sub space of the view space here to this one.
+41:16
+Usually what you would do is you would pen, you would pen and pen and pen and pen and pen until you're there.
+41:27
+The issue with this penning is there are two issues with this penning. One is.
+41:34
+It's super boring because I'm going to look at stuff that I'm absolutely not interested in.
+41:41
+Right. In order to pan. From here to here, I have to go through here and here and here.
+41:48
+And I don't care about this. Right. This is flyover country.
+41:55
+This is. I want to go from here to there. I don't want to see what's in between, I don't care.
+41:58
+Yeah, but you can also not just take the user and kind of, uh, beam or transport them over to the other because then they lose their context.
+42:03
+They don't know how. How far did I go? Which direction did I go?
+42:15
+How did I end up here? How is the new view related to the old view?
+42:19
+No idea. So you can't do that either. So what Fenwick and Louis came up with here is.
+42:23
+Well, instead of panning from here over to here, let's at the same time zoom out until we are here at the middle,
+42:30
+right between the two, and then zoom back in again.
+42:43
+And you can see this here. So we start here and they start already panning.
+42:48
+They pan pan. Pan pan pan. But while they are panning they also enlarge the viewing region.
+42:56
+Yeah they are zooming out and they zoom out until the point.
+43:02
+And this is important. This is the point of return when both the origin and the destination are in view.
+43:07
+So you have this one rectangle here, the last black one that still shows the origin, but for the first time also shows the destination.
+43:15
+And that's the point where they then start zooming in again, reducing the size of that rectangle all the way to only show that destination.
+43:27
+The beauty is, I'm not looking at stuff that's boring.
+43:38
+I'm always seeing something that's interesting, either the origin or the destination, but I know exactly how they relate, I know.
+43:42
+Yeah, it's kind of a fly out and fly back in again. So this is all very theoretical.
+43:49
+Let me show you a video here. So this is a graph visualization.
+43:56
+What you will see in a moment is that they zoom into one part of this graph, and then they do the smooth navigation to another part of that graph.
+44:02
+Yeah. So let's start this. So they zoom in.
+44:10
+Okay. Now we see some details here. Now we want to zoom. We want to go to some other place in the graph.
+44:20
+So they choose this in this magic eye view there at the top you click that and zoom out and back in again.
+44:26
+Yeah very slick. And again zoom out and back in again Yeah.
+44:34
+You see that in this particular case,
+44:47
+they chose not to zoom out all the way until both destination and origin are visible, but just to a certain degree.
+44:48
+Which makes sense because this is a graph. Everything is connected to everything else.
+44:57
+You still get kind of how things belong to each other. Right. But it gives you a very nice way of navigating this large information space.
+45:01
+And that's only possible because we now have these space scale diagrams that we can kind of reason and construct these ways of navigating the space,
+45:10
+which was not possible before. Good.
+45:19
+And I think, yes, we'll take our break now until 10:17.
+45:25
+And then we start with navigational cues and let's get started again.
+45:31
+So one quick comment about this here.
+45:38
+Just to kind of reiterate, you see here that yes, we had zoom and pen,
+45:43
+but that does not mean that you cannot offer overview and detail also in a spatially separated form.
+45:49
+On top of that, and you can also see here an example for how the overview uses a different visualization technique than the detail view users.
+45:55
+Yeah. So just to kind of get back to these points from the beginning.
+46:06
+Now one issue that you know what's going on here, one issue that you will run into is that when you are panning, you are lacking navigational cues.
+46:12
+If there is no overview to show you where you currently are.
+46:25
+How would you know in which direction to pen so that you can actually bring out something interesting about the data?
+46:29
+And this is where this radar view comes in a four sided panning.
+46:37
+As a Christian, Tyminski calls it here. Basically, what they do is so this is the visualization you're currently looking at.
+46:45
+And you see there is a lot of meat lying around here, but you don't see that that's off screen.
+46:54
+How do you know that this direction is worthwhile to pan into? Well, you start panning in one direction.
+47:00
+And then what this visualization is for sighted panning does is it projects the
+47:06
+nodes that are about to come into view already onto the border of the view,
+47:13
+so that you get a preview of oh, this is going to happen there.
+47:19
+So you would notice if you pan in this downward direction here, there is nothing being projected here because there is nothing lying there.
+47:23
+Yeah. But here there's a lot being projected. So you know, okay, there is, there is some meat.
+47:31
+There is more data in this direction. It makes sense to pen in this direction.
+47:36
+And to take a look at this four sided panning as a cue to help the, I guess,
+47:40
+the person interacting with the visualization to know whether it's worthwhile and in which direction it is worthwhile to pen.
+47:50
+We run into a similar issue with zooming.
+47:58
+Here is a time series, and this time series looks, well, rather unspectacular.
+48:04
+Only thing is that what you see here are about a million time points.
+48:14
+Yeah. Let's just, I guess for the sake of simplicity, say that we have here maybe a resolution of a thousand pixels across.
+48:20
+That would mean that you have roughly 1000 time points per pixel.
+48:31
+So the solution is of course, zooming in.
+48:41
+But where does it make sense to zoom in? Where should we zoom in?
+48:45
+You can't zoom into each individual pixel and bring out its 1000 pixels underneath the sub pixels.
+48:51
+The time points there just to see if there's anything there. Oh no, there is no next pixel.
+48:57
+Oh no, there is next pixel. So you will again need some navigational cue to help you to figure out where is it actually worthwhile to zoom in to.
+49:02
+And what LulzSec and colleagues suggest here is to do the following.
+49:15
+You take the overview. So your time series, in this case at the coarsest scale.
+49:23
+And then you take your overview or you take your data In the zoom end version, the finer scale, and then you compute their differences.
+49:31
+And when there are differences, you annotate them in the coarser scale to say, hey user, look at this part here.
+49:45
+There. It makes a lot of sense to zoom into, because you will discover something that is currently not visible in this coarser scale,
+49:54
+but will become visible once you go into this finer scale. So they look at the difference between the zoomed in version and the current version,
+50:01
+and if that difference is big, they put some annotation onto the visualization to say zoom in here, zoom in there.
+50:11
+It's really worthwhile. You will discover something that's currently, you know, not there.
+50:18
+So how does that work in practice? Here are two time series.
+50:23
+And first we compute characteristic points.
+50:30
+Characteristic points in this case are just points where. Whenever there is a change in slope.
+50:34
+In this particular case, you can have other ways of doing that.
+50:40
+And then these characteristic points in particular one from the finer scale are mapped onto the coarser scale,
+50:45
+subdividing our time series there in the same intervals that they are subdivided in the finer scale.
+50:53
+And then you use a symbolic representation of the slope.
+51:03
+So when the slope is positive, we use a one.
+51:09
+When the slope is negative, we use a minus one. And then we compare the difference in signs between them.
+51:13
+So whenever the finer scale and the coarser scale are both upwards slope.
+51:22
+Fine. Same sign. Nothing to see here if they are both downward sloped.
+51:26
+Same sign. Nothing to see here. No big difference.
+51:33
+But if one going is up and the other one is going down or vice versa, then we have a difference in sign and this is where we then put this one there.
+51:36
+So coming back to our example here, in this case it's easy because our course slope is always going up.
+51:45
+Which basically means that any little interval at the finer scale that also goes up gets a zero.
+51:54
+And any interval that goes down gets a one.
+52:02
+All right. Now the issue is of course, that we cannot show this at this granularity because we are looking at this.
+52:08
+This is maybe just one pixel here right. This is this is the zoomed in version where we have all the full details here.
+52:18
+But at the current scale we are looking at this might just be one pixel.
+52:23
+So how do we deal with that?
+52:26
+Well, we add up all the ones, all the differences in sign and get a little histogram over the entire time series at the coarser scale.
+52:28
+And instead of showing this as a bar graph, we use this a one dimensional heatmap where we have.
+52:46
+Then just two, each pixel becomes one color, and the more intense the color, the more differences are underneath.
+52:53
+And we don't do this just just a moment. We don't just do this for one zoom level.
+53:04
+So for going in one level.
+53:10
+But we actually do this then for the next zoom level and for the next zoom level and for the next zoom level, so that we get this stack of,
+53:12
+uh, of colored regions that shows us also at which depth within that scaled space at which zoom level can we expect something to pop out?
+53:20
+Whatever these differences may be? Yeah, that's what it is.
+53:34
+Not shown here. We still have to go in and explore, but we know that there is something happening there.
+53:37
+Now, what's the question? Um, yeah. So these heatmaps measure the absolute number of divergences.
+53:42
+Yes. The original pair of -30 direction or just the frequency?
+53:49
+Yes. The number. Uh, you can spice that up and look at the actual difference in slope and whatnot.
+53:54
+It's all possible in our experiments. It hasn't really made a huge difference.
+54:03
+Uh, so this simple metric is usually enough, but at least in the software that we had.
+54:09
+You could switch that out for more complicated things, but, uh, you don't need to overcomplicate it.
+54:15
+So this is how the result looks like. So you have time series there a line chart up top, and then you have this, uh, what is it?
+54:23
+This, uh, display down here, you can see what your current zoom level is.
+54:34
+That's kind of indicated here with this little arrow and the line that might not be as visible as it could be.
+54:40
+And you can also see here red and green colored. Yeah.
+54:48
+I'm sorry. Colorblind people. Uh, red and green colored, green zoom levels means that no data is lost.
+54:52
+Yeah, we can still see everything. Red means this is in subpixel range.
+55:01
+This is basically so far down that we cannot see that anymore.
+55:06
+We really have to make the, uh, make way to, to get this out.
+55:11
+So when you look at this display down there, is there anything that strikes your fancy?
+55:17
+Where would you zoom in when you look at this display at these colored bands.
+55:24
+What would you say? Maybe right before the spikes. Do you see how this is the area that is most dancing genius?
+55:30
+Yeah. There is, uh. If you look closely, whenever there is a spike in the time series, there's also a spike down there in these colored bands.
+55:38
+This is the anticipation for the spike. It's not really.
+55:53
+No, they actually coincide. It's at the same point where the spike is up top.
+55:57
+There's also the spike at the bottom, which means there's something going on on these spikes that we currently are not seeing.
+56:01
+So what we are seeing here actually is a, uh, for the bioinformatics among you, this is some kind of a, uh, chemical reaction that's being simulated.
+56:11
+And we have two reactions here. We have a formation of a certain chemical compound.
+56:25
+And we have a dissociation of that chemical compound. So when what you see here is this line is the concentration.
+56:31
+And you see how the chemical compound, the concentration is building up up, up, up, up all the way to the spike.
+56:38
+It's really getting high, the concentration. And then at some point the dissociation reaction takes over and is kind of dissolving the compound again.
+56:44
+And then the whole thing starts in you and then it's building up, up, up.
+56:53
+And then the dissociation takes over and yeah, until it's down in this, uh, valley here.
+56:56
+And then, uh, the formation starts again. So this is what we are seeing.
+57:05
+And usually at least the people we were working with, they were just taking this at face value and saying, okay, this is how it is.
+57:10
+Uh, yeah. We said, no, there is more to the picture, right?
+57:18
+They never bothered to zoom in because they didn't know where to zoom in. But if we actually zoom into one of these peaks,
+57:22
+we can see that these peaks are not clear cut tipping points at which they appear in the overview in the zoomed out view.
+57:30
+But we see that there's actually this wall raging there at the top of these peaks,
+57:39
+where the association and the dissociation are still fighting with each other until at some point the dissociation wins and then it goes down again.
+57:44
+And this behavior they didn't know about, they didn't spot because they didn't know where to zoom in and actually look for or what to look for.
+57:53
+Right. It looked clear cut on the overview. So what's more to ask? So this is where these navigational cues come in.
+58:03
+They can pinpoint to regions in the data that are useful for zooming in Another possible master thesis project, by the way, or ten ECTs project.
+58:10
+No one has ever taken this technique and generalized it to 2D visualizations.
+58:27
+Yeah, so it would be really interesting to go from line graphs to scatter plots or bin scatter plots, or to go to tree maps or something like that.
+58:34
+Right. No one has ever done that. So, uh, if you feel like this is your calling, then, uh, let me know.
+58:45
+All right, so much for overview and detail. Now focus on context.
+58:54
+There's a question about, uh, when we go from the smoother graph with higher peaks to the one with more jagged peaks.
+59:00
+Yeah. The point that we're trying to drive home. What do we mean, drive home?
+59:11
+What? What are we trying to like? It's just the scale that we're focusing on that at the lower resolution we have.
+59:18
+Yes, at a lower resolution there. You cannot observe certain behaviors of this simulated reaction,
+59:28
+chemical reaction that only become visible at finer levels of the, uh, of the scale space.
+59:37
+Yeah. Mhm. So focus on context.
+59:45
+We recall overview in detail was about having things separated.
+59:54
+Focus and context is about having them combined with each other and common ways of combining.
+59:59
+Yeah. Here for example in one direction for a for a matrix display.
+1:00:07
+Uh, that's the table lens. Here's another one.
+1:00:14
+Two directions. Here's another one. What you will find usually for these focus and context techniques is in order to make room for the focus region,
+1:00:19
+we somehow need to squish the context region.
+1:00:28
+We need to make space for the focus region to actually show what we want to show in full detail.
+1:00:33
+And you can see that down here where I guess it looks I mean,
+1:00:39
+it could look like almost like a regular spreadsheet application only you only
+1:00:44
+get the spreadsheet cells with the actual values shown for the focus region.
+1:00:50
+And then in the context region, we only have a one pixel line per row, and we color code the value in each cell using two tone pseudo coloring.
+1:00:56
+Yeah. So you can see he has no color legend given.
+1:01:16
+But you can then determine from how much orange or yellow or how much red and orange, etc. there is in one, uh,
+1:01:19
+in one cell, you can kind of pinpoint how high or low that, um, uh, that value is that that's underneath there.
+1:01:28
+If you want to inspect it, you can of course, move the focus region up to bring the values out immediately,
+1:01:39
+which would then turn these values that are currently shown here in focus again back into this one pixel line.
+1:01:45
+So we squish all the rows of the spreadsheet into one pixel so that we can have space here for this focus region to show all the details we need.
+1:01:53
+So that's a one dimensional, uh, focus and context here is a two dimensional focus and context.
+1:02:06
+The rectangular fisheye view Which is not necessarily a good idea for maps.
+1:02:11
+Uh, because maps don't tend to have very regular, uh, structures, except maybe for,
+1:02:20
+uh, street maps in the, in the US, where you would have a very regular grid like, uh,
+1:02:28
+street layouts, but otherwise it introduces a lot of distortion to make these strange,
+1:02:34
+um, these strange distortions there with a, with, with these rectangular regions.
+1:02:40
+But it can also go the other way around. Here is a fishing map or a fisheye view.
+1:02:47
+Yeah.
+1:02:52
+Fisheye distortion with the, uh, focus region here in the middle being being blown up, so to speak, enlarged and then everything else being squished.
+1:02:52
+But of course, for this metro map that they have here, it doesn't make sense because the otherwise nicely designed straight lines become suddenly,
+1:03:01
+uh, awkwardly curved, etc., which makes it extremely hard to read off.
+1:03:10
+Yeah, so for Metro maps it would actually make sense to use something like the rectangular fisheye view instead,
+1:03:15
+but all have the same principle, right? They squish the context so that they make room for the focus region.
+1:03:23
+Again, the difference here. Side by side we have overview in detail on the left spatial separation.
+1:03:31
+We have the mini map here. Right. So we have the overview in the small inset there.
+1:03:38
+And then we have the detail in the larger view whereas focus and context is shown here.
+1:03:43
+So here what they have done is what we have seen before in this,
+1:03:50
+this I guess magnifying glass like way of putting the focus inside the context by just cutting it off at the border.
+1:03:55
+There's no continuity here. Yeah. And then you can move this around this region to kind of look at other places.
+1:04:04
+Here. Another example of Christian Tyminski using it for a tree view.
+1:04:15
+Yeah. So a standard, uh, interface element in UI design, uh, where you have a long tree view with a lot of entries.
+1:04:21
+And in order to browse the tree view, he uses a one dimensional fisheye distortion so that those parts of the tree that are currently in focus,
+1:04:31
+um, are highlighted or enlarged, and the other ones are kind of squished because they are so far away that you don't care anyway.
+1:04:41
+If you want to bring them up, you just move that focus region up there. Here is the table lens again in big this time.
+1:04:48
+And here you see also the two tone pseudo coloring coming out quite nicely.
+1:04:58
+One Realization of focus on context techniques that is probably the most common one are interactive lenses.
+1:05:07
+So. Interactive lenses are focus regions that you put on top of a base visualization that you can then move around and within that lens.
+1:05:17
+So the base visualization is your focus, your context. And whatever happens in that lens is then your focus region.
+1:05:29
+And uh, lens consists of I mean, a lens can have different shapes.
+1:05:38
+It doesn't have to be round. It can be basically arbitrarily shaped.
+1:05:46
+Usually it is round or rectangular. Uh, it does not necessarily have to contain the base visualization in that lens.
+1:05:50
+You can also show an entirely different visualization. Yeah.
+1:06:01
+Remember the overview and detail where I told you that in the overview you can have a different visualization as in the detail.
+1:06:04
+The same is true for focus and context. The focus visualization does not have to be the same as the context visualization.
+1:06:10
+Now you can embed a completely different visualization there. You can define what's going to happen at the border of that lens.
+1:06:17
+Should it be. We already discussed this. Should it be a smooth transition towards the context?
+1:06:27
+Or should there be a hard cutoff or what's going on there?
+1:06:32
+And what's also possible is not just to have a different visualization in here, but also to have completely different processing in here.
+1:06:35
+Let's say you have maybe a clustering algorithm, a local clustering algorithm that runs in that lens.
+1:06:45
+So you move that lens over scatter plot and whatever sits inside that lens, whatever points it inside that lens,
+1:06:54
+they get clustered and you get them kind of show them what's going on there.
+1:07:01
+So you can even have these computational lenses that are not just different visualizations at different,
+1:07:05
+uh, at different, um, I guess orders of magnitude in terms of how big or large you show something.
+1:07:13
+But, uh, it can be something entirely different, like an added processing step that happens inside that lens.
+1:07:19
+Here are a couple of lenses that you will find in the wild.
+1:07:29
+Um, this one here is, uh,
+1:07:33
+the classic where you have a timeline and you squish basically everything that's not inside that focus region to the left and to the right.
+1:07:37
+Uh, here we have a lens. We're going to look at something like this in just a moment.
+1:07:46
+This is a different lens here. What this lens does is, as you can see here in this network visualization,
+1:07:51
+it kind of bends around all the edges that have nothing to do with the nodes inside that lens.
+1:07:58
+Yeah, because they will just clutter the view inside the lens.
+1:08:06
+Uh, so why not kind of route them around the lens?
+1:08:11
+Uh, here's one of these computational lenses. We will.
+1:08:17
+I will show you an example of this in the, uh, I believe in the, uh, time series or time visualization lecture after the break.
+1:08:20
+This here is a sampling lens. Yeah.
+1:08:30
+So imagine you have a highly over plotted, highly cluttered visualization, as here with all these lines where you basically don't see anything.
+1:08:33
+What the authors here propose is to have this lens that you can adjust.
+1:08:42
+I only want to see 3% of the data inside of the lens, or 5% or 10%, whatever it is.
+1:08:48
+Uh, to kind of get a better idea of what's happening. So that's not so much data in there.
+1:08:53
+Here is an eccentric labeling lens.
+1:09:00
+So you move that lens around and then the points inside that lens get these eccentric labels here being shown on the side.
+1:09:03
+So that's another interesting idea because in the end this is just the context region, right.
+1:09:14
+The context region is not that important.
+1:09:20
+It's just there to provide context and to know when I move the lens, what you know, which direction to move it in and what will happen.
+1:09:21
+So I might also use it to place labels without cluttering what's inside the lens.
+1:09:28
+So just a couple of different ideas of what lenses can do.
+1:09:34
+Yeah. In the lower left one even being overlaid on top of the.
+1:09:40
+Yes, yes. So you see, the spaghetti plot is running in the background very faintly here.
+1:09:45
+And then there is some normalization or, uh, correlation coefficients or whatever it is that they compute here for this underlying.
+1:09:51
+Yeah. Uh, data and show this then in this lens.
+1:09:59
+How to think about lenses. We like to think about lenses as parallel visualization pipelines.
+1:10:09
+So we have our visualization pipeline for the base visualization that you see here in gray.
+1:10:18
+And then we can have lens pipeline that takes data from any of the stages of the base visualization,
+1:10:24
+and feeds back its output to any of the stages of the base pipeline.
+1:10:35
+And that lens pipeline is a little visualization pipeline in itself, because we have a little visualization inside of that lens as well.
+1:10:42
+What's the upside of modeling it in this way that our lenses are visualization pipelines by themselves.
+1:10:53
+Like in terms of software architecture, software engineering, what would you say?
+1:11:07
+Well, I was thinking it helps with visual analysis and task selection.
+1:11:14
+From a software engineering perspective, I guess it's almost like two separate projects to help each other.
+1:11:20
+Why does it make sense to have the lens pipeline or to to model the lens as just another visualization pipeline?
+1:11:29
+The reason is that it allows us to stack lenses. If a lens is just a visualization pipeline by itself.
+1:11:46
+I can just add another lens on top of that because the a lens always plugs into a visualization pipeline,
+1:11:54
+but it is a visualization pipeline by itself, so I can stack another lens. And Netherlands I can combine lenses with each other.
+1:12:00
+And here is an example of that. Two lenses that you will see in the following video.
+1:12:08
+One is a what's called a local edge lens.
+1:12:15
+So here within that lens body, only the edges leading up to nodes within that lens body, that lens region are being led through.
+1:12:19
+Every other edge is being cut on the border. It's not being shown here.
+1:12:33
+Here is another edge. That's the lens. That's the so-called bring in neighbors lens.
+1:12:39
+What that does is the moment you hover over a node, it will bring in the nodes of these neighbors,
+1:12:44
+even if they are off screen and place them proportional with the furthest away on the border of the lens, and then the others somewhere in between.
+1:12:52
+And that's what you will see in this beautiful video here.
+1:13:05
+Give me a second. So it's a little older.
+1:13:09
+So we have what are the edges of this vertex. So we can do the local edge lens.
+1:13:13
+We hover over here and we only see the edges relating to the nodes in the lens region.
+1:13:20
+Okay. So far so good. No that's it.
+1:13:34
+No. There we go. What are the neighbors of this vertex.
+1:13:45
+So now comes in the bring in neighbors lens.
+1:13:49
+So initiating the lens here and then moving it over the node and you see how it attracts the neighbors.
+1:13:53
+Even if they are off screen, they come into the view. And then Christian is moving the.
+1:13:59
+The lens. And you see how it then brings in other neighbors, uh, into the view.
+1:14:07
+So you can explore these without having to pen and scroll all the way.
+1:14:13
+Yeah. So you see there, in some cases, as he writes here, the neighbors are attracted too much.
+1:14:18
+So you have this cluster of nodes in between. So what he now does is he combines the local edge lens,
+1:14:24
+the bring neighbors lens and also fisheye lens to kind of distort the view a little so that they are not all cluttering in the center.
+1:14:32
+And this is the lens you're seeing here now is a composite of three lenses that all kind of, uh, stack into each other or stack on top of each other.
+1:14:40
+Uh, and their lens functions are being combined. Yeah.
+1:14:51
+And that's why we model lenses as visualization pipelines by itself.
+1:14:54
+It seems a bit like overkill, but it allows us to do this.
+1:14:59
+Stacking of lenses. Good.
+1:15:04
+Multiple coordinated views. Multiple coordinated views is what some people might call a dashboard.
+1:15:11
+Uh, so you have the same data being shown in different ways in this, in this visualization.
+1:15:21
+So here there are nine different ways.
+1:15:30
+If you count the, um, the data table at the bottom, if you don't count it, it would be eight different visualizations.
+1:15:32
+And it's all the same data. And these are not just multiple views, but these are multiple coordinated views.
+1:15:40
+Because in interaction in one of these views will also affect changes in all of the other views.
+1:15:48
+So when they select, as you can see here in this histogram, if they select these three histogram bins and make them read the data,
+1:15:55
+items that fall into these three histogram bins will also be highlighted in
+1:16:05
+the scatter plot in this parallel coordinates plot in these two line charts.
+1:16:10
+Yeah. So you can see immediately where these data items lie.
+1:16:15
+And that works across all the different views. That's why coordinated.
+1:16:19
+When and how to use multiple coordinated views.
+1:16:27
+The first rule is the rule of diversity in you use multiple coordinated views in case you have many attributes.
+1:16:31
+Yeah, you have maybe a data set with a dozen different attributes that you can all squish into one view,
+1:16:41
+but you need different views to bring these all out different purposes?
+1:16:46
+Yeah. One is for finding outliers, one is for finding correlations, etc. or even different users.
+1:16:51
+Yeah, you may have different users here. The manager may look at a different view in the same dashboard then the engineer is looking at.
+1:16:57
+So you provide multiple views for your different types of users.
+1:17:06
+You have the rule of complementarity. So you want your multiple coordinated views to show different aspects of the data.
+1:17:14
+Yeah. You don't want just to repeat the same information in a different visualization.
+1:17:23
+That's just a waste of space, right? I mean, ideally you already have designed the perfect visualization for a particular combination of attributes.
+1:17:28
+So why do it again and again. Right.
+1:17:36
+No. You show something else. Rule of decomposition.
+1:17:40
+You use multiple coordinated views where you break down complex data into manageable, smaller, understandable parts.
+1:17:47
+In particular, if you have a lot of cross correlations between the different attributes,
+1:17:57
+understanding all of this in like 1 or 2 charts is extremely complicated.
+1:18:03
+Yeah, you would have to put a lot of. So let's say you have a scatter plot.
+1:18:07
+And in that scatter plot you also adjust the size of the points.
+1:18:12
+And then you put color on it and then you put different shapes on it, and then you have labels and whatnot.
+1:18:15
+It becomes really, really unwieldy.
+1:18:20
+But instead you just break it up into smaller, manageable parts and let the user inspect them individually, but in a linked fashion.
+1:18:22
+Right. So when they make an interaction in one, it translates over to the others.
+1:18:31
+Rule of parsimony. You of course, don't want to use multiple coordinated views when a single view suffices, right?
+1:18:39
+So you don't want to use this to make your data look unnecessarily complex or complicated.
+1:18:47
+So if one view is good enough, then it's good enough. Rule of space time resource optimization.
+1:18:56
+The resource is saved by multiple coordinated views should outweigh their costs because they come at a cost, right?
+1:19:06
+Because the more views you put onto your screen, the smaller they become,
+1:19:12
+which means that the user has to do more zooming, more panning, more, you know.
+1:19:18
+So you need to kind of way this.
+1:19:23
+Right. Uh, is it really worth adding two more views and squishing all the other views that are already there into even smaller spaces?
+1:19:28
+Or is it good enough as it is? Rule of self evidence.
+1:19:37
+the relations between the views should be clear. That's not always easy.
+1:19:44
+People have gone so far as that. They have actually made these relations explicit by using these links between views.
+1:19:51
+So if I select a data item in one view, it will not just be highlighted in the other views, but there will be links connecting them so that I see.
+1:20:00
+Ah okay. This is the change I just effect. This is what happened here.
+1:20:10
+Rule of consistency. That's a tough one. Yeah. You want a consistent interfaces and encodings across multiple coordinated views.
+1:20:18
+Yeah.
+1:20:27
+So if you use for one variable, one color in one of these views, you should use the same color in all the other views for that particular variable.
+1:20:27
+If one of these views does the zooming in by taking the scroll wheel of the mouse and turning it this way.
+1:20:38
+You don't want another view. Where this is zooming in is exactly that way.
+1:20:47
+Yeah, but that could happen if you use different libraries for creating these different views.
+1:20:52
+So that's something to be mindful about. And finally, the rule of attention management.
+1:20:57
+That's a hard one to guide the users focus to the right view at the right time.
+1:21:06
+So that means there should be a workflow to follow.
+1:21:13
+And based on that workflow you kind of show the user, okay, now this might be the right view for you at this particular time.
+1:21:17
+Yeah. Here is the overview. You might want to have a larger overview and then smaller side views in the beginning.
+1:21:24
+And then as the user progresses through the visual information seeking, then the detail view becomes large and the overview becomes small on the side.
+1:21:31
+So these are kind of give you a bit of a, uh, I guess a guideline of when to use multiple coordinated views.
+1:21:42
+What you need to do often is to reduce the data complexity a bit.
+1:21:52
+And there are different ways of, of of of doing this.
+1:21:58
+Yeah. Not just to guide the user's attention, but also to make the large data set fit these smaller views.
+1:22:03
+Highlighting would, of course, be a clear guidance mechanism to to say to the user, okay, this is what's important.
+1:22:10
+Now, this is what has been selected in one view, now is being highlighted in the other.
+1:22:17
+You can also accentuate or dim uh, the nodes that have not been selected or you can just filter them out.
+1:22:22
+Information hiding is, uh, a very strong concept that in the same way as we cut away the edges in the local edge.
+1:22:31
+Uh, lens? Yeah. There was also information hiding.
+1:22:40
+We do the same here. If I select a certain data items in one view, that could mean that I'm not interested in all the others.
+1:22:45
+So let's just remove them from all the other views and only show these selected ones.
+1:22:54
+So different options. Uh, depending on, I guess, how much you want to to remove or accentuate the non selected items.
+1:22:59
+An important concept in multiple coordinated views is brushing and linking.
+1:23:15
+Brushing and linking means I select something in one view and it will also then be popped up in the other views.
+1:23:19
+And here you will see a short sequence from a video from a tool that's called my brush and what my brush does.
+1:23:26
+It's a very powerful, I guess selection tool because it does not only allow one selection, but it allows to define multiple selections.
+1:23:35
+So you can, if you are interested in one subset of the data, you can say, okay, I select that and I give that the color green.
+1:23:43
+And then you're interested in another subset of the data. You say, okay, I select that as well.
+1:23:51
+And I give that the color yellow. And then you can see how these selections align with each other or whether they are side by side or what's going on.
+1:23:55
+So you don't just have one possibility of bringing something out, but you can define your own selections.
+1:24:02
+And here is a quick example that shows that. Let's see.
+1:24:09
+Yes. Finally, to show the complexity of queries possible with my brush, we show an example from a my brush session with sports enthusiasts.
+1:24:15
+The six views here show data on the 50 most valuable players in the FIFA video game series.
+1:24:24
+Here, the participants were trying to decide who could replace Fabregas if he would leave his current club, Chelsea.
+1:24:29
+After highlighting all Chelsea players,
+1:24:38
+they decided to create a brush in view six to highlight all central midfielders and link that brush to views two and five.
+1:24:40
+They then created another brush in view, two that highlighted all players with similar or higher attacking skills than Fabregas.
+1:24:48
+They used an orange outline so that they could see the intersection with the green brush in view.
+1:24:56
+Five that highlights the central midfielders. Only two players are highlighted by both brushes, Fabregas and Rodriguez.
+1:25:00
+The participants then decided to create two brushes, one for Fabregas and Brown and one for Rodriguez in purple,
+1:25:09
+and connect both brushes to all views so they could easily compare the players.
+1:25:16
+They finally decided that Rodriguez was the most suitable replacement, as he is faster than Fabregas and receives a similar wage.
+1:25:21
+All right, so just to give you a bit of an idea of what you can do with this linking and brushing.
+1:25:29
+I can use that as a as an analytic tool, even, uh, just having these different selections.
+1:25:35
+Good. Then finally, for the last, I guess a few minutes.
+1:25:44
+Tangible interaction. And that's a little out there.
+1:25:50
+Tangible interaction. Uh, just to connect it with what you already saw here is a very nice project where they have tangible lenses.
+1:25:54
+So everything you just saw about lenses, only that they actually 3D printed little, uh, circles, so to speak,
+1:26:06
+from conductive materials so they can put it on a tabletop display and move these lenses around.
+1:26:16
+And the beauty of these is you will again see the stacking of the lenses, right?
+1:26:22
+So they have lenses of different size, and they can stack one lens inside the other to combine their lens functions, as you had seen this before.
+1:26:26
+For the network visualization. So without further ado, let me just get this started here.
+1:26:34
+I don't think there is a sound to that. So here they have these lenses.
+1:26:40
+They have a regular, I guess, Google Earth display, and one lens displays the Google Maps underneath,
+1:26:45
+the other one displays the traffic and the next one. I don't know what that does.
+1:26:51
+They can turn the lens to adjust the lens function.
+1:26:55
+So here the transition between Google Earth and Google Maps can be kind of adjusted by turning them.
+1:26:58
+They can of course move the lenses. Well that's the whole idea of having a lens, right.
+1:27:05
+To look at the current traffic. Uh, and the beauty is that they can put the lenses inside of each other to combine the lens functions with each other.
+1:27:09
+Huh? And they even have some form of menu there.
+1:27:22
+They can make this into a global view if they don't want to be confined to the lens region,
+1:27:31
+because that's of course, one of the problems with having a 3D printed lenses.
+1:27:35
+You cannot adjust their size, right? If you want to see that a little larger, you're stuck with what they have there.
+1:27:41
+So they need this option there. So there's this tangible interaction, right?
+1:27:46
+I mean, my mom could use this, right? I mean, without being a visualization expert, that's a that's super intuitive and.
+1:27:52
+No, no. Stop it. Yes.
+1:28:01
+Here's another example. Just to kind of show, uh, show you how simple some of these I mean, you don't need to have a 3D printer in-house.
+1:28:07
+Uh, this is just a very simple, I guess, prop that they printed out with a gray code on it and a little camera that then,
+1:28:18
+I guess parses the image of this so that they can use this to navigate three dimensional space.
+1:28:29
+And I've already talked to you about how much I despise three dimensional visualization.
+1:28:36
+In this case, of course, the data is 3D, so the three dimensional visualization makes sense,
+1:28:41
+but you still run into this issue that's extremely hard to navigate this 3D space to select certain parts of the data in that 3D space.
+1:28:46
+So here is how they do that. We present a design study of a prop based tangible interface for 3D interactive visualization of thin fiber structures.
+1:28:57
+These data are commonly found in current bio imaging data sets.
+1:29:13
+For example, second harmonic generation microscopy of collagen fibers in tissue.
+1:29:17
+From a scientific standpoint,
+1:29:22
+the most critical aspect of these data to understand is the geometric alignment of fibers in their impact on disease assessment.
+1:29:24
+Our collaborating domain experts currently analyze their data using 2D histograms of fiber orientations
+1:29:31
+that don't provide a spatial understanding of where the angles are distributed within the image volume.
+1:29:37
+When discussing these data, we often found ourselves picking up cylindrical props,
+1:29:43
+such as a pen or rolled up piece of paper to facilitate conversation about the 3D orientations.
+1:29:48
+Our intuition is that tangible objects can help us better understand and discuss 3D spatial relationships.
+1:29:53
+In keeping with our goal of a lightweight, accessible system,
+1:30:00
+we use materials that are already found in an office to create interaction props that are tracked using a depth sensing camera.
+1:30:03
+To work accurately with this low cost sensor, we register the color and depth images and perform a 32nd user specific calibration.
+1:30:10
+To begin working with a new dataset, a custom algorithm first extracts 3D fiber centerline and thickness features from an image stack,
+1:30:19
+a 3D TV display and programable graphics shaders provide real time stereoscopic rendering, including depth enhancing halos and coloring.
+1:30:27
+A simple paper prop is used to perform a variety of interactions with the data,
+1:30:36
+including querying based on spatial orientation, adjusting thresholds, and orienting and rotating space.
+1:30:40
+Using our system, scientists are able to quickly identify orientation features, for example,
+1:30:52
+the fiber distribution and porcine sclera tissue, which consists of parallel sheets of collagen fibers.
+1:30:57
+Each layer possesses different orientations corresponding with multiple peaks.
+1:31:03
+So whatever. Right. I mean, just imagine how tedious it would be to find all the fibers that go in one direction just by kind of,
+1:31:07
+I guess, selecting bins in a histogram and trying to find out you're only in this direction, but not in that.
+1:31:16
+And what with this one, you have such a tangible problem, you can immediately you can explore this, right?
+1:31:23
+It's a if you have direct feedback from the view to kind of say, oh,
+1:31:27
+this brings out this, uh, uh, these kind of fibers, this brings out that kind of fibers.
+1:31:31
+It's a very intuitive way of dealing with this. So now I understand that not everyone has a Kinect camera at their office or whatnot.
+1:31:36
+And you may want to still, maybe even in your project, introduce a little bit of haptics, a little bit of tangibility to your visualizations.
+1:31:49
+And one way of doing this is to use pseudo haptics.
+1:31:59
+And what pseudo haptics does is it modifies mainly the mouse cursor speed.
+1:32:03
+So for example, you have your regular mouse cursor speed, and the moment you get closer to a particular target,
+1:32:12
+It starts to slow down and then it speeds up once you are getting away from it again.
+1:32:22
+You all know this from this Snap to grid, uh,
+1:32:29
+functionality that you have in some drawing software and also presentation software where the mouse moves and then it kind of jumps to the next spot,
+1:32:35
+and then it needs a little bit of effort to get away from that magnetic point there, so to speak.
+1:32:44
+Right. So it is a purely, uh, it's a pure manipulation of the mouse speed.
+1:32:50
+There's nothing actually haptic about it, but it still feels very natural to us.
+1:32:55
+And the same we can do, for example, with the mouse cursor size.
+1:33:02
+So we can have a large mouse cursor because, well, we're moving about in a, in a quick way.
+1:33:08
+And then the moment we get into the slower speeds we also make the mouse cursor smaller because to signify okay, now you are into the detail mode.
+1:33:13
+You can now select finer aspects of the data that was hard to select before, and then it becomes larger again.
+1:33:21
+So you have these possibilities of adjusting the mouse cursor.
+1:33:29
+And depending on how you do these adjustment you will elicit different feelings.
+1:33:33
+Yeah. So here are different I guess transfer functions or modification profiles as they call them, where you see, okay,
+1:33:38
+the closer you get to the target you can use this Gaussian profile polynomial profile
+1:33:48
+linear profile to kind of have your mouse cursor snap to that particular region.
+1:33:53
+And they will elicit a different feel for the, uh, for the user.
+1:34:00
+Yeah. So that is a very simple and lightweight means of, of adding a little oomph to your project if you want.
+1:34:05
+Good. And I think that's it uh, for next week?
+1:34:16
+Uh, there are these two, two subsub chapters.
+1:34:21
+I guess that makes sense to read before the talking about designs.
+1:34:25
+We will talk about some other aspects. Not just these, but data abstraction and task abstraction are very important for us.
+1:34:32
+Here are some literature resources. And whew.
+1:34:41
+That's funny. Uh, good. And that concludes today's lecture about interaction.
+1:34:45
+I have given you a very broad overview of different things that have thrown a lot of different ideas at you.
+1:34:51
+Hope that I opened up your mind about, you know, not using the same visualization in the overview in the lens region,
+1:34:56
+whatnot, uh, so that you have a rich pool to draw from for your course project.
+1:35:04
+We take our break now until 11:20, and then we meet back here for our two visualization critiques.
+1:35:11
+It's always a bit of a hassle. So great to see you all here.

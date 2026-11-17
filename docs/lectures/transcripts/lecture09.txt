@@ -1,0 +1,1550 @@
+	
+Powered by Panopto
+
+newvideos
+chevron_right
+lecture9
+Search this recording
+search
+Details
+Captions
+Discussion
+Notes
+Bookmarks
+Hide
+Auto-generated captions may contain errors.
+Welcome to today's visualization lecture. The plan for this week is as follows.
+0:00
+We are going to talk about visualization of time oriented data in the same way as last week.
+0:07
+I'm going to throw a lot of different visualization techniques at you that I guess you have not seen before.
+0:14
+Just to give you a broad range of options of what you can do with time oriented data, showing them in ways that you didn't know you could show them,
+0:23
+teasing out information that you didn't know you could tease out of them in the third hour.
+0:33
+We are going to do another run of two visualization critiques, and then on Wednesday, we will again be doing a Ta session on visualization critiquing.
+0:38
+Yeah. So there we will be developing a catalog of the different issues.
+0:51
+Yeah. So if you want a checklist, that catalog will be it.
+0:58
+Um, so that's what we are going to do.
+1:03
+And then there will be an exercise called speed critiquing, where I will give you some real world examples that I pulled from the internet.
+1:05
+And, uh, in the same way as you are going to read over text and just underscore the typos and whatnot.
+1:13
+Uh, you are now, I guess, tasked to do the same, only with the visualization in the cut off axis.
+1:22
+Yeah. Uh, mapped onto the diameter instead of the area.
+1:28
+Bup bup bup bup bup. Just so you get the a little more, I guess this into your, uh, into the habit of just doing this.
+1:32
+Become quicker at doing this, because, again, at the exam, you only have seven minutes for the, uh, visualization, critiquing exercise.
+1:42
+Um, that's plenty of time if you have practiced.
+1:49
+It's not enough time. If you stumble your way around this thing.
+1:53
+Yeah. So again, this is a skill. Uh, there is no other way of, uh, I guess, acquiring it besides practicing.
+1:58
+All right, as always, we start with our quiz.
+2:08
+I already put the code up here on the blackboard, and, uh, let's move this up here so that we can all see this and say, start presentation.
+2:12
+Five quick questions about last week's content. Good.
+2:25
+Then let's get going. And, uh, here we go.
+2:30
+Question number one. So you already see this here.
+2:37
+In parallel coordinates the shown pattern indicates what it indicates a cluster A positive correlation a negative correlation.
+2:48
+Or a high variance or spread of the data? Yes.
+2:57
+So that is of course a negative correlation.
+3:13
+Yeah. Whenever you see the star pattern in parallel coordinates.
+3:17
+Negative correlation high values on one axis connected with low values on the other axis.
+3:22
+Low values on one axis. Connected with high values on the other axis.
+3:28
+So classic negative correlation. Questions about this.
+3:32
+I hope it's pretty straightforward. Good.
+3:39
+And let's see. Good.
+3:44
+Next one. Pixel based techniques depend on what?
+3:51
+On a good ordering, a good labeling, a good aspect ratio or good visual mark.
+4:04
+So pixel based techniques are, if you recall, techniques that we use,
+4:29
+if we have so much data that we take the smallest possible visual mark, that we have the individual pixel and encode via color value to it.
+4:35
+So there is no space for labeling it, just pixel, pixel pixel pixel pixel pixel, uh, it doesn't really care about the aspect ratio.
+4:49
+I can put pixels in all kinds of, you know, aspect ratios, whether it's square or rectangular or whatnot.
+4:58
+Visual mark is kind of fixed. It's the pixel. It's the individual point.
+5:05
+But what's really important is to have a good ordering of these pixels because it's you get these very dense displays,
+5:10
+and if the order is crap, you can't see anything in them.
+5:19
+But if you order them properly, I've shown you, for example, where the data has been ordered, uh, using kind of a calendar, uh, ordering,
+5:23
+you could actually see that certain quarters stood out and you can see seasonal patterns,
+5:33
+etc. these all are hidden if you choose a different kind of ordering.
+5:39
+Yeah. So it depends heavily on the ordering, what you can see in these pixel based techniques.
+5:45
+Now questions about this.
+5:51
+Other visualization techniques that you know that depend heavily on ordering.
+6:00
+That would be an exam question, for example. Which visualization techniques depend heavily on ordering for you to see anything useful?
+6:11
+Yeah. Parallel coordinates.
+6:23
+Oh, you mean the ordering of the axes? Yeah. Okay. That's that's true.
+6:28
+That's that's absolutely true. Yeah. That's not. Yeah. That's thinking outside of the box.
+6:32
+Yeah. I was thinking more about the ordering of the data items themselves.
+6:38
+Not so much of the dimensions, but but but you are right. You are absolutely right.
+6:41
+Bonus point there. Yeah. Ordering of the data items.
+6:45
+So just to give you one example. Stacked area charts,
+7:20
+we've talked about ordering how important it is to order these bands so that you don't have a very volatile
+7:25
+band at the bottom that then makes it look like as if everything that's stacked on top is also as volatile,
+7:34
+even though it isn't right. So you want to order them in a way to have them, I guess, as flat as possible.
+7:40
+Also, to counter this, um, uh, cine illusion.
+7:47
+Yeah. Uh, so just one example, but that might be, uh, a good question to to maybe revisit the past lectures and see what, uh, what you can find there.
+7:52
+Good. Let's see the leaderboard. And next one.
+8:06
+Parallel sets are used for what I used for text data, for discrete data, for continuous data or for qualitative data.
+8:24
+So parallel sets were kind of the parallel coordinates equivalent for categorical or qualitative data.
+8:50
+Yeah. For discrete and continuous you would probably use a parallel coordinates visualization.
+9:02
+And for text data. Yeah I've showed you for example the literature fingerprinting last time.
+9:15
+Yeah. When you want to visualize entire books or something like this, this is a completely different, um,
+9:21
+different category of data altogether that doesn't fit into our data types that I showed you questions about this.
+9:27
+That makes sense to everyone. All right. Question number four.
+9:38
+Which of these is a problem for the original redfish technique?
+9:55
+Quantitative data correlated attributes many data items or clustered data?
+9:59
+Yes, absolutely. So it was correlated attributes that were an issue for the original redfish technique.
+10:20
+Right. So we were putting our dimensions as anchors on this, um, this circle, this circumference there.
+10:27
+And then if two anchors, two dimensions that were opposite from each other.
+10:36
+Where correlated, they would cancel each other out, right? When this has a high value.
+10:42
+This also has a high value. When this has a low value.
+10:46
+This also has a low value which will squish the entire display into a very small kind of drawing space in the middle.
+10:49
+And that's of course not helpful to bring out the patterns in this in this data set.
+10:59
+So I had a whole sketch here on the on the blackboard. So correlated attributes is an issue.
+11:06
+Quantitative data is absolutely no issue. It's actually exactly what the technique has been made for many data items the same.
+11:12
+You can throw as many data items as you want on its points.
+11:20
+So in the same way as for a scatter plot, once you reach, uh, a lot of points, you have to maybe use a heatmap or something else to instead,
+11:24
+instead of showing the individual points, you show the density of the points in the different areas.
+11:35
+Cluster data. I've actually shown you exactly an example where the data were clustered and where the red.
+11:40
+This technique brought out these clusters really nicely. If, um, if it was adjusted for the correlation.
+11:47
+Yeah. Questions? Right then.
+11:56
+And then finally last question. Fenwick's model.
+12:13
+Where is it? Here. So Fenwick's model of visualization captures which aspect of visualization the mapping step,
+12:18
+the iterative exploration, the visualization evaluation or the understand step.
+12:28
+So Fenwick's model, the main feature of this model was that we had this cycle.
+12:50
+Yeah, we have the resulting visualization. The user perceives this visualization.
+12:57
+It changes the knowledge of the user. That in turn leads the user to do an exploration.
+13:03
+Uh, that exploration means to adjust the specification which generates a new visualization,
+13:10
+which then again is perceived, etc. all round and round it goes,
+13:16
+until the user is satisfied that they have explored the data in full and have found whatever they were after has nothing to do with the mapping step.
+13:20
+The mapping step is just put together into this specification, kind of.
+13:30
+Even the entire visualization pipeline is kind of just squished into this one step, because that's not really the focus of fanfic.
+13:35
+Yes, of course there is a mapping taking place, but that's nowhere kind of shown in detail or anything.
+13:44
+Uh, the understand step is about visualization design. That has nothing to do with Fenwick at all.
+13:52
+This is really about understanding the domain situation.
+13:57
+If you think in terms of monstrous nested model and finding out what is the data and task abstraction.
+14:01
+So basically, how to come up with the first specification to generate a visualization for the user to start with.
+14:07
+And then the user can make interactive adjustments to that specification and visualization evaluation.
+14:15
+That was monstrous nested model. Monstrous nested model was all about that.
+14:22
+We are using the right form of evaluation for the right Part of the visualization.
+14:27
+Yeah. For the algorithm level, we don't run lab studies asking people, how do you like the colors?
+14:34
+Right. But we run benchmarks. We do, uh, analysis of runtime complexities, etc..
+14:42
+That's what we do when analyzing the algorithm for the, um, visual encoding and interaction idiom.
+14:49
+This is where we do lab studies. Try to find out. Okay.
+15:00
+Have we hit kind of a sweet spot with our mapping.
+15:03
+Does it actually show what the user wants to see. And then for seeing whether we actually have the right data and task abstraction,
+15:07
+this is then where we need to go out of the lab into the field doing field studies, uh, looking at adoption rates, etc. to kind of see, okay.
+15:14
+Did our visualization actually solve the problem that the users came, uh, came with.
+15:24
+Yeah. Or did we misunderstand the problem and solved something completely else?
+15:31
+So to have the right kind of evaluation for the right level of that model.
+15:36
+That was the main, um, the main, I guess, motivation for monstrous model.
+15:42
+Yeah. Uh, Van Wyck has nothing to do with, uh, evaluation at all.
+15:49
+Questions about this. All right.
+15:55
+Then let's see who the lucky winner is. Looks like Homer took the cake.
+16:04
+Homer, is Homer in the room? Yes. Congratulations. All right, then, let's move this out of the way.
+16:11
+Good. Then let's come to today's topic Visualization of temporal data.
+16:24
+So we are here. Um, we will look at different visualization techniques for different data types.
+16:31
+Uh, also for the next two weeks, uh, maybe even the next three weeks,
+16:42
+depending on whether you think 3D is a data type or more of a typology or whatnot, doesn't really matter.
+16:47
+It's more of a philosophical question why are we looking at visualization of time oriented data?
+16:54
+Specifically? Well, because there is so much that can go wrong.
+17:03
+Yeah. You've already seen from this example that time is not a quantity in the regular sense.
+17:07
+Yeah. I cannot take as it's done here the day of the month and visualize that as a quantity,
+17:16
+because there is nothing better or worse between the 13th of a month and the 26th of a the month.
+17:22
+It's just two different time stamps, so it is not a quantity in the, um, in the traditional sense.
+17:28
+So that makes it special. And that also leads to special visualization techniques.
+17:36
+And I'm just going to show you a very few. Today we're going to talk first about the I guess basics.
+17:43
+So looking at data and task characterization specifically for time oriented data or scenarios, then uh,
+17:50
+the principal mapping possibilities that we have and horizon graphs,
+18:00
+as I guess the first more advanced technique of showing of showing, uh, time oriented data.
+18:05
+And then we'll look into two specific variants of time, very oriented data.
+18:12
+One is the visualization of time intervals, and the other one is the visualization of event based data.
+18:19
+Time events. This is a little different than your regular time series.
+18:27
+And then just a few words on interaction techniques to round everything off.
+18:33
+So let's start with the principles. And here the question of course comes up.
+18:41
+What is time. And time is defined as a yeah as a construct from multiple aspects.
+18:47
+And the first one are time scales. So time scales in the same way as with data scales or data types.
+18:57
+Uh we have ordinal. This is where between different I guess data instances or data items we do not really have timestamps.
+19:07
+But what we have is a temporal relation between them.
+19:21
+Yeah. So let's say we have three events here.
+19:25
+Three data points. The event of I get up, the event of I sit down and the event of I start eating.
+19:29
+And these events are then connected with temporal relations to each other.
+19:36
+I do not know exactly how much time elapses between them.
+19:42
+Yeah, but I can put them in a relation to each other in the same way as you could with ordinal data.
+19:47
+Now, remember what I told you about, um, newborn and, uh, I guess baby and, uh, child and teenager and young adult and old adult, etc..
+19:55
+Right. Same thing there. There is no age that is associated with these categories.
+20:08
+Nevertheless, you would you could easily place them in an order.
+20:15
+And the same for these events here. Yeah.
+20:20
+So this is an ordinal time scale. Then we have the discrete time scale.
+20:24
+This is where we have discrete time points at which things are happening.
+20:30
+You see here the moment I sit down I start eating. And then after a few minutes I get up.
+20:35
+Um, and then on a continuous time scale, we will see that there's actually maybe a few seconds passing while I pick up the cutlery or whatever.
+20:41
+Uh, between sitting down and starting to eat. Why can't there be a categorical scale?
+20:51
+So if you take our data types. Right.
+21:10
+We had ordinal data. We had categorical data on the qualitative side.
+21:13
+And then on the quantitative side We had discrete and continuous data.
+21:17
+So but categorical is missing here. So why can't we have categorical data.
+21:22
+Yeah. Exactly. It wouldn't be time anymore.
+21:30
+Time is inherently ordered. Yeah. Uh, because time is passing somehow.
+21:35
+And there's always at least a before and after. I cannot get rid of that.
+21:41
+Then it would not be time oriented data anymore. As you say so.
+21:46
+Yes. Good. That's time scales.
+21:51
+We have the time scope. Time's scope is about for how long?
+21:56
+A measurement that is attributed to a particular timestamp is valid.
+22:03
+If I take a temperature measurement at midnight. Is it only valid for that particular point in time.
+22:10
+And then I have a lot of points for which I don't have measurements.
+22:19
+And then midnight the day after, I get another measurement point that is valid for exactly that point in time.
+22:23
+Yeah. Time point or is it valid for an entire interval?
+22:31
+Yeah.
+22:37
+So I take the measurement at midnight and that measurement is then valid until the next measurement comes in for this interval of the entire day.
+22:38
+It depends a bit on the semantics of what you are measuring. Which one is the right one.
+22:50
+This is not that it's an either or that you have to, uh, to always go with one or the other.
+22:54
+It really depends. Then the next aspect is the time arrangement.
+23:00
+You could also call it topology. So that's how we usually think of time as kind of being linear.
+23:08
+So we have our time axis that goes from all the way in the past to all the way in the future.
+23:15
+Yeah. And that's, I guess, the general way of, of, I guess, conceptualizing time or having a mental map of time.
+23:22
+But that's not the only way. A very commonly you will also find cyclic time.
+23:31
+You will use a cyclic time arrangement, in particular if you want to find seasonal patterns in the data.
+23:40
+So if you want to find patterns that are recurring every summer,
+23:49
+this and this happens every quarter this and this happens every morning this and this happens every Monday.
+23:55
+This and this happens. Right? So you won't be able to see that if you lay out your visualization along a time, a linear time axis.
+24:02
+Because then These patterns don't have a chance to kind of line up with each other, but if you put them on a cyclic time arrangement,
+24:11
+then you can actually see, okay, every Monday or every summer or whatever it is, the values go up or down or something happens there.
+24:20
+So cyclic time particularly useful for seasonal patterns.
+24:31
+And then and for us computer scientists, this is uh, not, uh, I guess, uh, two futuristic or science fiction here.
+24:36
+Uh, yeah. Because we of course know branching time from version history.
+24:47
+Um, so where you branch off, uh, in git, uh, a particular branch, and then later you merge it again,
+24:54
+and in between you have different commits, uh, which each commit is then one, um, one of these time points here.
+25:02
+Um, that's rare that you have data that's given on a branching timeline, but it can happen.
+25:11
+Yeah. In particular, if you have these, uh, versioned data, that's the different time arrangements we can have.
+25:18
+Now we have time granularity is the last one. And that's just.
+25:31
+Well, as the name already says, the granularity on which the, uh, time is given.
+25:36
+And it doesn't have to be exclusively one of these granularity.
+25:45
+Yeah. So you can also have data given on multiple granularity.
+25:49
+And this is what we call a calendar. Um, so if you have data not only given on a per day or per week or per month basis, but actually on all of these.
+25:55
+So that's time from our point of view. Now what does that mean for visualization?
+26:09
+Here we have two different visualizations of the.
+26:17
+I guess no it's not the same data, but we have two different visualizations.
+26:24
+And the first visualization now can say okay the time scale here is continuous.
+26:30
+Why is the time scale continuous. How do I know that? Yeah, exactly.
+26:37
+Because the points are connected, which means I can interpolate between the points.
+26:58
+So any intermediate is possible. And that's continuous data for.
+27:03
+The time. Scope. Time points.
+27:10
+How do I know that? Yeah, there are points that say okay, here.
+27:16
+It was measured. It was measured. And this measurement is only valid for this time point.
+27:25
+Yeah. Then I have another measurement that's valid at the next time point.
+27:31
+And in between all I can do is I can interpolate with this line.
+27:37
+But I don't have any measurements. I don't really know exactly what has happened.
+27:40
+Yeah. And the time arrangement is of course linear.
+27:45
+So we have our x axis. There is the time axis that goes from the past to the future.
+27:49
+Right. So it's a that's clear in this case.
+27:56
+On the other end yeah we have a Discrete time scale, so there is no interpolation going on between consecutive measurements.
+28:00
+So I have one measurement and then I have the next measurement. Also the scope is interval right.
+28:14
+There should probably not have been a I mean it's kind of arguable whether you want the the gap in between the bars.
+28:25
+I guess semantically it doesn't really make sense to have these gaps there.
+28:35
+Yeah. Because when Monday ends Tuesday starts and when Tuesday ends, Wednesday starts,
+28:40
+etc. but still, it kind of it does not really hinder you from reading these off.
+28:46
+Yeah. So, uh, it's I think it is permissible, even though semantically it's a bit, it's a bit, I guess off maybe.
+28:52
+Yeah. and then. The time arrangement again is linear.
+29:02
+So when you look at the time visualization, you should be able to specify what data is encoded there.
+29:09
+Just to kind of also see whether it encodes it correctly or does it interpolate data that should not that is not continuous.
+29:18
+Yeah. Then you have an expressiveness issue. Question for you can a continuous time scale as we see that on the left right
+29:26
+with the interpolation and interval time scopes as we see that on the right.
+29:40
+Right. Well we have these different intervals. Can they co-occur.
+29:46
+And if not why. And if so how would a visualization for these kind of data look like that is Continuous but interval data.
+29:54
+And don't look at the next slide. Yeah.
+30:05
+What would you say. Okay.
+30:30
+You're still thinking in terms of these charts. Try to break free from these charts and just think about the data type in general.
+30:41
+And because it requires a different chart. And it's a chart that I think all of you know, it's not a big secret.
+30:51
+So the answer is I've already given that away to a certain degree.
+31:16
+Yes, yes, they can co-occur. Yeah. So I can have intervals.
+31:21
+And these intervals can be specified on a continuous time scale.
+31:26
+So they are specified with a starting point and an end point.
+31:32
+And that these starting and end points, they do not have to necessarily align with these discrete tick marks that I have there.
+31:36
+But they can start anywhere. And the chart type that incorporates or that shows this kind of data is of course the Gantt chart.
+31:46
+Yeah. So you have in a, in a project, you have different tasks that need to be carried out that take a certain amount of time.
+31:57
+So they are specified as time intervals. And yes, they can basically start anywhere at any second or microsecond or anywhere in between.
+32:06
+And they can end anywhere. Yeah, there is a they are not confined to, to a discrete roster there.
+32:15
+I have never ran this visualization through the colorblindness simulator.
+32:26
+I'm itching to do so, but, uh, I'll might do that in the in the break.
+32:30
+I just know that I look at it. All right, so that's about the data.
+32:35
+Let's talk about the tasks. So in general, you have the same tasks as you also have for other kind of data.
+32:41
+You have value lookups. You have inverse lookups. You're looking for extremes.
+32:52
+You're looking for groups, clusters, distributions, etc..
+32:56
+What's interesting, though, is that we now also have a bunch of additional tasks that you usually don't have for other types of data.
+32:59
+And these tasks either look for homogeneous behavior.
+33:11
+So if you have, I guess overall more or less random behavior, you have a time series that goes up and down and it's very noisy,
+33:17
+etc. you might be interested in, uh, in portions of that data that exhibits some order, because usually that data is just all over the place.
+33:26
+But there are there is this pattern here, right there you find some order.
+33:40
+And these order can, for example, be trends. You see.
+33:44
+Okay, besides all that noise, I can still see that overall if I just, you know, abstract from that noise make a moving average or something like that.
+33:47
+I can see that overall that line is going up or that line is going down.
+33:56
+You can look at periodicities. Yeah.
+34:00
+So again think of seasonal patterns. Yeah.
+34:05
+So you can find out okay. Uh, there is something that occurs every so often.
+34:08
+And of course when looking at periodicities you can look at it either from the frequency point of view.
+34:14
+How often does it occur. But you can also, of course, look at it from its value.
+34:20
+Yeah. What is it that occurs? Is it a is it a particularly high value that comes up.
+34:27
+Is a particular low value that that is shown what is there.
+34:33
+And sequences. Yeah. Whenever this happens first three seconds later this happens next.
+34:37
+And then one hour later yet another thing happens. Very important for predictive maintenance etc..
+34:44
+Right. You want to, uh, of course, find out whether the wind turbine is going to have a malfunction.
+34:52
+Not when this happens, but three hours before, so that you can safely switch it off and send the technician there before a bigger damage is incurred.
+35:02
+Yeah. So looking at these sequences is a very common, uh, analysis of time series data.
+35:12
+So this is looking for patterns or regularities in an otherwise I guess, random and all over the place kind of data set.
+35:21
+You can also have it the other way around. So if you have a data set that is usually rather structured, rather monotonous,
+35:30
+then of course it becomes interesting to find outliers from these from this monotonicity.
+35:41
+Yeah. So Oh, there is a an outlier.
+35:49
+There is an extreme, a peak that shouldn't be there.
+35:53
+That usually doesn't occur in this particular case. So outliers are, uh, very important.
+35:57
+Yeah. Anomaly detection. Then you have fluctuations so you can see them as kind of the opposite.
+36:04
+Right. So trends is one side of the coin.
+36:13
+And then the outlier is the I guess divergent behavior from a trend that you would usually have
+36:16
+fluctuation periodicities is finding regularities in an otherwise very fluctuating data set.
+36:25
+If you have a very periodic data set already, you want to find the fluctuations within those.
+36:32
+Yeah.
+36:39
+So and then here noise is the opposite to, to uh like if you have the same amplitude all the time, if you have noise, then this goes up and down.
+36:39
+If you have changes in the in the frequency, that's called jitter and uh, sequences.
+36:50
+Yeah. If you have otherwise very sequential data that always goes whenever this happens, then next that happens, etc..
+36:57
+Right. You want to find irregularities in them. Yeah.
+37:04
+I think there is one group, if I'm not mistaken, who decided to visualize a chess, uh, data uh, as their course project.
+37:08
+That would be something like this. Right. So you have standard openings that are, I guess, more or less the same moves.
+37:17
+Yeah. So if you want to find, you know, interesting games where they deviate from these standard openings,
+37:25
+you are looking exactly for these kind of irregularities. Impact on the visualization here for periodicities.
+37:31
+You see, uh, for example, a spiral visualization.
+37:43
+That's a visualization that takes the cyclic nature of this, I guess, uh, of the data into account.
+37:48
+And you can see here that depending on how you adjust the spiral, like how much time you map onto one turn of the spiral makes a huge difference.
+37:57
+If you put one month on the spiral, you don't really see much here.
+38:09
+If you make the spiral turn exactly four weeks, then you suddenly see that the data aligns and you see patterns forming here.
+38:15
+And these patterns make sense once you know what this data is. This is data from how many, uh, how many people go to the doctor.
+38:27
+So you see, on the weekends the doctor is closed. But then on Monday everyone is running to the doctor.
+38:39
+Oh my gosh, I have a little cold, right? I can't go to work. And then on Tuesday, a little less.
+38:45
+And then it kind of peters out. Uh, until the next, uh, the next weekend comes around.
+38:49
+And then on Monday, they are again all running to the doctor. Yeah.
+38:56
+So this brings out this pattern quite nicely, but you have to adjust.
+39:00
+Interactively adjust, um, the, the mapping onto the spiral for them to, to really show off like this sequences here we have arc diagrams.
+39:05
+Yeah. Uh, this these arc diagrams you often see for music visualization where you have certain themes reoccur throughout a musical piece.
+39:16
+And then they show, oh, the overture,
+39:27
+they have a certain kind of a bunch of notes that are then repeated again and again and again throughout the piece.
+39:29
+Uh, this one here is about, uh, precipitation. So rainfall.
+39:37
+I'm not sure how, insightful this is.
+39:41
+How much? How many patterns you can actually find in rainfall.
+39:45
+But you can see that, uh, at least these four days of, uh, I think.
+39:49
+Is it is it 0 or 1? I don't know whether there was no rainfall or a lot of rainfall.
+39:55
+Uh, but either way, it, uh, recurs like two weeks later or three weeks later.
+40:00
+Uh, so you have these, uh, these sequences here. Good.
+40:06
+That's the data and task abstraction. Yeah.
+40:14
+So you need when you have time oriented data,
+40:18
+you have at least the chance to add a little more oomph to your data and task abstraction and to drill a little deeper because there is a little more,
+40:21
+um, structure and meaning to the data then as if it's just a set of quantitative or qualitative data.
+40:30
+Now, once you have that, you want to map that on to visual channels, and you have different options of doing this.
+40:38
+Of course position. Yeah. Our common channel that you see here.
+40:45
+Um, just putting a dot on the, uh, I guess on the timeline length.
+40:51
+Um, then we have angle particularly useful for cyclic time arrangement, and then we have connection line width and brightness.
+40:59
+These are, um, these you usually use when you have, uh, the ordinal, uh, data, uh, time oriented data.
+41:11
+Right. So we don't know exactly how much time elapsed between these time points, but we can show the succession of the time points.
+41:23
+Think connected scatter plots that I showed you, I think, in week two.
+41:32
+Yeah. that's exactly the the idea behind that.
+41:38
+Of course there are other channels. Right.
+41:44
+Uh, so we have XYZ doesn't really make sense because again, 2011 is not more or bigger than 29 or whatever that is here, right?
+41:47
+So I'm I'm not really a fan of those. Texture could work.
+41:58
+But then you actually lose the inherent order between the years.
+42:04
+So I would also not use that shape the same. Right.
+42:09
+So shape is even worse. Never use shape. Uh, yeah.
+42:13
+Because then the ordinal nature of the data is completely gone.
+42:17
+And you always have to look up in the legend. Okay, which way year was which?
+42:21
+Because you cannot tell which came before and which after. You can use containment if the data clusters as nicely as it's shown here.
+42:25
+Yeah. So having, Um. I guess the Gestalt principles work for you.
+42:34
+And, uh, of course, textural labels. Yeah.
+42:39
+Also, if the data points are spread out far enough.
+42:44
+Yeah. Then of course, why not just put direct labels there? What you have not seen yet is mapping time to color.
+42:48
+And mapping time to color is rare. Here is one of these rare examples.
+42:57
+Um, this is a so-called travel time map.
+43:02
+Um, what you see here, for each pixel on this world, uh, map, you see how long it takes to get to the nearest city of 50,000 people or more.
+43:05
+And you see there that, uh, Greenland and the Himalayas, etc., are they are like all, uh, dark black.
+43:17
+There maybe certain parts of the rainforest there in Brazil or whatnot.
+43:27
+Right. Um, so it gives you quite an interesting picture of the world, and you usually don't use color.
+43:31
+It does not translate well to time.
+43:42
+If you think of time just for the moment as something quantitative, which it not really is, but it is a number in the end.
+43:44
+You see that color is here at the very bottom of McKinley's chart.
+43:53
+Yeah. So it's only been used when you have no other options like on that.
+43:58
+Uh, like on that map here. Right. Position is already taken size.
+44:05
+Well, it's a pixel. I cannot make that pixel larger or smaller or something like this direction.
+44:11
+I cannot use that. Right. So color is all that remains.
+44:16
+Here is another example using time as color. Uh, so here we have, um, the I guess spread of some jellyfish in.
+44:22
+I don't know where.
+44:33
+I think the Mediterranean and you can see so the, the jellyfish all start out here and then uh, the, the currents take them in different direction.
+44:34
+And how long it takes them to reach a particular point in place is then encoded as a, as color here.
+44:46
+Yeah. And don't ask me why they actually end up on land here.
+44:54
+Uh, I, I have to ask my theory at some point what's going on with this?
+44:59
+But anyhow, uh, so that's that's color. Yeah.
+45:03
+There is a whole bunch of different visualization techniques out there.
+45:09
+Uh, you can go to the website time with. Net and click on browser and you will get, uh, a hundred and something different,
+45:14
+visualization techniques that, uh, you can go over, we will not be able to to of course, look at all of them.
+45:22
+I only have picked a handful of these visualization techniques for us to to look at today that I think are easy to implement,
+45:31
+and that cover kind of all the different kinds of time oriented data that you can come across.
+45:41
+In principle. The oh, let's stop there.
+45:51
+Let's take our break now until 10:15, and then we'll meet back here, uh, to talk a little bit about, uh, small multiples and animation.
+45:56
+Yeah. So 10:15 back here then let's continue.
+46:08
+If you have seen, by the way, this little thumbnail here, you should recall our, uh,
+46:17
+visualization critique from the third hour last week where we were discussing this visualization as well.
+46:24
+So good in principle.
+46:32
+How can we now visualize time oriented data? And there are two ways in which we can do that.
+46:37
+And the first one is to map time to display space.
+46:43
+And this is what we call small multiples. You may recall small multiples already from uh, glyphs.
+46:49
+Yeah. We used glyphs as small multiples where we have a bunch of different for each data point, so to speak.
+46:57
+We had one, uh, little visualization. We had this also for the radar charts.
+47:02
+Yeah. To have multiple radar charts side by side. And here, of course, you can also have multiple, uh, time points side by side.
+47:07
+So here we have the fertility rate in the US and in Japan all the way from 1947 through 2010.
+47:17
+And you can see here for each individual year how these two distributions compare to each other.
+47:27
+Now that's interesting. You can see immediately where, uh, it was that, uh, Japan took over the US.
+47:37
+Uh, and uh, at which point they become became very similar again, etc..
+47:46
+So you can make very detailed reading of what is going on exactly.
+47:51
+But the downside of small multiples is of course, well, that they are small, that, uh, you don't really see lots of details there.
+47:56
+The other option you have is instead of mapping time to space to map time on to display time, and this is what we then call an animation.
+48:08
+So the same data as you've seen before, only now mapping it on to time.
+48:20
+Here you have now the visualization in. In all its glory.
+48:29
+But you can only see one individual data point.
+48:34
+And then you have to either if you have no agency over the animation, you just have to wait for the time point of interest to show up.
+48:37
+Usually you have at least a little time slider with which you can steal the animation.
+48:46
+Possibly also pause the animation to look at a particular point in time you are interested in.
+48:51
+I only know of one visualization technique that combines the two with each other, and that is this guy here I.
+48:59
+So it is possible, yeah, to have small multiples and to animate between these small multiples, as you can see here.
+49:11
+Um, but again it's not very common.
+49:20
+Which also, of course is a bit of a pointer.
+49:25
+Right. If you want to do something that is a little, you know, different from everyone else, uh,
+49:29
+then you might want to look actually at a combination of animation and small multiples because it is something that,
+49:35
+you know, you don't see every day.
+49:43
+Now, how does animation people think, okay, this is maybe here for, I don't know, communication purposes to have something fancy to look at,
+49:47
+but you can actually use animation also for investigating data for exploring data.
+49:59
+And an example is here I took this from the Get Minder website.
+50:07
+I think they have redesigned it since I've recorded this video. Um, but what you will see here is we have all the countries in the world.
+50:13
+being, uh, plotted in this, uh, bubble plot here.
+50:23
+And we have the income level on the x axis, we have the life expectancy on the y axis.
+50:30
+And I honestly forgot what I put on the, uh, what I put on the size.
+50:36
+It doesn't really matter.
+50:42
+And we see here now a bunch of countries in the year 1800, you see that life expectancy and income were generally still very low.
+50:45
+Right. We are here down in the bottom, uh, in this bottom part of the chart here on on both axes.
+50:55
+Now, what you will see when I start to play this is that I will select three countries and these three countries, uh,
+51:04
+for these three countries, when we then play the animation, something like a connected scatterplot will be shown.
+51:15
+So it is not an animation in the sense that the old data points disappear,
+51:21
+but they will still stay on the screen and you will kind of see a trajectory forming.
+51:26
+But all the other countries that I'm not particularly interested in that are just there as a backdrop.
+51:31
+They will not draw this little tale behind them, but they will just be redrawn as irregular animation would.
+51:37
+So, uh, without being any more cryptic, here is how it goes.
+51:44
+So I select China and I think I select the US and there and a third one India.
+51:49
+All right. So we have these three countries. And now we start playing the animation.
+52:03
+You can see that there's not a lot of happening in the beginning.
+52:11
+See the United States is moving out in terms of income level, but the life expectancy isn't really increasing there.
+52:16
+Also, China and India, I just did the bottom. They're doing their thing.
+52:25
+And then you suddenly see life expectancy in the US starts to rise drastically.
+52:30
+China and India still not much happening. And then.
+52:39
+You see life expectancy rising now also for China and India.
+52:50
+But the income levels are still the same.
+52:54
+But then in the past decades, you will see that they move further towards the towards the right of this diagram here.
+52:58
+Right. So that gives you an interesting option of how you can actually use animation to explore data.
+53:10
+So you have the animation of all the countries moving about.
+53:21
+It's just a bunch of colorful confetti there it looks like.
+53:25
+Right. There's a lot of different points.
+53:29
+Uh, but those that you actually focus on that you are interested in, those you select and then the animation does not delete anything.
+53:31
+It just over draws so that you can see the trajectory that these countries have taken within this space of a life expectancy and income,
+53:42
+um, throughout the years. And you can trace their, their movements, their and their behavior.
+53:52
+Yeah. So I think this is a very well designed way of using animation for actually serious purposes for analyzing this data.
+53:58
+This is not just the means of of showing it off and having something fancy to put on the LinkedIn or something like that.
+54:08
+The most common chart for time oriented data is, of course, the line chart.
+54:17
+Now we've talked about the line chart already. This is just a pointer towards lecture two,
+54:23
+where we were looking at line charts and all the different things to have to consider when when designing line charts.
+54:28
+It becomes more interesting when you have multiple time series you want to show.
+54:40
+So we've already briefly mentioned spaghetti plots where you just put multiple lines in one chart.
+54:46
+That works to a certain degree, but it of course does not really help if you want to see individual differences.
+54:54
+I want to acquaint you with a plot type that's called the horizon graph.
+55:03
+That helps with scaling up, showing multiple time series in a way that actually, you know, gives each time series still its own little drawing space.
+55:08
+And how does that work? So these charts are created in the following way.
+55:21
+So here you have your original line chart. And what you do first with this original line chart is that you color code this uh, in these intervals.
+55:26
+So you go, uh, you have a different color for above the x axis and a different color for below the x axis.
+55:41
+And then you have value intervals whatever that is. Uh, steps of 10 or 100 or whatnot in which the color becomes darker and darker.
+55:48
+And then once you have done this, in the first step,
+55:59
+what you do is you swap the negatives around because you can now tell the positives and the negatives Apart through the color.
+56:02
+You don't need to have that extra space anymore.
+56:11
+And then in the final step, you actually squish these layers into each other.
+56:16
+Yeah. So when you have these, uh, these darker layers get squished into into this, uh, I guess medium red layers and they get squished into these,
+56:23
+uh, bright layers so that you get this kind of display, which is only one sixth the height of the original line chart.
+56:34
+And if this looks awfully familiar and reminds you of two tone pseudo coloring, then you are absolutely right.
+56:45
+Yeah. You can read this off in a very same way as you would read off a two tone pseudo color image.
+56:52
+So then we have these very, I guess, thin stripes and can show each time series in one of them.
+57:00
+You see here these are, I don't know, maybe 30, 35 different time series here.
+57:13
+I haven't counted them. What they have not done in this particular chart is that they have not optimized now
+57:17
+this display to show similar line charts or similar behaviors close to each other.
+57:25
+So again, order is also important. Here it is.
+57:32
+You have to kind of squint your eye to say, okay, I have a stock that goes into the red here.
+57:37
+I have another stock that goes into the red here at roughly the same point in time, etc. so they are even though they exhibit a similar behavior,
+57:44
+they are still drawn apart from each other, which makes it very hard to kind of find stocks.
+57:53
+Say, okay, here we have stocks, I don't know,
+57:58
+pharmaceutical stocks that all at some point started taking off or started to tank or whatnot because it's a particular sector.
+58:01
+And for that sector, there were bad news in this quarter or whatever happened.
+58:09
+Right? So what you would want to do is to sort these so that you minimize the pairwise distance between neighboring, uh, neighboring time series.
+58:13
+Now this is a simple optimization algorithm you can run with Python or whatever.
+58:30
+Uh, it's just a matter of defining the, uh, the, the cost function for that in a, in a way.
+58:35
+Yeah. So so that's something that they have not done here, which I if you want to use, uh, horizon graphs that I strongly urge you to do,
+58:43
+but otherwise it is a very powerful technique to show a lot of data in, in a very small space here, the drawing space.
+58:51
+That's the horizon graphs.
+59:01
+Um, I've mentioned at the beginning that we can have time on different granularity, which we call a calendar, and that is meant literally, right.
+59:05
+So you can use a calendar display to show these data.
+59:16
+So what you see here is that we have very fine granular data, maybe measured per hour or every 15 minutes or something like this.
+59:20
+That then gives us this blue line chart for each individual, uh, day.
+59:30
+You can also kind of nicely see how the next day always connects to the previous.
+59:37
+Right. So, so there is kind of a continuous, uh, behavior here, uh, of these line charts.
+59:42
+Then we have an average given per day.
+59:49
+Right. That's the red line here. So this is our value on a different granularity.
+59:53
+This is the daily average. And we could, if we wanted to do that, also have a weekly average.
+59:58
+So we could add a little display here that then averages over these averages, so to speak.
+1:00:07
+Uh, to give us then a week the values also on a weekly granularity.
+1:00:14
+And if we care to do that, we could even add a little label up here that gives us on the monthly granularity, uh,
+1:00:20
+if we are interested on what was overall for April, uh, the average of whatever this is, uh, uh, this is measuring here.
+1:00:28
+Yeah. So we have these values at different granularity,
+1:00:36
+which allows then whoever explores this data to also use the particular granularity they are interested in.
+1:00:39
+Maybe I'm not interested in the 15 by 15 minute granularity.
+1:00:46
+It's way to fine grained for making whatever decision I need to make.
+1:00:50
+Yeah. So I can then choose the right level. This is the principle, I guess.
+1:00:54
+Ideas for time series data. So mapping time onto space, mapping time onto time.
+1:01:02
+And you have the horizon graphs if you have a lot of them.
+1:01:08
+Otherwise you just use your line charts or spaghetti plots.
+1:01:13
+And if you have them on multiple granularity you can use a calendar display like this.
+1:01:17
+It gets more interesting when we now look at, uh, specific, um, time oriented data that may be a little different from what you usually have.
+1:01:23
+So this is not a time series. This is now a visualization of time intervals.
+1:01:35
+And usually you show time intervals as a Gantt chart.
+1:01:41
+Yeah. We've already looked at Gantt charts briefly.
+1:01:45
+So the only issue with Gantt charts is if you have a lot of time intervals, let's say you have 1000 time intervals.
+1:01:48
+Maybe you have 10,000 time intervals. Maybe you have, I don't know what, a million time intervals.
+1:01:57
+Then you get a chart that is extremely tall, right?
+1:02:04
+You have to stack all of these intervals on top of each other,
+1:02:09
+and you have to scroll back and forth to kind of relate them to each other and to kind of see what's happening there.
+1:02:13
+And this is where the triangular model comes into play.
+1:02:20
+And you can kind of think of the triangular model as being the opposite to parallel coordinates.
+1:02:24
+So where parallel coordinates take the scatterplot and take a point and turn it into a line.
+1:02:30
+The triangular model does it the other way around. So it takes a line, the line that we have in our Gantt chart.
+1:02:38
+And it turns that into a point. How does it do that.
+1:02:45
+Imagine we have here a plot like this.
+1:02:50
+So we have the time axis on the bottom and then on the y axis.
+1:02:55
+We have duration of that interval.
+1:03:01
+And now what we do is when we want to visualize an interval, we take we look up its start point and its end point.
+1:03:06
+And then we draw these 45 degree diagonals in both directions here.
+1:03:17
+And we let them meet at where the duration for that interval is, how many minutes or seconds or whatever.
+1:03:23
+However, whatever the unit of this duration axis is, are these two time points apart?
+1:03:32
+And then we place a point there. So you can see that.
+1:03:39
+For example let's take this one here. This is i4.
+1:03:44
+So interval four whereas i4 here i4 goes from one through nine.
+1:03:49
+So we start at one. We end at nine and the two meet here.
+1:03:55
+Up here where we have a duration of eight. Yeah.
+1:04:02
+And this is where we place the point. And yes, we can also have instantaneous events in here which aren't intervals or intervals of length zero,
+1:04:08
+where the starting point and the end point is the same. And they will then end up here, down here on the time axis.
+1:04:18
+So this looks strange at first.
+1:04:26
+The beauty of this is that you can now not only squeeze a lot of data into the drawing space, because they are only tiny points.
+1:04:29
+You can use everything I told you for scatter plots for these triangular model plots as well, right?
+1:04:40
+If there are too many, you might want to use a binned version of that where you subdivide it into a into little triangles.
+1:04:47
+You can also use heat mapping. You have everything at your disposal for these, but even further you can now do temporal queries.
+1:04:55
+So if you want to find all the intervals, whatever is going on between this time point and that time point,
+1:05:07
+well then they must lie within this triangle that's sketched here as black.
+1:05:17
+If two intervals are equal to each other, well, then they must coincide.
+1:05:25
+They must lie on the same on the same point here.
+1:05:30
+If they start at the same point, well, all intervals that start at the same point must be points on this diagonal.
+1:05:35
+All the intervals that finish at the same point must be on this.
+1:05:44
+They are diagonal. If you want to find all the intervals that end when this interval starts, well,
+1:05:48
+they must be on this diagonal because this is they all finish at this point.
+1:05:58
+And this is the exact same point as when this one starts. It goes further if you want to find all the intervals that happened during another interval.
+1:06:03
+Yeah. Then well if you want to find everything that happened during this particular interval,
+1:06:17
+they must be within this within this triangle here because they have started later and ended earlier.
+1:06:21
+So they must be somewhere in there if you want to find, um, intervals that overlap.
+1:06:30
+Yeah. So with this particular interval. So that means you will want to find intervals that might have started earlier but ended and later or that uh.
+1:06:40
+Uh, that have that that start earlier but end during this interval or that started during this interval and end later.
+1:06:57
+Right. Then you can find them in these areas here.
+1:07:07
+If you want to find all the intervals that contain a particular interval, well then they must be in this region here and so forth.
+1:07:10
+So the drawing space breaks down naturally into these areas.
+1:07:18
+And you don't need like um, you don't need to scroll or kind of find out as you would it.
+1:07:24
+Doing these would be extremely tedious in a Gantt chart. In this you have this on one, uh, in one view.
+1:07:32
+And if there is too many intervals, well then it's just a matter of interacting properly, right.
+1:07:39
+Being able to actually click on this interval, so that then the different regions light up.
+1:07:44
+And you can kind of make this discernment visually yourself.
+1:07:50
+So these are this is the triangular model. It is an extremely useful tool.
+1:07:56
+In particular if you have a lot of intervals it takes a little bit of getting used to reading it.
+1:08:02
+It's not very common right. So if you have my mother wouldn't know what to do this right.
+1:08:09
+So you would have to teach your clients what to do with it.
+1:08:14
+How to read this. It is super easy to implement because basically any library that can do scatterplots can also do can also do these because in its,
+1:08:18
+uh, basics, it's just a scatter plot that you are doing here.
+1:08:30
+What you would need to adjust a little is, uh, interaction making rectangular selections doesn't make sense in this triangular drawing space,
+1:08:34
+because there is no semantic meaning to a rectangular selection here.
+1:08:50
+So you would want, uh, potentially to, uh, to do, uh, triangular selections.
+1:08:54
+Right. Triangular selections, at least the way that we have done this in the past when using this plot is that you you click,
+1:09:01
+you click on a point, you click, and then you either drag in this direction or in this direction to then.
+1:09:10
+Yeah. Or you drag in this direction, uh, to, to kind of open up this triangular, uh, selection area.
+1:09:22
+Yeah. What's even more fascinating?
+1:09:33
+First of all, does everyone understand this principle mapping and how to use the triangular model?
+1:09:41
+That's that's important. Yeah. Good.
+1:09:46
+What's even more fascinating is that you can kind of generalize this idea to continuous data as well.
+1:09:53
+So what we have here is you see a line chart.
+1:10:03
+That line chart captures the running speed of a soccer player on the field.
+1:10:08
+Now you see they are sprinting here and there and then uh, yeah. So they are running around for the time they are on the field.
+1:10:16
+And what they have done now is they have turned this time series into a so-called continuous triangular model.
+1:10:24
+What does the continuous triangular model do? Well, on it's at its basis down here.
+1:10:34
+It basically is just a heatmap encoding of this.
+1:10:40
+So you have each second becomes one pixel and you color code that pixel according to the speed.
+1:10:44
+So you have here this uh, yeah, adjusted, uh, rainbow color scale, whatever.
+1:10:52
+Um, and then the pixel line over that, you don't have a single second anymore, but you have intervals of two seconds.
+1:11:03
+So it starts at one second and ends two seconds later, starts at one second, later ends two seconds later.
+1:11:13
+So you average over these two second intervals and then one level up.
+1:11:18
+You do the same only with three seconds or so that you have the full scale space at the very top.
+1:11:24
+Here you have one pixel that basically averages over the entire 13 point something minutes.
+1:11:32
+So it gives you what we call the scale space. Remember scale space diagrams, right?
+1:11:39
+If I would zoom out all the way so that this visualization became only one pixel, then it would be this blue.
+1:11:44
+If I zoomed in all the way, then I would see every second individually and in between.
+1:11:51
+You can imagine these as being different zoom levels that are along the way.
+1:11:57
+The beauty is, now I don't have to zoom anymore because I see all possible zoom levels in one glance,
+1:12:03
+and I can suddenly make out patterns that were not visible in the line chart before.
+1:12:10
+So I can see, for example, that this player seems to have been rather active in the first half,
+1:12:17
+uh, of, uh, of this period when he was on the, uh, on the field.
+1:12:25
+And then there is kind of a, a short duration where the player was not that active,
+1:12:31
+and then before he was pulled off again, there was another period where he was somewhat active.
+1:12:39
+Tried to see this in the timeline. It's you.
+1:12:46
+You can't. It's just hidden in the noise there. Right? You might be able to to tease that out by using something like a, um, moving average,
+1:12:50
+but then you would have to find the exact right way to specify that moving average to,
+1:13:00
+to bring this out here, you see all the possible averages that you can build, right.
+1:13:06
+And you can immediately see that it subdivides in this particular way.
+1:13:10
+So the same idea only here now not used for time intervals but for actual time series data.
+1:13:15
+And it shows you all possible aggregation levels or zoom levels.
+1:13:24
+And through that it makes patterns visible that you cannot see at the in the individual line chart here.
+1:13:29
+So again very powerful technique uh that you can also apply to other uh data that are linear.
+1:13:37
+Yeah. So uh for the bioinformatics among you.
+1:13:47
+Right. If you have a gene sequence, uh, you can color code the shear and then you can look for regions of different activity or whatever it is,
+1:13:50
+uh, and uh, kind of aggregate over them all the way to, to kind of a, uh, an aggregate for the entire gene sequence or something like this.
+1:13:59
+So any form of linear data could, in essence, be visualized in such a way.
+1:14:08
+So that's for, uh, interval time intervals with a little extension kind of harking back to time series again.
+1:14:20
+Now let's take a look at event based data. Um, and for that I have a technique that's called outflow.
+1:14:31
+And that technique, I struggle every time to explain this. So I brought in the video of the guys who made it and let them explain the technique.
+1:14:39
+And we'll stop at a certain point. There's some music there. I'm sorry for that.
+1:14:46
+Then. People can't I don't know why people put music in their videos.
+1:14:50
+I say, let's just do this. Outflow is designed to visualize collections of temporal event sequences.
+1:14:55
+For example, consider a data set that includes events from a full season of soccer games.
+1:15:05
+Events include the kickoff and the final whistle, as well as goals scored by both teams.
+1:15:09
+In addition, each event sequence has an associated outcome such as a win, loss, or draw.
+1:15:15
+Outflow aggregates this data into a directed acyclic graph that represents the space of all observed event sequences.
+1:15:21
+Because each node in transition in this graph represents a specific subset of soccer games.
+1:15:28
+We can calculate statistics such as average outcome, average time between events, and the number of games.
+1:15:32
+The graph is visually encoded with nodes arranged horizontally based on the sequence of events.
+1:15:39
+The height of each node represents the number of games. Edges are split into two components.
+1:15:44
+Time edges indicate the average time between events, while link edges represent sequential reality.
+1:15:49
+Edges and nodes are then colored by average outcome.
+1:15:55
+As a result, red paths are sequences that lead to poor outcomes, such as Los soccer games, while green paths are ones that lead to better outcomes.
+1:15:58
+This example from our live system shows a full season of Manchester United soccer games.
+1:16:09
+As the overall green appearance shows, this was a successful season for the team.
+1:16:13
+Brushing allows users to highlight specific pathways, while tooltips provide additional details for mouseover elements.
+1:16:19
+For example, this set of paths shows the different ways that games can reach A22 score.
+1:16:25
+Hamming and zooming allows users to focus in on specific regions of the visualization.
+1:16:41
+This is especially useful for more complicated examples where the graph edges can become more difficult to trace.
+1:16:46
+Simplification algorithms are used to collapse nodes and reduce complexity.
+1:17:07
+We have applied the same visualization technique within a medical application,
+1:17:22
+which looks at how interventions such as medications correlate with specific disease progression paths for heart failure patients.
+1:17:25
+And this is, of course, where it becomes interesting, right? Take a huge data set of patient data.
+1:17:51
+Have a bunch of events. Right. Went to the general practitioner first, was then referred to the clinics where they started treatment on this.
+1:17:58
+There may be a surgery that uh then yeah.
+1:18:07
+So you have different events that take a certain amount of time.
+1:18:10
+And then at the end you have an outcome that the patient survive or not was uh, was the patient cured or not?
+1:18:13
+So given you have that overall the patients are in the hospital or in the system.
+1:18:22
+Whatever it is might be multiple hospitals or the whole country. You can actually look at okay, from all the patients I've had,
+1:18:31
+you can make one of these outflow visualizations, aggregating them all into these basic flows and say, okay,
+1:18:38
+now I have a patient here who has gone through the following procedures already and is at this point now looking at what other patients,
+1:18:44
+the experience we've had with other patients in the past. Which path should I take?
+1:18:54
+Which treatment path should I take to maximize the chance of a positive outcome?
+1:19:00
+Yeah. So you can kind of look at all the possibilities.
+1:19:06
+Okay. Some have started, uh, to do the surgery right away.
+1:19:10
+Others have maybe first given this treatment and another treatment and before maybe.
+1:19:15
+Yes, or so, you can kind of see, okay, what has worked in the path by aggregating these into these pathways that you saw there.
+1:19:19
+Yeah. So instead of having this huge chunk of these huge pile of events.
+1:19:27
+Yeah. Putting them into one view like this is extremely beneficial.
+1:19:35
+Yeah. Because it gives you an overview of this entire pile.
+1:19:41
+And yes, you can. Then as they showed filter this you can aggregate them,
+1:19:45
+make them more um um simplify them more or show more detail depending on where you are in your analysis.
+1:19:50
+And you want to kind of see okay. Yes. So the patient has received treatment with this drug, but some have received with a higher dose than others.
+1:19:59
+So you might want to either split them apart into two nodes because this even though it's the same drug,
+1:20:06
+might be different, uh, treatment protocols or whatnot. Uh, so yeah, you can then kind of change that.
+1:20:13
+So this is an extremely useful technique to use this outflow technique to get an overview over a lot of different events in one go.
+1:20:20
+Another way to get a, uh, an overview of a lot of events and an even simpler way.
+1:20:32
+Coming back to, you know, a like, scatter plots, right? Uh, so these are called time maps.
+1:20:40
+In essence, they are still scatter plots. What they have done here is, um, they take an event and they don't care what that event is.
+1:20:46
+They just take the time stamp of that event. And then for that time stamp of the event, they look okay.
+1:20:59
+How much time has elapsed since the last event from your side since the last event?
+1:21:07
+And how much time is elapsed until the next event?
+1:21:13
+So they are just looking at the timestamps and they are looking at these durations, and then they map these two durations.
+1:21:19
+They use them as x and y coordinates in a scatter plot.
+1:21:28
+Here on the left you see the Twitter account of Barack Obama back in the day when he was a US president.
+1:21:32
+And they have not looked at the tweets themselves. They have just looked at the timestamps of these tweets.
+1:21:39
+So when did Barack Obama tweet?
+1:21:47
+How long? How much time has elapsed since the last tweet? How much time is going to elapse until the next tweet?
+1:21:50
+And then you see, when you put this on this log scale here, that patterns emerge.
+1:21:57
+Yeah. So you have these major events there where, uh, there is barely any time between the last and the next tweet,
+1:22:04
+sometimes just minutes or with in under ten minutes.
+1:22:13
+new tweet is coming one after the next, etc. then you have this business as usual where between 1 hour and 12 hours are elapsed,
+1:22:17
+and then you have these two other clusters. The first tweet of the day, right.
+1:22:28
+So a lot of time has happened has elapsed before that tweet.
+1:22:32
+But then there is, uh, an arbitrary number of, um, I guess between 1 and 12 hours that elapse after.
+1:22:37
+And then you have the last tweet of the day. Yeah. So you see that, uh, there is not much time that has elapsed before the tweet,
+1:22:45
+but there is a lot of time elapsed after the tweet until the next one comes in.
+1:22:55
+Yeah, maybe because the guy went off to the weekend or whatnot.
+1:22:59
+So you can immediately see just from looking at these timestamps of the events without really knowing exactly what these events are,
+1:23:03
+uh, or doing natural language processing or whatnot on the contents of the tweet.
+1:23:14
+You can already see that there are patterns emerging. On the right you see the same, only for a Twitter bot.
+1:23:18
+Yeah. So you start seeing patterns that are not humanly possible, right.
+1:23:29
+To always tweet out that, you know, on these, on these strict lines so that it's always exactly a certain amount of time elapsed,
+1:23:34
+etc. that's usually not something that happens. So you can detect spam and Twitter bots just from looking at the timestamps.
+1:23:42
+Yeah. So all you need is the metadata. And that in itself already reveals a lot about the data in itself.
+1:23:54
+So again, event based data here looking only at the duration that elapses between the different timestamps of the events.
+1:24:02
+Good. So general techniques. Techniques for time intervals.
+1:24:14
+Techniques for events. Now let's briefly look at interaction techniques.
+1:24:20
+And here I want to show you two fundamental interaction techniques.
+1:24:24
+The first one is I think the the most important one because that's the one that you if you work with complex time oriented data,
+1:24:28
+you will probably want to implement. The other one is then an extension of that, and the first one is called stack zooming.
+1:24:41
+And uh, stack zooming uh, is a technique where you have the time series, uh, I guess the, an overview of the time series here in this first row.
+1:24:49
+And then you can make selections. Oh, here's an interesting region that I would like to enlarge.
+1:25:04
+Or there is another interesting region I would enlarged.
+1:25:10
+And here's a third interesting region I would enlarged these new regions, pop then up in the next level in the next row,
+1:25:12
+and then maybe in here you find, oh, and in here there's actually a peak I want to see about this peak and, and surrounding.
+1:25:24
+So you still make here a selection. You make here selection. And then another row pops up.
+1:25:30
+So with every selection you make on one row then another row is being stacked,
+1:25:35
+so to speak, underneath where you see the next level, the next zoom level.
+1:25:41
+So you're not losing any of these. It gets really interesting the moment you say now, okay, now I see this.
+1:25:47
+Now if if I change this selection up here.
+1:25:55
+So you actually click on this, this green selection and you move it a little,
+1:25:59
+what will happen is that it will also move all of its children and will adjust their focus.
+1:26:03
+So there is a rather bad video that I'm going to show you now.
+1:26:11
+Uh, this is from 2010. So, um, yeah, there is a better video coming afterwards with a little more fancy, but, uh,
+1:26:15
+just for understanding the principal idea, um, I think it's still worthwhile to show the video, and, uh, here it goes.
+1:26:22
+Let's see. I don't think there is any sound there.
+1:26:30
+And the resolution is really bad, but you'll get the the idea.
+1:26:36
+So yeah. Stock market crashes. Okay. So get to that okay.
+1:26:44
+So to date we have two, uh, time series here.
+1:26:53
+Now they select and then you see immediately that underneath these two, uh,
+1:26:59
+child windows are popping up that show an enlarged version of this selection and, uh.
+1:27:05
+Come on, do something useful here. Uh, so select here gets an enlarged version.
+1:27:16
+Okay. Black Monday. Wonderful. Now let's make another selection.
+1:27:24
+You see, the next row is popping up and another selection. And then this row is split in two so that you have these two.
+1:27:27
+And then once they move, you see this the parent window. Uh, very hesitantly probably the, uh, software would otherwise break.
+1:27:33
+Uh, it's Java, right? I mean, it's what can you say? So.
+1:27:43
+But you get the idea of these, uh, stacked zooming. So this is a very common technique, and it's being used.
+1:27:48
+Yeah. You can readjust and whatnot. It's being used in the following, um, in the following interaction technique,
+1:27:55
+which is called chrono lenses, which you can think of as a more advanced version of this text.
+1:28:04
+Zooming or making use of this step.
+1:28:11
+Zooming. And here is how it goes. And it should have sound.
+1:28:15
+We present Chrono Lens, a novel visualization technique for exploratory time series analysis.
+1:28:19
+Chrono lenses allow the user to build advanced visual analysis pipelines for various kinds of tasks and data sets.
+1:28:26
+Here, two time series have been loaded in a classic stacked view to create a lens.
+1:28:35
+The user first specifies the lens parameters on the lens creation toolbar,
+1:28:41
+and defines the region of interest using rubber band selection by directly brushing it on the panel.
+1:28:45
+The blue focus bar represents the region of interest in the input time series.
+1:28:51
+Data points in this region are transformed and displayed according to the current lens parameters.
+1:28:57
+Since the lens Creation toolbar remembers the configuration of the latest lens generated.
+1:29:03
+Similar lenses can be easily added by initiating. Lenses can be moved freely to any other location and dragged to another panel.
+1:29:09
+The user can rescale the plots by using the mouse wheel,
+1:29:19
+or adjust the region of interest by dragging the red handles when the mouse cursor enters the lens.
+1:29:22
+A toolbar appears to provide easy access to configuration parameters such as changing operators and plot type.
+1:29:28
+The auto adjust plot mode can be activated or deactivated via the toolbar.
+1:29:36
+While moving the lens, the plot is automatically shifted and scaled vertically to fit available display space
+1:29:42
+by scrolling the mouse wheel and dragging the plot while holding the control key.
+1:29:49
+The user can also adjust the plot manually.
+1:29:54
+Properties of the currently selected lens can be modified using the property panel, including additional parameters such as the number of a histogram.
+1:29:58
+With chrono lenses. The user can build lens hierarchies to perform advanced data analysis tasks.
+1:30:12
+Let's start with a basic lens that simply magnifies the region of interest to perform cross data stream computation, such as cross-correlation.
+1:30:19
+The user can create a child lens by first specifying the operator, clicking the create child lens button, and then selecting the region of interest.
+1:30:28
+The parent lens provides the child lens with its resulting data as an additional input of the binary operator, in this case cross-correlation.
+1:30:38
+The user can perform further visual exploratory analysis by adding new lenses to the hierarchy or modifying the lens operators at any time.
+1:30:47
+Changing a lens in the analysis pipeline propagates the computation results down the entire branch.
+1:30:57
+When hovering over a lens. All ancestors are highlighted using a green glowing effect.
+1:31:05
+A tooltip is also displayed with basic information such as operators, scale, and focus range.
+1:31:11
+The user can easily pipe lenses by placing one lens fully on top of another, where the result of the lens below becomes the input of the lens above.
+1:31:18
+When a lens is selected, the tree view shows all lenses upstream in the analysis pipeline.
+1:31:28
+Here, the final result is calculated from the result of the lens below, which is computed from data streams of its two ancestors.
+1:31:35
+Lenses are translucent, enabling the user to make basic visual comparisons.
+1:31:44
+Lens translucency can be changed globally in the property panel to avoid visual clutter.
+1:31:49
+A lens can be minimized or maximized using buttons in the contextual toolbar or by double clicking the focus bar.
+1:31:55
+The user can detach the lens from its focus bar by clicking the lock button.
+1:32:04
+Clicking it again, reattaching the lens to the bar so that they move synchronously.
+1:32:08
+Double clicking it. Recenter the lens on the focus bar.
+1:32:14
+Chrono lenses can be grouped and synchronized to perform various analysis tasks that involve lags in time.
+1:32:18
+Any lens can be added to the currently selected group via a context menu.
+1:32:25
+When selecting one lens in a group, all other lenses in the same group are highlighted in green strokes.
+1:32:30
+Dragging one lens in the group moves the whole group with fixed relative positions in time.
+1:32:37
+Lenses can also be grouped. All right.
+1:32:43
+So try that in Jupyter Notebook right.
+1:32:49
+So this is this is a very nice example of providing interactive exploration of time series where you can drag these lenses,
+1:32:53
+stack these lenses, adjust the parametrization, uh, fiddle around with them just to kind of see if there's anything you can find in the data,
+1:33:06
+anything, you know, noteworthy a needle in the haystack that you would otherwise be hard pressed to find with your,
+1:33:14
+uh, yeah, by using the command line or by, by actually entering Python code or whatnot.
+1:33:22
+Yeah. So you can just look at what you see and investigate further, etc..
+1:33:28
+Very, very powerful way of, of dealing with this, not just for enlarging but to actually do analysis as they say.
+1:33:34
+I mean, there's a reason they call it analysis pipeline, because when you pipe these lenses and they are in the sense, as we discussed,
+1:33:44
+they are smart lenses only that unlike the ones that we've seen before where they did the magnification and the cutting of the edges of the,
+1:33:50
+uh, that, uh, yeah, that that, uh, do not belong to nodes within the lens body and the fisheye magnification and all the other things.
+1:33:59
+So they were more on the visual side here. The lenses are not so much on the visual side.
+1:34:08
+They are on the analysis side.
+1:34:13
+So each lens is basically an analysis operator that you place on top of the time series, and that you can then freely manipulate and move around.
+1:34:16
+Yeah. So very powerful technique. Good.
+1:34:24
+That concludes uh, the lecture on the on the time oriented data.
+1:34:28
+I've shown you a whole lot of different ideas.
+1:34:33
+Uh, hopefully also new ideas where you didn't know you could actually show time oriented data in this way.
+1:34:36
+Uh, we take now our 15 minutes break until 11:20, and then we do the visualization critique 11:20 back here.
+1:34:44
+Welcome to today's visualization lecture. The plan for this week is as follows.
