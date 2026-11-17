@@ -811,13 +811,15 @@ export default function ScatterPlot({
         </defs>
 
         <g ref={plotZoomRef} transform={`translate(${MARGIN.left},${MARGIN.top})`}>
-          {/* Hit surface so pan/zoom works over empty plot whitespace */}
+          {/* Plot background + hit surface for pan/zoom */}
           <rect
             x={0}
             y={0}
             width={innerWidth}
             height={innerHeight}
-            fill="transparent"
+            fill="#eef2f7"
+            stroke="#cbd5e1"
+            strokeWidth={1}
           />
           {/* Background Grid */}
           <g className="grid-layer" clipPath="url(#plot-area-clip)">
@@ -828,8 +830,8 @@ export default function ScatterPlot({
                 x2={xScale(t)}
                 y1={0}
                 y2={innerHeight}
-                stroke="#f1f5f9"
-                strokeWidth={1}
+                stroke="#ffffff"
+                strokeWidth={1.25}
               />
             ))}
             {yTicks.map((t) => (
@@ -839,8 +841,8 @@ export default function ScatterPlot({
                 x2={innerWidth}
                 y1={yScale(t)}
                 y2={yScale(t)}
-                stroke="#f1f5f9"
-                strokeWidth={1}
+                stroke="#ffffff"
+                strokeWidth={1.25}
               />
             ))}
           </g>

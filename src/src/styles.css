@@ -1190,8 +1190,8 @@ select {
 
 .minimap-svg {
   display: block;
-  background: #f8fafc;
-  border: 1px solid var(--border);
+  background: #e9eef5;
+  border: 1px solid var(--border-strong);
   border-radius: 4px;
 }
 
