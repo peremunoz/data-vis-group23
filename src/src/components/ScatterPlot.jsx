@@ -590,9 +590,14 @@ export default function ScatterPlot({
     const my = Math.max(0, Math.min(MINI_HEIGHT, clientY - rect.top));
     const targetBaseX = (mx / MINI_WIDTH) * innerWidth;
     const targetBaseY = (my / MINI_HEIGHT) * innerHeight;
-    const k = zoomTransform.k;
-    const tx = innerWidth / 2 - k * targetBaseX;
-    const ty = innerHeight / 2 - k * targetBaseY;
+    const k = Math.max(1, zoomTransform.k);
+
+    // Clamp translation strictly to [inner*(1-k), 0] so zooming/panning via minimap
+    // can never expose negative X or Y values (zoom.transform bypasses constrain()).
+    const rawTx = innerWidth / 2 - k * targetBaseX;
+    const rawTy = innerHeight / 2 - k * targetBaseY;
+    const tx = Math.max(innerWidth * (1 - k), Math.min(0, rawTx));
+    const ty = Math.max(innerHeight * (1 - k), Math.min(0, rawTy));
 
     d3.select(plotZoomRef.current).call(
       zoomBehaviorRef.current.transform,
