@@ -48,4 +48,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-17: Repo created from the board "Brainstorming DataVis" and the course brief.
 - 2026-11-17: Dataset (Alvaro) and React + D3 app (Pere) added.
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
-- 2026-11-27: Trails only for pinned or hovered clubs (branch `feat/trails-selected-only`).
+- 2026-11-27: Trails only for pinned or hovered clubs (merged into main).
