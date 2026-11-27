@@ -10,7 +10,7 @@ const CHART2_VIEWS = [
   { key: 'groups', label: 'Groups', title: 'Factors for clubs above / as / below expected' },
   { key: 'heatmap', label: 'Club × season', title: 'Points vs expected per club and season' },
   { key: 'scatter', label: 'Scatter', title: 'Each factor vs points above or below expected' },
-  { key: 'radar', label: 'Radar', title: 'Group medians per factor (radar)' },
+  { key: 'radar', label: 'Radar', title: 'Up to 4 clubs vs league median (radar)' },
 ];
 
 export default function LinkedPanel({
