@@ -22,6 +22,9 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Rejected: cutting the line (lecture06's "most expressive" option, but the club's return was hard to follow); imputation (interpolation, last observation carried forward) invents values for a competition the club did not play; Segunda data is a different competition (22 teams, 42 matches), not comparable.
   - Caveat: dashes are also used by the trend line (grey) and the mean lines (amber). Gap connectors differ by club colour, thinner stroke and their own dash pattern.
   - Note: clubs leave the dataset by relegation, so absences are not random. Any per-club average over seasons only covers its Primera seasons (lecture06: deletion is only safe when data is missing at random).
+- Connected mode draws a **trail only for pinned or hovered clubs**; all other club-seasons stay as dots (2026-11-27).
+  - Why: drawing every club's trail at once (up to 41 lines over 21 seasons) produced crossing lines where no single club could be followed. Lecture09 (Gapminder): all items are shown, only the selected ones leave a trail, the rest is backdrop. Hover gives a quick preview, pinning keeps the trail for comparison.
+  - Rejected: all trails faded with the selected ones on top (still cluttered, and the faded lines suggest a pattern that is mostly noise).
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
@@ -29,7 +32,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 | Target user | Not discussed. Needed to justify every design choice | | |
 | Task wording | Proposal: "Which factors distinguish clubs that get more points than their squad value predicts from those that get fewer?" Target = residual (actual − expected points within season). Goal: explore, no causal claims | | |
 | Chart 1: trend line on by default | Only justified if the task is over/under-performance (lecture03) | | |
-| Chart 1: colour and trails | 41 club colours are not distinguishable and all trails are drawn at once. Proposal: grey by default, colour and trail only for selected clubs (Gapminder, lecture09) | | |
+| Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for pinned/hovered clubs (crests are hard to read at dot size and overlap more); colour of trails; maximum number of pinned clubs | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
 | Chart 1: bubble view | Bubble view (season × points, area = value) is in the screenshots in `docs/` but not in `main`. Keep or drop? | | |
 | Chart 2 technique | Radar under review: lecturer strongly against radar (lecture08). PCP would be very close to the example project. Alternatives: small-multiple scatterplots (residual vs each factor), heatmap club × season coloured by residual, dot plot per factor | | |
@@ -45,3 +48,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-17: Repo created from the board "Brainstorming DataVis" and the course brief.
 - 2026-11-17: Dataset (Alvaro) and React + D3 app (Pere) added.
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
+- 2026-11-27: Trails only for pinned or hovered clubs (branch `feat/trails-selected-only`).

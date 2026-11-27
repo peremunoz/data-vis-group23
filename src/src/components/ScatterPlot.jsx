@@ -248,22 +248,27 @@ export default function ScatterPlot({
   const hasBrush = brushedIds.length > 0;
 
   // Precompute wide chronological gradient segments (pale start -> vivid club color end)
+  // Only pinned or hovered clubs get a trail (Gapminder-style, lecture09): drawing every
+  // club's trail at once produces unreadable spaghetti. Other club-seasons stay as dots.
   const renderedTrajectories = useMemo(() => {
     if (!connectedMode) return [];
-    const anyHighlight = hasActiveClubFilter || hoveredClubId !== null;
 
     return clubTrajectories
-      .filter((traj) => traj.points.length >= 2)
+      .filter(
+        (traj) =>
+          traj.points.length >= 2 &&
+          (selectedSet.has(traj.clubId) || hoveredClubId === traj.clubId)
+      )
       .map((traj) => {
         const isSelected = selectedSet.has(traj.clubId);
         const isHovered = hoveredClubId === traj.clubId;
-        const isActive = isSelected || isHovered;
+        const isActive = true;
         const color = getClubColor(traj.clubId);
         const startTint = d3.interpolateRgb('#94a3b8', color)(0.12);
 
-        const minOp = isActive ? 0.78 : anyHighlight ? 0.14 : 0.48;
-        const maxOp = isActive ? 1.0 : anyHighlight ? 0.28 : 0.88;
-        const strokeWidth = isActive ? 7.2 : anyHighlight ? 2.2 : 3.8;
+        const minOp = 0.78;
+        const maxOp = 1.0;
+        const strokeWidth = 7.2;
 
         const pts = traj.points;
         const nSeg = pts.length - 1;
@@ -336,7 +341,7 @@ export default function ScatterPlot({
         };
       })
       .sort((a, b) => Number(a.isActive) - Number(b.isActive));
-  }, [connectedMode, clubTrajectories, hasActiveClubFilter, hoveredClubId, selectedSet, xScale, yScale]);
+  }, [connectedMode, clubTrajectories, hoveredClubId, selectedSet, xScale, yScale]);
 
   // Linear regression trendline on filtered points
   const regression = useMemo(() => {
@@ -801,6 +806,9 @@ export default function ScatterPlot({
             </svg>
             Dashed: club not in LaLiga in between (relegated)
           </span>
+          {renderedTrajectories.length === 0 && (
+            <span className="legend-tag">Pin or hover a club to show its trajectory.</span>
+          )}
         </div>
       )}
 
@@ -1239,8 +1247,9 @@ export default function ScatterPlot({
           {/* Optional mini connected trails */}
           {connectedMode &&
             clubTrajectories.map((traj) => {
-              if (traj.points.length < 2) return null;
               const isActive = selectedSet.has(traj.clubId) || hoveredClubId === traj.clubId;
+              // Same rule as the main plot: trails only for pinned or hovered clubs
+              if (traj.points.length < 2 || !isActive) return null;
               // Solid path between adjacent seasons; separate dashed path across seasons outside the league
               const pt2str = (pt) =>
                 `${miniXScale(getX(pt)).toFixed(1)},${miniYScale(pt.points).toFixed(1)}`;
