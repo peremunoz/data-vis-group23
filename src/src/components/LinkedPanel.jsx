@@ -4,6 +4,7 @@ import FactorPanels from './FactorPanels';
 import FactorGroups from './FactorGroups';
 import ResidualHeatmap from './ResidualHeatmap';
 import FactorRadar from './FactorRadar';
+import FactorPCP from './FactorPCP';
 
 // Chart 2 views, kept side by side so the group can compare them
 const CHART2_VIEWS = [
@@ -11,6 +12,7 @@ const CHART2_VIEWS = [
   { key: 'heatmap', label: 'Club × season', title: 'Points vs expected per club and season' },
   { key: 'scatter', label: 'Scatter', title: 'Each factor vs points above or below expected' },
   { key: 'radar', label: 'Radar', title: 'Up to 4 clubs vs league median (radar)' },
+  { key: 'pcp', label: 'Parallel coords', title: 'Points vs expected and factors (parallel coordinates)' },
 ];
 
 export default function LinkedPanel({
@@ -25,6 +27,7 @@ export default function LinkedPanel({
   brushedIds,
   hoveredClubId,
   onToggleClub,
+  onBrushChange,
   onClearBrush,
   onClearClubs,
 }) {
@@ -107,6 +110,21 @@ export default function LinkedPanel({
             brushedIds={brushedIds}
             onHoverClub={onHoverClub}
             onToggleClub={onToggleClub}
+            onBrushChange={onBrushChange}
+          />
+        )}
+        {view === 'pcp' && (
+          <FactorPCP
+            data={filteredData}
+            allData={allData}
+            getX={getX}
+            regression={regression}
+            selectedClubIds={selectedClubIds}
+            hoveredClubId={hoveredClubId}
+            brushedIds={brushedIds}
+            onHoverClub={onHoverClub}
+            onToggleClub={onToggleClub}
+            onBrushChange={onBrushChange}
           />
         )}
         {view === 'heatmap' && (
