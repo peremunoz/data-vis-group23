@@ -807,9 +807,14 @@ export default function ScatterPlot({
             </svg>
             Dashed: club not in LaLiga in between (relegated)
           </span>
-          {renderedTrajectories.length === 0 && (
-            <span className="legend-tag">Pin or hover a club to show its trajectory.</span>
-          )}
+          <span
+            className="legend-tag"
+            style={{
+              visibility: renderedTrajectories.length === 0 ? 'visible' : 'hidden',
+            }}
+          >
+            Pin or hover a club to show its trajectory.
+          </span>
         </div>
       )}
 
