@@ -1,8 +1,13 @@
 import React, { useMemo } from 'react';
 import { getClubStyle } from '../utils/dataLoader';
+import FactorPanels from './FactorPanels';
 
 export default function LinkedPanel({
   filteredData,
+  allData,
+  getX,
+  regression,
+  onHoverClub,
   selectedClubIds,
   brushedIds,
   hoveredClubId,
@@ -50,70 +55,26 @@ export default function LinkedPanel({
         <div className="panel-header">
           <div>
             <span className="panel-eyebrow">Chart 2 · Right Panel</span>
-            <h2>Explanatory Factors (Radar Chart)</h2>
+            <h2>Factors vs Points Above or Below Expected</h2>
           </div>
-          <span className="status-badge">Linked Ready</span>
         </div>
 
         <p className="panel-description">
-          This panel is connected to Chart 1&apos;s selection state. Brushing points or
-          pinning clubs on the left will drive the layered radar chart comparison here.
+          Do clubs that get more or fewer points than their squad value predicts differ in
+          these factors? Linked with Chart 1: hover or click a dot to highlight the club there.
         </p>
 
-        <div className="radar-placeholder">
-          <svg viewBox="0 0 220 170" className="radar-preview-svg" aria-hidden="true">
-            <g transform="translate(110, 88)">
-              {[62, 42, 22].map((r) => (
-                <polygon
-                  key={r}
-                  points={[0, 1, 2, 3, 4]
-                    .map((i) => {
-                      const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-                      return `${Math.cos(angle) * r},${Math.sin(angle) * r}`;
-                    })
-                    .join(' ')}
-                  fill="none"
-                  stroke="#cbd5e1"
-                  strokeDasharray="3 3"
-                />
-              ))}
-              {[0, 1, 2, 3, 4].map((i) => {
-                const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-                return (
-                  <line
-                    key={i}
-                    x1={0}
-                    y1={0}
-                    x2={Math.cos(angle) * 62}
-                    y2={Math.sin(angle) * 62}
-                    stroke="#cbd5e1"
-                  />
-                );
-              })}
-              <polygon
-                points="0,-48 42,-12 28,36 -30,32 -44,-14"
-                fill="rgba(37, 99, 235, 0.16)"
-                stroke="#2563eb"
-                strokeWidth="2"
-              />
-              <polygon
-                points="0,-32 28,-8 36,24 -22,38 -28,-10"
-                fill="rgba(100, 116, 139, 0.12)"
-                stroke="#64748b"
-                strokeWidth="1.5"
-                strokeDasharray="4 3"
-              />
-            </g>
-          </svg>
-          <div className="radar-placeholder-text">
-            <strong>Chart 2 slot reserved</strong>
-            <span>
-              {activeRows.length > 0
-                ? `${summary.uniqueClubs} club(s) · ${summary.count} club-season(s) currently linked from Chart 1`
-                : 'Select or brush clubs in Chart 1 to preview linked data'}
-            </span>
-          </div>
-        </div>
+        <FactorPanels
+          data={filteredData}
+          allData={allData}
+          getX={getX}
+          regression={regression}
+          selectedClubIds={selectedClubIds}
+          hoveredClubId={hoveredClubId}
+          brushedIds={brushedIds}
+          onHoverClub={onHoverClub}
+          onToggleClub={onToggleClub}
+        />
       </div>
 
       <div className="panel-card inspector-card">

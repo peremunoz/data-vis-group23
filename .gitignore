@@ -6,6 +6,8 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 *.log
+# Large raw downloads, re-created by notebooks/build_chart2_factors.py
+data/raw/dcaribou/
 # LaTeX build files
 report/*.aux
 report/*.log

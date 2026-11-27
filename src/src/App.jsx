@@ -89,7 +89,8 @@ export default function App() {
     const avgPoints =
       filteredData.reduce((acc, d) => acc + d.points, 0) / filteredData.length;
     const reg = computeRegressionStats(filteredData, getX);
-    return { avgValue, avgPoints, r: reg ? reg.r : null };
+    // `regression` is the Chart 1 trend line; Chart 2 uses it to compute points above/below expected
+    return { avgValue, avgPoints, r: reg ? reg.r : null, regression: reg };
   }, [filteredData, valueMode]);
 
   const handleToggleClub = useCallback((clubId) => {
@@ -449,6 +450,10 @@ export default function App() {
         {/* RIGHT PANEL: Linked Inspector + Chart 2 Placeholder */}
         <LinkedPanel
           filteredData={filteredData}
+          allData={rows}
+          getX={VALUE_MODES[valueMode].get}
+          regression={stats.regression}
+          onHoverClub={setHoveredClubId}
           selectedClubIds={selectedClubIds}
           brushedIds={visibleBrushedIds}
           hoveredClubId={hoveredClubId}
