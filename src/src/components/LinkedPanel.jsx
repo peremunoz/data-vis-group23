@@ -3,12 +3,14 @@ import { getClubStyle } from '../utils/dataLoader';
 import FactorPanels from './FactorPanels';
 import FactorGroups from './FactorGroups';
 import ResidualHeatmap from './ResidualHeatmap';
+import FactorRadar from './FactorRadar';
 
 // Chart 2 views, kept side by side so the group can compare them
 const CHART2_VIEWS = [
   { key: 'groups', label: 'Groups', title: 'Factors for clubs above / as / below expected' },
   { key: 'heatmap', label: 'Club × season', title: 'Points vs expected per club and season' },
   { key: 'scatter', label: 'Scatter', title: 'Each factor vs points above or below expected' },
+  { key: 'radar', label: 'Radar', title: 'Group medians per factor (radar)' },
 ];
 
 export default function LinkedPanel({
@@ -113,6 +115,18 @@ export default function LinkedPanel({
             getX={getX}
             rangeStart={rangeStart}
             rangeEnd={rangeEnd}
+            selectedClubIds={selectedClubIds}
+            hoveredClubId={hoveredClubId}
+            onHoverClub={onHoverClub}
+            onToggleClub={onToggleClub}
+          />
+        )}
+        {view === 'radar' && (
+          <FactorRadar
+            data={filteredData}
+            allData={allData}
+            getX={getX}
+            regression={regression}
             selectedClubIds={selectedClubIds}
             hoveredClubId={hoveredClubId}
             onHoverClub={onHoverClub}

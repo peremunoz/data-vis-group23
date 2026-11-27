@@ -1369,3 +1369,24 @@ select {
   fill: #0f172a;
   font-weight: 700;
 }
+
+/* Chart 2: radar view */
+.radar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 10px;
+}
+
+.radar-legend-swatch {
+  width: 14px;
+  height: 10px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+
+.radar-axis-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #0f172a;
+}
