@@ -18,12 +18,15 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Rejected: percentile (turns a quantitative variable into ordinal, loses distances); ratio to season median (robust to top clubs, but the median jumps with promotions, e.g. 187 → 142 M€ from 2023/24 to 2024/25).
 - Connected mode draws a **dashed connector** across seasons when a club was not in LaLiga, explained in the legend (2026-11-27). Affects 24 of 41 clubs (e.g. Real Zaragoza, absent in 2008/09).
   - Caveat: dashes are also used by the trend line (grey) and the mean lines (amber). Gap connectors differ by club colour, thinner stroke and their own dash pattern.
+- Connected mode draws a **trail only for pinned or hovered clubs**; all other club-seasons stay as dots (2026-11-27).
+  - Rejected: all trails faded with the selected ones on top (still cluttered, and the faded lines suggest a pattern that is mostly noise).
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
 | Target user | Not discussed. Needed to justify every design choice | | |
 | Task wording | Proposal: "Which factors distinguish clubs that get more points than their squad value predicts from those that get fewer?" Target = residual (actual − expected points within season). Goal: explore, no causal claims | | |
+| Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for pinned/hovered clubs (crests are hard to read at dot size and overlap more); colour of trails; maximum number of pinned clubs | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
 | Chart 2 variables | Must pass 3 checks: (1) known at season start, not driven by that season's results; (2) not a component of points (no goals, goal difference); (3) low correlation with squad value. Candidates: average age, squad size, players used, continuity vs previous season, European matches. Candidate source: dcaribou/transfermarkt-datasets (same `club_id`, coverage not checked) | | |
 | Chart 2 normalisation | Depends on the technique. Options: within season (percentile, share) vs global min-max | | |
@@ -36,3 +39,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-17: Repo created from the board "Brainstorming DataVis" and the course brief.
 - 2026-11-17: Dataset (Alvaro) and React + D3 app (Pere) added.
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
+- 2026-11-27: Trails only for pinned or hovered clubs (branch `feat/trails-selected-only`).
