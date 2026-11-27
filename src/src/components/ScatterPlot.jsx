@@ -8,6 +8,15 @@ const MARGIN = { top: 24, right: 28, bottom: 52, left: 58 };
 const MINI_WIDTH = 144;
 const MINI_HEIGHT = 92;
 
+// True when two consecutive club-seasons are not adjacent seasons (club absent from the league in between)
+function isSeasonGap(prev, next) {
+  return next.seasonStart - prev.seasonStart > 1;
+}
+
+// Dash pattern for gap segments. Kept different from the trend line (grey, "5 5")
+// and the mean lines (amber, "4 4"): gap segments use the club colour and a thinner stroke.
+const GAP_DASH = '7 6';
+
 export default function ScatterPlot({
   data,
   allData,
@@ -264,6 +273,9 @@ export default function ScatterPlot({
         for (let i = 0; i < nSeg; i += 1) {
           const p1 = pts[i];
           const p2 = pts[i + 1];
+          // Club not in the league in between (relegated): no data for those seasons,
+          // so the connector is drawn dashed to show it is not an observed evolution.
+          const isGap = isSeasonGap(p1, p2);
           const x1 = xScale(getX(p1));
           const y1 = yScale(p1.points);
           const x2 = xScale(getX(p2));
@@ -307,6 +319,7 @@ export default function ScatterPlot({
             c1,
             op0,
             op1,
+            isGap,
             hasLength: Math.hypot(ex - x1, ey - y1) >= 0.5,
           });
         }
@@ -782,6 +795,12 @@ export default function ScatterPlot({
             <span className="legend-dot-end" />
             Latest season (vivid) ▶
           </span>
+          <span className="legend-endpoint">
+            <svg width="30" height="8" aria-hidden="true">
+              <line x1="0" y1="4" x2="30" y2="4" stroke="#64748b" strokeWidth="2" strokeDasharray={GAP_DASH} />
+            </svg>
+            Dashed: club not in LaLiga in between (relegated)
+          </span>
         </div>
       )}
 
@@ -984,8 +1003,9 @@ export default function ScatterPlot({
                         x2={seg.x2}
                         y2={seg.y2}
                         stroke={seg.hasLength ? `url(#${seg.gradId})` : seg.c1}
-                        strokeWidth={traj.strokeWidth}
-                        strokeLinecap="round"
+                        strokeWidth={seg.isGap ? Math.max(1.5, traj.strokeWidth * 0.45) : traj.strokeWidth}
+                        strokeLinecap={seg.isGap ? 'butt' : 'round'}
+                        strokeDasharray={seg.isGap ? GAP_DASH : undefined}
                       />
                     ))}
 
@@ -1221,21 +1241,44 @@ export default function ScatterPlot({
             clubTrajectories.map((traj) => {
               if (traj.points.length < 2) return null;
               const isActive = selectedSet.has(traj.clubId) || hoveredClubId === traj.clubId;
-              const dStr = traj.points
+              // Solid path between adjacent seasons; separate dashed path across seasons outside the league
+              const pt2str = (pt) =>
+                `${miniXScale(getX(pt)).toFixed(1)},${miniYScale(pt.points).toFixed(1)}`;
+              const solidD = traj.points
                 .map(
                   (pt, idx) =>
-                    `${idx === 0 ? 'M' : 'L'}${miniXScale(getX(pt)).toFixed(1)},${miniYScale(pt.points).toFixed(1)}`
+                    `${idx === 0 || isSeasonGap(traj.points[idx - 1], pt) ? 'M' : 'L'}${pt2str(pt)}`
                 )
                 .join(' ');
+              const gapD = traj.points
+                .slice(1)
+                .map((pt, idx) => {
+                  const prev = traj.points[idx];
+                  return isSeasonGap(prev, pt) ? `M${pt2str(prev)} L${pt2str(pt)}` : '';
+                })
+                .filter(Boolean)
+                .join(' ');
+              const stroke = getClubColor(traj.clubId);
               return (
-                <path
-                  key={`mini-trail-${traj.clubId}`}
-                  d={dStr}
-                  fill="none"
-                  stroke={getClubColor(traj.clubId)}
-                  strokeWidth={isActive ? 1.4 : 0.7}
-                  strokeOpacity={isActive ? 0.85 : 0.25}
-                />
+                <g key={`mini-trail-${traj.clubId}`}>
+                  <path
+                    d={solidD}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={isActive ? 1.4 : 0.7}
+                    strokeOpacity={isActive ? 0.85 : 0.25}
+                  />
+                  {gapD && (
+                    <path
+                      d={gapD}
+                      fill="none"
+                      stroke={stroke}
+                      strokeWidth={isActive ? 1 : 0.5}
+                      strokeOpacity={isActive ? 0.85 : 0.25}
+                      strokeDasharray="2 2"
+                    />
+                  )}
+                </g>
               );
             })}
 
