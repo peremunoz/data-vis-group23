@@ -1,12 +1,23 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { getClubStyle } from '../utils/dataLoader';
 import FactorPanels from './FactorPanels';
+import FactorGroups from './FactorGroups';
+import ResidualHeatmap from './ResidualHeatmap';
+
+// Chart 2 views, kept side by side so the group can compare them
+const CHART2_VIEWS = [
+  { key: 'groups', label: 'Groups', title: 'Factors for clubs above / as / below expected' },
+  { key: 'heatmap', label: 'Club × season', title: 'Points vs expected per club and season' },
+  { key: 'scatter', label: 'Scatter', title: 'Each factor vs points above or below expected' },
+];
 
 export default function LinkedPanel({
   filteredData,
   allData,
   getX,
   regression,
+  rangeStart,
+  rangeEnd,
   onHoverClub,
   selectedClubIds,
   brushedIds,
@@ -15,6 +26,8 @@ export default function LinkedPanel({
   onClearBrush,
   onClearClubs,
 }) {
+  const [view, setView] = useState('groups');
+
   const activeRows = useMemo(() => {
     if (brushedIds.length > 0) {
       const brushSet = new Set(brushedIds);
@@ -55,26 +68,70 @@ export default function LinkedPanel({
         <div className="panel-header">
           <div>
             <span className="panel-eyebrow">Chart 2 · Right Panel</span>
-            <h2>Factors vs Points Above or Below Expected</h2>
+            <h2>{CHART2_VIEWS.find((v) => v.key === view).title}</h2>
           </div>
         </div>
 
+        <div className="option-pills chart2-view-toggle" role="group" aria-label="Chart 2 view">
+          {CHART2_VIEWS.map((v) => (
+            <button
+              key={v.key}
+              type="button"
+              className={`toggle-pill ${view === v.key ? 'active' : ''}`}
+              onClick={() => setView(v.key)}
+              aria-pressed={view === v.key}
+            >
+              <span className="pill-dot" />
+              {v.label}
+            </button>
+          ))}
+        </div>
+
         <p className="panel-description">
-          Do clubs that get more or fewer points than their squad value predicts differ in
-          these factors? Linked with Chart 1: hover or click a dot to highlight the club there.
+          {view === 'heatmap'
+            ? 'Which clubs get more or fewer points than their squad value predicts, and in which seasons?'
+            : 'Do clubs that get more or fewer points than their squad value predicts differ in these factors?'}{' '}
+          Linked with Chart 1: hover or click to highlight a club there.
         </p>
 
-        <FactorPanels
-          data={filteredData}
-          allData={allData}
-          getX={getX}
-          regression={regression}
-          selectedClubIds={selectedClubIds}
-          hoveredClubId={hoveredClubId}
-          brushedIds={brushedIds}
-          onHoverClub={onHoverClub}
-          onToggleClub={onToggleClub}
-        />
+        {view === 'groups' && (
+          <FactorGroups
+            data={filteredData}
+            allData={allData}
+            getX={getX}
+            regression={regression}
+            selectedClubIds={selectedClubIds}
+            hoveredClubId={hoveredClubId}
+            brushedIds={brushedIds}
+            onHoverClub={onHoverClub}
+            onToggleClub={onToggleClub}
+          />
+        )}
+        {view === 'heatmap' && (
+          <ResidualHeatmap
+            allData={allData}
+            getX={getX}
+            rangeStart={rangeStart}
+            rangeEnd={rangeEnd}
+            selectedClubIds={selectedClubIds}
+            hoveredClubId={hoveredClubId}
+            onHoverClub={onHoverClub}
+            onToggleClub={onToggleClub}
+          />
+        )}
+        {view === 'scatter' && (
+          <FactorPanels
+            data={filteredData}
+            allData={allData}
+            getX={getX}
+            regression={regression}
+            selectedClubIds={selectedClubIds}
+            hoveredClubId={hoveredClubId}
+            brushedIds={brushedIds}
+            onHoverClub={onHoverClub}
+            onToggleClub={onToggleClub}
+          />
+        )}
       </div>
 
       <div className="panel-card inspector-card">

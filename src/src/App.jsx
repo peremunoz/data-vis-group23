@@ -453,6 +453,8 @@ export default function App() {
           allData={rows}
           getX={VALUE_MODES[valueMode].get}
           regression={stats.regression}
+          rangeStart={rangeStart}
+          rangeEnd={rangeEnd}
           onHoverClub={setHoveredClubId}
           selectedClubIds={selectedClubIds}
           brushedIds={visibleBrushedIds}

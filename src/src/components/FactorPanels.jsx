@@ -1,40 +1,15 @@
 import React, { useMemo } from 'react';
 import * as d3 from 'd3';
 import { getClubColor } from '../utils/dataLoader';
+import { FACTORS, residualOf } from '../utils/factors';
 
 /**
- * Chart 2 (sketch): one small scatterplot per factor.
+ * Chart 2, "Scatter" view: one small scatterplot per factor.
  * y = residual = actual points - points expected from the Chart 1 trend line (same fit,
  *     same x measure), so "above 0" means the club got more points than its squad value predicts.
  * x = factor that may help explain the residual. Associations only, no causal claim.
  * All panels share the y scale so they can be compared (small multiples, lecture08/09).
  */
-const FACTORS = [
-  {
-    key: 'continuity',
-    label: 'Squad continuity',
-    note: '% of league minutes by players kept from last season',
-    format: (v) => `${v.toFixed(0)}%`,
-  },
-  {
-    key: 'age',
-    label: 'Average age',
-    note: 'years, weighted by league minutes',
-    format: (v) => v.toFixed(1),
-  },
-  {
-    key: 'europeanMatches',
-    label: 'European matches',
-    note: 'UEFA club competitions, same season',
-    format: (v) => v.toFixed(0),
-  },
-  {
-    key: 'playersUsed',
-    label: 'Players used',
-    note: 'with league minutes; can also be a result of a bad season',
-    format: (v) => v.toFixed(0),
-  },
-];
 
 const W = 260;
 const H = 190;
@@ -63,7 +38,7 @@ export default function FactorPanels({
       .filter((d) => d.factors)
       .map((d) => ({
         d,
-        residual: d.points - (regression.slope * getX(d) + regression.intercept),
+        residual: residualOf(d, regression, getX),
       }));
   }, [data, regression, getX]);
 
