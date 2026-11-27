@@ -7,24 +7,41 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - Chart 1: scatterplot, x = squad value, y = league points.
   - Filter by season.
   - Optional "connected" mode that joins seasons of the same club in one connected scatterplot.
-- Chart 2: radar charts (layers) showing extra variables, to show factors behind the relationship in Chart 1.
+- Chart 2: radar charts (layers) showing extra variables. **Under review**, see Open.
 - Public open dataset (not data from a company).
 - Group of 4.
 - Repo is private; university material may be stored in it (no sharing with third parties).
+- Data in use (Alvaro, 2026-11-17): `data/processed/chart1_dataset.csv`. LaLiga only, 2005/06–2025/26, 20 clubs × 21 seasons = 420 club-seasons, 41 clubs. Squad values from Transfermarkt, points from salimt/football-datasets (2025/26 from Transfermarkt).
+- Tech stack in use (Pere, 2026-11-17): React + D3 + Vite in `src/`.
+- Chart 1 x axis defaults to **share of league total squad value in that season (%)**; absolute M€ stays as a toggle (2026-11-27, PR #1).
+  - Why: league total value grows ~3x from 2005/06 (1,865 M€) to 2024/25 (5,743 M€). In M€, early seasons are squeezed to the left and connected trajectories mostly show market inflation, not changes in clubs. Points are also a fixed "pie" per season (~1,030–1,060 in total), so resources relative to rivals vs points is a like-for-like comparison. Pooled Pearson r: 0.76 (M€) vs 0.85 (share).
+  - Limitation: share also moves with concentration (top-2 clubs hold 33% of league value in 2005/06, 42% in 2024/25) and with which clubs are promoted/relegated.
+  - Rejected: percentile (turns a quantitative variable into ordinal, loses distances); ratio to season median (robust to top clubs, but the median jumps with promotions, e.g. 187 → 142 M€ from 2023/24 to 2024/25).
+- Connected mode draws a **dashed connector** across seasons when a club was not in LaLiga, explained in the legend (2026-11-27). Affects 24 of 41 clubs (e.g. Real Zaragoza, absent in 2008/09).
+  - Why: those seasons are not missing values; the club was relegated, so no league value or points exist. A solid line would show an evolution that is not in the data (expressiveness). The dashed connector keeps the club's trajectory readable and marks explicitly that nothing was observed in between, without imputing any value (lecture06: if you bridge a gap, encode explicitly that it is not measured data).
+  - Rejected: cutting the line (lecture06's "most expressive" option, but the club's return was hard to follow); imputation (interpolation, last observation carried forward) invents values for a competition the club did not play; Segunda data is a different competition (22 teams, 42 matches), not comparable.
+  - Caveat: dashes are also used by the trend line (grey) and the mean lines (amber). Gap connectors differ by club colour, thinner stroke and their own dash pattern.
+  - Note: clubs leave the dataset by relegation, so absences are not random. Any per-club average over seasons only covers its Primera seasons (lecture06: deletion is only safe when data is missing at random).
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
-| Data source | Not chosen yet. Need squad value (M€), points, season, club, league, plus candidate extra variables | | |
-| Tech stack | Unconstrained by the course. Compare in a quick hello-world (see `docs/brief.md`) | | |
-| Target user | Not discussed. A concrete user is a selection criterion for the task | | |
-| Task wording | Andrienko: goal + target + means. Avoid "causes"; use "factors that may help explain" | | |
-| Chart 1: connected vs bubble | Connected scatter (x value, y points, time as path) vs bubble (x seasons, y points, area = squad value) | | |
-| Candidate 3rd variable for Chart 1 | League (colour), season/time, wage bill/budget (size), squad age | | |
-| Chart 2 variables | Not defined. Variables should be explanatory, not outcomes (goals/points are outcomes) | | |
-| Chart 2 axis order and normalisation | Radar needs common scales; recommended option (general knowledge, not course): percentile within league and season. Alternatives: min-max global, min-max per season, relative to league mean | | |
+| Target user | Not discussed. Needed to justify every design choice | | |
+| Task wording | Proposal: "Which factors distinguish clubs that get more points than their squad value predicts from those that get fewer?" Target = residual (actual − expected points within season). Goal: explore, no causal claims | | |
+| Chart 1: trend line on by default | Only justified if the task is over/under-performance (lecture03) | | |
+| Chart 1: colour and trails | 41 club colours are not distinguishable and all trails are drawn at once. Proposal: grey by default, colour and trail only for selected clubs (Gapminder, lecture09) | | |
+| Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
+| Chart 1: bubble view | Bubble view (season × points, area = value) is in the screenshots in `docs/` but not in `main`. Keep or drop? | | |
+| Chart 2 technique | Radar under review: lecturer strongly against radar (lecture08). PCP would be very close to the example project. Alternatives: small-multiple scatterplots (residual vs each factor), heatmap club × season coloured by residual, dot plot per factor | | |
+| Chart 2 variables | Must pass 3 checks: (1) known at season start, not driven by that season's results; (2) not a component of points (no goals, goal difference); (3) low correlation with squad value. Candidates: average age, squad size, players used, continuity vs previous season, European matches. Candidate source: dcaribou/transfermarkt-datasets (same `club_id`, coverage not checked) | | |
+| Chart 2 normalisation | Depends on the technique. Options: within season (percentile, share) vs global min-max | | |
 | Chart 2: which clubs are shown | One club vs league median; or over/under-performers relative to Chart 1 | | |
+| League scope | Data covers LaLiga only; README and topic say "leagues". Keep one league or add more? | | |
+| Squad value timing | At what date in the season is the Transfermarkt value taken? If end of season, it is partly an outcome of points | Alvaro | |
+| Data reproducibility | Raw files and the script producing `chart1_dataset.csv` are not in the repo. Up to 15 players per squad have no market value | Alvaro | |
 | Roles per person | Needed for the report's responsibility section | | |
 
 ## Log
 - 2026-11-17: Repo created from the board "Brainstorming DataVis" and the course brief.
+- 2026-11-17: Dataset (Alvaro) and React + D3 app (Pere) added.
+- 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
