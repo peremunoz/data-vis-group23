@@ -63,6 +63,16 @@ export function loadChart1Data() {
   // Sort globally by seasonStart ascending, then club name
   rows.sort((a, b) => a.seasonStart - b.seasonStart || a.club.localeCompare(b.club));
 
+  // Share of the league's total squad value in the same season (%), to remove market inflation
+  const seasonTotals = new Map();
+  for (const d of rows) {
+    seasonTotals.set(d.seasonStart, (seasonTotals.get(d.seasonStart) ?? 0) + d.squadValue);
+  }
+  for (const d of rows) {
+    const total = seasonTotals.get(d.seasonStart);
+    d.valueShare = total > 0 ? (100 * d.squadValue) / total : null;
+  }
+
   const seasonsMap = new Map();
   const clubsMap = new Map();
 
@@ -168,15 +178,16 @@ export function getClubColor(clubId) {
 
 /**
  * Computes simple OLS linear regression and Pearson correlation r.
+ * `getX` selects the x measure (absolute value or share of league).
  * Returns null if fewer than 2 points or zero variance in x.
  */
-export function computeRegressionStats(points) {
+export function computeRegressionStats(points, getX = (p) => p.squadValue) {
   if (!points || points.length < 2) return null;
   const n = points.length;
   let sumX = 0;
   let sumY = 0;
   for (const p of points) {
-    sumX += p.squadValue;
+    sumX += getX(p);
     sumY += p.points;
   }
   const meanX = sumX / n;
@@ -186,7 +197,7 @@ export function computeRegressionStats(points) {
   let denX = 0;
   let denY = 0;
   for (const p of points) {
-    const dx = p.squadValue - meanX;
+    const dx = getX(p) - meanX;
     const dy = p.points - meanY;
     num += dx * dy;
     denX += dx * dx;
