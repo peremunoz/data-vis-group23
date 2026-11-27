@@ -34,8 +34,8 @@ function scoreBox(bx, by, bw, bh, screenPoints, innerWidth, innerHeight, anchorX
     score += 4500;
   }
 
-  // Penalize every data point covered by the label box
-  const pad = 6;
+  // Penalize every data point (20x20 crest) covered by the label box
+  const pad = 12;
   for (let i = 0; i < screenPoints.length; i += 1) {
     const pt = screenPoints[i];
     if (

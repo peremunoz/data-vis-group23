@@ -3,6 +3,7 @@ import * as d3 from 'd3';
 import { computeRegressionStats, getClubColor, getClubStyle } from '../utils/dataLoader';
 import { computeExcentricLayout } from '../utils/excentricLabels';
 import { DEFAULT_VALUE_MODE, VALUE_MODES, formatMillions, formatPercent } from '../utils/valueModes';
+import { SvgClubCrest } from './ClubCrest';
 
 const MARGIN = { top: 24, right: 28, bottom: 52, left: 58 };
 const MINI_WIDTH = 144;
@@ -298,17 +299,17 @@ export default function ScatterPlot({
           let ey = y2;
           const isLast = i === nSeg - 1;
 
-          if (isActive && isLast && len > 15) {
+          if (isActive && isLast && len > 22) {
             const ux = (x2 - x1) / len;
             const uy = (y2 - y1) / len;
             const nx = -uy;
             const ny = ux;
-            ex = x2 - ux * 15;
-            ey = y2 - uy * 15;
-            const tipX = x2 - ux * 5.5;
-            const tipY = y2 - uy * 5.5;
-            const baseX = x2 - ux * 16.5;
-            const baseY = y2 - uy * 16.5;
+            ex = x2 - ux * 20;
+            ey = y2 - uy * 20;
+            const tipX = x2 - ux * 11.5;
+            const tipY = y2 - uy * 11.5;
+            const baseX = x2 - ux * 21.5;
+            const baseY = y2 - uy * 21.5;
             const wing = 7.5;
             arrowPoints = `${tipX.toFixed(2)},${tipY.toFixed(2)} ${(baseX + nx * wing).toFixed(2)},${(baseY + ny * wing).toFixed(2)} ${(baseX - nx * wing).toFixed(2)},${(baseY - ny * wing).toFixed(2)}`;
           }
@@ -1031,7 +1032,7 @@ export default function ScatterPlot({
                         <circle
                           cx={xScale(getX(firstPt))}
                           cy={yScale(firstPt.points)}
-                          r={8}
+                          r={13}
                           fill="none"
                           stroke="#64748b"
                           strokeWidth={1.6}
@@ -1040,7 +1041,7 @@ export default function ScatterPlot({
                         <circle
                           cx={xScale(getX(lastPt))}
                           cy={yScale(lastPt.points)}
-                          r={8.5}
+                          r={13.5}
                           fill="none"
                           stroke={traj.color}
                           strokeWidth={2}
@@ -1078,51 +1079,58 @@ export default function ScatterPlot({
                 );
               })}
 
-            {/* Scatterplot Points */}
-            {data.map((d) => {
-              const cx = xScale(getX(d));
-              const cy = yScale(d.points);
-              const isSelected = selectedSet.has(d.clubId);
-              const isHoveredClub = hoveredClubId === d.clubId;
-              const isHoveredPoint = hoverInfo?.point?.id === d.id;
-              const isBrushed = brushedSet.has(d.id);
+            {/* Scatterplot Club Crests (20×20 matching search list; highlighted crests drawn on top) */}
+            {[...data]
+              .sort((a, b) => {
+                const rank = (item) => {
+                  if (hoverInfo?.point?.id === item.id) return 3;
+                  if (selectedSet.has(item.clubId) || hoveredClubId === item.clubId) return 2;
+                  if (brushedSet.has(item.id)) return 1;
+                  return 0;
+                };
+                return rank(a) - rank(b);
+              })
+              .map((d) => {
+                const cx = xScale(getX(d));
+                const cy = yScale(d.points);
+                const isSelected = selectedSet.has(d.clubId);
+                const isHoveredClub = hoveredClubId === d.clubId;
+                const isHoveredPoint = hoverInfo?.point?.id === d.id;
+                const isBrushed = brushedSet.has(d.id);
 
-              const anyClubHighlighted = hasActiveClubFilter || hoveredClubId !== null;
-              const isHighlighted = isSelected || isHoveredClub || isBrushed;
-              const clubStyle = getClubStyle(d.clubId);
+                const anyClubHighlighted = hasActiveClubFilter || hoveredClubId !== null;
+                const isHighlighted = isSelected || isHoveredClub || isBrushed;
+                const clubStyle = getClubStyle(d.clubId);
 
-              const fill = clubStyle.fill;
+                let opacity = data.length > 80 ? 0.8 : 0.96;
+                if (isHighlighted) {
+                  opacity = 1;
+                } else if (anyClubHighlighted || hasBrush) {
+                  opacity = 0.2;
+                }
 
-              let opacity = data.length > 80 ? 0.72 : 0.9;
-              if (isHighlighted) {
-                opacity = 0.98;
-              } else if (anyClubHighlighted || hasBrush) {
-                opacity = 0.18;
-              }
+                const ringColor = isHoveredPoint
+                  ? '#0f172a'
+                  : isBrushed
+                    ? '#0f766e'
+                    : isSelected || isHoveredClub
+                      ? clubStyle.badgeBorder
+                      : null;
 
-              const radius = isHoveredPoint ? 7.8 : isSelected || isHoveredClub ? 5.8 : isBrushed ? 5.4 : 4.6;
-              const stroke = isHoveredPoint
-                ? '#0f172a'
-                : isBrushed
-                  ? '#0f766e'
-                  : clubStyle.stroke;
-              const strokeWidth = isHoveredPoint || isBrushed ? 2.2 : 1.7;
-
-              return (
-                <circle
-                  key={d.id}
-                  cx={cx}
-                  cy={cy}
-                  r={radius}
-                  fill={fill}
-                  fillOpacity={opacity}
-                  stroke={stroke}
-                  strokeOpacity={opacity}
-                  strokeWidth={strokeWidth}
-                  style={{ transition: 'r 100ms ease, fill-opacity 120ms ease, stroke-opacity 120ms ease' }}
-                />
-              );
-            })}
+                return (
+                  <SvgClubCrest
+                    key={d.id}
+                    clubId={d.clubId}
+                    clubName={d.club}
+                    cx={cx}
+                    cy={cy}
+                    size={isHoveredPoint ? 23 : 20}
+                    opacity={opacity}
+                    ringColor={ringColor}
+                    ringWidth={isHoveredPoint || isBrushed ? 2.2 : 1.7}
+                  />
+                );
+              })}
 
             {/* Freehand Lasso Polygon */}
             {lassoDataPoints.length >= 2 && (
