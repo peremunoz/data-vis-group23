@@ -1,5 +1,30 @@
 import { csvParse } from 'd3';
 import rawCsv from '../../../data/processed/chart1_dataset.csv?raw';
+import rawFactorsCsv from '../../../data/processed/chart2_factors.csv?raw';
+
+/** Parses a numeric CSV cell; empty cells (no reliable value in the source) become null. */
+function numOrNull(value) {
+  if (value == null || String(value).trim() === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Chart 2 factors per club-season (built by notebooks/build_chart2_factors.py,
+ * LaLiga from 2012/13). Keyed by `${clubId}-${seasonStart}`.
+ */
+function loadFactors() {
+  const map = new Map();
+  for (const row of csvParse(rawFactorsCsv)) {
+    map.set(`${String(row.club_id).trim()}-${Number(row.season_start)}`, {
+      age: numOrNull(row.minute_weighted_age),
+      playersUsed: numOrNull(row.players_used),
+      continuity: numOrNull(row.continuity_pct),
+      europeanMatches: numOrNull(row.european_matches),
+    });
+  }
+  return map;
+}
 
 /**
  * Validates that an external URL uses HTTPS before rendering it as a link.
@@ -19,6 +44,7 @@ export function sanitizeHttpsUrl(url) {
  */
 export function loadChart1Data() {
   const parsed = csvParse(rawCsv);
+  const factorsById = loadFactors();
   const rows = [];
 
   for (const row of parsed) {
@@ -57,6 +83,7 @@ export function loadChart1Data() {
       pointsPerMillion: squadValue > 0 ? points / squadValue : null,
       squadSourceUrl: sanitizeHttpsUrl(row.squad_source_url),
       pointsSourceUrl: sanitizeHttpsUrl(row.points_source_url),
+      factors: factorsById.get(`${clubId}-${seasonStart}`) ?? null,
     });
   }
 
