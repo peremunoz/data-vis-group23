@@ -1308,3 +1308,64 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Chart 2: view toggle, groups view, heatmap view */
+.chart2-view-toggle {
+  margin: 4px 0 8px;
+}
+
+.factor-group-panel + .factor-group-panel {
+  margin-top: 8px;
+}
+
+.group-label {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.median-label {
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.heatmap-legend-bar {
+  width: 110px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.heatmap-legend-scale {
+  margin-right: 10px;
+}
+
+.heatmap-legend-nodata {
+  width: 12px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.heatmap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.heatmap-club {
+  font-size: 9.5px;
+  fill: var(--text-muted);
+}
+
+.heatmap-club.is-active {
+  fill: #0f172a;
+  font-weight: 700;
+}
