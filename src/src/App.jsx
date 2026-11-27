@@ -8,6 +8,7 @@ import {
   getClubStyle,
   loadChart1Data,
 } from './utils/dataLoader';
+import { DEFAULT_VALUE_MODE, VALUE_MODES } from './utils/valueModes';
 
 export default function App() {
   const { rows, seasons, clubs } = useMemo(() => loadChart1Data(), []);
@@ -18,6 +19,7 @@ export default function App() {
   const [rangeStart, setRangeStart] = useState(maxSeasonStart);
   const [rangeEnd, setRangeEnd] = useState(maxSeasonStart);
 
+  const [valueMode, setValueMode] = useState(DEFAULT_VALUE_MODE);
   const [connectedMode, setConnectedMode] = useState(false);
   const [onlySelectedClubs, setOnlySelectedClubs] = useState(false);
   const [selectedClubIds, setSelectedClubIds] = useState([]);
@@ -76,17 +78,19 @@ export default function App() {
     return brushedIds.filter((id) => visibleSet.has(id));
   }, [brushedIds, filteredData]);
 
+  // Mean x and Pearson r use the active x measure (share of league or absolute M€)
   const stats = useMemo(() => {
     if (filteredData.length === 0) {
       return { avgValue: null, avgPoints: null, r: null };
     }
+    const getX = VALUE_MODES[valueMode].get;
     const avgValue =
-      filteredData.reduce((acc, d) => acc + d.squadValue, 0) / filteredData.length;
+      filteredData.reduce((acc, d) => acc + getX(d), 0) / filteredData.length;
     const avgPoints =
       filteredData.reduce((acc, d) => acc + d.points, 0) / filteredData.length;
-    const reg = computeRegressionStats(filteredData);
+    const reg = computeRegressionStats(filteredData, getX);
     return { avgValue, avgPoints, r: reg ? reg.r : null };
-  }, [filteredData]);
+  }, [filteredData, valueMode]);
 
   const handleToggleClub = useCallback((clubId) => {
     setSelectedClubIds((prev) =>
@@ -190,6 +194,25 @@ export default function App() {
           {/* Plot Options & Club Highlight */}
           <div className="controls-bar">
             <div className="control-group">
+              <span className="control-label">X axis</span>
+              <div className="option-pills" role="group" aria-label="Squad value measure">
+                {Object.values(VALUE_MODES).map((mode) => (
+                  <button
+                    key={mode.key}
+                    type="button"
+                    className={`toggle-pill ${valueMode === mode.key ? 'active' : ''}`}
+                    onClick={() => setValueMode(mode.key)}
+                    aria-pressed={valueMode === mode.key}
+                    title={mode.axisLabel}
+                  >
+                    <span className="pill-dot" />
+                    {mode.buttonLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="control-group">
               <span className="control-label">Plot Options</span>
               <div className="option-pills">
                 <button
@@ -203,16 +226,19 @@ export default function App() {
                   Connected mode
                 </button>
 
-                <button
-                  type="button"
-                  className={`toggle-pill mean-x ${showMeanX ? 'active' : ''}`}
-                  onClick={() => setShowMeanX((prev) => !prev)}
-                  aria-pressed={showMeanX}
-                  title="Show vertical reference line at mean squad value"
-                >
-                  <span className="pill-dot" />
-                  Mean X (Value)
-                </button>
+                {/* Hidden for share of league: with 20 clubs the mean share is always 5% */}
+                {valueMode !== 'share' && (
+                  <button
+                    type="button"
+                    className={`toggle-pill mean-x ${showMeanX ? 'active' : ''}`}
+                    onClick={() => setShowMeanX((prev) => !prev)}
+                    aria-pressed={showMeanX}
+                    title="Show vertical reference line at mean squad value"
+                  >
+                    <span className="pill-dot" />
+                    Mean X (Value)
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -392,6 +418,7 @@ export default function App() {
           <ScatterPlot
             data={filteredData}
             allData={rows}
+            valueMode={valueMode}
             connectedMode={connectedMode}
             selectedClubIds={selectedClubIds}
             onToggleClub={handleToggleClub}
@@ -402,7 +429,7 @@ export default function App() {
             interactionMode={interactionMode}
             onInteractionModeChange={setInteractionMode}
             showTrendline={showTrendline}
-            showMeanX={showMeanX}
+            showMeanX={showMeanX && valueMode !== 'share'}
             showMeanY={showMeanY}
             meanSquadValue={stats.avgValue}
             seasonAvgPoints={stats.avgPoints}
