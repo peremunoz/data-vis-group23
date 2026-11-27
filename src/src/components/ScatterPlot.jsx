@@ -2,19 +2,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { computeRegressionStats, getClubColor, getClubStyle } from '../utils/dataLoader';
 import { computeExcentricLayout } from '../utils/excentricLabels';
+import { DEFAULT_VALUE_MODE, VALUE_MODES, formatMillions, formatPercent } from '../utils/valueModes';
 
 const MARGIN = { top: 24, right: 28, bottom: 52, left: 58 };
 const MINI_WIDTH = 144;
 const MINI_HEIGHT = 92;
 
-function formatMillions(val) {
-  if (val >= 1000) return `€${(val / 1000).toFixed(val % 1000 === 0 ? 1 : 2)}B`;
-  return `€${val % 1 === 0 ? val.toFixed(0) : val.toFixed(1)}M`;
-}
-
 export default function ScatterPlot({
   data,
   allData,
+  valueMode = DEFAULT_VALUE_MODE,
   connectedMode,
   selectedClubIds,
   onToggleClub,
@@ -71,10 +68,15 @@ export default function ScatterPlot({
   const innerWidth = Math.max(100, dimensions.width - MARGIN.left - MARGIN.right);
   const innerHeight = Math.max(100, dimensions.height - MARGIN.top - MARGIN.bottom);
 
+  // X measure: share of league total (default) or absolute M€ (see utils/valueModes.js)
+  const xMode = VALUE_MODES[valueMode] ?? VALUE_MODES[DEFAULT_VALUE_MODE];
+  const getX = xMode.get;
+  const formatX = xMode.format;
+
   // Base scales computed from full dataset domain so switching seasons keeps spatial orientation consistent
   const { baseXScale, baseYScale } = useMemo(() => {
     const source = allData.length > 0 ? allData : data;
-    const maxVal = d3.max(source, (d) => d.squadValue) ?? 1400;
+    const maxVal = d3.max(source, (d) => getX(d)) ?? 1;
     const maxPts = d3.max(source, (d) => d.points) ?? 100;
 
     const xScale = d3
@@ -90,7 +92,7 @@ export default function ScatterPlot({
       .nice();
 
     return { baseXScale: xScale, baseYScale: yScale };
-  }, [allData, data, innerWidth, innerHeight]);
+  }, [allData, data, innerWidth, innerHeight, getX]);
 
   // Apply current zoom transform
   const xScale = useMemo(() => zoomTransform.rescaleX(baseXScale), [zoomTransform, baseXScale]);
@@ -102,14 +104,14 @@ export default function ScatterPlot({
       const xAxis = d3
         .axisBottom(xScale)
         .ticks(7)
-        .tickFormat((d) => formatMillions(d));
+        .tickFormat((d) => formatX(d));
       d3.select(xAxisRef.current).call(xAxis);
     }
     if (yAxisRef.current) {
       const yAxis = d3.axisLeft(yScale).ticks(7);
       d3.select(yAxisRef.current).call(yAxis);
     }
-  }, [xScale, yScale]);
+  }, [xScale, yScale, formatX]);
 
   // Configure D3 Zoom clamped strictly to the non-negative base plot bounds
   useEffect(() => {
@@ -177,7 +179,7 @@ export default function ScatterPlot({
         const [[x0, y0], [x1, y1]] = event.selection;
         const matched = [];
         for (const d of data) {
-          const px = xScale(d.squadValue);
+          const px = xScale(getX(d));
           const py = yScale(d.points);
           if (px >= x0 && px <= x1 && py >= y0 && py <= y1) {
             matched.push(d.id);
@@ -262,9 +264,9 @@ export default function ScatterPlot({
         for (let i = 0; i < nSeg; i += 1) {
           const p1 = pts[i];
           const p2 = pts[i + 1];
-          const x1 = xScale(p1.squadValue);
+          const x1 = xScale(getX(p1));
           const y1 = yScale(p1.points);
-          const x2 = xScale(p2.squadValue);
+          const x2 = xScale(getX(p2));
           const y2 = yScale(p2.points);
 
           const len = Math.hypot(x2 - x1, y2 - y1);
@@ -326,15 +328,15 @@ export default function ScatterPlot({
   // Linear regression trendline on filtered points
   const regression = useMemo(() => {
     if (!showTrendline) return null;
-    return computeRegressionStats(data);
-  }, [data, showTrendline]);
+    return computeRegressionStats(data, getX);
+  }, [data, showTrendline, getX]);
 
   // Delaunay index for fast, overlap-friendly nearest-point hover & click
   const delaunay = useMemo(() => {
     if (data.length === 0) return null;
     return d3.Delaunay.from(
       data,
-      (d) => xScale(d.squadValue),
+      (d) => xScale(getX(d)),
       (d) => yScale(d.points)
     );
   }, [data, xScale, yScale]);
@@ -344,7 +346,7 @@ export default function ScatterPlot({
     () =>
       data.map((d) => ({
         d,
-        cx: xScale(d.squadValue),
+        cx: xScale(getX(d)),
         cy: yScale(d.points),
       })),
     [data, xScale, yScale]
@@ -356,15 +358,16 @@ export default function ScatterPlot({
       cursorPlot: hoverInfo.cursorPlot,
       primaryHit: {
         d: hoverInfo.point,
-        cx: xScale(hoverInfo.point.squadValue),
+        cx: xScale(getX(hoverInfo.point)),
         cy: yScale(hoverInfo.point.points),
       },
       screenPoints,
       innerWidth,
       innerHeight,
       includeSeason: connectedMode,
+      formatValue: (d) => formatX(getX(d)),
     });
-  }, [hoverInfo, screenPoints, xScale, yScale, innerWidth, innerHeight, connectedMode]);
+  }, [hoverInfo, screenPoints, xScale, yScale, innerWidth, innerHeight, connectedMode, getX, formatX]);
 
   const findNearestPoint = (clientX, clientY) => {
     if (!delaunay || !svgRef.current) return null;
@@ -376,7 +379,7 @@ export default function ScatterPlot({
     const idx = delaunay.find(px, py);
     if (idx < 0 || idx >= data.length) return null;
     const d = data[idx];
-    const cx = xScale(d.squadValue);
+    const cx = xScale(getX(d));
     const cy = yScale(d.points);
     const dist = Math.hypot(cx - px, cy - py);
     if (dist > 22) return null;
@@ -435,7 +438,7 @@ export default function ScatterPlot({
     if (polyDataPts.length < 3) return;
     const matched = [];
     for (const d of data) {
-      if (d3.polygonContains(polyDataPts, [d.squadValue, d.points])) {
+      if (d3.polygonContains(polyDataPts, [getX(d), d.points])) {
         matched.push(d.id);
       }
     }
@@ -529,6 +532,12 @@ export default function ScatterPlot({
       .duration(280)
       .call(zoomBehaviorRef.current.transform, d3.zoomIdentity);
   };
+
+  // Switching the x measure changes the domain, so a previous zoom window is meaningless
+  useEffect(() => {
+    if (!plotZoomRef.current || !zoomBehaviorRef.current) return;
+    d3.select(plotZoomRef.current).call(zoomBehaviorRef.current.transform, d3.zoomIdentity);
+  }, [valueMode]);
 
   const xTicks = xScale.ticks(7);
   const yTicks = yScale.ticks(7);
@@ -867,7 +876,7 @@ export default function ScatterPlot({
             y={innerHeight + 40}
             textAnchor="middle"
           >
-            Squad Market Value (M€)
+            {xMode.axisLabel}
           </text>
           <text
             className="axis-label"
@@ -923,7 +932,7 @@ export default function ScatterPlot({
                   fill="#b45309"
                   className="trail-season-label"
                 >
-                  Mean X: €{meanSquadValue.toFixed(1)}M
+                  Mean X: {formatX(meanSquadValue)}
                 </text>
               </g>
             )}
@@ -992,7 +1001,7 @@ export default function ScatterPlot({
                     {traj.isActive && (
                       <>
                         <circle
-                          cx={xScale(firstPt.squadValue)}
+                          cx={xScale(getX(firstPt))}
                           cy={yScale(firstPt.points)}
                           r={8}
                           fill="none"
@@ -1001,7 +1010,7 @@ export default function ScatterPlot({
                           strokeDasharray="2.5 2"
                         />
                         <circle
-                          cx={xScale(lastPt.squadValue)}
+                          cx={xScale(getX(lastPt))}
                           cy={yScale(lastPt.points)}
                           r={8.5}
                           fill="none"
@@ -1026,7 +1035,7 @@ export default function ScatterPlot({
                         return (
                           <text
                             key={`lbl-${pt.id}`}
-                            x={xScale(pt.squadValue) + 8}
+                            x={xScale(getX(pt)) + 8}
                             y={yScale(pt.points) - 7}
                             fontSize={10}
                             fontWeight={isLast ? 700 : 500}
@@ -1043,7 +1052,7 @@ export default function ScatterPlot({
 
             {/* Scatterplot Points */}
             {data.map((d) => {
-              const cx = xScale(d.squadValue);
+              const cx = xScale(getX(d));
               const cy = yScale(d.points);
               const isSelected = selectedSet.has(d.clubId);
               const isHoveredClub = hoveredClubId === d.clubId;
@@ -1215,7 +1224,7 @@ export default function ScatterPlot({
               const dStr = traj.points
                 .map(
                   (pt, idx) =>
-                    `${idx === 0 ? 'M' : 'L'}${miniXScale(pt.squadValue).toFixed(1)},${miniYScale(pt.points).toFixed(1)}`
+                    `${idx === 0 ? 'M' : 'L'}${miniXScale(getX(pt)).toFixed(1)},${miniYScale(pt.points).toFixed(1)}`
                 )
                 .join(' ');
               return (
@@ -1240,7 +1249,7 @@ export default function ScatterPlot({
             return (
               <circle
                 key={`mini-${d.id}`}
-                cx={miniXScale(d.squadValue)}
+                cx={miniXScale(getX(d))}
                 cy={miniYScale(d.points)}
                 r={isActive ? 2.2 : 1.5}
                 fill={style.fill}
@@ -1312,7 +1321,12 @@ export default function ScatterPlot({
               </span>
             </span>
             <span className="hover-strip-item">
-              Value: <strong>€{hoverInfo.point.squadValue.toFixed(2)}M</strong>
+              Value: <strong>{formatMillions(hoverInfo.point.squadValue)}</strong>
+              {hoverInfo.point.valueShare != null && (
+                <span className="hover-strip-muted">
+                  {' '}({formatPercent(hoverInfo.point.valueShare)} of league)
+                </span>
+              )}
             </span>
             <span className="hover-strip-item">
               Points: <strong>{hoverInfo.point.points}</strong>

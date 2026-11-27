@@ -12,9 +12,11 @@ function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
-function formatCompactText(d, includeSeason) {
+const defaultFormatValue = (d) => `€${d.squadValue.toFixed(1)}M`;
+
+function formatCompactText(d, includeSeason, formatValue = defaultFormatValue) {
   const name = d.club.length > 22 ? `${d.club.slice(0, 20)}…` : d.club;
-  const valStr = `€${d.squadValue.toFixed(1)}M`;
+  const valStr = formatValue(d);
   const ptsStr = `${d.points}p`;
   return includeSeason ? `${name} (${d.season}) · ${valStr} · ${ptsStr}` : `${name} · ${valStr} · ${ptsStr}`;
 }
@@ -61,6 +63,7 @@ export function computeExcentricLayout({
   innerWidth,
   innerHeight,
   includeSeason = false,
+  formatValue = defaultFormatValue,
 }) {
   if (!primaryHit || !cursorPlot) return null;
 
@@ -84,7 +87,7 @@ export function computeExcentricLayout({
   });
 
   const selected = nearby.slice(0, MAX_LABELS).map((item) => {
-    const text = formatCompactText(item.d, includeSeason);
+    const text = formatCompactText(item.d, includeSeason, formatValue);
     const boxW = Math.min(255, Math.max(118, Math.round(text.length * 6.05 + 24)));
     return {
       ...item,
