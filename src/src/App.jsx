@@ -226,16 +226,19 @@ export default function App() {
                   Connected mode
                 </button>
 
-                <button
-                  type="button"
-                  className={`toggle-pill mean-x ${showMeanX ? 'active' : ''}`}
-                  onClick={() => setShowMeanX((prev) => !prev)}
-                  aria-pressed={showMeanX}
-                  title="Show vertical reference line at mean squad value"
-                >
-                  <span className="pill-dot" />
-                  Mean X (Value)
-                </button>
+                {/* Hidden for share of league: with 20 clubs the mean share is always 5% */}
+                {valueMode !== 'share' && (
+                  <button
+                    type="button"
+                    className={`toggle-pill mean-x ${showMeanX ? 'active' : ''}`}
+                    onClick={() => setShowMeanX((prev) => !prev)}
+                    aria-pressed={showMeanX}
+                    title="Show vertical reference line at mean squad value"
+                  >
+                    <span className="pill-dot" />
+                    Mean X (Value)
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -426,7 +429,7 @@ export default function App() {
             interactionMode={interactionMode}
             onInteractionModeChange={setInteractionMode}
             showTrendline={showTrendline}
-            showMeanX={showMeanX}
+            showMeanX={showMeanX && valueMode !== 'share'}
             showMeanY={showMeanY}
             meanSquadValue={stats.avgValue}
             seasonAvgPoints={stats.avgPoints}
