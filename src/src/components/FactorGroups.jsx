@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import * as d3 from 'd3';
 import { getClubColor } from '../utils/dataLoader';
-import { FACTORS, jitterOf, residualOf } from '../utils/factors';
+import { FACTORS, RESIDUAL_GROUPS as GROUPS, groupByResidualThirds, jitterOf } from '../utils/factors';
 
 /**
  * Chart 2, "Groups" view: answers "how do clubs above expectation differ from clubs below?".
@@ -9,11 +9,6 @@ import { FACTORS, jitterOf, residualOf } from '../utils/factors';
  * arbitrary threshold is needed. For each factor, one lane per group: every club-season is a
  * dot (all data stays visible) and a tick marks the group median (the summary to compare).
  */
-const GROUPS = [
-  { key: 'above', label: 'Above expected', color: '#2166ac' },
-  { key: 'middle', label: 'As expected', color: '#64748b' },
-  { key: 'below', label: 'Below expected', color: '#b2182b' },
-];
 
 const W = 520;
 const LANE_H = 24;
@@ -36,23 +31,10 @@ export default function FactorGroups({
   const selectedSet = useMemo(() => new Set(selectedClubIds), [selectedClubIds]);
   const brushedSet = useMemo(() => new Set(brushedIds), [brushedIds]);
 
-  const { items, cuts } = useMemo(() => {
-    if (!regression) return { items: [], cuts: null };
-    const withRes = data
-      .filter((d) => d.factors)
-      .map((d) => ({ d, residual: residualOf(d, regression, getX) }));
-    if (withRes.length < 3) return { items: withRes.map((x) => ({ ...x, group: 'middle' })), cuts: null };
-    const sorted = withRes.map((x) => x.residual).sort(d3.ascending);
-    const low = d3.quantileSorted(sorted, 1 / 3);
-    const high = d3.quantileSorted(sorted, 2 / 3);
-    return {
-      items: withRes.map((x) => ({
-        ...x,
-        group: x.residual > high ? 'above' : x.residual < low ? 'below' : 'middle',
-      })),
-      cuts: { low, high },
-    };
-  }, [data, regression, getX]);
+  const { items, cuts } = useMemo(
+    () => groupByResidualThirds(data, regression, getX),
+    [data, regression, getX]
+  );
 
   const xScales = useMemo(() => {
     const scales = {};

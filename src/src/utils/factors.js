@@ -34,6 +34,41 @@ export function residualOf(d, regression, getX) {
   return d.points - (regression.slope * getX(d) + regression.intercept);
 }
 
+export const RESIDUAL_GROUPS = [
+  { key: 'above', label: 'Above expected', color: '#2166ac' },
+  { key: 'middle', label: 'As expected', color: '#64748b' },
+  { key: 'below', label: 'Below expected', color: '#b2182b' },
+];
+
+/**
+ * Splits club-seasons with factor data into thirds by residual (no arbitrary threshold).
+ * Returns { items: [{ d, residual, group }], cuts: { low, high } | null }.
+ */
+export function groupByResidualThirds(data, regression, getX) {
+  if (!regression) return { items: [], cuts: null };
+  const withRes = data
+    .filter((d) => d.factors)
+    .map((d) => ({ d, residual: residualOf(d, regression, getX) }));
+  if (withRes.length < 3) {
+    return { items: withRes.map((x) => ({ ...x, group: 'middle' })), cuts: null };
+  }
+  const sorted = withRes.map((x) => x.residual).sort((a, b) => a - b);
+  const q = (p) => {
+    const i = (sorted.length - 1) * p;
+    const lo = Math.floor(i);
+    return sorted[lo] + (sorted[Math.min(lo + 1, sorted.length - 1)] - sorted[lo]) * (i - lo);
+  };
+  const low = q(1 / 3);
+  const high = q(2 / 3);
+  return {
+    items: withRes.map((x) => ({
+      ...x,
+      group: x.residual > high ? 'above' : x.residual < low ? 'below' : 'middle',
+    })),
+    cuts: { low, high },
+  };
+}
+
 /** Deterministic jitter in [-1, 1] from a string id, so dots do not move between renders. */
 export function jitterOf(id) {
   let h = 0;
