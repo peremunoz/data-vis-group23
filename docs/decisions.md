@@ -12,6 +12,9 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - Group of 4.
 - Data in use (Alvaro, 2026-11-17): `data/processed/chart1_dataset.csv`. LaLiga only, 2005/06–2025/26, 20 clubs × 21 seasons = 420 club-seasons, 41 clubs. Squad values from Transfermarkt, points from salimt/football-datasets (2025/26 from Transfermarkt).
 - Tech stack in use (Pere, 2026-11-17): React + D3 + Vite in `src/`.
+- **The app shows 2018/19–2025/26 only** (group, 2026-12-01): 8 seasons, 160 club-seasons, 28 clubs. The radar needs all five factors and xG starts in 2018/19 (injuries 2015/16, continuity 2013/14, concentration 2012/13). `chart1_dataset.csv` still holds 2005/06–2025/26; the filter is `FIRST_SEASON` in `src/src/utils/dataLoader.js`. Figures in the entries below dated before 2026-12-01 refer to the full 2005/06–2025/26 data.
+  - Consequence for the share-of-league x axis: within 2018/19–2025/26 the league total moves only between 5.2 and 6.2 bn€, and pooled r is almost the same in share (0.86) and in M€ (0.85). The inflation argument is weak in this range; the share axis is still justified because points are a fixed pie per season (resources relative to rivals vs points). To discuss whether to keep share as default.
+  - In this range 11 of 28 clubs have a gap (dashed connector), e.g. Real Valladolid, Rayo Vallecano, Espanyol.
 - Chart 1 x axis defaults to **share of league total squad value in that season (%)**; absolute M€ stays as a toggle (2026-11-27, PR #1).
   - Why: league total value grows ~3x from 2005/06 (1,865 M€) to 2024/25 (5,743 M€). In M€, early seasons are squeezed to the left and connected trajectories mostly show market inflation, not changes in clubs. Points are also a fixed "pie" per season (~1,030–1,060 in total), so resources relative to rivals vs points is a like-for-like comparison. Pooled Pearson r: 0.76 (M€) vs 0.85 (share).
   - Limitation: share also moves with concentration (top-2 clubs hold 33% of league value in 2005/06, 42% in 2024/25) and with which clubs are promoted/relegated.
@@ -45,3 +48,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-27: Trails only for pinned or hovered clubs (merged into main).
 - 2026-12-01: Group chose the Chart 2 task and the radar with value peers.
 - 2026-12-01: Radar axes set to the five proposed by the group; right panel reduced to the radar only.
+- 2026-12-01: App limited to 2018/19–2025/26 (radar coverage). Header metric pills removed; selection count shown next to Chart 1.
