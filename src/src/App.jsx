@@ -296,47 +296,46 @@ export default function App() {
             </div>
           </div>
 
-          {connectedMode && rangeStart === rangeEnd && (
-            <div className="inline-notice">
-              Connected mode enabled — drag the handles or select a wider range on
-              the Season Timeline below from the active season to connect trajectories.
-            </div>
-          )}
+          {/* Selected clubs (always rendered to prevent vertical layout shift) */}
+          <div className="pinned-clubs-bar">
+            <span className="pinned-label">Selected:</span>
+            {selectedClubIds.length === 0 ? (
+              <span className="pinned-empty-hint">
+                None — click, search, or draw with lasso to select clubs
+              </span>
+            ) : (
+              <>
+                {selectedClubIds.map((clubId) => {
+                  const info = clubLookup.get(clubId);
+                  return (
+                    <button
+                      key={clubId}
+                      type="button"
+                      className="club-chip"
+                      onClick={() => handleToggleClub(clubId)}
+                      title="Remove from selection"
+                    >
+                      <span
+                        className="chip-dot"
+                        style={{ backgroundColor: selectionColor(clubId, selectedClubIds) }}
+                      />
+                      <span>{info ? info.club : clubId}</span>
+                      <span className="chip-close">×</span>
+                    </button>
+                  );
+                })}
 
-          {/* Selected clubs (one selection: click, search or lasso) */}
-          {selectedClubIds.length > 0 && (
-            <div className="pinned-clubs-bar">
-              <span className="pinned-label">Selected:</span>
-              {selectedClubIds.map((clubId) => {
-                const info = clubLookup.get(clubId);
-                return (
-                  <button
-                    key={clubId}
-                    type="button"
-                    className="club-chip"
-                    onClick={() => handleToggleClub(clubId)}
-                    title="Remove from selection"
-                  >
-                    <span
-                      className="chip-dot"
-                      style={{ backgroundColor: selectionColor(clubId, selectedClubIds) }}
-                    />
-                    <span>{info ? info.club : clubId}</span>
-                    <span className="chip-close">×</span>
-                  </button>
-                );
-              })}
-
-              <label className="isolate-toggle">
-                <input
-                  type="checkbox"
-                  checked={onlySelectedClubs}
-                  onChange={(e) => setOnlySelectedClubs(e.target.checked)}
-                />
-                <span>Show only selected</span>
-              </label>
-            </div>
-          )}
+                <label className="isolate-toggle">
+                  <input
+                    type="checkbox"
+                    checked={onlySelectedClubs}
+                    onChange={(e) => setOnlySelectedClubs(e.target.checked)}
+                  />
+                  <span>Show only selected</span>
+                </label>
+              </>
+            )}
+          </div>
 
           {/* Main D3 Scatterplot */}
           <ScatterPlot
@@ -373,6 +372,12 @@ export default function App() {
             allowRange={connectedMode}
             onRangeChange={handleTimelineRangeChange}
           />
+
+          {connectedMode && rangeStart === rangeEnd && (
+            <div className="timeline-notice">
+              Drag the timeline handles above to connect multiple seasons.
+            </div>
+          )}
         </section>
 
         {/* RIGHT PANEL: Linked Inspector + Chart 2 Placeholder */}
