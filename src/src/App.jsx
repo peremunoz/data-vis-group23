@@ -9,7 +9,6 @@ import {
   loadChart1Data,
 } from './utils/dataLoader';
 import { DEFAULT_VALUE_MODE, VALUE_MODES } from './utils/valueModes';
-import { selectionColor } from './utils/selectionColors';
 
 export default function App() {
   const { rows, seasons, clubs } = useMemo(() => loadChart1Data(), []);
@@ -317,7 +316,10 @@ export default function App() {
                     >
                       <span
                         className="chip-dot"
-                        style={{ backgroundColor: selectionColor(clubId, selectedClubIds) }}
+                        style={{
+                          backgroundColor: getClubStyle(clubId).fill,
+                          border: `1.5px solid ${getClubStyle(clubId).badgeBorder}`,
+                        }}
                       />
                       <span>{info ? info.club : clubId}</span>
                       <span className="chip-close">×</span>
