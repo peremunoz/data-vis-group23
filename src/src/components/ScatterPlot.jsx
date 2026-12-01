@@ -1259,34 +1259,40 @@ export default function ScatterPlot({
       </div>
       </div>
 
-      {connectedMode && (
-        <div className="connected-legend-bar">
-          <span className="legend-tag">Trajectory direction:</span>
-          <span className="legend-endpoint">
-            <span className="legend-ring-start" />
-            Oldest season (pale)
+      <div className="connected-legend-bar">
+        {connectedMode ? (
+          <>
+            <span className="legend-tag">Trajectory direction:</span>
+            <span className="legend-endpoint">
+              <span className="legend-ring-start" />
+              Oldest season (pale)
+            </span>
+            <span className="legend-gradient-bar" aria-hidden="true" />
+            <span className="legend-endpoint legend-endpoint-end">
+              <span className="legend-dot-end" />
+              Latest season (vivid) ▶
+            </span>
+            <span className="legend-endpoint">
+              <svg width="30" height="8" aria-hidden="true">
+                <line x1="0" y1="4" x2="30" y2="4" stroke="#64748b" strokeWidth="2" strokeDasharray={GAP_DASH} />
+              </svg>
+              Dashed: club not in LaLiga in between (relegated)
+            </span>
+            <span
+              className="legend-tag"
+              style={{
+                visibility: renderedTrajectories.length === 0 ? 'visible' : 'hidden',
+              }}
+            >
+              Select or hover a club to show its trajectory.
+            </span>
+          </>
+        ) : (
+          <span className="legend-inactive-hint">
+            Single-season view — enable Connected mode above to trace multi-season club trajectories.
           </span>
-          <span className="legend-gradient-bar" aria-hidden="true" />
-          <span className="legend-endpoint legend-endpoint-end">
-            <span className="legend-dot-end" />
-            Latest season (vivid) ▶
-          </span>
-          <span className="legend-endpoint">
-            <svg width="30" height="8" aria-hidden="true">
-              <line x1="0" y1="4" x2="30" y2="4" stroke="#64748b" strokeWidth="2" strokeDasharray={GAP_DASH} />
-            </svg>
-            Dashed: club not in LaLiga in between (relegated)
-          </span>
-          <span
-            className="legend-tag"
-            style={{
-              visibility: renderedTrajectories.length === 0 ? 'visible' : 'hidden',
-            }}
-          >
-            Select or hover a club to show its trajectory.
-          </span>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Zero-occlusion Docked Detail Strip for full metadata on hover */}
       <div className="hover-detail-strip" aria-live="polite">
