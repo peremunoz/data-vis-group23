@@ -54,16 +54,10 @@ select {
 }
 
 .course-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 3px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
 
 .header-title-block h1 {
@@ -77,34 +71,6 @@ select {
   margin: 4px 0 0;
   font-size: 13.5px;
   color: var(--text-muted);
-}
-
-.header-metrics {
-  display: flex;
-  gap: 10px;
-}
-
-.metric-pill {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 14px;
-  display: flex;
-  flex-direction: column;
-  min-width: 92px;
-  box-shadow: var(--shadow-sm);
-}
-
-.metric-label {
-  font-size: 11px;
-  color: var(--text-subtle);
-  font-weight: 500;
-}
-
-.metric-val {
-  font-size: 18px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Main Grid */
@@ -195,19 +161,26 @@ select {
   box-shadow: var(--shadow-sm);
 }
 
-.clear-brush-btn {
-  border: 1px solid #99f6e4;
-  background: var(--teal-soft);
-  color: var(--teal);
+.brush-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.clear-brush-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .clear-brush-btn:hover {
-  background: #ccfbf1;
+  background: var(--surface-muted);
 }
 
 /* Controls Bar */
