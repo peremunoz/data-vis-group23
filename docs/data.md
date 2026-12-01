@@ -1,6 +1,6 @@
 # Data
 
-Status: both charts in use. The app shows 2015/16–2025/26. Chart 2 reads Alvaro's combined radar dataset (section below); `chart2_factors.csv` and its script are kept as the earlier version but no longer used by the app.
+Status: both charts in use. The app shows 2015/16–2025/26. Chart 2 reads Alvaro's combined radar dataset (section below); `chart2_factors.csv` and its script are the earlier version, used by the app only as the xG fallback described below.
 
 ## Sources in use
 **Chart 1, `data/processed/chart1_dataset.csv`** (Alvaro). LaLiga 2005/06–2025/26, 420 club-seasons. Squad values from Transfermarkt squad pages, points from salimt/football-datasets (2025/26 from Transfermarkt). Raw files and script: to add (see Open in `decisions.md`).
