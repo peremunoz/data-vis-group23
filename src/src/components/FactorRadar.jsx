@@ -8,9 +8,9 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
  * Task: how do clubs above the Chart 1 trend line differ from clubs below it? The user chooses
  * the clubs; the radar shows only what is selected in Chart 1:
- * - the selected clubs (click, search, rectangle or lasso in Chart 1) plus the hovered club,
+ * - the selected clubs (click, search or lasso in Chart 1) plus the hovered club,
  *   their visible club-seasons, no limit;
- * - while a rectangle or lasso is being dragged, a live preview of the club-seasons inside it.
+ * - while a lasso is being drawn, a live preview of the club-seasons inside it.
  * Selecting a vertical strip of Chart 1 (similar value) compares like with like.
  *
  * Colour encodes the task: blue = above that season's trend line, red = below (ColorBrewer
@@ -70,7 +70,7 @@ export default function FactorRadar({
     let selected;
     let source;
     if (brushedIds.length > 0) {
-      // Live preview while a rectangle or lasso is being dragged
+      // Live preview while a lasso is being drawn
       const brushed = new Set(brushedIds);
       selected = data.filter((d) => brushed.has(d.id));
       source = 'region';
@@ -121,7 +121,7 @@ export default function FactorRadar({
   if (view.state !== 'ok') {
     const messages = {
       empty:
-        'Select clubs in Chart 1 (click, search, rectangle or lasso) or hover one. Tip: a vertical strip compares clubs of similar squad value.',
+        'Select clubs in Chart 1 (click, search or lasso) or hover one. Tip: a vertical strip compares clubs of similar squad value.',
       'no-factors': 'None of the selected club-seasons has all five factors.',
     };
     return <div className="factor-empty">{messages[view.state]}</div>;

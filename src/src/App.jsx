@@ -26,7 +26,7 @@ export default function App() {
   const [hoveredClubId, setHoveredClubId] = useState(null);
   const [brushedIds, setBrushedIds] = useState([]);
 
-  const [interactionMode, setInteractionMode] = useState('pan'); // 'pan' | 'rectangle' | 'lasso'
+  const [interactionMode, setInteractionMode] = useState('pan'); // 'pan' | 'lasso'
   const [showTrendline, setShowTrendline] = useState(true);
   const [showMeanX, setShowMeanX] = useState(false);
   const [showMeanY, setShowMeanY] = useState(false);
@@ -158,7 +158,6 @@ export default function App() {
         <section className="chart-panel" aria-label="Chart 1: Scatterplot">
           <div className="panel-header">
             <div>
-              <span className="panel-eyebrow">Chart 1 · Left Panel</span>
               <h2>Squad Value vs. League Points</h2>
             </div>
 
@@ -178,7 +177,6 @@ export default function App() {
                     aria-pressed={valueMode === mode.key}
                     title={mode.axisLabel}
                   >
-                    <span className="pill-dot" />
                     {mode.buttonLabel}
                   </button>
                 ))}
@@ -195,7 +193,6 @@ export default function App() {
                   aria-pressed={connectedMode}
                   title="Join a club's seasons in chronological order"
                 >
-                  <span className="pill-dot" />
                   Connected mode
                 </button>
 
@@ -208,7 +205,6 @@ export default function App() {
                     aria-pressed={showMeanX}
                     title="Show vertical reference line at mean squad value"
                   >
-                    <span className="pill-dot" />
                     Mean X (Value)
                   </button>
                 )}
@@ -220,7 +216,6 @@ export default function App() {
                   aria-pressed={showMeanY}
                   title="Show horizontal reference line at mean league points"
                 >
-                  <span className="pill-dot" />
                   Mean Y (Points)
                 </button>
 
@@ -338,7 +333,7 @@ export default function App() {
             </div>
           )}
 
-          {/* Selected clubs (one selection: click, search, rectangle or lasso) */}
+          {/* Selected clubs (one selection: click, search or lasso) */}
           {selectedClubIds.length > 0 && (
             <div className="pinned-clubs-bar">
               <span className="pinned-label">Selected:</span>

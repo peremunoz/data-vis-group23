@@ -86,7 +86,6 @@ select {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
-  box-shadow: var(--shadow-sm);
 }
 
 .panel-header {
@@ -98,15 +97,6 @@ select {
   margin-bottom: 14px;
 }
 
-.panel-eyebrow {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-subtle);
-  margin-bottom: 2px;
-}
 
 .panel-header h2,
 .panel-header h3 {
@@ -151,7 +141,6 @@ select {
 .segmented-control button.active {
   background: var(--surface);
   color: var(--text);
-  box-shadow: var(--shadow-sm);
 }
 
 /* Selection count next to the rectangle / lasso tools */
@@ -266,12 +255,6 @@ select {
   cursor: pointer;
 }
 
-.toggle-pill .pill-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
 
 .toggle-pill.active {
   border-color: var(--accent);
@@ -279,9 +262,6 @@ select {
   color: var(--accent);
 }
 
-.toggle-pill.active .pill-dot {
-  background: var(--accent);
-}
 
 .toggle-pill.mean-x.active {
   border-color: #d97706;
@@ -289,9 +269,6 @@ select {
   color: #b45309;
 }
 
-.toggle-pill.mean-x.active .pill-dot {
-  background: #d97706;
-}
 
 .toggle-pill.mean-y.active {
   border-color: #0891b2;
@@ -299,9 +276,6 @@ select {
   color: #0e7490;
 }
 
-.toggle-pill.mean-y.active .pill-dot {
-  background: #0891b2;
-}
 
 .checkbox-pill {
   display: inline-flex;
@@ -1133,7 +1107,6 @@ select {
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 5px 6px 6px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
 .minimap-header {
