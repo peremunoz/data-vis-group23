@@ -734,6 +734,14 @@ export default function ScatterPlot({
                 <circle cx="5.2" cy="12" r="1.6" fill="currentColor" />
               </svg>
             </button>
+            {brushedIds.length > 0 && (
+              <span className="selection-status">
+                {brushedIds.length} selected
+                <button type="button" className="selection-clear" onClick={() => onBrushChange([])}>
+                  Clear
+                </button>
+              </span>
+            )}
           </div>
 
           <div className="tool-divider" aria-hidden="true" />

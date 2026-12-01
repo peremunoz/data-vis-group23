@@ -154,26 +154,29 @@ select {
   box-shadow: var(--shadow-sm);
 }
 
-.brush-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* Selection count next to the rectangle / lasso tools */
+.selection-status {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: 6px;
   font-size: 12px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.clear-brush-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
+.selection-clear {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
   color: var(--text-muted);
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.clear-brush-btn:hover {
-  background: var(--surface-muted);
+.selection-clear:hover {
+  color: var(--text);
 }
 
 /* Controls Bar */

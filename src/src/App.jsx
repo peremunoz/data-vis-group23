@@ -162,18 +162,6 @@ export default function App() {
               <h2>Squad Value vs. League Points</h2>
             </div>
 
-            {visibleBrushedIds.length > 0 && (
-              <div className="brush-status">
-                <span>{visibleBrushedIds.length} selected</span>
-                <button
-                  type="button"
-                  className="clear-brush-btn"
-                  onClick={() => setBrushedIds([])}
-                >
-                  Clear
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Plot Options & Club Highlight */}
