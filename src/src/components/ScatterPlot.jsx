@@ -52,6 +52,8 @@ export default function ScatterPlot({
   const lastLassoScreenPosRef = useRef(null);
   const lassoDataPointsRef = useRef([]);
   const prevBrushedLenRef = useRef(brushedIds.length);
+  const lastBrushSelectionRef = useRef(null);
+  const prevLassoPointsRef = useRef([]);
 
   const [dimensions, setDimensions] = useState({ width: 720, height: 520 });
   const [zoomTransform, setZoomTransform] = useState(() => d3.zoomIdentity);
@@ -131,6 +133,7 @@ export default function ScatterPlot({
     const zoom = d3
       .zoom()
       .scaleExtent([1, 24])
+      .clickDistance(5) // a click with a few px of jitter still reaches the click handler
       .extent([
         [0, 0],
         [innerWidth, innerHeight],
@@ -172,13 +175,15 @@ export default function ScatterPlot({
       return undefined;
     }
 
+    let draggedThisGesture = false;
     const brush = d3
       .brush()
       .extent([
         [0, 0],
         [innerWidth, innerHeight],
       ])
-      .on('start', () => {
+      .on('start', (event) => {
+        if (event.sourceEvent) draggedThisGesture = false;
         setIsBrushing(true);
         setHoverInfo(null);
         lassoDataPointsRef.current = [];
@@ -186,6 +191,8 @@ export default function ScatterPlot({
       })
       .on('brush', (event) => {
         if (!event.selection) return;
+        if (event.sourceEvent) draggedThisGesture = true;
+        lastBrushSelectionRef.current = event.selection;
         const [[x0, y0], [x1, y1]] = event.selection;
         const matched = [];
         for (const d of data) {
@@ -199,9 +206,14 @@ export default function ScatterPlot({
       })
       .on('end', (event) => {
         setIsBrushing(false);
-        if (!event.selection) {
-          onBrushChange([]);
+        if (event.selection || !event.sourceEvent) return;
+        if (!draggedThisGesture && lastBrushSelectionRef.current) {
+          // Plain click: keep the region (the click itself pins a club); use Clear to remove it
+          brushGroup.call(brush.move, lastBrushSelectionRef.current);
+          return;
         }
+        lastBrushSelectionRef.current = null;
+        onBrushChange([]);
       });
 
     brushBehaviorRef.current = brush;
@@ -217,6 +229,9 @@ export default function ScatterPlot({
     const prevLen = prevBrushedLenRef.current;
     prevBrushedLenRef.current = brushedIds.length;
     if (!isLassoDrawingRef.current && prevLen > 0 && brushedIds.length === 0) {
+      // Selection cleared (e.g. Clear button): forget it so a later click does not restore it
+      lastBrushSelectionRef.current = null;
+      prevLassoPointsRef.current = [];
       if (brushLayerRef.current && brushBehaviorRef.current) {
         d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
       }
@@ -425,12 +440,13 @@ export default function ScatterPlot({
     onHoverClub(null);
   };
 
-  const handleMouseDown = (event) => {
+  // Recorded in the capture phase, before d3-zoom / d3-brush / the lasso stop propagation
+  const handlePointerDownCapture = (event) => {
     pointerDownPosRef.current = { x: event.clientX, y: event.clientY };
   };
 
+  // A click (no drag) on a crest pins/unpins its club in every interaction mode
   const handlePlotClick = (event) => {
-    if (interactionMode !== 'pan') return;
     if (pointerDownPosRef.current) {
       const moved = Math.hypot(
         event.clientX - pointerDownPosRef.current.x,
@@ -475,6 +491,7 @@ export default function ScatterPlot({
       d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
     }
 
+    prevLassoPointsRef.current = lassoDataPointsRef.current;
     isLassoDrawingRef.current = true;
     setIsBrushing(true);
     setHoverInfo(null);
@@ -518,9 +535,9 @@ export default function ScatterPlot({
 
     const poly = lassoDataPointsRef.current;
     if (poly.length < 3) {
-      lassoDataPointsRef.current = [];
-      setLassoDataPoints([]);
-      onBrushChange([]);
+      // Plain click: restore the previous lasso (the click itself pins a club)
+      lassoDataPointsRef.current = prevLassoPointsRef.current;
+      setLassoDataPoints(prevLassoPointsRef.current);
       return;
     }
     const xs = poly.map(([vx]) => xScale(vx));
@@ -824,7 +841,7 @@ export default function ScatterPlot({
         width={dimensions.width}
         height={dimensions.height}
         className={`scatter-svg ${interactionMode === 'pan' ? 'mode-pan' : 'mode-brush'}`}
-        onMouseDown={handleMouseDown}
+        onPointerDownCapture={handlePointerDownCapture}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={handlePlotClick}

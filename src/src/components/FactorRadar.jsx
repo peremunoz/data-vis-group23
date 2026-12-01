@@ -8,7 +8,8 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
  * Task: how do clubs above the Chart 1 trend line differ from clubs below it? The user chooses
  * the clubs; the radar shows only what is selected in Chart 1:
- * - a rectangle or lasso region, if there is one (every club-season in it, no limit), otherwise
+ * - a rectangle or lasso region, if there is one (every club-season in it, no limit) plus the
+ *   pinned clubs, otherwise
  * - the pinned clubs plus the hovered club (their visible club-seasons).
  * Selecting a vertical strip of Chart 1 (similar value) compares like with like.
  *
@@ -69,8 +70,10 @@ export default function FactorRadar({
     let selected;
     let source;
     if (brushedIds.length > 0) {
+      // Region plus pinned clubs, so clicking a crest adds it to the comparison
       const brushed = new Set(brushedIds);
-      selected = data.filter((d) => brushed.has(d.id));
+      const pinned = new Set(selectedClubIds);
+      selected = data.filter((d) => brushed.has(d.id) || pinned.has(d.clubId));
       source = 'region';
     } else {
       const clubs = new Set(selectedClubIds);
@@ -215,7 +218,7 @@ export default function FactorRadar({
 
       <p className="factor-footnote">
         {view.source === 'region'
-          ? `${view.series.length} club-season(s) selected with the rectangle or lasso tool in Chart 1.`
+          ? `${view.series.length} club-season(s): the rectangle or lasso region in Chart 1 plus pinned clubs.`
           : 'Pinned and hovered clubs from Chart 1.'}{' '}
         Blue = above that season&apos;s trend line, red = below. Each axis runs from its minimum
         (centre) to its maximum (edge) over all seasons; outward means higher, not better. Area and
