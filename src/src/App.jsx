@@ -9,6 +9,7 @@ import {
   loadChart1Data,
 } from './utils/dataLoader';
 import { DEFAULT_VALUE_MODE, VALUE_MODES } from './utils/valueModes';
+import { selectionColor } from './utils/selectionColors';
 
 export default function App() {
   const { rows, seasons, clubs } = useMemo(() => loadChart1Data(), []);
@@ -19,7 +20,8 @@ export default function App() {
   const [rangeStart, setRangeStart] = useState(maxSeasonStart);
   const [rangeEnd, setRangeEnd] = useState(maxSeasonStart);
 
-  const [valueMode, setValueMode] = useState(DEFAULT_VALUE_MODE);
+  // x axis = share of league total squad value (group decision 2026-12-01: absolute M€ option removed)
+  const valueMode = DEFAULT_VALUE_MODE;
   const [connectedMode, setConnectedMode] = useState(false);
   const [onlySelectedClubs, setOnlySelectedClubs] = useState(false);
   const [selectedClubIds, setSelectedClubIds] = useState([]);
@@ -28,7 +30,6 @@ export default function App() {
 
   const [interactionMode, setInteractionMode] = useState('pan'); // 'pan' | 'lasso'
   const [showTrendline, setShowTrendline] = useState(true);
-  const [showMeanX, setShowMeanX] = useState(false);
   const [showMeanY, setShowMeanY] = useState(false);
   const [clubSearch, setClubSearch] = useState('');
   const [clubDropdownOpen, setClubDropdownOpen] = useState(false);
@@ -155,7 +156,7 @@ export default function App() {
 
       <main className="dashboard-grid">
         {/* LEFT PANEL: Chart 1 (Scatterplot + Connected Mode + Season Timeline) */}
-        <section className="chart-panel" aria-label="Chart 1: Scatterplot">
+        <section className="chart-panel" aria-label="Scatterplot of squad value and league points">
           <div className="panel-header">
             <div>
               <h2>Squad Value vs. League Points</h2>
@@ -166,58 +167,27 @@ export default function App() {
           {/* Plot Options & Club Highlight */}
           <div className="controls-bar">
             <div className="control-group">
-              <span className="control-label">X axis</span>
-              <div className="option-pills" role="group" aria-label="Squad value measure">
-                {Object.values(VALUE_MODES).map((mode) => (
-                  <button
-                    key={mode.key}
-                    type="button"
-                    className={`toggle-pill ${valueMode === mode.key ? 'active' : ''}`}
-                    onClick={() => setValueMode(mode.key)}
-                    aria-pressed={valueMode === mode.key}
-                    title={mode.axisLabel}
-                  >
-                    {mode.buttonLabel}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="control-group">
               <span className="control-label">Plot Options</span>
               <div className="option-pills">
-                <button
-                  type="button"
-                  className={`toggle-pill ${connectedMode ? 'active' : ''}`}
-                  onClick={handleToggleConnected}
-                  aria-pressed={connectedMode}
-                  title="Join a club's seasons in chronological order"
-                >
-                  Connected mode
-                </button>
+                <label className="switch-toggle" title="Join a club's seasons in chronological order">
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={connectedMode}
+                    onChange={handleToggleConnected}
+                  />
+                  <span className="switch-track" aria-hidden="true" />
+                  <span>Connected mode</span>
+                </label>
 
-                {/* Hidden for share of league: with 20 clubs the mean share is always 5% */}
-                {valueMode !== 'share' && (
-                  <button
-                    type="button"
-                    className={`toggle-pill mean-x ${showMeanX ? 'active' : ''}`}
-                    onClick={() => setShowMeanX((prev) => !prev)}
-                    aria-pressed={showMeanX}
-                    title="Show vertical reference line at mean squad value"
-                  >
-                    Mean X (Value)
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  className={`toggle-pill mean-y ${showMeanY ? 'active' : ''}`}
-                  onClick={() => setShowMeanY((prev) => !prev)}
-                  aria-pressed={showMeanY}
-                  title="Show horizontal reference line at mean league points"
-                >
-                  Mean Y (Points)
-                </button>
+                <label className="checkbox-pill" title="Horizontal line at the mean league points">
+                  <input
+                    type="checkbox"
+                    checked={showMeanY}
+                    onChange={(e) => setShowMeanY(e.target.checked)}
+                  />
+                  <span>Mean points</span>
+                </label>
 
                 <label className="checkbox-pill">
                   <input
@@ -349,10 +319,7 @@ export default function App() {
                   >
                     <span
                       className="chip-dot"
-                      style={{
-                        backgroundColor: getClubStyle(clubId).fill,
-                        border: `1.5px solid ${getClubStyle(clubId).badgeBorder}`,
-                      }}
+                      style={{ backgroundColor: selectionColor(clubId, selectedClubIds) }}
                     />
                     <span>{info ? info.club : clubId}</span>
                     <span className="chip-close">×</span>
@@ -391,7 +358,7 @@ export default function App() {
             interactionMode={interactionMode}
             onInteractionModeChange={setInteractionMode}
             showTrendline={showTrendline}
-            showMeanX={showMeanX && valueMode !== 'share'}
+            showMeanX={false}
             showMeanY={showMeanY}
             meanSquadValue={stats.avgValue}
             seasonAvgPoints={stats.avgPoints}

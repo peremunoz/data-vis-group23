@@ -25,9 +25,8 @@ export default function LinkedPanel({
         </div>
 
         <p className="panel-description">
-          How do clubs above the trend line differ from clubs below it? Select clubs in Chart 1
-          by clicking them or drawing around them with the lasso (a vertical strip compares clubs
-          of similar squad value).
+          Compare the selected clubs. Select them in the scatterplot by clicking or drawing
+          around them with the lasso (a vertical strip compares clubs of similar squad value).
         </p>
 
         <FactorRadar

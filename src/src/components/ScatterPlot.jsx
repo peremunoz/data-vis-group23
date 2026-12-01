@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { computeRegressionStats, getClubColor, getClubStyle } from '../utils/dataLoader';
 import { computeExcentricLayout } from '../utils/excentricLabels';
+import { selectionColor } from '../utils/selectionColors';
 import { DEFAULT_VALUE_MODE, VALUE_MODES, formatMillions, formatPercent } from '../utils/valueModes';
 import { SvgClubCrest } from './ClubCrest';
 
@@ -210,7 +211,7 @@ export default function ScatterPlot({
         const isSelected = selectedSet.has(traj.clubId);
         const isHovered = hoveredClubId === traj.clubId;
         const isActive = true;
-        const color = getClubColor(traj.clubId);
+        const color = selectionColor(traj.clubId, selectedClubIds);
         const startTint = d3.interpolateRgb('#94a3b8', color)(0.12);
 
         const minOp = 0.78;
@@ -1199,7 +1200,7 @@ export default function ScatterPlot({
                 })
                 .filter(Boolean)
                 .join(' ');
-              const stroke = getClubColor(traj.clubId);
+              const stroke = selectionColor(traj.clubId, selectedClubIds);
               return (
                 <g key={`mini-trail-${traj.clubId}`}>
                   <path

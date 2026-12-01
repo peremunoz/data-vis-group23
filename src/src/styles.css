@@ -288,6 +288,59 @@ select {
   padding: 4px 6px;
 }
 
+/* Connected mode: on/off switch, same text style as the checkboxes */
+.switch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.switch-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch-track {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  border-radius: 7px;
+  background: #cbd5e1;
+  transition: background 120ms ease;
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 120ms ease;
+}
+
+.switch-toggle input:checked + .switch-track {
+  background: var(--text-muted);
+}
+
+.switch-toggle input:checked + .switch-track::after {
+  transform: translateX(12px);
+}
+
+.switch-toggle input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Club Search & Checklist Dropdown */
 .club-search-group {
   min-width: 240px;
@@ -1248,11 +1301,6 @@ select {
   height: 10px;
   border: 2px solid;
   border-radius: 2px;
-}
-
-.radar-legend-summary {
-  font-size: 12px;
-  margin-bottom: 4px;
 }
 
 .radar-legend-list.is-scroll {
