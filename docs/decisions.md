@@ -27,12 +27,13 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Rejected: all trails faded with the selected ones on top (still cluttered, and the faded lines suggest a pattern that is mostly noise).
 - **Chart 2 task** (group, 2026-12-01): *"How does a club above or below the Chart 1 trend line differ from clubs with a similar squad value in the same season?"*
 - **Chart 2 = radar: the selected club vs the 3 clubs with the closest share of league squad value in the same season** (group, 2026-12-01). Focus club = last pinned club in Chart 1, or the hovered one.
-  - Axes (factors, from dcaribou, LaLiga 2012/13+): squad continuity, minute-weighted age, European matches, players used. Each axis min (centre) to max (edge) over all seasons, straight grid lines, transparent fills (reading03).
+  - Axes (factors, from dcaribou, LaLiga 2012/13+): squad continuity, value concentration (% of squad value in the 3 most valuable players, added 2026-12-01), minute-weighted age, European matches, players used. Each axis min (centre) to max (edge) over all seasons, straight grid lines, transparent fills (reading03).
   - Colour: selected club black; peers blue if above that season's trend line, red if below (ColorBrewer Blues/Reds; lecture02). Legend gives each club's value and points vs expected.
   - Why radar: few items overlaid for comparison (4 polygons), which is the case the lecturer accepts (lecture08: "a handful of scenarios", e.g. three profiles side by side).
   - Why peers of similar value: squad value is held roughly constant, so differences in the factors are not just differences in money. This also removes the redundancy found in pooled data (European matches vs squad value: r = 0.66).
   - Example (real data): Las Palmas 2024/25 (2.0% of league value, −13.2 pts vs expected) vs Osasuna (2.0%, +7.0), Celta (2.3%, +9.3), Alavés (1.6%, −2.2). Las Palmas: continuity 51% vs 82% (Osasuna), 34 players used vs 25.
   - Limitations to state: area and shape depend on axis order (lecture08); factors only from 2012/13; continuity is empty for promoted clubs (no Segunda data); "players used" can be a result of a bad season (reverse causality); for the richest clubs the nearest peers can still be far apart in value; associations, not causes.
+  - Proposed and not added: injury availability (good idea, but not in any of our sources; would need scraping per-player injury pages: future work); goals − xG and xGA − goals conceded (measured during the season and built from goals, so they explain points with points; xG no longer on FBref since Jan 2026).
   - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). They stay on branch `feat/chart2-sketch` until the group removes them.
 
 ## Open
