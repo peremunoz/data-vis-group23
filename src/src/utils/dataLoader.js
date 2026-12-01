@@ -22,6 +22,9 @@ function loadFactors() {
       continuity: numOrNull(row.continuity_pct),
       europeanMatches: numOrNull(row.european_matches),
       valueConcentration: numOrNull(row.value_top3_pct),
+      injured: numOrNull(row.injured_pct),
+      goalsMinusXg: numOrNull(row.goals_minus_xg_pm),
+      xgaMinusGa: numOrNull(row.xga_minus_ga_pm),
     });
   }
   return map;

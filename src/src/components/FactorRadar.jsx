@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
 import * as d3 from 'd3';
 import { computeRegressionStats } from '../utils/dataLoader';
-import { FACTORS, residualOf } from '../utils/factors';
+import { RADAR_FACTORS as FACTORS, residualOf } from '../utils/factors';
 import { formatMillions, formatPercent } from '../utils/valueModes';
 
 /**
- * Chart 2, "Radar" view (group decision 2026-12-01).
+ * Chart 2, "Radar" view (group decision 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
  * Task: a club above or below the Chart 1 trend line - how does it differ from clubs with a
  * similar squad value in the same season?
  *
@@ -59,7 +59,8 @@ export default function FactorRadar({
     const focusRows = data.filter((d) => d.clubId === focusClubId);
     if (focusRows.length === 0) return { state: 'not-visible' };
     const focus = focusRows.reduce((a, b) => (b.seasonStart > a.seasonStart ? b : a));
-    if (!focus.factors) return { state: 'no-factors', focus };
+    // xG (2018/19+) is the coverage limit; other gaps (e.g. continuity for promoted clubs) are reported below
+    if (!focus.factors || focus.factors.goalsMinusXg == null) return { state: 'no-factors', focus };
 
     const seasonRows = allData.filter((d) => d.seasonStart === focus.seasonStart);
     const reg = computeRegressionStats(seasonRows, getX);
@@ -100,7 +101,7 @@ export default function FactorRadar({
       'no-focus':
         'Pin a club in Chart 1 (or hover one) to compare it with the 3 clubs of most similar squad value in the same season.',
       'not-visible': 'The selected club is not in the visible season(s).',
-      'no-factors': `Factor data is available from 2012/13 (source coverage). Select ${comparison.focus?.club ?? 'the club'} in a season from 2012/13 onwards.`,
+      'no-factors': `The radar needs all ${FACTORS.length} factors, available for 2018/19–2025/26 (xG source coverage). Select ${comparison.focus?.club ?? 'the club'} in a season from 2018/19 onwards.`,
     };
     return <div className="factor-empty">{messages[comparison.state]}</div>;
   }
