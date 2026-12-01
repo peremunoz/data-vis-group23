@@ -453,6 +453,7 @@ export default function App() {
           getX={VALUE_MODES[valueMode].get}
           selectedClubIds={selectedClubIds}
           hoveredClubId={hoveredClubId}
+          brushedIds={visibleBrushedIds}
           onHoverClub={setHoveredClubId}
           onToggleClub={handleToggleClub}
         />

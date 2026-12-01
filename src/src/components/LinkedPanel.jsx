@@ -12,6 +12,7 @@ export default function LinkedPanel({
   getX,
   selectedClubIds,
   hoveredClubId,
+  brushedIds,
   onHoverClub,
   onToggleClub,
 }) {
@@ -27,7 +28,8 @@ export default function LinkedPanel({
 
         <p className="panel-description">
           How does a club above or below the trend line differ from clubs with a similar squad
-          value in the same season? Linked with Chart 1: pin or hover a club there.
+          value in the same season? Linked with Chart 1: pin or hover a club there, or select
+          a region with the rectangle or lasso tool.
         </p>
 
         <FactorRadar
@@ -36,6 +38,7 @@ export default function LinkedPanel({
           getX={getX}
           selectedClubIds={selectedClubIds}
           hoveredClubId={hoveredClubId}
+          brushedIds={brushedIds}
           onHoverClub={onHoverClub}
           onToggleClub={onToggleClub}
         />
