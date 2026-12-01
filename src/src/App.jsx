@@ -144,7 +144,6 @@ export default function App() {
     <div className="app-shell">
       <header className="app-header">
         <div className="header-title-block">
-          <span className="course-tag">Data Visualization · Group 23</span>
           <h1>Squad Market Value vs. League Points</h1>
           <p>
             Exploring how squad market value (M€) relates to domestic league performance
