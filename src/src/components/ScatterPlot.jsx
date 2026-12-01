@@ -44,9 +44,7 @@ export default function ScatterPlot({
   const plotZoomRef = useRef(null);
   const xAxisRef = useRef(null);
   const yAxisRef = useRef(null);
-  const brushLayerRef = useRef(null);
   const zoomBehaviorRef = useRef(null);
-  const brushBehaviorRef = useRef(null);
   const pointerDownPosRef = useRef(null);
   const minimapSvgRef = useRef(null);
   const isMinimapDraggingRef = useRef(false);
@@ -163,82 +161,11 @@ export default function ScatterPlot({
     };
   }, [innerWidth, innerHeight, interactionMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Configure D3 Brush (Rectangle selection mode)
-  useEffect(() => {
-    const brushEl = brushLayerRef.current;
-    if (!brushEl) return undefined;
-
-    const brushGroup = d3.select(brushEl);
-
-    if (interactionMode !== 'rectangle') {
-      brushGroup.on('.brush', null);
-      return undefined;
-    }
-
-    // Rectangle = select: while dragging, club-seasons inside are previewed (brushedIds); on
-    // release the selection becomes the clubs inside and the rectangle disappears.
-    let draggedThisGesture = false;
-    const brush = d3
-      .brush()
-      .extent([
-        [0, 0],
-        [innerWidth, innerHeight],
-      ])
-      .on('start', (event) => {
-        if (event.sourceEvent) draggedThisGesture = false;
-        setIsBrushing(true);
-        setHoverInfo(null);
-        lassoDataPointsRef.current = [];
-        setLassoDataPoints([]);
-      })
-      .on('brush', (event) => {
-        if (!event.selection) return;
-        if (event.sourceEvent) draggedThisGesture = true;
-        const [[x0, y0], [x1, y1]] = event.selection;
-        const matched = [];
-        for (const d of data) {
-          const px = xScale(getX(d));
-          const py = yScale(d.points);
-          if (px >= x0 && px <= x1 && py >= y0 && py <= y1) {
-            matched.push(d.id);
-          }
-        }
-        onBrushChange(matched);
-      })
-      .on('end', (event) => {
-        setIsBrushing(false);
-        if (!event.sourceEvent) return; // programmatic move (clearing below)
-        if (event.selection && draggedThisGesture) {
-          const [[x0, y0], [x1, y1]] = event.selection;
-          const clubs = new Set();
-          for (const d of data) {
-            const px = xScale(getX(d));
-            const py = yScale(d.points);
-            if (px >= x0 && px <= x1 && py >= y0 && py <= y1) clubs.add(d.clubId);
-          }
-          onSelectClubs([...clubs]);
-          brushGroup.call(brush.move, null);
-        }
-        // A plain click (no drag) is handled by the click handler (toggles one club)
-        onBrushChange([]);
-      });
-
-    brushBehaviorRef.current = brush;
-    brushGroup.call(brush);
-
-    return () => {
-      brushGroup.on('.brush', null);
-    };
-  }, [interactionMode, innerWidth, innerHeight, data, xScale, yScale, onBrushChange, onSelectClubs]);
-
-  // Clear visual rectangle / lasso when brushedIds is cleared externally
+  // Clear the lasso shape when brushedIds is cleared externally
   useEffect(() => {
     const prevLen = prevBrushedLenRef.current;
     prevBrushedLenRef.current = brushedIds.length;
     if (!isLassoDrawingRef.current && prevLen > 0 && brushedIds.length === 0) {
-      if (brushLayerRef.current && brushBehaviorRef.current) {
-        d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
-      }
       lassoDataPointsRef.current = [];
       setLassoDataPoints([]);
     }
@@ -491,10 +418,6 @@ export default function ScatterPlot({
     const coords = getPlotCoords(event.clientX, event.clientY);
     if (!coords) return;
 
-    if (brushLayerRef.current && brushBehaviorRef.current) {
-      d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
-    }
-
     isLassoDrawingRef.current = true;
     setIsBrushing(true);
     setHoverInfo(null);
@@ -696,33 +619,11 @@ export default function ScatterPlot({
             </button>
             <button
               type="button"
-              className={`modebar-btn ${interactionMode === 'rectangle' ? 'active' : ''}`}
-              onClick={() => onInteractionModeChange('rectangle')}
-              aria-pressed={interactionMode === 'rectangle'}
-              aria-label="Rectangle select"
-              title="Box / Rectangle select"
-            >
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <rect
-                  x="2.2"
-                  y="3"
-                  width="11.6"
-                  height="10"
-                  rx="1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeDasharray="3 1.5"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
               className={`modebar-btn ${interactionMode === 'lasso' ? 'active' : ''}`}
               onClick={() => onInteractionModeChange('lasso')}
               aria-pressed={interactionMode === 'lasso'}
               aria-label="Lasso select"
-              title="Freehand Lasso select"
+              title="Lasso: draw around clubs to select them"
             >
               <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
                 <path
@@ -810,9 +711,7 @@ export default function ScatterPlot({
         <span className="interaction-hint">
           {interactionMode === 'pan'
             ? 'Drag to pan · Scroll to zoom · Click a club to select it'
-            : interactionMode === 'rectangle'
-              ? 'Drag a rectangle to select points · Scroll to zoom'
-              : 'Draw any freehand shape around points · Scroll to zoom'}
+            : 'Draw around clubs to select them · Scroll to zoom'}
         </span>
       </div>
 
@@ -1235,13 +1134,6 @@ export default function ScatterPlot({
               })}
             </g>
           )}
-
-          {/* Rectangle Brush Layer (only captures pointer events in 'rectangle' mode) */}
-          <g
-            ref={brushLayerRef}
-            className="brush-layer"
-            style={{ pointerEvents: interactionMode === 'rectangle' ? 'all' : 'none' }}
-          />
 
           {/* Freehand Lasso Capture Layer (only captures pointer events in 'lasso' mode) */}
           {interactionMode === 'lasso' && (
