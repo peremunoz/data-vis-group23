@@ -152,23 +152,6 @@ export default function App() {
             {seasons[seasons.length - 1]?.season}).
           </p>
         </div>
-
-        <div className="header-metrics">
-          <div className="metric-pill">
-            <span className="metric-label">Visible Points</span>
-            <span className="metric-val">{filteredData.length}</span>
-          </div>
-          <div className="metric-pill">
-            <span className="metric-label">Pearson r</span>
-            <span className="metric-val">
-              {stats.r != null ? stats.r.toFixed(2) : '—'}
-            </span>
-          </div>
-          <div className="metric-pill">
-            <span className="metric-label">Brushed</span>
-            <span className="metric-val">{visibleBrushedIds.length}</span>
-          </div>
-        </div>
       </header>
 
       <main className="dashboard-grid">
@@ -181,13 +164,16 @@ export default function App() {
             </div>
 
             {visibleBrushedIds.length > 0 && (
-              <button
-                type="button"
-                className="clear-brush-btn"
-                onClick={() => setBrushedIds([])}
-              >
-                Clear selection ({visibleBrushedIds.length})
-              </button>
+              <div className="brush-status">
+                <span>{visibleBrushedIds.length} selected</span>
+                <button
+                  type="button"
+                  className="clear-brush-btn"
+                  onClick={() => setBrushedIds([])}
+                >
+                  Clear
+                </button>
+              </div>
             )}
           </div>
 
