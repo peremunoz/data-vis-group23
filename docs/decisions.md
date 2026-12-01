@@ -26,7 +26,6 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Example (real data): Las Palmas 2024/25 (2.0% of league value, −13.2 pts vs expected) vs Osasuna (2.0%, +7.0), Celta (2.3%, +9.3), Alavés (1.6%, −2.2). Las Palmas: continuity 51% vs 82% (Osasuna), top-3 concentration 38% vs 26–33%, goals − xG about 0, and it conceded fewer goals than its xGA (+0.34 per match), so its points gap is not explained by finishing or goalkeeping.
   - Caveat to state for the two xG axes: they are measured during the season and built from goals, so they describe *how* points were made (finishing, goalkeeping/defending vs chances), not structural reasons. Continuity, concentration and injuries are the structural axes. Injury and xG sources have no formal licence; injury reporting for LaLiga is noisier.
   - Replaced: minute-weighted age, European matches, players used (still computed in `chart2_factors.csv`).
-  - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). They stay on branch `feat/chart2-sketch` until the group removes them.
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
@@ -44,3 +43,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
 - 2026-11-27: Trails only for pinned or hovered clubs (merged into main).
 - 2026-12-01: Group chose the Chart 2 task and the radar with value peers.
+- 2026-12-01: Radar axes set to the five proposed by the group; right panel reduced to the radar only.

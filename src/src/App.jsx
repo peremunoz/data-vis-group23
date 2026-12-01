@@ -89,8 +89,7 @@ export default function App() {
     const avgPoints =
       filteredData.reduce((acc, d) => acc + d.points, 0) / filteredData.length;
     const reg = computeRegressionStats(filteredData, getX);
-    // `regression` is the Chart 1 trend line; Chart 2 uses it to compute points above/below expected
-    return { avgValue, avgPoints, r: reg ? reg.r : null, regression: reg };
+    return { avgValue, avgPoints, r: reg ? reg.r : null };
   }, [filteredData, valueMode]);
 
   const handleToggleClub = useCallback((clubId) => {
@@ -452,20 +451,10 @@ export default function App() {
           filteredData={filteredData}
           allData={rows}
           getX={VALUE_MODES[valueMode].get}
-          regression={stats.regression}
-          rangeStart={rangeStart}
-          rangeEnd={rangeEnd}
-          onHoverClub={setHoveredClubId}
-          onBrushChange={setBrushedIds}
           selectedClubIds={selectedClubIds}
-          brushedIds={visibleBrushedIds}
           hoveredClubId={hoveredClubId}
+          onHoverClub={setHoveredClubId}
           onToggleClub={handleToggleClub}
-          onClearBrush={() => setBrushedIds([])}
-          onClearClubs={() => {
-            setSelectedClubIds([]);
-            setOnlySelectedClubs(false);
-          }}
         />
       </main>
     </div>
