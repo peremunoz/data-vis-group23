@@ -7,7 +7,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - Chart 1: scatterplot, x = squad value, y = league points.
   - Filter by season.
   - Optional "connected" mode that joins seasons of the same club in one connected scatterplot.
-- Chart 2: radar charts (layers) showing extra variables. **Under review**, see Open.
+- Chart 2: radar chart, see the 2026-12-01 entry below.
 - Public open dataset (not data from a company).
 - Group of 4.
 - Repo is private; university material may be stored in it (no sharing with third parties).
@@ -25,20 +25,24 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - Connected mode draws a **trail only for pinned or hovered clubs**; all other club-seasons stay as dots (2026-11-27).
   - Why: drawing every club's trail at once (up to 41 lines over 21 seasons) produced crossing lines where no single club could be followed. Lecture09 (Gapminder): all items are shown, only the selected ones leave a trail, the rest is backdrop. Hover gives a quick preview, pinning keeps the trail for comparison.
   - Rejected: all trails faded with the selected ones on top (still cluttered, and the faded lines suggest a pattern that is mostly noise).
+- **Chart 2 task** (group, 2026-12-01): *"How does a club above or below the Chart 1 trend line differ from clubs with a similar squad value in the same season?"*
+- **Chart 2 = radar: the selected club vs the 3 clubs with the closest share of league squad value in the same season** (group, 2026-12-01). Focus club = last pinned club in Chart 1, or the hovered one.
+  - Axes (factors, from dcaribou, LaLiga 2012/13+): squad continuity, minute-weighted age, European matches, players used. Each axis min (centre) to max (edge) over all seasons, straight grid lines, transparent fills (reading03).
+  - Colour: selected club black; peers blue if above that season's trend line, red if below (ColorBrewer Blues/Reds; lecture02). Legend gives each club's value and points vs expected.
+  - Why radar: few items overlaid for comparison (4 polygons), which is the case the lecturer accepts (lecture08: "a handful of scenarios", e.g. three profiles side by side).
+  - Why peers of similar value: squad value is held roughly constant, so differences in the factors are not just differences in money. This also removes the redundancy found in pooled data (European matches vs squad value: r = 0.66).
+  - Example (real data): Las Palmas 2024/25 (2.0% of league value, −13.2 pts vs expected) vs Osasuna (2.0%, +7.0), Celta (2.3%, +9.3), Alavés (1.6%, −2.2). Las Palmas: continuity 51% vs 82% (Osasuna), 34 players used vs 25.
+  - Limitations to state: area and shape depend on axis order (lecture08); factors only from 2012/13; continuity is empty for promoted clubs (no Segunda data); "players used" can be a result of a bad season (reverse causality); for the richest clubs the nearest peers can still be far apart in value; associations, not causes.
+  - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). They stay on branch `feat/chart2-sketch` until the group removes them.
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
 | Target user | Not discussed. Needed to justify every design choice | | |
-| Task wording | Proposal: "Which factors distinguish clubs that get more points than their squad value predicts from those that get fewer?" Target = residual (actual − expected points within season). Goal: explore, no causal claims | | |
-| Chart 1: trend line on by default | Only justified if the task is over/under-performance (lecture03) | | |
+| Chart 1: trend line on by default | Only justified if the trend matters for the task (lecture03). The Chart 2 task now refers to the trend line, which argues for keeping it on | | |
 | Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for pinned/hovered clubs (crests are hard to read at dot size and overlap more); colour of trails; maximum number of pinned clubs | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
 | Chart 1: bubble view | Bubble view (season × points, area = value) is in the screenshots in `docs/` but not in `main`. Keep or drop? | | |
-| Chart 2 technique | Radar under review: lecturer strongly against radar (lecture08). PCP would be very close to the example project. Sketch on branch `feat/chart2-sketch` with a toggle to compare: **Groups** (club-seasons split into thirds by points vs expected; per factor, dot plot per group + median), **Club × season** heatmap (points vs expected, ColorBrewer RdBu, all 21 seasons), **Scatter** (residual vs each factor), **Radar** (up to 4 pinned clubs vs league median, the radar use lecture08 accepts), **Parallel coords** (residual axis first, brushing on every axis; structure close to the example project). Groups and Parallel coords support brushing on factor ranges, linked to Chart 1. Pooled data: factors add little beyond squad value; strongest link is players used (r = −0.38), which may be a result of bad seasons | | |
-| Chart 2 variables | Must pass 3 checks: (1) known at season start, not driven by that season's results; (2) not a component of points (no goals, goal difference); (3) low correlation with squad value. Candidates: average age, squad size, players used, continuity vs previous season, European matches. Candidate source: dcaribou/transfermarkt-datasets (same `club_id`, coverage not checked) | | |
-| Chart 2 normalisation | Depends on the technique. Options: within season (percentile, share) vs global min-max | | |
-| Chart 2: which clubs are shown | One club vs league median; or over/under-performers relative to Chart 1 | | |
 | League scope | Data covers LaLiga only; README and topic say "leagues". Keep one league or add more? | | |
 | Squad value timing | At what date in the season is the Transfermarkt value taken? If end of season, it is partly an outcome of points | Alvaro | |
 | Data reproducibility | Raw files and the script producing `chart1_dataset.csv` are not in the repo. Up to 15 players per squad have no market value | Alvaro | |
@@ -49,3 +53,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-17: Dataset (Alvaro) and React + D3 app (Pere) added.
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
 - 2026-11-27: Trails only for pinned or hovered clubs (merged into main).
+- 2026-12-01: Group chose the Chart 2 task and the radar with value peers.

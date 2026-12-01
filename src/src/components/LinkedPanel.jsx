@@ -11,7 +11,7 @@ const CHART2_VIEWS = [
   { key: 'groups', label: 'Groups', title: 'Factors for clubs above / as / below expected' },
   { key: 'heatmap', label: 'Club × season', title: 'Points vs expected per club and season' },
   { key: 'scatter', label: 'Scatter', title: 'Each factor vs points above or below expected' },
-  { key: 'radar', label: 'Radar', title: 'Up to 4 clubs vs league median (radar)' },
+  { key: 'radar', label: 'Radar', title: 'Selected club vs clubs of similar squad value' },
   { key: 'pcp', label: 'Parallel coords', title: 'Points vs expected and factors (parallel coordinates)' },
 ];
 
@@ -31,7 +31,7 @@ export default function LinkedPanel({
   onClearBrush,
   onClearClubs,
 }) {
-  const [view, setView] = useState('groups');
+  const [view, setView] = useState('radar'); // group decision 2026-12-01
 
   const activeRows = useMemo(() => {
     if (brushedIds.length > 0) {
@@ -93,9 +93,11 @@ export default function LinkedPanel({
         </div>
 
         <p className="panel-description">
-          {view === 'heatmap'
-            ? 'Which clubs get more or fewer points than their squad value predicts, and in which seasons?'
-            : 'Do clubs that get more or fewer points than their squad value predicts differ in these factors?'}{' '}
+          {view === 'radar'
+            ? 'How does a club above or below the trend line differ from clubs with a similar squad value in the same season?'
+            : view === 'heatmap'
+              ? 'Which clubs get more or fewer points than their squad value predicts, and in which seasons?'
+              : 'Do clubs that get more or fewer points than their squad value predicts differ in these factors?'}{' '}
           Linked with Chart 1: hover or click to highlight a club there.
         </p>
 
