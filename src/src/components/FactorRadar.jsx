@@ -221,8 +221,10 @@ export default function FactorRadar({
           ? `${view.series.length} club-season(s): the rectangle or lasso region in Chart 1 plus pinned clubs.`
           : 'Pinned and hovered clubs from Chart 1.'}{' '}
         Blue = above that season&apos;s trend line, red = below. Each axis runs from its minimum
-        (centre) to its maximum (edge) over all seasons; outward means higher, not better. Area and
-        shape depend on the axis order and carry no meaning.
+        (centre) to its maximum (edge) over all seasons. Outward is better for availability (fewer
+        injuries), goals − xG and xGA − goals conceded; for continuity and value concentration it
+        only means higher, neither good nor bad. Area and shape depend on the axis order and carry
+        no meaning.
         {thin && ' With many polygons only the blue-vs-red tendency is readable; hover one to follow a club.'}
         {view.excluded > 0 && ` ${view.excluded} selected club-season(s) left out (a factor is missing).`}
       </p>

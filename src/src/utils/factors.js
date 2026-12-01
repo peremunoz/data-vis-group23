@@ -1,7 +1,7 @@
 /**
  * Chart 2 radar axes, chosen by the group (2026-12-01). Values from Alvaro's combined dataset
  * (radar_laliga_conjunto_2015-16_a_2025-26.csv); sources in docs/data.md. LaLiga 2015/16-2025/26.
- * Continuity, value concentration and injuries are structural; the two xG axes describe how
+ * Continuity, value concentration and availability (injuries) are structural; the two xG axes describe how
  * points were made (finishing, goalkeeping/defending vs chances), not structural causes.
  */
 const fmtSigned = (v) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
@@ -20,9 +20,10 @@ export const RADAR_FACTORS = [
     format: (v) => `${v.toFixed(0)}%`,
   },
   {
-    key: 'injured',
-    label: 'Injuries',
-    note: '% of eligible player-matchdays missed through injury (league)',
+    // Injuries shown as availability (100 - % missed) so that outward = fewer injuries = better
+    key: 'availability',
+    label: 'Availability',
+    note: '% of eligible player-matchdays not lost to injury (league)',
     format: (v) => `${v.toFixed(0)}%`,
   },
   {

@@ -20,7 +20,8 @@ function loadFactors() {
     map.set(`${String(row.club_id).trim()}-${Number(row.season_start)}`, {
       continuity: numOrNull(row.continuity_pct),
       valueConcentration: numOrNull(row.top3_value_share_pct),
-      injured: numOrNull(row.injury_missed_pct),
+      // 100 - % of player-matchdays missed through injury: outward on the radar = fewer injuries
+      availability: numOrNull(row.injury_missed_pct) == null ? null : 100 - numOrNull(row.injury_missed_pct),
       goalsMinusXg: numOrNull(row.goals_minus_xg_per_match),
       xgaMinusGa: numOrNull(row.xga_minus_goals_conceded_per_match),
     });
