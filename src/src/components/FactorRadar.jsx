@@ -3,6 +3,7 @@ import * as d3 from 'd3';
 import { RADAR_FACTORS as FACTORS } from '../utils/factors';
 import { formatMillions, formatPercent } from '../utils/valueModes';
 import { selectionColor } from '../utils/selectionColors';
+import ClubCrest from './ClubCrest';
 
 /**
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
@@ -73,6 +74,7 @@ export default function FactorRadar({
       .map((d) => ({
         key: d.id,
         clubId: d.clubId,
+        club: d.club,
         values: FACTORS.map((f) => d.factors[f.key]),
         color: selectionColor(d.clubId, selectedClubIds),
         legend: `${d.club} ${d.season} · ${valueLabel(d)}`,
@@ -103,20 +105,6 @@ export default function FactorRadar({
 
   return (
     <div className="radar-view">
-      <div className={`radar-legend-list ${view.series.length > 6 ? 'is-scroll' : ''}`}>
-        {view.series.map((s) => (
-          <div
-            key={s.key}
-            className={`radar-legend-row ${isEmph(s) ? 'is-hovered' : ''}`}
-            onMouseEnter={() => onHoverClub(s.clubId)}
-            onMouseLeave={() => onHoverClub(null)}
-          >
-            <span className="radar-legend-swatch" style={{ borderColor: s.color, background: `${s.color}33` }} />
-            {s.legend}
-          </div>
-        ))}
-      </div>
-
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar of the selected clubs over five factors" className="radar-svg">
         {RINGS.map((t) => (
           <polygon
@@ -176,6 +164,25 @@ export default function FactorRadar({
           );
         })}
       </svg>
+
+      <div className={`radar-legend-list ${view.series.length > 6 ? 'is-scroll' : ''}`}>
+        {view.series.map((s) => (
+          <div
+            key={s.key}
+            className={`radar-legend-row ${isEmph(s) ? 'is-hovered' : ''}`}
+            onMouseEnter={() => onHoverClub(s.clubId)}
+            onMouseLeave={() => onHoverClub(null)}
+          >
+            <span
+              className="radar-legend-crest"
+              style={{ borderColor: s.color, background: `${s.color}22` }}
+            >
+              <ClubCrest clubId={s.clubId} clubName={s.club} size={16} />
+            </span>
+            {s.legend}
+          </div>
+        ))}
+      </div>
 
       <p className="factor-footnote">
         One colour per club (same as in the scatterplot). Each axis runs from its minimum (centre)
