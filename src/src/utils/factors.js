@@ -1,7 +1,6 @@
 /**
- * Chart 2 radar axes, chosen by the group (2026-12-01). Built by
- * notebooks/build_chart2_factors.py; sources and caveats in docs/data.md.
- * All five are needed to draw a polygon, so the radar works for 2018/19-2025/26 (xG coverage).
+ * Chart 2 radar axes, chosen by the group (2026-12-01). Values from Alvaro's combined dataset
+ * (radar_laliga_conjunto_2015-16_a_2025-26.csv); sources in docs/data.md. LaLiga 2015/16-2025/26.
  * Continuity, value concentration and injuries are structural; the two xG axes describe how
  * points were made (finishing, goalkeeping/defending vs chances), not structural causes.
  */
@@ -17,13 +16,13 @@ export const RADAR_FACTORS = [
   {
     key: 'valueConcentration',
     label: 'Value concentration',
-    note: '% of squad value in the 3 most valuable players (season start)',
+    note: '% of squad value in the 3 most valuable players (end-of-season snapshot)',
     format: (v) => `${v.toFixed(0)}%`,
   },
   {
     key: 'injured',
     label: 'Injuries',
-    note: '% of squad player-matchdays injured (all competitions)',
+    note: '% of eligible player-matchdays missed through injury (league)',
     format: (v) => `${v.toFixed(0)}%`,
   },
   {

@@ -1,6 +1,6 @@
 import { csvParse } from 'd3';
 import rawCsv from '../../../data/processed/chart1_dataset.csv?raw';
-import rawFactorsCsv from '../../../data/processed/chart2_factors.csv?raw';
+import rawFactorsCsv from '../../../data/processed/radar_laliga_conjunto_2015-16_a_2025-26.csv?raw';
 
 /** Parses a numeric CSV cell; empty cells (no reliable value in the source) become null. */
 function numOrNull(value) {
@@ -10,21 +10,19 @@ function numOrNull(value) {
 }
 
 /**
- * Chart 2 factors per club-season (built by notebooks/build_chart2_factors.py,
- * LaLiga from 2012/13). Keyed by `${clubId}-${seasonStart}`.
+ * Chart 2 radar factors per club-season from Alvaro's combined dataset
+ * (radar_laliga_conjunto_2015-16_a_2025-26.csv, LaLiga 2015/16-2025/26; sources in docs/data.md).
+ * Keyed by `${clubId}-${seasonStart}`.
  */
 function loadFactors() {
   const map = new Map();
   for (const row of csvParse(rawFactorsCsv)) {
     map.set(`${String(row.club_id).trim()}-${Number(row.season_start)}`, {
-      age: numOrNull(row.minute_weighted_age),
-      playersUsed: numOrNull(row.players_used),
       continuity: numOrNull(row.continuity_pct),
-      europeanMatches: numOrNull(row.european_matches),
-      valueConcentration: numOrNull(row.value_top3_pct),
-      injured: numOrNull(row.injured_pct),
-      goalsMinusXg: numOrNull(row.goals_minus_xg_pm),
-      xgaMinusGa: numOrNull(row.xga_minus_ga_pm),
+      valueConcentration: numOrNull(row.top3_value_share_pct),
+      injured: numOrNull(row.injury_missed_pct),
+      goalsMinusXg: numOrNull(row.goals_minus_xg_per_match),
+      xgaMinusGa: numOrNull(row.xga_minus_goals_conceded_per_match),
     });
   }
   return map;
@@ -44,10 +42,10 @@ export function sanitizeHttpsUrl(url) {
 }
 
 /**
- * First season shown in the app (group decision 2026-12-01): the Chart 2 radar needs all five
- * factors and the xG axes start in 2018/19. chart1_dataset.csv still covers 2005/06-2025/26.
+ * First season shown in the app (group decision 2026-12-01): Alvaro's radar dataset, with all
+ * five factors, starts in 2015/16. chart1_dataset.csv still covers 2005/06-2025/26.
  */
-export const FIRST_SEASON = 2018;
+export const FIRST_SEASON = 2015;
 
 /**
  * Parses and validates rows from chart1_dataset.csv (from FIRST_SEASON on).

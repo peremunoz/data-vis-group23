@@ -3,8 +3,7 @@ import FactorRadar from './FactorRadar';
 
 /**
  * Right panel: Chart 2 only (group decision 2026-12-01).
- * Radar comparing the selected club with the 3 clubs of most similar squad value in the same
- * season. Linked with Chart 1 through the shared pinned / hovered club.
+ * Radar of the clubs selected in Chart 1 (pinned / hovered clubs, or a rectangle / lasso region).
  */
 export default function LinkedPanel({
   filteredData,
@@ -22,14 +21,14 @@ export default function LinkedPanel({
         <div className="panel-header">
           <div>
             <span className="panel-eyebrow">Chart 2 · Right Panel</span>
-            <h2>Selected club vs clubs of similar squad value</h2>
+            <h2>Profile of the selected clubs</h2>
           </div>
         </div>
 
         <p className="panel-description">
-          How does a club above or below the trend line differ from clubs with a similar squad
-          value in the same season? Linked with Chart 1: pin or hover a club there, or select
-          a region with the rectangle or lasso tool.
+          How do clubs above the trend line differ from clubs below it? Pin or hover clubs in
+          Chart 1, or select a region with the rectangle or lasso tool (a vertical strip compares
+          clubs of similar squad value).
         </p>
 
         <FactorRadar
