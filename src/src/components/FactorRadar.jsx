@@ -8,8 +8,8 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
  * Task: how do clubs above the Chart 1 trend line differ from clubs below it? The user chooses
  * the clubs; the radar shows only what is selected in Chart 1:
- * - a rectangle or lasso region, if there is one (every club-season in it, no limit) plus the
- *   pinned clubs, otherwise
+ * - a rectangle or lasso region, if there is one: only the club-seasons inside it (no limit),
+ *   otherwise
  * - the pinned clubs plus the hovered club (their visible club-seasons).
  * Selecting a vertical strip of Chart 1 (similar value) compares like with like.
  *
@@ -70,10 +70,10 @@ export default function FactorRadar({
     let selected;
     let source;
     if (brushedIds.length > 0) {
-      // Region plus pinned clubs, so clicking a crest adds it to the comparison
+      // A region replaces everything else: only the club-seasons inside it (pinned clubs outside
+      // it are left out until the region is cleared)
       const brushed = new Set(brushedIds);
-      const pinned = new Set(selectedClubIds);
-      selected = data.filter((d) => brushed.has(d.id) || pinned.has(d.clubId));
+      selected = data.filter((d) => brushed.has(d.id));
       source = 'region';
     } else {
       const clubs = new Set(selectedClubIds);
@@ -218,7 +218,7 @@ export default function FactorRadar({
 
       <p className="factor-footnote">
         {view.source === 'region'
-          ? `${view.series.length} club-season(s): the rectangle or lasso region in Chart 1 plus pinned clubs.`
+          ? `${view.series.length} club-season(s) inside the rectangle or lasso region in Chart 1 (clear it to see pinned clubs).`
           : 'Pinned and hovered clubs from Chart 1.'}{' '}
         Blue = above that season&apos;s trend line, red = below. Each axis runs from its minimum
         (centre) to its maximum (edge) over all seasons. Outward is better for availability (fewer
