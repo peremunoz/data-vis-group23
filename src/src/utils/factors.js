@@ -10,6 +10,12 @@ export const FACTORS = [
     format: (v) => `${v.toFixed(0)}%`,
   },
   {
+    key: 'valueConcentration',
+    label: 'Value concentration',
+    note: '% of squad value in the 3 most valuable players (season start)',
+    format: (v) => `${v.toFixed(0)}%`,
+  },
+  {
     key: 'age',
     label: 'Average age',
     note: 'years, weighted by league minutes',

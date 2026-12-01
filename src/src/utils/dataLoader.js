@@ -21,6 +21,7 @@ function loadFactors() {
       playersUsed: numOrNull(row.players_used),
       continuity: numOrNull(row.continuity_pct),
       europeanMatches: numOrNull(row.european_matches),
+      valueConcentration: numOrNull(row.value_top3_pct),
     });
   }
   return map;

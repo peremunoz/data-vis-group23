@@ -11,6 +11,12 @@ One row per LaLiga club-season (club_id = Transfermarkt id, same as chart1_datas
                         for the club in the previous season. Empty when the club was not in
                         LaLiga the previous season (Segunda is not in the source) or for 2012/13.
   european_matches      matches in UEFA club competitions that season (CL, EL, UCOL + qualifiers)
+  value_top3_pct        % of the squad's market value held by its 3 most valuable players.
+                        Squad = players with league minutes for the club that season; value =
+                        each player's last Transfermarkt valuation on or before 1 August of the
+                        season start (or the first one during the season if there is none before).
+                        Empty when fewer than MIN_VALUED players have a valuation.
+  valued_players        players of that squad with a valuation
   lineup_coverage_pct   recorded league minutes / (league games x 11 x 90). The source is
                         missing most lineups for a few club-seasons (e.g. Atletico and Villarreal
                         2014/15). Below MIN_COVERAGE, age, players used and continuity are left
@@ -31,11 +37,12 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "dcaribou"  # not committed (~57 MB); downloaded on first run
 OUT = ROOT / "data" / "processed" / "chart2_factors.csv"
 BASE_URL = "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data"
-TABLES = ["games", "players", "appearances", "club_games"]
+TABLES = ["games", "players", "appearances", "club_games", "player_valuations"]
 
 LEAGUE = "ES1"
 EUROPEAN = {"CL", "CLQ", "EL", "ELQ", "UCOL", "ECLQ"}
 MIN_COVERAGE = 90.0  # % of expected league minutes that must be present in the lineups
+MIN_VALUED = 15  # players with a market value needed to compute value concentration
 
 
 def download_missing():
@@ -80,6 +87,27 @@ def main():
         if mins > 0:
             minutes[(a["player_club_id"], comp_season[1])][a["player_id"]] += mins
 
+    # Market value history per player, sorted by date
+    valuations = defaultdict(list)
+    for v in read("player_valuations"):
+        if v["market_value_in_eur"]:
+            valuations[v["player_id"]].append(
+                (date.fromisoformat(v["date"][:10]), float(v["market_value_in_eur"]))
+            )
+    for history in valuations.values():
+        history.sort()
+
+    def value_at_season_start(player_id, season):
+        history = valuations.get(player_id)
+        if not history:
+            return None
+        start, end = date(season, 8, 1), date(season + 1, 8, 1)
+        before = [val for d, val in history if d <= start]
+        if before:
+            return before[-1]
+        during = [val for d, val in history if start < d < end]
+        return during[0] if during else None
+
     # European matches per (club, season)
     european = defaultdict(int)
     for cg in read("club_games"):
@@ -117,6 +145,15 @@ def main():
             prev = minutes[prev_key]
             continuity = 100 * sum(m for p, m in by_player.items() if p in prev) / total
 
+        top3 = None
+        valued = 0
+        if reliable:
+            values = [v for v in (value_at_season_start(p, season) for p in by_player) if v]
+            valued = len(values)
+            if valued >= MIN_VALUED:
+                values.sort(reverse=True)
+                top3 = 100 * sum(values[:3]) / sum(values)
+
         rows.append(
             {
                 "club_id": club_id,
@@ -125,6 +162,8 @@ def main():
                 "players_used": len(by_player) if reliable else "",
                 "continuity_pct": f"{continuity:.1f}" if continuity is not None else "",
                 "european_matches": european.get(key, 0),
+                "value_top3_pct": f"{top3:.1f}" if top3 is not None else "",
+                "valued_players": valued if reliable else "",
                 "lineup_coverage_pct": f"{cov:.1f}",
                 "league_minutes_with_age_pct": f"{aged_pct:.1f}" if aged_pct is not None else "",
             }
