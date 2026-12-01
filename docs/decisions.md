@@ -7,7 +7,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - Chart 1: scatterplot, x = squad value, y = league points.
   - Filter by season.
   - Optional "connected" mode that joins seasons of the same club in one connected scatterplot.
-- Chart 2: radar charts (layers) showing extra variables. **Under review**, see Open.
+- Chart 2: radar chart, see the 2026-12-01 entry below.
 - Public open dataset (not data from a company).
 - Group of 4.
 - Data in use (Alvaro, 2026-11-17): `data/processed/chart1_dataset.csv`. LaLiga only, 2005/06–2025/26, 20 clubs × 21 seasons = 420 club-seasons, 41 clubs. Squad values from Transfermarkt, points from salimt/football-datasets (2025/26 from Transfermarkt).
@@ -20,17 +20,18 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Caveat: dashes are also used by the trend line (grey) and the mean lines (amber). Gap connectors differ by club colour, thinner stroke and their own dash pattern.
 - Connected mode draws a **trail only for pinned or hovered clubs**; all other club-seasons stay as dots (2026-11-27).
   - Rejected: all trails faded with the selected ones on top (still cluttered, and the faded lines suggest a pattern that is mostly noise).
+- **Chart 2 task** (group, 2026-12-01): *"How does a club above or below the Chart 1 trend line differ from clubs with a similar squad value in the same season?"*
+- **Chart 2 = radar: the selected club vs the 3 clubs with the closest share of league squad value in the same season** (group, 2026-12-01). Focus club = last pinned club in Chart 1, or the hovered one.
+  - Why peers of similar value: squad value is held roughly constant, so differences in the factors are not just differences in money. This also removes the redundancy found in pooled data (European matches vs squad value: r = 0.66).
+  - Example (real data): Las Palmas 2024/25 (2.0% of league value, −13.2 pts vs expected) vs Osasuna (2.0%, +7.0), Celta (2.3%, +9.3), Alavés (1.6%, −2.2). Las Palmas: continuity 51% vs 82% (Osasuna), 34 players used vs 25.
+  - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). They stay on branch `feat/chart2-sketch` until the group removes them.
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
 | Target user | Not discussed. Needed to justify every design choice | | |
-| Task wording | Proposal: "Which factors distinguish clubs that get more points than their squad value predicts from those that get fewer?" Target = residual (actual − expected points within season). Goal: explore, no causal claims | | |
 | Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for pinned/hovered clubs (crests are hard to read at dot size and overlap more); colour of trails; maximum number of pinned clubs | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
-| Chart 2 variables | Must pass 3 checks: (1) known at season start, not driven by that season's results; (2) not a component of points (no goals, goal difference); (3) low correlation with squad value. Candidates: average age, squad size, players used, continuity vs previous season, European matches. Candidate source: dcaribou/transfermarkt-datasets (same `club_id`, coverage not checked) | | |
-| Chart 2 normalisation | Depends on the technique. Options: within season (percentile, share) vs global min-max | | |
-| Chart 2: which clubs are shown | One club vs league median; or over/under-performers relative to Chart 1 | | |
 | League scope | Data covers LaLiga only; README and topic say "leagues". Keep one league or add more? | | |
 | Squad value timing | At what date in the season is the Transfermarkt value taken? If end of season, it is partly an outcome of points | Alvaro | |
 | Data reproducibility | Raw files and the script producing `chart1_dataset.csv` are not in the repo. Up to 15 players per squad have no market value | Alvaro | |
@@ -40,3 +41,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-17: Dataset (Alvaro) and React + D3 app (Pere) added.
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
 - 2026-11-27: Trails only for pinned or hovered clubs (merged into main).
+- 2026-12-01: Group chose the Chart 2 task and the radar with value peers.

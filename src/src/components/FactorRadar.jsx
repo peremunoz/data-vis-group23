@@ -1,38 +1,46 @@
 import React, { useMemo } from 'react';
 import * as d3 from 'd3';
-import { getClubColor } from '../utils/dataLoader';
+import { computeRegressionStats } from '../utils/dataLoader';
 import { FACTORS, residualOf } from '../utils/factors';
+import { formatMillions, formatPercent } from '../utils/valueModes';
 
 /**
- * Chart 2, "Radar" view: profile of at most MAX_CLUBS clubs against the league median.
- * Designed for overlaying a handful of items
- * for comparison. Clubs = pinned clubs (in pin order), then the hovered club if there is room.
- * For a season range, each club's polygon is its median per factor over the visible seasons.
- * Design rules: common scale per axis (min at the centre, max at the edge,
- * fixed over all seasons), straight grid lines, transparent fills.
- * Caveat: area and shape depend on axis order and carry no meaning;
- * outward means a higher value, not "better".
+ * Chart 2, "Radar" view (group decision 2026-12-01).
+ * Task: a club above or below the Chart 1 trend line - how does it differ from clubs with a
+ * similar squad value in the same season?
+ *
+ * Focus club = last pinned club (or the hovered one when nothing is pinned). Peers = the
+ * N_PEERS clubs with the closest share of league squad value in the same season, so squad value
+ * is held roughly constant and the factors are compared like for like.
+ * 1 focus + 3 peers = 4 polygons: a small overlay of a few items.
+ *
+ * Colour encodes the task: focus club in black; peers in blue when above the season's trend
+ * line, red when below (ColorBrewer Blues/Reds, shades only tell peers apart).
+ * Design rules: common scale per axis (min at centre, max at edge, fixed over all seasons),
+ * straight grid lines, transparent fills. Area and shape depend on axis order.
  */
-const MAX_CLUBS = 4;
+const N_PEERS = 3;
 const W = 520;
 const H = 390;
 const CX = W / 2;
 const CY = 200;
 const R = 125;
 const RINGS = [0.25, 0.5, 0.75, 1];
-const MEDIAN_COLOR = '#64748b';
+const FOCUS_COLOR = '#0f172a';
+const BLUES = ['#08519c', '#3182bd', '#6baed6'];
+const REDS = ['#a50f15', '#de2d26', '#fb6a4a'];
+
+const hasAllFactors = (d) => d.factors && FACTORS.every((f) => d.factors[f.key] != null);
 
 export default function FactorRadar({
   data,
   allData,
   getX,
-  regression,
   selectedClubIds,
   hoveredClubId,
   onHoverClub,
   onToggleClub,
 }) {
-  // One radial scale per factor, fixed over all seasons (same domains as the other views)
   const rScales = useMemo(() => {
     const scales = {};
     for (const f of FACTORS) {
@@ -42,75 +50,84 @@ export default function FactorRadar({
     return scales;
   }, [allData]);
 
-  const withFactors = useMemo(() => data.filter((d) => d.factors), [data]);
+  const focusClubId =
+    selectedClubIds.length > 0 ? selectedClubIds[selectedClubIds.length - 1] : hoveredClubId;
 
-  // Clubs to draw: pinned first, then hovered, capped at MAX_CLUBS
-  const clubIds = useMemo(() => {
-    const ids = [...selectedClubIds];
-    if (hoveredClubId && !ids.includes(hoveredClubId)) ids.push(hoveredClubId);
-    return ids;
-  }, [selectedClubIds, hoveredClubId]);
+  const comparison = useMemo(() => {
+    if (!focusClubId) return { state: 'no-focus' };
+    // Latest visible season of the focus club
+    const focusRows = data.filter((d) => d.clubId === focusClubId);
+    if (focusRows.length === 0) return { state: 'not-visible' };
+    const focus = focusRows.reduce((a, b) => (b.seasonStart > a.seasonStart ? b : a));
+    if (!focus.factors) return { state: 'no-factors', focus };
 
-  const profiles = useMemo(
-    () =>
-      clubIds
-        .map((clubId) => {
-          const rows = withFactors.filter((d) => d.clubId === clubId);
-          if (rows.length === 0) return null;
-          const values = FACTORS.map((f) => d3.median(rows, (d) => d.factors[f.key]));
-          const residual = regression ? d3.mean(rows, (d) => residualOf(d, regression, getX)) : null;
-          return {
-            clubId,
-            club: rows[0].club,
-            seasons: rows.length === 1 ? rows[0].season : `${rows.length} seasons`,
-            values,
-            residual,
-            complete: values.every((v) => v != null),
-          };
-        })
-        .filter(Boolean),
-    [clubIds, withFactors, regression, getX]
-  );
+    const seasonRows = allData.filter((d) => d.seasonStart === focus.seasonStart);
+    const reg = computeRegressionStats(seasonRows, getX);
+    const withResidual = (d) => ({ d, residual: reg ? residualOf(d, reg, getX) : null });
 
-  if (withFactors.length === 0) {
-    return (
-      <div className="factor-empty">
-        Factor data is available from 2012/13 (source coverage). Select a season from
-        2012/13 onwards on the timeline.
-      </div>
-    );
-  }
+    const peers = seasonRows
+      .filter((d) => d.clubId !== focus.clubId && hasAllFactors(d))
+      .sort((a, b) => Math.abs(getX(a) - getX(focus)) - Math.abs(getX(b) - getX(focus)))
+      .slice(0, N_PEERS)
+      .map(withResidual);
 
-  const drawn = profiles.filter((p) => p.complete).slice(0, MAX_CLUBS);
-  const notDrawnIncomplete = profiles.filter((p) => !p.complete).length;
-  const notDrawnOverCap = Math.max(0, profiles.filter((p) => p.complete).length - MAX_CLUBS);
-  const leagueMedian = FACTORS.map((f) => d3.median(withFactors, (d) => d.factors[f.key]));
+    let blue = 0;
+    let red = 0;
+    const coloredPeers = peers.map((p) => ({
+      ...p,
+      color: p.residual >= 0 ? BLUES[blue++ % BLUES.length] : REDS[red++ % REDS.length],
+    }));
+
+    return {
+      state: 'ok',
+      focus: withResidual(focus),
+      focusComplete: hasAllFactors(focus),
+      missingFocusFactors: FACTORS.filter((f) => focus.factors[f.key] == null).map((f) => f.label),
+      peers: coloredPeers,
+    };
+  }, [focusClubId, data, allData, getX]);
 
   const angle = (i) => (Math.PI * 2 * i) / FACTORS.length - Math.PI / 2;
   const pointAt = (i, r) => [CX + Math.cos(angle(i)) * r, CY + Math.sin(angle(i)) * r];
-  const polygon = (values) =>
-    values.map((v, i) => pointAt(i, rScales[FACTORS[i].key](v)).join(',')).join(' ');
-  const fmtPts = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`;
+  const polygon = (d) =>
+    FACTORS.map((f, i) => pointAt(i, rScales[f.key](d.factors[f.key])).join(',')).join(' ');
+  const fmtPts = (v) => (v == null ? '' : `${v >= 0 ? '+' : ''}${v.toFixed(1)} pts`);
+  const valueLabel = (d) =>
+    `${formatMillions(d.squadValue)}${d.valueShare != null ? `, ${formatPercent(d.valueShare)} of league` : ''}`;
+
+  if (comparison.state !== 'ok') {
+    const messages = {
+      'no-focus':
+        'Pin a club in Chart 1 (or hover one) to compare it with the 3 clubs of most similar squad value in the same season.',
+      'not-visible': 'The selected club is not in the visible season(s).',
+      'no-factors': `Factor data is available from 2012/13 (source coverage). Select ${comparison.focus?.club ?? 'the club'} in a season from 2012/13 onwards.`,
+    };
+    return <div className="factor-empty">{messages[comparison.state]}</div>;
+  }
+
+  const { focus, focusComplete, missingFocusFactors, peers } = comparison;
+  const series = [
+    ...peers.map((p) => ({ ...p, isFocus: false })),
+    ...(focusComplete ? [{ ...focus, color: FOCUS_COLOR, isFocus: true }] : []),
+  ];
 
   return (
     <div className="factor-panels">
-      <div className="heatmap-legend">
-        <span className="radar-legend-item">
-          <span className="radar-legend-swatch" style={{ borderColor: MEDIAN_COLOR, background: '#ffffff' }} />
-          League median
-        </span>
-        {drawn.map((p) => (
-          <span key={p.clubId} className="radar-legend-item">
-            <span
-              className="radar-legend-swatch"
-              style={{ borderColor: getClubColor(p.clubId), background: `${getClubColor(p.clubId)}22` }}
-            />
-            {p.club} ({p.seasons}{p.residual != null ? `, ${fmtPts(p.residual)} pts vs expected` : ''})
-          </span>
+      <div className="radar-legend-list">
+        <div className="radar-legend-row is-focus">
+          <span className="radar-legend-swatch" style={{ borderColor: FOCUS_COLOR, background: `${FOCUS_COLOR}22` }} />
+          <strong>{focus.d.club}</strong>&nbsp;{focus.d.season} · {valueLabel(focus.d)} ·{' '}
+          <strong>{fmtPts(focus.residual)}</strong> vs expected
+        </div>
+        {peers.map((p) => (
+          <div key={p.d.id} className="radar-legend-row">
+            <span className="radar-legend-swatch" style={{ borderColor: p.color, background: `${p.color}22` }} />
+            {p.d.club} · {valueLabel(p.d)} · <span style={{ color: p.color, fontWeight: 700 }}>{fmtPts(p.residual)}</span>
+          </div>
         ))}
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar of selected clubs vs league median" className="heatmap-svg">
-        {/* Grid: straight-line rings and one axis per factor */}
+
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Radar: ${focus.d.club} vs clubs of similar squad value`} className="heatmap-svg">
         {RINGS.map((t) => (
           <polygon
             key={t}
@@ -137,53 +154,40 @@ export default function FactorRadar({
           );
         })}
 
-        {/* Reference: league median of the visible club-seasons */}
-        {leagueMedian.every((v) => v != null) && (
-          <polygon points={polygon(leagueMedian)} fill="none" stroke={MEDIAN_COLOR} strokeWidth={2}>
-            <title>
-              {'League median\n' +
-                FACTORS.map((f, i) => `${f.label}: ${f.format(leagueMedian[i])}`).join('\n')}
-            </title>
-          </polygon>
-        )}
-
-        {/* Clubs (max MAX_CLUBS) */}
-        {drawn.map((p) => {
-          const color = getClubColor(p.clubId);
-          return (
-            <g
-              key={p.clubId}
-              style={{ cursor: 'pointer' }}
-              onMouseEnter={() => onHoverClub(p.clubId)}
-              onMouseLeave={() => onHoverClub(null)}
-              onClick={() => onToggleClub(p.clubId)}
-            >
-              <polygon points={polygon(p.values)} fill={color} fillOpacity={0.12} stroke={color} strokeWidth={2.2} />
-              {p.values.map((v, i) => {
-                const [x, y] = pointAt(i, rScales[FACTORS[i].key](v));
-                return (
-                  <circle key={i} cx={x} cy={y} r={3.4} fill={color}>
-                    <title>{`${p.club}: ${FACTORS[i].label} ${FACTORS[i].format(v)}`}</title>
-                  </circle>
-                );
-              })}
-            </g>
-          );
-        })}
-
-        {drawn.length === 0 && (
-          <text x={CX} y={H - 6} textAnchor="middle" className="factor-tick">
-            Pin up to {MAX_CLUBS} clubs in Chart 1 (or hover one) to compare them with the league median.
-          </text>
-        )}
+        {series.map((s) => (
+          <g
+            key={s.d.id}
+            style={{ cursor: 'pointer' }}
+            onMouseEnter={() => onHoverClub(s.d.clubId)}
+            onMouseLeave={() => onHoverClub(null)}
+            onClick={() => onToggleClub(s.d.clubId)}
+          >
+            <polygon
+              points={polygon(s.d)}
+              fill={s.color}
+              fillOpacity={s.isFocus ? 0.12 : 0.06}
+              stroke={s.color}
+              strokeWidth={s.isFocus ? 3 : 1.8}
+            />
+            {FACTORS.map((f, i) => {
+              const [x, y] = pointAt(i, rScales[f.key](s.d.factors[f.key]));
+              return (
+                <circle key={f.key} cx={x} cy={y} r={s.isFocus ? 4 : 3} fill={s.color}>
+                  <title>{`${s.d.club} ${s.d.season}: ${f.label} ${f.format(s.d.factors[f.key])}`}</title>
+                </circle>
+              );
+            })}
+          </g>
+        ))}
       </svg>
+
       <p className="factor-footnote">
-        Up to {MAX_CLUBS} clubs against the median of the visible club-seasons. For a season
-        range, each club shows its median over those seasons. Each axis runs from its minimum
-        (centre) to its maximum (edge) over all seasons; outward means higher, not better.
-        Area and shape depend on the axis order and carry no meaning.
-        {notDrawnOverCap > 0 && ` ${notDrawnOverCap} more pinned club(s) not drawn (max ${MAX_CLUBS}).`}
-        {notDrawnIncomplete > 0 && ` ${notDrawnIncomplete} club(s) not drawn (a factor is missing).`}
+        Compared with the {N_PEERS} clubs with the closest share of league squad value in {focus.d.season}
+        {' '}(squad value held roughly constant). Blue = above that season&apos;s trend line, red = below.
+        Each axis runs from its minimum (centre) to its maximum (edge) over all seasons; outward means
+        higher, not better. Area and shape depend on the axis order and carry no meaning.
+        {!focusComplete &&
+          ` ${focus.d.club} is not drawn: no value for ${missingFocusFactors.join(', ')} (e.g. promoted club, no Segunda data, or incomplete lineups).`}
       </p>
     </div>
   );
