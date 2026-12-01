@@ -6,20 +6,25 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
 
 /**
  * Chart 2, "Radar" view (group decision 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
- * Task: a club above or below the Chart 1 trend line - how does it differ from clubs with a
- * similar squad value in the same season?
+ * Task: how does a club above or below the Chart 1 trend line differ from clubs with a similar
+ * squad value in the same season?
  *
- * Focus club = last pinned club (or the hovered one when nothing is pinned). Peers = the
- * N_PEERS clubs with the closest share of league squad value in the same season, so squad value
- * is held roughly constant and the factors are compared like for like.
- * 1 focus + 3 peers = 4 polygons: the "few items overlaid" case the lecturer accepts (lecture08).
+ * Two modes, both linked to Chart 1:
+ * - Region (rectangle or lasso selection in Chart 1): up to MAX_POLYGONS selected club-seasons
+ *   are drawn one by one; with more, two polygons compare the median of those above the trend
+ *   line with the median of those below. Selecting a vertical strip in Chart 1 (similar value)
+ *   therefore shows what separates over- from under-performers.
+ * - Club (pinned or hovered club, no region): the club in black vs the N_PEERS clubs with the
+ *   closest share of league squad value in the same season (value held roughly constant).
+ * Always at most 4 polygons: the "few items overlaid" case the lecturer accepts (lecture08).
  *
- * Colour encodes the task: focus club in black; peers in blue when above the season's trend
- * line, red when below (ColorBrewer Blues/Reds, shades only tell peers apart).
+ * Colour encodes the task: blue = above that season's trend line, red = below (ColorBrewer
+ * Blues/Reds; shades only tell polygons apart); black = the pinned club.
  * reading03 rules: common scale per axis (min at centre, max at edge, fixed over all seasons),
  * straight grid lines, transparent fills. Area and shape depend on axis order (lecture08).
  */
 const N_PEERS = 3;
+const MAX_POLYGONS = 4;
 const W = 520;
 const H = 390;
 const CX = W / 2;
@@ -27,10 +32,24 @@ const CY = 200;
 const R = 125;
 const RINGS = [0.25, 0.5, 0.75, 1];
 const FOCUS_COLOR = '#0f172a';
-const BLUES = ['#08519c', '#3182bd', '#6baed6'];
-const REDS = ['#a50f15', '#de2d26', '#fb6a4a'];
+const BLUES = ['#08519c', '#3182bd', '#6baed6', '#9ecae1'];
+const REDS = ['#a50f15', '#de2d26', '#fb6a4a', '#fc9272'];
 
 const hasAllFactors = (d) => d.factors && FACTORS.every((f) => d.factors[f.key] != null);
+const valuesOf = (d) => FACTORS.map((f) => d.factors[f.key]);
+const fmtPts = (v) => (v == null ? '' : `${v >= 0 ? '+' : ''}${v.toFixed(1)} pts`);
+const valueLabel = (d) =>
+  `${formatMillions(d.squadValue)}${d.valueShare != null ? `, ${formatPercent(d.valueShare)} of league` : ''}`;
+
+/** Colours by sign of the residual, a different shade for each polygon of the same sign. */
+function colourBySign(items) {
+  let blue = 0;
+  let red = 0;
+  return items.map((x) => ({
+    ...x,
+    color: x.residual >= 0 ? BLUES[blue++ % BLUES.length] : REDS[red++ % REDS.length],
+  }));
+}
 
 export default function FactorRadar({
   data,
@@ -38,6 +57,7 @@ export default function FactorRadar({
   getX,
   selectedClubIds,
   hoveredClubId,
+  brushedIds,
   onHoverClub,
   onToggleClub,
 }) {
@@ -50,85 +70,147 @@ export default function FactorRadar({
     return scales;
   }, [allData]);
 
+  // Points vs expected against each season's own trend line (Chart 1's line for one season)
+  const residualById = useMemo(() => {
+    const map = new Map();
+    for (const rows of d3.group(allData, (d) => d.seasonStart).values()) {
+      const reg = computeRegressionStats(rows, getX);
+      if (!reg) continue;
+      for (const d of rows) map.set(d.id, residualOf(d, reg, getX));
+    }
+    return map;
+  }, [allData, getX]);
+
   const focusClubId =
     selectedClubIds.length > 0 ? selectedClubIds[selectedClubIds.length - 1] : hoveredClubId;
 
-  const comparison = useMemo(() => {
+  const view = useMemo(() => {
+    const withRes = (d) => ({ d, residual: residualById.get(d.id) ?? null });
+
+    // --- Region mode: rectangle / lasso selection in Chart 1 ---
+    if (brushedIds.length > 0) {
+      const brushed = new Set(brushedIds);
+      const inRegion = data.filter((d) => brushed.has(d.id));
+      const usable = inRegion.filter(hasAllFactors).map(withRes);
+      const excluded = inRegion.length - usable.length;
+      if (usable.length === 0) return { state: 'region-empty', excluded };
+
+      if (usable.length <= MAX_POLYGONS) {
+        const series = colourBySign(usable).map((x) => ({
+          key: x.d.id,
+          clubId: x.d.clubId,
+          values: valuesOf(x.d),
+          color: x.color,
+          legend: `${x.d.club} ${x.d.season} · ${valueLabel(x.d)}`,
+          residual: x.residual,
+          title: `${x.d.club} ${x.d.season}`,
+        }));
+        return { state: 'ok', mode: 'region', series, excluded };
+      }
+
+      const groups = [
+        { key: 'above', label: 'Above expected', color: BLUES[0], items: usable.filter((x) => x.residual >= 0) },
+        { key: 'below', label: 'Below expected', color: REDS[0], items: usable.filter((x) => x.residual < 0) },
+      ].filter((g) => g.items.length > 0);
+      const series = groups.map((g) => ({
+        key: g.key,
+        clubId: null,
+        values: FACTORS.map((f) => d3.median(g.items, (x) => x.d.factors[f.key])),
+        color: g.color,
+        legend: `${g.label}: median of ${g.items.length} club-season(s)`,
+        residual: d3.median(g.items, (x) => x.residual),
+        title: `${g.label} (${g.items.length})`,
+      }));
+      return { state: 'ok', mode: 'region-groups', series, excluded, n: usable.length };
+    }
+
+    // --- Club mode: pinned / hovered club vs clubs of similar value ---
     if (!focusClubId) return { state: 'no-focus' };
-    // Latest visible season of the focus club
     const focusRows = data.filter((d) => d.clubId === focusClubId);
     if (focusRows.length === 0) return { state: 'not-visible' };
     const focus = focusRows.reduce((a, b) => (b.seasonStart > a.seasonStart ? b : a));
-    // xG (2018/19+) is the coverage limit; other gaps (e.g. continuity for promoted clubs) are reported below
+    // xG (2018/19+) is the coverage limit; other gaps (e.g. continuity for promoted clubs) are reported
     if (!focus.factors || focus.factors.goalsMinusXg == null) return { state: 'no-factors', focus };
 
-    const seasonRows = allData.filter((d) => d.seasonStart === focus.seasonStart);
-    const reg = computeRegressionStats(seasonRows, getX);
-    const withResidual = (d) => ({ d, residual: reg ? residualOf(d, reg, getX) : null });
-
-    const peers = seasonRows
-      .filter((d) => d.clubId !== focus.clubId && hasAllFactors(d))
+    const peers = allData
+      .filter((d) => d.seasonStart === focus.seasonStart && d.clubId !== focus.clubId && hasAllFactors(d))
       .sort((a, b) => Math.abs(getX(a) - getX(focus)) - Math.abs(getX(b) - getX(focus)))
       .slice(0, N_PEERS)
-      .map(withResidual);
+      .map(withRes);
 
-    let blue = 0;
-    let red = 0;
-    const coloredPeers = peers.map((p) => ({
-      ...p,
-      color: p.residual >= 0 ? BLUES[blue++ % BLUES.length] : REDS[red++ % REDS.length],
+    const series = colourBySign(peers).map((x) => ({
+      key: x.d.id,
+      clubId: x.d.clubId,
+      values: valuesOf(x.d),
+      color: x.color,
+      legend: `${x.d.club} · ${valueLabel(x.d)}`,
+      residual: x.residual,
+      title: `${x.d.club} ${x.d.season}`,
     }));
-
+    const focusComplete = hasAllFactors(focus);
+    const focusRes = residualById.get(focus.id) ?? null;
+    if (focusComplete) {
+      series.push({
+        key: focus.id,
+        clubId: focus.clubId,
+        values: valuesOf(focus),
+        color: FOCUS_COLOR,
+        isFocus: true,
+        legend: `${focus.club} ${focus.season} · ${valueLabel(focus)}`,
+        residual: focusRes,
+        title: `${focus.club} ${focus.season}`,
+      });
+    }
     return {
       state: 'ok',
-      focus: withResidual(focus),
-      focusComplete: hasAllFactors(focus),
+      mode: 'club',
+      series,
+      focus,
+      focusComplete,
       missingFocusFactors: FACTORS.filter((f) => focus.factors[f.key] == null).map((f) => f.label),
-      peers: coloredPeers,
     };
-  }, [focusClubId, data, allData, getX]);
+  }, [brushedIds, data, allData, getX, focusClubId, residualById]);
+
+  if (view.state !== 'ok') {
+    const messages = {
+      'no-focus':
+        'Pin a club in Chart 1 (or hover one) to compare it with the 3 clubs of most similar squad value in the same season, or select a region with the rectangle or lasso tool.',
+      'not-visible': 'The selected club is not in the visible season(s).',
+      'no-factors': `The radar needs all ${FACTORS.length} factors, available for 2018/19–2025/26 (xG source coverage). Select ${view.focus?.club ?? 'the club'} in a season from 2018/19 onwards.`,
+      'region-empty': `None of the selected club-seasons has all ${FACTORS.length} factors (available for 2018/19–2025/26). Select a region in a season from 2018/19 onwards.`,
+    };
+    return <div className="factor-empty">{messages[view.state]}</div>;
+  }
 
   const angle = (i) => (Math.PI * 2 * i) / FACTORS.length - Math.PI / 2;
   const pointAt = (i, r) => [CX + Math.cos(angle(i)) * r, CY + Math.sin(angle(i)) * r];
-  const polygon = (d) =>
-    FACTORS.map((f, i) => pointAt(i, rScales[f.key](d.factors[f.key])).join(',')).join(' ');
-  const fmtPts = (v) => (v == null ? '' : `${v >= 0 ? '+' : ''}${v.toFixed(1)} pts`);
-  const valueLabel = (d) =>
-    `${formatMillions(d.squadValue)}${d.valueShare != null ? `, ${formatPercent(d.valueShare)} of league` : ''}`;
+  const polygon = (values) =>
+    values.map((v, i) => pointAt(i, rScales[FACTORS[i].key](v)).join(',')).join(' ');
 
-  if (comparison.state !== 'ok') {
-    const messages = {
-      'no-focus':
-        'Pin a club in Chart 1 (or hover one) to compare it with the 3 clubs of most similar squad value in the same season.',
-      'not-visible': 'The selected club is not in the visible season(s).',
-      'no-factors': `The radar needs all ${FACTORS.length} factors, available for 2018/19–2025/26 (xG source coverage). Select ${comparison.focus?.club ?? 'the club'} in a season from 2018/19 onwards.`,
-    };
-    return <div className="factor-empty">{messages[comparison.state]}</div>;
-  }
+  // Draw the focus club last so it stays on top; legend lists it first
+  const drawOrder = [...view.series].sort((a, b) => Number(!!a.isFocus) - Number(!!b.isFocus));
+  const legendOrder = [...view.series].sort((a, b) => Number(!!b.isFocus) - Number(!!a.isFocus));
 
-  const { focus, focusComplete, missingFocusFactors, peers } = comparison;
-  const series = [
-    ...peers.map((p) => ({ ...p, isFocus: false })),
-    ...(focusComplete ? [{ ...focus, color: FOCUS_COLOR, isFocus: true }] : []),
-  ];
+  const footnotes = {
+    club: `Compared with the ${N_PEERS} clubs with the closest share of league squad value in ${view.focus?.season} (squad value held roughly constant).`,
+    region: 'Club-seasons selected with the rectangle or lasso tool in Chart 1.',
+    'region-groups': `${view.n} club-seasons selected in Chart 1: median profile of those above vs below their season's trend line. Select a vertical strip (similar value) to compare like with like.`,
+  };
 
   return (
     <div className="radar-view">
       <div className="radar-legend-list">
-        <div className="radar-legend-row is-focus">
-          <span className="radar-legend-swatch" style={{ borderColor: FOCUS_COLOR, background: `${FOCUS_COLOR}22` }} />
-          <strong>{focus.d.club}</strong>&nbsp;{focus.d.season} · {valueLabel(focus.d)} ·{' '}
-          <strong>{fmtPts(focus.residual)}</strong> vs expected
-        </div>
-        {peers.map((p) => (
-          <div key={p.d.id} className="radar-legend-row">
-            <span className="radar-legend-swatch" style={{ borderColor: p.color, background: `${p.color}22` }} />
-            {p.d.club} · {valueLabel(p.d)} · <span style={{ color: p.color, fontWeight: 700 }}>{fmtPts(p.residual)}</span>
+        {legendOrder.map((s) => (
+          <div key={s.key} className={`radar-legend-row ${s.isFocus ? 'is-focus' : ''}`}>
+            <span className="radar-legend-swatch" style={{ borderColor: s.color, background: `${s.color}22` }} />
+            {s.isFocus ? <strong>{s.legend}</strong> : s.legend} ·{' '}
+            <span style={{ color: s.color, fontWeight: 700 }}>{fmtPts(s.residual)}</span>
+            {view.mode === 'region-groups' ? ' (median) vs expected' : ' vs expected'}
           </div>
         ))}
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Radar: ${focus.d.club} vs clubs of similar squad value`} className="radar-svg">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar of the selected clubs over five factors" className="radar-svg">
         {RINGS.map((t) => (
           <polygon
             key={t}
@@ -155,26 +237,26 @@ export default function FactorRadar({
           );
         })}
 
-        {series.map((s) => (
+        {drawOrder.map((s) => (
           <g
-            key={s.d.id}
-            style={{ cursor: 'pointer' }}
-            onMouseEnter={() => onHoverClub(s.d.clubId)}
-            onMouseLeave={() => onHoverClub(null)}
-            onClick={() => onToggleClub(s.d.clubId)}
+            key={s.key}
+            style={{ cursor: s.clubId ? 'pointer' : 'default' }}
+            onMouseEnter={() => s.clubId && onHoverClub(s.clubId)}
+            onMouseLeave={() => s.clubId && onHoverClub(null)}
+            onClick={() => s.clubId && onToggleClub(s.clubId)}
           >
             <polygon
-              points={polygon(s.d)}
+              points={polygon(s.values)}
               fill={s.color}
               fillOpacity={s.isFocus ? 0.12 : 0.06}
               stroke={s.color}
-              strokeWidth={s.isFocus ? 3 : 1.8}
+              strokeWidth={s.isFocus ? 3 : 2}
             />
-            {FACTORS.map((f, i) => {
-              const [x, y] = pointAt(i, rScales[f.key](s.d.factors[f.key]));
+            {s.values.map((v, i) => {
+              const [x, y] = pointAt(i, rScales[FACTORS[i].key](v));
               return (
-                <circle key={f.key} cx={x} cy={y} r={s.isFocus ? 4 : 3} fill={s.color}>
-                  <title>{`${s.d.club} ${s.d.season}: ${f.label} ${f.format(s.d.factors[f.key])}`}</title>
+                <circle key={FACTORS[i].key} cx={x} cy={y} r={s.isFocus ? 4 : 3} fill={s.color}>
+                  <title>{`${s.title}: ${FACTORS[i].label} ${FACTORS[i].format(v)}`}</title>
                 </circle>
               );
             })}
@@ -183,12 +265,13 @@ export default function FactorRadar({
       </svg>
 
       <p className="factor-footnote">
-        Compared with the {N_PEERS} clubs with the closest share of league squad value in {focus.d.season}
-        {' '}(squad value held roughly constant). Blue = above that season&apos;s trend line, red = below.
-        Each axis runs from its minimum (centre) to its maximum (edge) over all seasons; outward means
+        {footnotes[view.mode]} Blue = above that season&apos;s trend line, red = below. Each axis
+        runs from its minimum (centre) to its maximum (edge) over all seasons; outward means
         higher, not better. Area and shape depend on the axis order and carry no meaning.
-        {!focusComplete &&
-          ` ${focus.d.club} is not drawn: no value for ${missingFocusFactors.join(', ')} (e.g. promoted club, no Segunda data, or incomplete lineups).`}
+        {view.excluded > 0 &&
+          ` ${view.excluded} selected club-season(s) left out (not all factors available: before 2018/19, promoted club or incomplete lineups).`}
+        {view.mode === 'club' && !view.focusComplete &&
+          ` ${view.focus.club} is not drawn: no value for ${view.missingFocusFactors.join(', ')} (e.g. promoted club, no Segunda data, or incomplete lineups).`}
       </p>
     </div>
   );
