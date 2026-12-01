@@ -121,11 +121,17 @@ export default function FactorRadar({
           const anchor = Math.abs(Math.cos(angle(i))) < 0.2 ? 'middle' : Math.cos(angle(i)) > 0 ? 'start' : 'end';
           return (
             <g key={f.key}>
+              <title>{f.note}</title>
               <line x1={CX} y1={CY} x2={x} y2={y} stroke="#cbd5e1" />
               <text x={lx} y={ly} textAnchor={anchor} dy="0.32em" className="radar-axis-label">
                 {f.label}
               </text>
-              <text x={lx} y={ly + 12} textAnchor={anchor} dy="0.32em" className="factor-tick">
+              {f.sublabel && (
+                <text x={lx} y={ly + 11} textAnchor={anchor} dy="0.32em" className="factor-tick">
+                  {f.sublabel}
+                </text>
+              )}
+              <text x={lx} y={ly + (f.sublabel ? 22 : 12)} textAnchor={anchor} dy="0.32em" className="factor-tick">
                 {`${f.format(min)} (centre) – ${f.format(max)}`}
               </text>
             </g>
