@@ -15,7 +15,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - **The app shows 2015/16–2025/26** (group, 2026-12-01): 11 seasons, 220 club-seasons, 31 clubs; the first season of Alvaro's radar dataset with all five factors. `chart1_dataset.csv` still holds 2005/06–2025/26; the filter is `FIRST_SEASON` in `src/src/utils/dataLoader.js`. Figures in entries dated before 2026-12-01 refer to the full 2005/06–2025/26 data.
   - Consequence for the share-of-league x axis: in 2015/16–2025/26 the league total goes from 3.5 to 6.2 bn€, and pooled r is 0.85 in share vs 0.82 in M€. The inflation argument is weaker than over 21 seasons but still present; points as a fixed pie per season remains the main argument.
   - In this range 14 of 31 clubs have a gap (dashed connector).
-- Chart 1 x axis defaults to **share of league total squad value in that season (%)**; absolute M€ stays as a toggle (2026-11-27, PR #1).
+- Chart 1 x axis is the **share of league total squad value in that season (%)** (2026-11-27, PR #1). The absolute M€ toggle was removed on 2026-12-01 (group): one measure, no option to explain.
   - Why: league total value grows ~3x from 2005/06 (1,865 M€) to 2024/25 (5,743 M€). In M€, early seasons are squeezed to the left and connected trajectories mostly show market inflation, not changes in clubs. Points are also a fixed "pie" per season (~1,030–1,060 in total), so resources relative to rivals vs points is a like-for-like comparison. Pooled Pearson r: 0.76 (M€) vs 0.85 (share).
   - Limitation: share also moves with concentration (top-2 clubs hold 33% of league value in 2005/06, 42% in 2024/25) and with which clubs are promoted/relegated.
   - Rejected: percentile (turns a quantitative variable into ordinal, loses distances); ratio to season median (robust to top clubs, but the median jumps with promotions, e.g. 187 → 142 M€ from 2023/24 to 2024/25).
@@ -57,3 +57,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-01: Squad value confirmed as end-of-season; kept (option A) and documented with the season-start check.
 - 2026-12-01: One club selection (click, search, lasso); rectangle tool removed. Sober UI pass: no panel eyebrow labels, no decorative dots in toggle buttons, no card/minimap shadows.
 - 2026-12-01: xG for Villarreal and Real Oviedo 2025/26 filled from the juanrules7 source (option A); to confirm with Alvaro.
+- 2026-12-01: x axis fixed to share of league (M€ toggle and Mean X removed); controls normalised (Connected mode = switch, Mean points and Trend line = checkboxes); radar coloured by club with transparent fills, no above/below information.

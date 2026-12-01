@@ -1,45 +1,37 @@
 import React, { useMemo } from 'react';
 import * as d3 from 'd3';
-import { computeRegressionStats } from '../utils/dataLoader';
-import { RADAR_FACTORS as FACTORS, residualOf } from '../utils/factors';
+import { RADAR_FACTORS as FACTORS } from '../utils/factors';
 import { formatMillions, formatPercent } from '../utils/valueModes';
+import { selectionColor } from '../utils/selectionColors';
 
 /**
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
- * Task: how do clubs above the Chart 1 trend line differ from clubs below it? The user chooses
- * the clubs; the radar shows only what is selected in Chart 1:
- * - the selected clubs (click, search or lasso in Chart 1) plus the hovered club,
- *   their visible club-seasons, no limit;
- * - while a lasso is being drawn, a live preview of the club-seasons inside it.
- * Selecting a vertical strip of Chart 1 (similar value) compares like with like.
+ * Shows the selected clubs (click, search or lasso in the scatterplot) plus the hovered club,
+ * their visible club-seasons, no limit; while a lasso is being drawn, a live preview of the
+ * club-seasons inside it.
  *
- * Colour encodes the task: blue = above that season's trend line, red = below (ColorBrewer
- * Blues/Reds; with up to SHADE_LIMIT polygons each gets its own shade, beyond that one blue
- * and one red with thin lines so the reading is blue vs red). Hover highlights one club.
+ * Colour = club (same colour as its chip and trail: utils/selectionColors.js), with a
+ * semi-transparent fill so overlapping profiles stay readable. Over/under-performance is read
+ * in the scatterplot (trend line), not here.
  * Common linear scale per axis (min at centre, max at edge, fixed over all seasons),
  * straight grid lines, transparent fills. Area and shape depend on axis order, and radars are
  * best suited for comparing a small number of items.
  */
-const SHADE_LIMIT = 4;
 const W = 520;
 const H = 390;
 const CX = W / 2;
 const CY = 200;
 const R = 125;
 const RINGS = [0.25, 0.5, 0.75, 1];
-const BLUES = ['#08519c', '#3182bd', '#6baed6', '#9ecae1'];
-const REDS = ['#a50f15', '#de2d26', '#fb6a4a', '#fc9272'];
+const MANY = 8; // above this, lighter fills so overlaps stay readable
 
 const hasAllFactors = (d) => d.factors && FACTORS.every((f) => d.factors[f.key] != null);
-const valuesOf = (d) => FACTORS.map((f) => d.factors[f.key]);
-const fmtPts = (v) => (v == null ? '' : `${v >= 0 ? '+' : ''}${v.toFixed(1)} pts`);
 const valueLabel = (d) =>
   `${formatMillions(d.squadValue)}${d.valueShare != null ? `, ${formatPercent(d.valueShare)} of league` : ''}`;
 
 export default function FactorRadar({
   data,
   allData,
-  getX,
   selectedClubIds,
   hoveredClubId,
   brushedIds,
@@ -55,73 +47,44 @@ export default function FactorRadar({
     return scales;
   }, [allData]);
 
-  // Points vs expected against each season's own trend line (Chart 1's line for one season)
-  const residualById = useMemo(() => {
-    const map = new Map();
-    for (const rows of d3.group(allData, (d) => d.seasonStart).values()) {
-      const reg = computeRegressionStats(rows, getX);
-      if (!reg) continue;
-      for (const d of rows) map.set(d.id, residualOf(d, reg, getX));
-    }
-    return map;
-  }, [allData, getX]);
-
   const view = useMemo(() => {
     let selected;
-    let source;
     if (brushedIds.length > 0) {
       // Live preview while a lasso is being drawn
       const brushed = new Set(brushedIds);
       selected = data.filter((d) => brushed.has(d.id));
-      source = 'region';
     } else {
       const clubs = new Set(selectedClubIds);
       if (hoveredClubId) clubs.add(hoveredClubId);
       selected = data.filter((d) => clubs.has(d.clubId));
-      source = 'clubs';
     }
     if (selected.length === 0) return { state: 'empty' };
 
-    const usable = selected
-      .filter(hasAllFactors)
-      .map((d) => ({ d, residual: residualById.get(d.id) ?? 0 }))
-      .sort((a, b) => b.residual - a.residual);
-    const excluded = selected.length - usable.length;
+    const usable = selected.filter(hasAllFactors);
     if (usable.length === 0) return { state: 'no-factors' };
 
-    const many = usable.length > SHADE_LIMIT;
-    let blue = 0;
-    let red = 0;
-    const series = usable.map((x) => {
-      const above = x.residual >= 0;
-      let color;
-      if (many) color = above ? BLUES[0] : REDS[0];
-      else color = above ? BLUES[blue++ % BLUES.length] : REDS[red++ % REDS.length];
-      return {
-        key: x.d.id,
-        clubId: x.d.clubId,
-        values: valuesOf(x.d),
-        color,
-        legend: `${x.d.club} ${x.d.season} · ${valueLabel(x.d)}`,
-        residual: x.residual,
-        title: `${x.d.club} ${x.d.season}`,
-      };
-    });
-    return {
-      state: 'ok',
-      source,
-      series,
-      many,
-      excluded,
-      nAbove: usable.filter((x) => x.residual >= 0).length,
-      nBelow: usable.filter((x) => x.residual < 0).length,
+    // Selection order first, so colours match the chips; hovered-only club last
+    const order = (d) => {
+      const i = selectedClubIds.indexOf(d.clubId);
+      return i < 0 ? Number.MAX_SAFE_INTEGER : i;
     };
-  }, [brushedIds, selectedClubIds, hoveredClubId, data, residualById]);
+    const series = [...usable]
+      .sort((a, b) => order(a) - order(b) || a.seasonStart - b.seasonStart)
+      .map((d) => ({
+        key: d.id,
+        clubId: d.clubId,
+        values: FACTORS.map((f) => d.factors[f.key]),
+        color: selectionColor(d.clubId, selectedClubIds),
+        legend: `${d.club} ${d.season} · ${valueLabel(d)}`,
+        title: `${d.club} ${d.season}`,
+      }));
+    return { state: 'ok', series, excluded: selected.length - usable.length };
+  }, [brushedIds, selectedClubIds, hoveredClubId, data]);
 
   if (view.state !== 'ok') {
     const messages = {
       empty:
-        'Select clubs in Chart 1 (click, search or lasso) or hover one. Tip: a vertical strip compares clubs of similar squad value.',
+        'Select clubs in the scatterplot (click, search or lasso) or hover one. Tip: a vertical strip compares clubs of similar squad value.',
       'no-factors': 'None of the selected club-seasons has all five factors.',
     };
     return <div className="factor-empty">{messages[view.state]}</div>;
@@ -132,19 +95,14 @@ export default function FactorRadar({
   const polygon = (values) =>
     values.map((v, i) => pointAt(i, rScales[FACTORS[i].key](v)).join(',')).join(' ');
 
-  // Hovered club (here or in Chart 1) is emphasised and drawn last so it stays on top
+  // Hovered club is emphasised and drawn last so it stays on top
+  const many = view.series.length > MANY;
   const isEmph = (s) => hoveredClubId != null && s.clubId === hoveredClubId && view.series.length > 1;
+  const anyEmph = view.series.some(isEmph);
   const drawOrder = [...view.series].sort((a, b) => Number(isEmph(a)) - Number(isEmph(b)));
-  const thin = view.many;
-  const anyHover = thin && view.series.some(isEmph);
 
   return (
     <div className="radar-view">
-      <div className="radar-legend-summary">
-        <span style={{ color: BLUES[0], fontWeight: 700 }}>{view.nAbove} above expected</span>
-        {' · '}
-        <span style={{ color: REDS[0], fontWeight: 700 }}>{view.nBelow} below expected</span>
-      </div>
       <div className={`radar-legend-list ${view.series.length > 6 ? 'is-scroll' : ''}`}>
         {view.series.map((s) => (
           <div
@@ -153,8 +111,8 @@ export default function FactorRadar({
             onMouseEnter={() => onHoverClub(s.clubId)}
             onMouseLeave={() => onHoverClub(null)}
           >
-            <span className="radar-legend-swatch" style={{ borderColor: s.color, background: `${s.color}22` }} />
-            {s.legend} · <span style={{ color: s.color, fontWeight: 700 }}>{fmtPts(s.residual)}</span> vs expected
+            <span className="radar-legend-swatch" style={{ borderColor: s.color, background: `${s.color}33` }} />
+            {s.legend}
           </div>
         ))}
       </div>
@@ -186,45 +144,44 @@ export default function FactorRadar({
           );
         })}
 
-        {drawOrder.map((s) => (
-          <g
-            key={s.key}
-            style={{ cursor: 'pointer' }}
-            onMouseEnter={() => onHoverClub(s.clubId)}
-            onMouseLeave={() => onHoverClub(null)}
-            onClick={() => onToggleClub(s.clubId)}
-          >
-            <polygon
-              points={polygon(s.values)}
-              fill={s.color}
-              fillOpacity={thin ? (isEmph(s) ? 0.1 : 0) : 0.08}
-              stroke={s.color}
-              strokeWidth={isEmph(s) ? 3 : thin ? 1.2 : 2.2}
-              strokeOpacity={thin && !isEmph(s) ? (anyHover ? 0.15 : 0.5) : 1}
-            />
-            {(!thin || isEmph(s)) &&
-              s.values.map((v, i) => {
-                const [x, y] = pointAt(i, rScales[FACTORS[i].key](v));
-                return (
-                  <circle key={FACTORS[i].key} cx={x} cy={y} r={isEmph(s) ? 4 : 3} fill={s.color}>
-                    <title>{`${s.title}: ${FACTORS[i].label} ${FACTORS[i].format(v)}`}</title>
-                  </circle>
-                );
-              })}
-          </g>
-        ))}
+        {drawOrder.map((s) => {
+          const emph = isEmph(s);
+          const faded = anyEmph && !emph;
+          return (
+            <g
+              key={s.key}
+              style={{ cursor: 'pointer' }}
+              onMouseEnter={() => onHoverClub(s.clubId)}
+              onMouseLeave={() => onHoverClub(null)}
+              onClick={() => onToggleClub(s.clubId)}
+            >
+              <polygon
+                points={polygon(s.values)}
+                fill={s.color}
+                fillOpacity={emph ? 0.3 : faded ? 0.04 : many ? 0.08 : 0.18}
+                stroke={s.color}
+                strokeWidth={emph ? 3 : many ? 1.3 : 2}
+                strokeOpacity={faded ? 0.3 : 1}
+              />
+              {(!many || emph) &&
+                s.values.map((v, i) => {
+                  const [x, y] = pointAt(i, rScales[FACTORS[i].key](v));
+                  return (
+                    <circle key={FACTORS[i].key} cx={x} cy={y} r={emph ? 4 : 3} fill={s.color} fillOpacity={faded ? 0.3 : 1}>
+                      <title>{`${s.title}: ${FACTORS[i].label} ${FACTORS[i].format(v)}`}</title>
+                    </circle>
+                  );
+                })}
+            </g>
+          );
+        })}
       </svg>
 
       <p className="factor-footnote">
-        {view.source === 'region'
-          ? `${view.series.length} club-season(s) inside the area being selected in Chart 1.`
-          : 'Selected and hovered clubs from Chart 1.'}{' '}
-        Blue = above that season&apos;s trend line, red = below. Each axis runs from its minimum
-        (centre) to its maximum (edge) over all seasons. Outward is better for availability (fewer
+        One colour per club (same as in the scatterplot). Each axis runs from its minimum (centre)
+        to its maximum (edge) over all seasons. Outward is better for availability (fewer
         injuries), goals − xG and xGA − goals conceded; for continuity and value concentration it
-        only means higher, neither good nor bad. Area and shape depend on the axis order and carry
-        no meaning.
-        {thin && ' With many polygons only the blue-vs-red tendency is readable; hover one to follow a club.'}
+        only means higher. Area and shape depend on the axis order and carry no meaning.
         {view.excluded > 0 && ` ${view.excluded} selected club-season(s) left out (a factor is missing).`}
       </p>
     </div>
