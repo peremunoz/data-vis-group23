@@ -236,7 +236,7 @@ export default function App() {
             </div>
 
             <div className="control-group club-search-group" ref={clubDropdownRef}>
-              <span className="control-label">Highlight Club</span>
+              <span className="control-label">Select clubs</span>
               <div className="club-search-wrap">
                 <div className="club-input-box">
                   <input
@@ -244,7 +244,7 @@ export default function App() {
                     className="club-search-input"
                     placeholder={
                       selectedClubIds.length > 0
-                        ? `${selectedClubIds.length} club(s) highlighted — filter...`
+                        ? `${selectedClubIds.length} club(s) selected — filter...`
                         : 'Select or search clubs...'
                     }
                     value={clubSearch}
@@ -338,10 +338,10 @@ export default function App() {
             </div>
           )}
 
-          {/* Pinned Club Chips */}
+          {/* Selected clubs (one selection: click, search, rectangle or lasso) */}
           {selectedClubIds.length > 0 && (
             <div className="pinned-clubs-bar">
-              <span className="pinned-label">Pinned:</span>
+              <span className="pinned-label">Selected:</span>
               {selectedClubIds.map((clubId) => {
                 const info = clubLookup.get(clubId);
                 return (
@@ -350,7 +350,7 @@ export default function App() {
                     type="button"
                     className="club-chip"
                     onClick={() => handleToggleClub(clubId)}
-                    title="Click to unpin"
+                    title="Remove from selection"
                   >
                     <span
                       className="chip-dot"
@@ -371,19 +371,8 @@ export default function App() {
                   checked={onlySelectedClubs}
                   onChange={(e) => setOnlySelectedClubs(e.target.checked)}
                 />
-                <span>Isolate pinned</span>
+                <span>Show only selected</span>
               </label>
-
-              <button
-                type="button"
-                className="clear-pins-link"
-                onClick={() => {
-                  setSelectedClubIds([]);
-                  setOnlySelectedClubs(false);
-                }}
-              >
-                Clear all
-              </button>
             </div>
           )}
 
@@ -399,6 +388,11 @@ export default function App() {
             onHoverClub={setHoveredClubId}
             brushedIds={visibleBrushedIds}
             onBrushChange={setBrushedIds}
+            onSelectClubs={(clubIds) => setSelectedClubIds(clubIds)}
+            onClearSelection={() => {
+              setSelectedClubIds([]);
+              setOnlySelectedClubs(false);
+            }}
             interactionMode={interactionMode}
             onInteractionModeChange={setInteractionMode}
             showTrendline={showTrendline}

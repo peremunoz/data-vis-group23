@@ -8,9 +8,9 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
  * Task: how do clubs above the Chart 1 trend line differ from clubs below it? The user chooses
  * the clubs; the radar shows only what is selected in Chart 1:
- * - a rectangle or lasso region, if there is one: only the club-seasons inside it (no limit),
- *   otherwise
- * - the pinned clubs plus the hovered club (their visible club-seasons).
+ * - the selected clubs (click, search, rectangle or lasso in Chart 1) plus the hovered club,
+ *   their visible club-seasons, no limit;
+ * - while a rectangle or lasso is being dragged, a live preview of the club-seasons inside it.
  * Selecting a vertical strip of Chart 1 (similar value) compares like with like.
  *
  * Colour encodes the task: blue = above that season's trend line, red = below (ColorBrewer
@@ -70,8 +70,7 @@ export default function FactorRadar({
     let selected;
     let source;
     if (brushedIds.length > 0) {
-      // A region replaces everything else: only the club-seasons inside it (pinned clubs outside
-      // it are left out until the region is cleared)
+      // Live preview while a rectangle or lasso is being dragged
       const brushed = new Set(brushedIds);
       selected = data.filter((d) => brushed.has(d.id));
       source = 'region';
@@ -122,7 +121,7 @@ export default function FactorRadar({
   if (view.state !== 'ok') {
     const messages = {
       empty:
-        'Pin clubs in Chart 1 (or hover one), or select a region with the rectangle or lasso tool. Tip: a vertical strip compares clubs of similar squad value.',
+        'Select clubs in Chart 1 (click, search, rectangle or lasso) or hover one. Tip: a vertical strip compares clubs of similar squad value.',
       'no-factors': 'None of the selected club-seasons has all five factors.',
     };
     return <div className="factor-empty">{messages[view.state]}</div>;
@@ -218,8 +217,8 @@ export default function FactorRadar({
 
       <p className="factor-footnote">
         {view.source === 'region'
-          ? `${view.series.length} club-season(s) inside the rectangle or lasso region in Chart 1 (clear it to see pinned clubs).`
-          : 'Pinned and hovered clubs from Chart 1.'}{' '}
+          ? `${view.series.length} club-season(s) inside the area being selected in Chart 1.`
+          : 'Selected and hovered clubs from Chart 1.'}{' '}
         Blue = above that season&apos;s trend line, red = below. Each axis runs from its minimum
         (centre) to its maximum (edge) over all seasons. Outward is better for availability (fewer
         injuries), goals − xG and xGA − goals conceded; for continuity and value concentration it

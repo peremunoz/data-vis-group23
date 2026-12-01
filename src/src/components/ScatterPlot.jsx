@@ -29,6 +29,8 @@ export default function ScatterPlot({
   onHoverClub,
   brushedIds,
   onBrushChange,
+  onSelectClubs,
+  onClearSelection,
   interactionMode,
   onInteractionModeChange,
   showTrendline,
@@ -52,8 +54,6 @@ export default function ScatterPlot({
   const lastLassoScreenPosRef = useRef(null);
   const lassoDataPointsRef = useRef([]);
   const prevBrushedLenRef = useRef(brushedIds.length);
-  const lastBrushSelectionRef = useRef(null);
-  const prevLassoPointsRef = useRef([]);
 
   const [dimensions, setDimensions] = useState({ width: 720, height: 520 });
   const [zoomTransform, setZoomTransform] = useState(() => d3.zoomIdentity);
@@ -175,6 +175,8 @@ export default function ScatterPlot({
       return undefined;
     }
 
+    // Rectangle = select: while dragging, club-seasons inside are previewed (brushedIds); on
+    // release the selection becomes the clubs inside and the rectangle disappears.
     let draggedThisGesture = false;
     const brush = d3
       .brush()
@@ -192,7 +194,6 @@ export default function ScatterPlot({
       .on('brush', (event) => {
         if (!event.selection) return;
         if (event.sourceEvent) draggedThisGesture = true;
-        lastBrushSelectionRef.current = event.selection;
         const [[x0, y0], [x1, y1]] = event.selection;
         const matched = [];
         for (const d of data) {
@@ -206,13 +207,19 @@ export default function ScatterPlot({
       })
       .on('end', (event) => {
         setIsBrushing(false);
-        if (event.selection || !event.sourceEvent) return;
-        if (!draggedThisGesture && lastBrushSelectionRef.current) {
-          // Plain click: keep the region (the click itself pins a club); use Clear to remove it
-          brushGroup.call(brush.move, lastBrushSelectionRef.current);
-          return;
+        if (!event.sourceEvent) return; // programmatic move (clearing below)
+        if (event.selection && draggedThisGesture) {
+          const [[x0, y0], [x1, y1]] = event.selection;
+          const clubs = new Set();
+          for (const d of data) {
+            const px = xScale(getX(d));
+            const py = yScale(d.points);
+            if (px >= x0 && px <= x1 && py >= y0 && py <= y1) clubs.add(d.clubId);
+          }
+          onSelectClubs([...clubs]);
+          brushGroup.call(brush.move, null);
         }
-        lastBrushSelectionRef.current = null;
+        // A plain click (no drag) is handled by the click handler (toggles one club)
         onBrushChange([]);
       });
 
@@ -222,16 +229,13 @@ export default function ScatterPlot({
     return () => {
       brushGroup.on('.brush', null);
     };
-  }, [interactionMode, innerWidth, innerHeight, data, xScale, yScale, onBrushChange]);
+  }, [interactionMode, innerWidth, innerHeight, data, xScale, yScale, onBrushChange, onSelectClubs]);
 
   // Clear visual rectangle / lasso when brushedIds is cleared externally
   useEffect(() => {
     const prevLen = prevBrushedLenRef.current;
     prevBrushedLenRef.current = brushedIds.length;
     if (!isLassoDrawingRef.current && prevLen > 0 && brushedIds.length === 0) {
-      // Selection cleared (e.g. Clear button): forget it so a later click does not restore it
-      lastBrushSelectionRef.current = null;
-      prevLassoPointsRef.current = [];
       if (brushLayerRef.current && brushBehaviorRef.current) {
         d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
       }
@@ -264,7 +268,7 @@ export default function ScatterPlot({
   const hasBrush = brushedIds.length > 0;
 
   // Precompute wide chronological gradient segments (pale start -> vivid club color end)
-  // Only pinned or hovered clubs get a trail (Gapminder-style): drawing every
+  // Only selected or hovered clubs get a trail (Gapminder-style): drawing every
   // club's trail at once produces unreadable spaghetti. Other club-seasons stay as dots.
   const renderedTrajectories = useMemo(() => {
     if (!connectedMode) return [];
@@ -491,7 +495,6 @@ export default function ScatterPlot({
       d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
     }
 
-    prevLassoPointsRef.current = lassoDataPointsRef.current;
     isLassoDrawingRef.current = true;
     setIsBrushing(true);
     setHoverInfo(null);
@@ -534,23 +537,22 @@ export default function ScatterPlot({
     lastLassoScreenPosRef.current = null;
 
     const poly = lassoDataPointsRef.current;
-    if (poly.length < 3) {
-      // Plain click: restore the previous lasso (the click itself pins a club)
-      lassoDataPointsRef.current = prevLassoPointsRef.current;
-      setLassoDataPoints(prevLassoPointsRef.current);
-      return;
-    }
+    lassoDataPointsRef.current = [];
+    setLassoDataPoints([]);
+    onBrushChange([]);
+    // A plain click (no drawing) is handled by the click handler (toggles one club)
+    if (poly.length < 3) return;
     const xs = poly.map(([vx]) => xScale(vx));
     const ys = poly.map(([, vy]) => yScale(vy));
     const spanX = Math.max(...xs) - Math.min(...xs);
     const spanY = Math.max(...ys) - Math.min(...ys);
-    if (spanX < 8 && spanY < 8) {
-      lassoDataPointsRef.current = [];
-      setLassoDataPoints([]);
-      onBrushChange([]);
-      return;
+    if (spanX < 8 && spanY < 8) return;
+    // Lasso = select: the selection becomes the clubs inside the drawn shape
+    const clubs = new Set();
+    for (const d of data) {
+      if (d3.polygonContains(poly, [getX(d), d.points])) clubs.add(d.clubId);
     }
-    updateLassoMatches(poly);
+    onSelectClubs([...clubs]);
   };
 
   const handleZoomStep = (factor) => {
@@ -734,10 +736,10 @@ export default function ScatterPlot({
                 <circle cx="5.2" cy="12" r="1.6" fill="currentColor" />
               </svg>
             </button>
-            {brushedIds.length > 0 && (
+            {selectedClubIds.length > 0 && (
               <span className="selection-status">
-                {brushedIds.length} selected
-                <button type="button" className="selection-clear" onClick={() => onBrushChange([])}>
+                {selectedClubIds.length} selected
+                <button type="button" className="selection-clear" onClick={onClearSelection}>
                   Clear
                 </button>
               </span>
@@ -807,7 +809,7 @@ export default function ScatterPlot({
 
         <span className="interaction-hint">
           {interactionMode === 'pan'
-            ? 'Drag to pan · Scroll to zoom · Click point to pin club'
+            ? 'Drag to pan · Scroll to zoom · Click a club to select it'
             : interactionMode === 'rectangle'
               ? 'Drag a rectangle to select points · Scroll to zoom'
               : 'Draw any freehand shape around points · Scroll to zoom'}
@@ -838,7 +840,7 @@ export default function ScatterPlot({
               visibility: renderedTrajectories.length === 0 ? 'visible' : 'hidden',
             }}
           >
-            Pin or hover a club to show its trajectory.
+            Select or hover a club to show its trajectory.
           </span>
         </div>
       )}
@@ -1286,7 +1288,7 @@ export default function ScatterPlot({
           {connectedMode &&
             clubTrajectories.map((traj) => {
               const isActive = selectedSet.has(traj.clubId) || hoveredClubId === traj.clubId;
-              // Same rule as the main plot: trails only for pinned or hovered clubs
+              // Same rule as the main plot: trails only for selected or hovered clubs
               if (traj.points.length < 2 || !isActive) return null;
               // Solid path between adjacent seasons; separate dashed path across seasons outside the league
               const pt2str = (pt) =>
