@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import * as d3 from 'd3';
 import { RADAR_FACTORS as FACTORS } from '../utils/factors';
 import { formatMillions, formatPercent } from '../utils/valueModes';
-import { selectionColor } from '../utils/selectionColors';
+import { getClubColor } from '../utils/dataLoader';
 import ClubCrest from './ClubCrest';
 
 /**
@@ -76,7 +76,7 @@ export default function FactorRadar({
         clubId: d.clubId,
         club: d.club,
         values: FACTORS.map((f) => d.factors[f.key]),
-        color: selectionColor(d.clubId, selectedClubIds),
+        color: getClubColor(d.clubId),
         legend: `${d.club} ${d.season} · ${valueLabel(d)}`,
         title: `${d.club} ${d.season}`,
       }));
