@@ -19,6 +19,10 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Why: league total value grows ~3x from 2005/06 (1,865 M€) to 2024/25 (5,743 M€). In M€, early seasons are squeezed to the left and connected trajectories mostly show market inflation, not changes in clubs. Points are also a fixed "pie" per season (~1,030–1,060 in total), so resources relative to rivals vs points is a like-for-like comparison. Pooled Pearson r: 0.76 (M€) vs 0.85 (share).
   - Limitation: share also moves with concentration (top-2 clubs hold 33% of league value in 2005/06, 42% in 2024/25) and with which clubs are promoted/relegated.
   - Rejected: percentile (turns a quantitative variable into ordinal, loses distances); ratio to season median (robust to top clubs, but the median jumps with promotions, e.g. 187 → 142 M€ from 2023/24 to 2024/25).
+- **Squad value is an end-of-season value; we keep it and state it as a limitation** (group, option A, 2026-12-01).
+  - Evidence (2015/16–2025/26, 220 club-seasons; dcaribou player valuations for the players with league minutes): Chart 1's squad value correlates 0.998 with the same players' value on 30 June (end of season) and 0.985 with their value on 1 August (season start). Exact Transfermarkt date for past-season squad pages not confirmed (ask Alvaro).
+  - Effect: r between share of league value and points is 0.849 with Chart 1's value, 0.851 with end-of-season values and 0.812 with season-start values. End-of-season values are partly an outcome of the season (players who do well are revalued), which inflates the relation slightly; the relation remains strong either way.
+  - Why keep it: the conclusion does not change, and switching would move every point, change the radar's residuals and need a season-start roster we do not have (the check above counts winter signings at their August value). The same caveat applies to the radar's value concentration (30 June snapshot).
 - Connected mode draws a **dashed connector** across seasons when a club was not in LaLiga, explained in the legend (2026-11-27). Affects 24 of 41 clubs (e.g. Real Zaragoza, absent in 2008/09).
   - Caveat: dashes are also used by the trend line (grey) and the mean lines (amber). Gap connectors differ by club colour, thinner stroke and their own dash pattern.
 - Connected mode draws a **trail only for pinned or hovered clubs**; all other club-seasons stay as dots (2026-11-27).
@@ -37,7 +41,6 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 | Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for pinned/hovered clubs (crests are hard to read at dot size and overlap more); colour of trails; maximum number of pinned clubs | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
 | League scope | Data covers LaLiga only; README and topic say "leagues". Keep one league or add more? | | |
-| Squad value timing | At what date in the season is the Transfermarkt value taken? If end of season, it is partly an outcome of points | Alvaro | |
 | Data reproducibility | Raw files and the script producing `chart1_dataset.csv` are not in the repo. Up to 15 players per squad have no market value | Alvaro | |
 
 ## Log
@@ -49,3 +52,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-01: Radar axes set to the five proposed by the group; right panel reduced to the radar only.
 - 2026-12-01: App limited to 2018/19–2025/26 (radar coverage). Header metric pills removed; selection count shown next to Chart 1.
 - 2026-12-01: Radar switched to Alvaro's combined dataset, shows only selected clubs (no value peers); app extended to 2015/16–2025/26.
+- 2026-12-01: Squad value confirmed as end-of-season; kept (option A) and documented with the season-start check.
