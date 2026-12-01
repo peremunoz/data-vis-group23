@@ -44,7 +44,13 @@ export function sanitizeHttpsUrl(url) {
 }
 
 /**
- * Parses and validates rows from chart1_dataset.csv.
+ * First season shown in the app (group decision 2026-12-01): the Chart 2 radar needs all five
+ * factors and the xG axes start in 2018/19. chart1_dataset.csv still covers 2005/06-2025/26.
+ */
+export const FIRST_SEASON = 2018;
+
+/**
+ * Parses and validates rows from chart1_dataset.csv (from FIRST_SEASON on).
  */
 export function loadChart1Data() {
   const parsed = csvParse(rawCsv);
@@ -68,7 +74,8 @@ export function loadChart1Data() {
       !season ||
       !Number.isFinite(seasonStart) ||
       !Number.isFinite(squadValue) ||
-      !Number.isFinite(points)
+      !Number.isFinite(points) ||
+      seasonStart < FIRST_SEASON
     ) {
       continue;
     }

@@ -1,6 +1,6 @@
 # Data
 
-Status: Chart 1 data in use; Chart 2 factors in a sketch (branch `feat/chart2-sketch`).
+Status: both charts in use. The app shows 2018/19–2025/26 only (first season with all five radar factors); the processed files cover more seasons.
 
 ## Sources in use
 **Chart 1, `data/processed/chart1_dataset.csv`** (Alvaro). LaLiga 2005/06–2025/26, 420 club-seasons. Squad values from Transfermarkt squad pages, points from salimt/football-datasets (2025/26 from Transfermarkt). Raw files and script: to add (see Open in `decisions.md`).
