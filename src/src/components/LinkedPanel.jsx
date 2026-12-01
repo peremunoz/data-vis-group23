@@ -3,7 +3,7 @@ import FactorRadar from './FactorRadar';
 
 /**
  * Right panel: Chart 2 only (group decision 2026-12-01).
- * Radar of the clubs selected in Chart 1 (pinned / hovered clubs, or a rectangle / lasso region).
+ * Radar of the clubs selected in Chart 1 (click, search, rectangle or lasso) plus the hovered one.
  */
 export default function LinkedPanel({
   filteredData,
@@ -26,9 +26,9 @@ export default function LinkedPanel({
         </div>
 
         <p className="panel-description">
-          How do clubs above the trend line differ from clubs below it? Pin or hover clubs in
-          Chart 1, or select a region with the rectangle or lasso tool (a vertical strip compares
-          clubs of similar squad value).
+          How do clubs above the trend line differ from clubs below it? Select clubs in Chart 1
+          by clicking them or with the rectangle or lasso tool (a vertical strip compares clubs of
+          similar squad value).
         </p>
 
         <FactorRadar
