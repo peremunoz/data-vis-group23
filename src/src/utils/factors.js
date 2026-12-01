@@ -16,6 +16,7 @@ export const RADAR_FACTORS = [
   {
     key: 'valueConcentration',
     label: 'Value concentration',
+    sublabel: '(top 3 players)',
     note: '% of squad value in the 3 most valuable players (end-of-season snapshot)',
     format: (v) => `${v.toFixed(0)}%`,
   },
