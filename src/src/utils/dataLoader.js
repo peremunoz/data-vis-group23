@@ -1,6 +1,7 @@
 import { csvParse } from 'd3';
 import rawCsv from '../../../data/processed/chart1_dataset.csv?raw';
 import rawFactorsCsv from '../../../data/processed/radar_laliga_conjunto_2015-16_a_2025-26.csv?raw';
+import rawXgFallbackCsv from '../../../data/processed/chart2_factors.csv?raw';
 
 /** Parses a numeric CSV cell; empty cells (no reliable value in the source) become null. */
 function numOrNull(value) {
@@ -10,20 +11,43 @@ function numOrNull(value) {
 }
 
 /**
+ * xG fallback (group decision 2026-12-01): Alvaro's file leaves goals - xG and xGA - goals
+ * conceded empty for Villarreal and Real Oviedo 2025/26 (one match between them flagged as
+ * unreliable in his 2025/26 xG source). For empty xG cells we use chart2_factors.csv, built from
+ * juanrules7/laliga-intelligence (also Understat); both sources give identical values for the
+ * other 158 club-seasons they share. See docs/data.md.
+ */
+function loadXgFallback() {
+  const map = new Map();
+  for (const row of csvParse(rawXgFallbackCsv)) {
+    map.set(`${String(row.club_id).trim()}-${Number(row.season_start)}`, {
+      goalsMinusXg: numOrNull(row.goals_minus_xg_pm),
+      xgaMinusGa: numOrNull(row.xga_minus_ga_pm),
+    });
+  }
+  return map;
+}
+
+/**
  * Chart 2 radar factors per club-season from Alvaro's combined dataset
  * (radar_laliga_conjunto_2015-16_a_2025-26.csv, LaLiga 2015/16-2025/26; sources in docs/data.md).
  * Keyed by `${clubId}-${seasonStart}`.
  */
 function loadFactors() {
+  const xgFallback = loadXgFallback();
   const map = new Map();
   for (const row of csvParse(rawFactorsCsv)) {
-    map.set(`${String(row.club_id).trim()}-${Number(row.season_start)}`, {
+    const key = `${String(row.club_id).trim()}-${Number(row.season_start)}`;
+    const fallback = xgFallback.get(key);
+    const goalsMinusXg = numOrNull(row.goals_minus_xg_per_match) ?? fallback?.goalsMinusXg ?? null;
+    const xgaMinusGa = numOrNull(row.xga_minus_goals_conceded_per_match) ?? fallback?.xgaMinusGa ?? null;
+    map.set(key, {
       continuity: numOrNull(row.continuity_pct),
       valueConcentration: numOrNull(row.top3_value_share_pct),
       // 100 - % of player-matchdays missed through injury: outward on the radar = fewer injuries
       availability: numOrNull(row.injury_missed_pct) == null ? null : 100 - numOrNull(row.injury_missed_pct),
-      goalsMinusXg: numOrNull(row.goals_minus_xg_per_match),
-      xgaMinusGa: numOrNull(row.xga_minus_goals_conceded_per_match),
+      goalsMinusXg,
+      xgaMinusGa,
     });
   }
   return map;
