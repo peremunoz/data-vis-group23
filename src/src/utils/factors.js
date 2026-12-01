@@ -35,6 +35,36 @@ export const FACTORS = [
   },
 ];
 
+const fmtSigned = (v) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
+
+/**
+ * Radar axes chosen by the group (2026-12-01). All five are needed to draw a polygon, so the
+ * radar works for 2018/19-2025/26 (xG source coverage). The two xG axes describe how points
+ * were made (finishing / goalkeeping vs chances), not structural causes.
+ */
+export const RADAR_FACTORS = [
+  FACTORS.find((f) => f.key === 'continuity'),
+  FACTORS.find((f) => f.key === 'valueConcentration'),
+  {
+    key: 'injured',
+    label: 'Injuries',
+    note: '% of squad player-matchdays injured (all competitions)',
+    format: (v) => `${v.toFixed(0)}%`,
+  },
+  {
+    key: 'goalsMinusXg',
+    label: 'Goals − xG',
+    note: 'per league match; > 0 = scored more than chances suggest',
+    format: fmtSigned,
+  },
+  {
+    key: 'xgaMinusGa',
+    label: 'xGA − goals conceded',
+    note: 'per league match; > 0 = conceded fewer than chances suggest',
+    format: fmtSigned,
+  },
+];
+
 /** Points minus the points predicted by a linear fit (slope, intercept) of points on x. */
 export function residualOf(d, regression, getX) {
   return d.points - (regression.slope * getX(d) + regression.intercept);

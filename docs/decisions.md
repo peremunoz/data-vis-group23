@@ -23,8 +23,9 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - **Chart 2 task** (group, 2026-12-01): *"How does a club above or below the Chart 1 trend line differ from clubs with a similar squad value in the same season?"*
 - **Chart 2 = radar: the selected club vs the 3 clubs with the closest share of league squad value in the same season** (group, 2026-12-01). Focus club = last pinned club in Chart 1, or the hovered one.
   - Why peers of similar value: squad value is held roughly constant, so differences in the factors are not just differences in money. This also removes the redundancy found in pooled data (European matches vs squad value: r = 0.66).
-  - Example (real data): Las Palmas 2024/25 (2.0% of league value, −13.2 pts vs expected) vs Osasuna (2.0%, +7.0), Celta (2.3%, +9.3), Alavés (1.6%, −2.2). Las Palmas: continuity 51% vs 82% (Osasuna), 34 players used vs 25.
-  - Proposed and not added: injury availability (good idea, but not in any of our sources; would need scraping per-player injury pages: future work); goals − xG and xGA − goals conceded (measured during the season and built from goals, so they explain points with points; xG no longer on FBref since Jan 2026).
+  - Example (real data): Las Palmas 2024/25 (2.0% of league value, −13.2 pts vs expected) vs Osasuna (2.0%, +7.0), Celta (2.3%, +9.3), Alavés (1.6%, −2.2). Las Palmas: continuity 51% vs 82% (Osasuna), top-3 concentration 38% vs 26–33%, goals − xG about 0, and it conceded fewer goals than its xGA (+0.34 per match), so its points gap is not explained by finishing or goalkeeping.
+  - Caveat to state for the two xG axes: they are measured during the season and built from goals, so they describe *how* points were made (finishing, goalkeeping/defending vs chances), not structural reasons. Continuity, concentration and injuries are the structural axes. Injury and xG sources have no formal licence; injury reporting for LaLiga is noisier.
+  - Replaced: minute-weighted age, European matches, players used (still computed in `chart2_factors.csv`).
   - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). They stay on branch `feat/chart2-sketch` until the group removes them.
 
 ## Open
