@@ -35,7 +35,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Limitations to state: area and shape depend on axis order (lecture08); radar only from 2018/19; continuity is empty for promoted clubs (no Segunda data); for the richest clubs the nearest peers can still be far apart in value; associations, not causes.
   - Caveat to state for the two xG axes: they are measured during the season and built from goals, so they describe *how* points were made (finishing, goalkeeping/defending vs chances), not structural reasons. Continuity, concentration and injuries are the structural axes. Injury and xG sources have no formal licence; injury reporting for LaLiga is noisier.
   - Replaced: minute-weighted age, European matches, players used (still computed in `chart2_factors.csv`).
-  - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). They stay on branch `feat/chart2-sketch` until the group removes them.
+  - Compared and not chosen: Groups (strip plots by thirds), Club × season heatmap, Scatter, Parallel coordinates (structure close to the example project). Removed from the app on 2026-12-01, together with the "Linked Selection Inspector" table: the right panel now shows only the radar. The code is in commit `384848c` if needed for the report (dead ends).
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
@@ -56,3 +56,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-11-27: Share-of-league x axis merged (PR #1). Connected mode bridges seasons outside the league with a dashed connector.
 - 2026-11-27: Trails only for pinned or hovered clubs (merged into main).
 - 2026-12-01: Group chose the Chart 2 task and the radar with value peers.
+- 2026-12-01: Radar axes set to the five proposed by the group; right panel reduced to the radar only.

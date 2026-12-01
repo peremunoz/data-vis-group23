@@ -113,7 +113,7 @@ export default function FactorRadar({
   ];
 
   return (
-    <div className="factor-panels">
+    <div className="radar-view">
       <div className="radar-legend-list">
         <div className="radar-legend-row is-focus">
           <span className="radar-legend-swatch" style={{ borderColor: FOCUS_COLOR, background: `${FOCUS_COLOR}22` }} />
@@ -128,7 +128,7 @@ export default function FactorRadar({
         ))}
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Radar: ${focus.d.club} vs clubs of similar squad value`} className="heatmap-svg">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Radar: ${focus.d.club} vs clubs of similar squad value`} className="radar-svg">
         {RINGS.map((t) => (
           <polygon
             key={t}

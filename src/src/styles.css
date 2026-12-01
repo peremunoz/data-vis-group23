@@ -1249,40 +1249,7 @@ select {
   color: var(--text-subtle);
 }
 
-/* Chart 2: factor small multiples */
-.factor-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.factor-panel {
-  margin: 0;
-  padding: 6px 6px 2px;
-  border: 1px solid var(--surface-muted);
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.factor-panel figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  font-size: 12px;
-  line-height: 1.25;
-}
-
-.factor-panel figcaption span {
-  font-size: 10.5px;
-  color: var(--text-muted);
-}
-
-.factor-panel svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
+/* Chart 2: radar */
 .factor-tick {
   font-size: 9px;
   fill: var(--text-muted);
@@ -1303,86 +1270,10 @@ select {
   border-radius: 8px;
 }
 
-@media (max-width: 520px) {
-  .factor-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Chart 2: view toggle, groups view, heatmap view */
-.chart2-view-toggle {
-  margin: 4px 0 8px;
-}
-
-.factor-group-panel + .factor-group-panel {
-  margin-top: 8px;
-}
-
-.group-label {
-  font-size: 10.5px;
-  font-weight: 600;
-}
-
-.median-label {
-  font-size: 9.5px;
-  font-weight: 700;
-}
-
-.heatmap-legend {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.heatmap-legend-bar {
-  width: 110px;
-  height: 9px;
-  border-radius: 3px;
-}
-
-.heatmap-legend-scale {
-  margin-right: 10px;
-}
-
-.heatmap-legend-nodata {
-  width: 12px;
-  height: 9px;
-  border-radius: 2px;
-}
-
-.heatmap-svg {
+.radar-svg {
   width: 100%;
   height: auto;
   display: block;
-}
-
-.heatmap-club {
-  font-size: 9.5px;
-  fill: var(--text-muted);
-}
-
-.heatmap-club.is-active {
-  fill: #0f172a;
-  font-weight: 700;
-}
-
-/* Chart 2: radar view */
-.radar-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-right: 10px;
-}
-
-.radar-legend-swatch {
-  width: 14px;
-  height: 10px;
-  border: 2px solid;
-  border-radius: 2px;
 }
 
 .radar-axis-label {
@@ -1391,32 +1282,6 @@ select {
   fill: #0f172a;
 }
 
-/* Chart 2: factor brushing (Groups and Parallel coords views) */
-.factor-filter-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 8px;
-  margin-bottom: 8px;
-  border-radius: 6px;
-  background: var(--accent-soft);
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-.brush-hint {
-  pointer-events: none;
-  font-style: italic;
-}
-
-.factor-brush .selection {
-  fill: #0f766e;
-  fill-opacity: 0.25;
-  stroke: #0f766e;
-}
-
-/* Chart 2: radar peer legend */
 .radar-legend-list {
   display: flex;
   flex-direction: column;
@@ -1434,4 +1299,11 @@ select {
 
 .radar-legend-row.is-focus {
   color: #0f172a;
+}
+
+.radar-legend-swatch {
+  width: 14px;
+  height: 10px;
+  border: 2px solid;
+  border-radius: 2px;
 }
