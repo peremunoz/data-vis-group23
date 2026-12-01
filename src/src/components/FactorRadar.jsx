@@ -10,13 +10,12 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
  * squad value in the same season?
  *
  * Two modes, both linked to Chart 1:
- * - Region (rectangle or lasso selection in Chart 1): up to MAX_POLYGONS selected club-seasons
- *   are drawn one by one; with more, two polygons compare the median of those above the trend
- *   line with the median of those below. Selecting a vertical strip in Chart 1 (similar value)
- *   therefore shows what separates over- from under-performers.
+ * - Region (rectangle or lasso selection in Chart 1): every selected club-season is drawn, no
+ *   limit (group decision). Selecting a vertical strip in Chart 1 (similar value) shows what
+ *   separates over- from under-performers. Caveat (lecture08): radars do not scale with the
+ *   number of items; with many polygons only the blue-vs-red tendency is readable.
  * - Club (pinned or hovered club, no region): the club in black vs the N_PEERS clubs with the
  *   closest share of league squad value in the same season (value held roughly constant).
- * Always at most 4 polygons: the "few items overlaid" case the lecturer accepts (lecture08).
  *
  * Colour encodes the task: blue = above that season's trend line, red = below (ColorBrewer
  * Blues/Reds; shades only tell polygons apart); black = the pinned club.
@@ -24,7 +23,7 @@ import { formatMillions, formatPercent } from '../utils/valueModes';
  * straight grid lines, transparent fills. Area and shape depend on axis order (lecture08).
  */
 const N_PEERS = 3;
-const MAX_POLYGONS = 4;
+const SHADE_LIMIT = 4; // above this, region polygons use one blue / one red and thin lines
 const W = 520;
 const H = 390;
 const CX = W / 2;
@@ -95,33 +94,32 @@ export default function FactorRadar({
       const excluded = inRegion.length - usable.length;
       if (usable.length === 0) return { state: 'region-empty', excluded };
 
-      if (usable.length <= MAX_POLYGONS) {
-        const series = colourBySign(usable).map((x) => ({
-          key: x.d.id,
-          clubId: x.d.clubId,
-          values: valuesOf(x.d),
-          color: x.color,
-          legend: `${x.d.club} ${x.d.season} · ${valueLabel(x.d)}`,
-          residual: x.residual,
-          title: `${x.d.club} ${x.d.season}`,
-        }));
-        return { state: 'ok', mode: 'region', series, excluded };
-      }
-
-      const groups = [
-        { key: 'above', label: 'Above expected', color: BLUES[0], items: usable.filter((x) => x.residual >= 0) },
-        { key: 'below', label: 'Below expected', color: REDS[0], items: usable.filter((x) => x.residual < 0) },
-      ].filter((g) => g.items.length > 0);
-      const series = groups.map((g) => ({
-        key: g.key,
-        clubId: null,
-        values: FACTORS.map((f) => d3.median(g.items, (x) => x.d.factors[f.key])),
-        color: g.color,
-        legend: `${g.label}: median of ${g.items.length} club-season(s)`,
-        residual: d3.median(g.items, (x) => x.residual),
-        title: `${g.label} (${g.items.length})`,
+      // Group decision: draw every selected club-season, no limit. Up to SHADE_LIMIT each gets
+      // its own shade; beyond that one blue and one red, thin lines and no fill, so the reading
+      // is "blue vs red", and hovering a polygon (or the club in Chart 1) highlights one club.
+      const many = usable.length > SHADE_LIMIT;
+      const ordered = [...usable].sort((a, b) => b.residual - a.residual);
+      const coloured = many
+        ? ordered.map((x) => ({ ...x, color: x.residual >= 0 ? BLUES[0] : REDS[0] }))
+        : colourBySign(ordered);
+      const series = coloured.map((x) => ({
+        key: x.d.id,
+        clubId: x.d.clubId,
+        values: valuesOf(x.d),
+        color: x.color,
+        legend: `${x.d.club} ${x.d.season} · ${valueLabel(x.d)}`,
+        residual: x.residual,
+        title: `${x.d.club} ${x.d.season}`,
       }));
-      return { state: 'ok', mode: 'region-groups', series, excluded, n: usable.length };
+      return {
+        state: 'ok',
+        mode: 'region',
+        series,
+        excluded,
+        many,
+        nAbove: usable.filter((x) => x.residual >= 0).length,
+        nBelow: usable.filter((x) => x.residual < 0).length,
+      };
     }
 
     // --- Club mode: pinned / hovered club vs clubs of similar value ---
@@ -187,25 +185,38 @@ export default function FactorRadar({
   const polygon = (values) =>
     values.map((v, i) => pointAt(i, rScales[FACTORS[i].key](v)).join(',')).join(' ');
 
-  // Draw the focus club last so it stays on top; legend lists it first
-  const drawOrder = [...view.series].sort((a, b) => Number(!!a.isFocus) - Number(!!b.isFocus));
+  // Hovered club (here or in Chart 1) is emphasised; focus/hovered drawn last so they stay on top
+  const isEmph = (s) => s.isFocus || (hoveredClubId != null && s.clubId === hoveredClubId);
+  const drawOrder = [...view.series].sort((a, b) => Number(isEmph(a)) - Number(isEmph(b)));
   const legendOrder = [...view.series].sort((a, b) => Number(!!b.isFocus) - Number(!!a.isFocus));
+  const thin = view.mode === 'region' && view.many;
+  const anyHover = thin && hoveredClubId != null && view.series.some((s) => s.clubId === hoveredClubId);
 
   const footnotes = {
     club: `Compared with the ${N_PEERS} clubs with the closest share of league squad value in ${view.focus?.season} (squad value held roughly constant).`,
-    region: 'Club-seasons selected with the rectangle or lasso tool in Chart 1.',
-    'region-groups': `${view.n} club-seasons selected in Chart 1: median profile of those above vs below their season's trend line. Select a vertical strip (similar value) to compare like with like.`,
+    region: `${view.series.length} club-season(s) selected with the rectangle or lasso tool in Chart 1. Select a vertical strip (similar value) to compare like with like.${thin ? ' With many polygons only the blue-vs-red tendency is readable; hover a polygon to follow one club.' : ''}`,
   };
 
   return (
     <div className="radar-view">
-      <div className="radar-legend-list">
+      {view.mode === 'region' && (
+        <div className="radar-legend-summary">
+          <span style={{ color: BLUES[0], fontWeight: 700 }}>{view.nAbove} above expected</span>
+          {' · '}
+          <span style={{ color: REDS[0], fontWeight: 700 }}>{view.nBelow} below expected</span>
+        </div>
+      )}
+      <div className={`radar-legend-list ${view.series.length > 6 ? 'is-scroll' : ''}`}>
         {legendOrder.map((s) => (
-          <div key={s.key} className={`radar-legend-row ${s.isFocus ? 'is-focus' : ''}`}>
+          <div
+            key={s.key}
+            className={`radar-legend-row ${s.isFocus ? 'is-focus' : ''} ${isEmph(s) && !s.isFocus ? 'is-hovered' : ''}`}
+            onMouseEnter={() => s.clubId && onHoverClub(s.clubId)}
+            onMouseLeave={() => s.clubId && onHoverClub(null)}
+          >
             <span className="radar-legend-swatch" style={{ borderColor: s.color, background: `${s.color}22` }} />
             {s.isFocus ? <strong>{s.legend}</strong> : s.legend} ·{' '}
-            <span style={{ color: s.color, fontWeight: 700 }}>{fmtPts(s.residual)}</span>
-            {view.mode === 'region-groups' ? ' (median) vs expected' : ' vs expected'}
+            <span style={{ color: s.color, fontWeight: 700 }}>{fmtPts(s.residual)}</span> vs expected
           </div>
         ))}
       </div>
@@ -248,14 +259,15 @@ export default function FactorRadar({
             <polygon
               points={polygon(s.values)}
               fill={s.color}
-              fillOpacity={s.isFocus ? 0.12 : 0.06}
+              fillOpacity={thin ? (isEmph(s) ? 0.1 : 0) : s.isFocus ? 0.12 : 0.06}
               stroke={s.color}
-              strokeWidth={s.isFocus ? 3 : 2}
+              strokeWidth={isEmph(s) ? 3 : thin ? 1.2 : 2}
+              strokeOpacity={thin && !isEmph(s) ? (anyHover ? 0.15 : 0.5) : 1}
             />
-            {s.values.map((v, i) => {
+            {(!thin || isEmph(s)) && s.values.map((v, i) => {
               const [x, y] = pointAt(i, rScales[FACTORS[i].key](v));
               return (
-                <circle key={FACTORS[i].key} cx={x} cy={y} r={s.isFocus ? 4 : 3} fill={s.color}>
+                <circle key={FACTORS[i].key} cx={x} cy={y} r={isEmph(s) ? 4 : 3} fill={s.color}>
                   <title>{`${s.title}: ${FACTORS[i].label} ${FACTORS[i].format(v)}`}</title>
                 </circle>
               );

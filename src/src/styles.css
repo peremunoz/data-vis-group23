@@ -1307,3 +1307,19 @@ select {
   border: 2px solid;
   border-radius: 2px;
 }
+
+.radar-legend-summary {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.radar-legend-list.is-scroll {
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.radar-legend-row.is-hovered {
+  color: #0f172a;
+  font-weight: 600;
+}
