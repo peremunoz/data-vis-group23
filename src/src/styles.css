@@ -53,13 +53,6 @@ select {
   margin-bottom: 18px;
 }
 
-.course-tag {
-  display: block;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
 .header-title-block h1 {
   margin: 0;
   font-size: 24px;
