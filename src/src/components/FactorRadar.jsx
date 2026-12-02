@@ -77,7 +77,7 @@ export default function FactorRadar({
         club: d.club,
         values: FACTORS.map((f) => d.factors[f.key]),
         color: getClubColor(d.clubId),
-        legend: `${d.club} ${d.season} · ${valueLabel(d)}`,
+        legend: `${d.club} ${d.season} · ${d.points} pts · ${valueLabel(d)}`,
         title: `${d.club} ${d.season}`,
       }));
     return { state: 'ok', series, excluded: selected.length - usable.length };
@@ -189,14 +189,6 @@ export default function FactorRadar({
           </div>
         ))}
       </div>
-
-      <p className="factor-footnote">
-        One colour per club (same as in the scatterplot). Each axis runs from its minimum (centre)
-        to its maximum (edge) over all seasons. Outward is better for availability (fewer
-        injuries), goals − xG and xGA − goals conceded; for continuity and value concentration it
-        only means higher. Area and shape depend on the axis order and carry no meaning.
-        {view.excluded > 0 && ` ${view.excluded} selected club-season(s) left out (a factor is missing).`}
-      </p>
     </div>
   );
 }
