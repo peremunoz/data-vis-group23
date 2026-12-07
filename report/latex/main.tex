@@ -31,13 +31,13 @@
     ItalicFont=LibertinusSerif-Italic.otf, BoldItalicFont=LibertinusSerif-BoldItalic.otf]%
 }{}
 
-% Cover: photo band and slanted cut lower than the class defaults (0.58 / 0.76 / 0.44) so the
-% title, subtitle and four authors stay on the blue field, and a flatter cut so it does not hide
-% the trails on the right of the photo
+% Cover: slanted cut lower than the class defaults (0.58 / 0.76 / 0.44) so the title, subtitle
+% and four authors stay on the blue field (left edge at 66%), and steep like the template's
+% example (right edge at 86%): the blue covers the stadium on the right, not the laptop
 \makeatletter
 \renewcommand{\aur@cutleft}{0.66}
-\renewcommand{\aur@cutright}{0.70}
-\renewcommand{\aur@imagetop}{0.64}
+\renewcommand{\aur@cutright}{0.86}
+\renewcommand{\aur@imagetop}{0.62}
 \makeatother
 
 \category{Data Visualization --- Course Project Report}
@@ -48,7 +48,10 @@
 \affiliation{Group 23 · Aarhus University · Fall 2026}
 \date{An interactive comparison of club performance\\across 11 seasons}
 \logo{\includegraphics[width=3.4cm]{figures/auseal_white.png}}
-\coverimage{figures/cover-connected.png}   % app screenshot, Connected mode: Real Madrid, Barcelona, Atlético 2021/22-2023/24 (plot area only, cropped to the cover band)
+% Cover photo: AI-generated scene (Nano Banana / Gemini) of an analyst using the dashboard in a
+% stadium press box; the charts on the laptop are redrawn by the model, not real data.
+% To be declared in the AI declaration. Alternative: figures/cover-connected.png (real screenshot).
+\coverimage{figures/cover-pressbox.jpg}
 
 \begin{document}
 \makecover
