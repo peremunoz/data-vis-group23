@@ -1352,8 +1352,8 @@ select {
   padding: 6px 12px;
 }
 
-/* Right panel fills the height of the scatterplot panel */
-.linked-panel > .panel-card {
+/* Right panel fills the height of the scatterplot panel: the last card takes the remaining space */
+.linked-panel > .panel-card:last-child {
   flex: 1;
 }
 
