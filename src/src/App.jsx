@@ -390,6 +390,7 @@ export default function App() {
           selectedClubIds={selectedClubIds}
           hoveredClubId={hoveredClubId}
           brushedIds={visibleBrushedIds}
+          connectedMode={connectedMode}
           rangeStart={rangeStart}
           rangeEnd={rangeEnd}
           onHoverClub={setHoveredClubId}

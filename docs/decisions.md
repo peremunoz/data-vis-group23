@@ -61,3 +61,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-01: xG for Villarreal and Real Oviedo 2025/26 filled from the juanrules7 source (option A); to confirm with Alvaro.
 - 2026-12-01: x axis fixed to share of league (M€ toggle and Mean X removed); controls normalised (Connected mode = switch, Mean points and Trend line = checkboxes); radar coloured by club with transparent fills, no above/below information.
 - 2026-12-07: Points-vs-expected-over-time chart added under the radar (branch `feat/residual-timeline`).
+- 2026-12-07: Right panel switches with Connected mode: radar (one season) or points vs expected over time (several seasons).
