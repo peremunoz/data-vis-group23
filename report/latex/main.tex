@@ -13,6 +13,18 @@
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
 
+% Fonts (fixes for the template on Prism):
+% 1) AUPassata_Bold.ttf renders some letters wrongly ("Franoisoo", "oontributions"), so the
+%    headings use the regular Passata file for bold too, emboldened with FakeBold.
+\renewfontfamily\headingfont[Path=./fonts/, Ligatures=TeX, UprightFont=AUPassata_Rg.ttf,
+  BoldFont=AUPassata_Rg.ttf, BoldFeatures={FakeBold=2.2}]{AUPassata}
+% 2) Prism finds "Libertinus Serif" but not its italic and bold shapes (warnings
+%    "Font shape ... /m/it undefined"), so the body loses italics and bold. Name the files.
+\IfFontExistsTF{LibertinusSerif-Regular.otf}{%
+  \setmainfont{LibertinusSerif-Regular.otf}[BoldFont=LibertinusSerif-Bold.otf,
+    ItalicFont=LibertinusSerif-Italic.otf, BoldItalicFont=LibertinusSerif-BoldItalic.otf]%
+}{}
+
 % Cover: move the slanted cut and the photo lower so the longer title, subtitle and four
 % authors stay on the blue field (class defaults: 0.58 / 0.76 / 0.44)
 \makeatletter
