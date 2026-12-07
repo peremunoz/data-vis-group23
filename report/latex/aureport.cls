@@ -86,7 +86,9 @@
 % ----- Bibliography: author-year. APA if biblatex-apa is installed (it is on Overleaf), ------
 % otherwise biblatex's built-in authoryear style. Cite with \parencite{key} -> (Author, 2020)
 % and \textcite{key} -> Author (2020).
-\IfFileExists{apa.bbx}{\PassOptionsToPackage{style=apa}{biblatex}}{\PassOptionsToPackage{style=authoryear, sorting=nyt}{biblatex}}
+% Group 23: numbered citations [1]-[12] as in our v1 report (template default was APA author-year:
+% \IfFileExists{apa.bbx}{\PassOptionsToPackage{style=apa}{biblatex}}{\PassOptionsToPackage{style=authoryear, sorting=nyt}{biblatex}})
+\PassOptionsToPackage{style=numeric, sorting=none}{biblatex}
 \RequirePackage[backend=biber, maxbibnames=6, minbibnames=5, giveninits=true, doi=true, url=true, isbn=false]{biblatex}
 \renewcommand*{\bibfont}{\small}
 

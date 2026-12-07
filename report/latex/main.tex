@@ -2,8 +2,8 @@
 % Data Visualization course project report — Group 23
 % ---------------------------------------------------------------------------
 % Version 1 (2026-12-07): the text of the ReportLab report (../v1-reportlab) moved
-% unchanged onto the course template (aureport.cls). Only the citation format changes:
-% numbered [n] -> author-year (\parencite), as the template does.
+% unchanged onto the course template (aureport.cls). Citations are numbered [1]-[12] with the
+% same numbers as v1 (style set in aureport.cls; order fixed by \nocite below) and clickable.
 %
 % Compiler: XeLaTeX (Prism/Overleaf: Menu -> Compiler -> XeLaTeX). Bibliography: biber.
 % Locally: latexmk   (latexmkrc in this folder sets xelatex + biber).
@@ -12,6 +12,9 @@
 
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
+
+% Clickable citations, cross-references and URLs, shown in AU blue (the class hides links)
+\hypersetup{colorlinks=true, citecolor=aublue, linkcolor=aublue, urlcolor=aublue}
 
 % Long URLs in the bibliography (GitHub links with commit hashes) may break after any
 % letter or digit instead of running into the margin ("Overfull \hbox" at \printbibliography)
@@ -54,6 +57,10 @@
 \coverimage{figures/cover-pressbox.jpg}
 
 \begin{document}
+% Reference numbers as in v1: [1] Group 23 ... [12] Nielsen & Leal (sorting=none numbers by first
+% \cite or \nocite, so this list fixes the order)
+\nocite{group23, schulz2026, andrienko2006, shneiderman1996, ciesatlas, perin2013, transfermarkt,
+  salimt, radarsources, cleveland1984, haroz2016, nielsen2020}
 \makecover
 
 % =====================================================================
