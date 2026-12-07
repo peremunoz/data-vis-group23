@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { computeRegressionStats, getClubColor, getClubStyle } from '../utils/dataLoader';
+import { computeRegressionStats, getClubStyle } from '../utils/dataLoader';
 import { computeExcentricLayout } from '../utils/excentricLabels';
 import { DEFAULT_VALUE_MODE, VALUE_MODES, formatMillions, formatPercent } from '../utils/valueModes';
 import { SvgClubCrest } from './ClubCrest';
@@ -25,6 +25,7 @@ export default function ScatterPlot({
   valueMode = DEFAULT_VALUE_MODE,
   connectedMode,
   selectedClubIds,
+  colorOf, // club -> colour of its trail (same as chip, radar, timeline)
   onToggleClub,
   hoveredClubId,
   onHoverClub,
@@ -211,7 +212,7 @@ export default function ScatterPlot({
         const isSelected = selectedSet.has(traj.clubId);
         const isHovered = hoveredClubId === traj.clubId;
         const isActive = true;
-        const color = getClubColor(traj.clubId);
+        const color = colorOf(traj.clubId);
         const startTint = d3.interpolateRgb('#94a3b8', color)(0.12);
 
         const minOp = 0.78;
@@ -289,7 +290,19 @@ export default function ScatterPlot({
         };
       })
       .sort((a, b) => Number(a.isActive) - Number(b.isActive));
-  }, [connectedMode, clubTrajectories, hoveredClubId, selectedSet, xScale, yScale]);
+  }, [connectedMode, clubTrajectories, hoveredClubId, selectedSet, xScale, yScale, colorOf]);
+
+  // Points predicted for each club-season by its own season's linear fit (all 20 clubs). Same
+  // reference as the "Points vs expected over time" chart, so the hover number matches it.
+  const expectedById = useMemo(() => {
+    const map = new Map();
+    for (const rows of d3.group(allData, (d) => d.seasonStart).values()) {
+      const reg = computeRegressionStats(rows, getX);
+      if (!reg) continue;
+      for (const d of rows) map.set(d.id, reg.slope * getX(d) + reg.intercept);
+    }
+    return map;
+  }, [allData, getX]);
 
   // Linear regression trend line on all clubs of the visible season(s) (league-wide benchmark),
   // not only on the crests shown: "Show only selected" must not change the reference line
@@ -809,6 +822,10 @@ export default function ScatterPlot({
             textAnchor="middle"
           >
             {xMode.axisLabel}
+            <title>
+              Club squad value ÷ sum of the 20 clubs&apos; squad values in that season × 100.
+              5% = league average. Removes market inflation between seasons.
+            </title>
           </text>
           <text
             className="axis-label"
@@ -1172,7 +1189,7 @@ export default function ScatterPlot({
                 })
                 .filter(Boolean)
                 .join(' ');
-              const stroke = getClubColor(traj.clubId);
+              const stroke = colorOf(traj.clubId);
               return (
                 <g key={`mini-trail-${traj.clubId}`}>
                   <path
@@ -1298,10 +1315,7 @@ export default function ScatterPlot({
             <span className="hover-strip-club">
               <span
                 className="table-dot"
-                style={{
-                  backgroundColor: getClubStyle(hoverInfo.point.clubId).fill,
-                  border: `1.5px solid ${getClubStyle(hoverInfo.point.clubId).badgeBorder}`,
-                }}
+                style={{ backgroundColor: colorOf(hoverInfo.point.clubId) }}
               />
               <strong>{hoverInfo.point.club}</strong>
               <span className="hover-strip-muted">
@@ -1311,7 +1325,10 @@ export default function ScatterPlot({
             <span className="hover-strip-item">
               Value: <strong>{formatMillions(hoverInfo.point.squadValue)}</strong>
               {hoverInfo.point.valueShare != null && (
-                <span className="hover-strip-muted">
+                <span
+                  className="hover-strip-muted"
+                  title="Share of the sum of the 20 clubs' squad values that season (5% = average)"
+                >
                   {' '}({formatPercent(hoverInfo.point.valueShare)} of league)
                 </span>
               )}
@@ -1326,11 +1343,17 @@ export default function ScatterPlot({
                 </span>
               )}
             </span>
-            <span className="hover-strip-item">
-              Eff:{' '}
+            <span
+              className="hover-strip-item"
+              title="Points minus the points predicted for its share of league value by that season's trend line (all 20 clubs)"
+            >
+              vs expected:{' '}
               <strong>
-                {hoverInfo.point.pointsPerMillion != null
-                  ? `${hoverInfo.point.pointsPerMillion.toFixed(2)} pts/M€`
+                {expectedById.has(hoverInfo.point.id)
+                  ? (() => {
+                      const r = hoverInfo.point.points - expectedById.get(hoverInfo.point.id);
+                      return `${r >= 0 ? '+' : ''}${r.toFixed(1)} pts`;
+                    })()
                   : '—'}
               </strong>
             </span>

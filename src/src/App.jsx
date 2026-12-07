@@ -5,10 +5,10 @@ import LinkedPanel from './components/LinkedPanel';
 import ClubCrest from './components/ClubCrest';
 import {
   computeRegressionStats,
-  getClubStyle,
   loadChart1Data,
 } from './utils/dataLoader';
 import { DEFAULT_VALUE_MODE, VALUE_MODES } from './utils/valueModes';
+import { selectionColorMap } from './utils/selectionColors';
 
 export default function App() {
   const { rows, seasons, clubs } = useMemo(() => loadChart1Data(), []);
@@ -77,6 +77,19 @@ export default function App() {
     const visibleSet = new Set(filteredData.map((d) => d.id));
     return brushedIds.filter((id) => visibleSet.has(id));
   }, [brushedIds, filteredData]);
+
+  // One colour per club, shared by chips, trails, radar and points-vs-expected chart
+  // (utils/selectionColors.js). While a lasso is drawn, the preview uses the colours the clubs
+  // will get once it is released (the lasso replaces the selection).
+  const colorOf = useMemo(() => {
+    let ids = selectedClubIds;
+    if (visibleBrushedIds.length > 0) {
+      const brushed = new Set(visibleBrushedIds);
+      ids = [...new Set(filteredData.filter((d) => brushed.has(d.id)).map((d) => d.clubId))];
+    }
+    const map = selectionColorMap(ids, hoveredClubId);
+    return (clubId) => map.get(clubId) ?? selectionColorMap([clubId]).get(clubId);
+  }, [selectedClubIds, hoveredClubId, visibleBrushedIds, filteredData]);
 
   // Reference data for the trend line and the mean lines: every club in the visible season(s),
   // whatever "Show only selected" hides. That option only hides crests; it must not change the
@@ -154,9 +167,11 @@ export default function App() {
         <div className="header-title-block">
           <h1>Squad Market Value vs. League Points</h1>
           <p>
-            Exploring how squad market value (M€) relates to domestic league performance
-            across {seasons.length} seasons ({seasons[0]?.season} –{' '}
-            {seasons[seasons.length - 1]?.season}).
+            Exploring how squad market value relates to domestic league performance across{' '}
+            {seasons.length} seasons ({seasons[0]?.season} – {seasons[seasons.length - 1]?.season}).
+            Value is shown as each club&apos;s share of the league&apos;s total squad value that
+            season (5% = average of the 20 clubs), so that seasons with different market levels can be
+            compared.
           </p>
         </div>
       </header>
@@ -324,10 +339,7 @@ export default function App() {
                     >
                       <span
                         className="chip-dot"
-                        style={{
-                          backgroundColor: getClubStyle(clubId).fill,
-                          border: `1.5px solid ${getClubStyle(clubId).badgeBorder}`,
-                        }}
+                        style={{ backgroundColor: colorOf(clubId) }}
                       />
                       <span>{info ? info.club : clubId}</span>
                       <span className="chip-close">×</span>
@@ -355,6 +367,7 @@ export default function App() {
             valueMode={valueMode}
             connectedMode={connectedMode}
             selectedClubIds={selectedClubIds}
+            colorOf={colorOf}
             onToggleClub={handleToggleClub}
             hoveredClubId={hoveredClubId}
             onHoverClub={setHoveredClubId}
@@ -392,6 +405,7 @@ export default function App() {
           allData={rows}
           getX={VALUE_MODES[valueMode].get}
           selectedClubIds={selectedClubIds}
+          colorOf={colorOf}
           hoveredClubId={hoveredClubId}
           brushedIds={visibleBrushedIds}
           connectedMode={connectedMode}

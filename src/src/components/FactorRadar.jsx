@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import * as d3 from 'd3';
 import { RADAR_FACTORS as FACTORS } from '../utils/factors';
 import { formatMillions, formatPercent } from '../utils/valueModes';
-import { getClubColor } from '../utils/dataLoader';
 import ClubCrest from './ClubCrest';
 import useElementWidth from '../utils/useElementWidth';
 
@@ -31,6 +30,7 @@ export default function FactorRadar({
   data,
   allData,
   selectedClubIds,
+  colorOf,
   hoveredClubId,
   brushedIds,
   onHoverClub,
@@ -80,12 +80,12 @@ export default function FactorRadar({
         clubId: d.clubId,
         club: d.club,
         values: FACTORS.map((f) => d.factors[f.key]),
-        color: getClubColor(d.clubId),
+        color: colorOf(d.clubId),
         legend: `${d.club} ${d.season} · ${d.points} pts · ${valueLabel(d)}`,
         title: `${d.club} ${d.season}`,
       }));
     return { state: 'ok', series, excluded: selected.length - usable.length };
-  }, [brushedIds, selectedClubIds, hoveredClubId, data]);
+  }, [brushedIds, selectedClubIds, hoveredClubId, data, colorOf]);
 
   if (view.state !== 'ok') {
     const messages = {

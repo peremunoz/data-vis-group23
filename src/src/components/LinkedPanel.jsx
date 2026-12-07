@@ -16,6 +16,7 @@ export default function LinkedPanel({
   allData,
   getX,
   selectedClubIds,
+  colorOf,
   hoveredClubId,
   brushedIds,
   rangeStart,
@@ -47,6 +48,7 @@ export default function LinkedPanel({
           allData={allData}
           getX={getX}
           selectedClubIds={selectedClubIds}
+          colorOf={colorOf}
           hoveredClubId={hoveredClubId}
           brushedIds={brushedIds}
           onHoverClub={onHoverClub}
@@ -69,6 +71,7 @@ export default function LinkedPanel({
           allData={allData}
           getX={getX}
           selectedClubIds={selectedClubIds}
+          colorOf={colorOf}
           hoveredClubId={hoveredClubId}
           rangeStart={rangeStart}
           rangeEnd={rangeEnd}
