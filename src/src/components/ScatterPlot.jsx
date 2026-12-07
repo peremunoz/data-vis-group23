@@ -1021,7 +1021,6 @@ export default function ScatterPlot({
 
                 const anyClubHighlighted = hasActiveClubFilter || hoveredClubId !== null;
                 const isHighlighted = isSelected || isHoveredClub || isBrushed;
-                const clubStyle = getClubStyle(d.clubId);
 
                 let opacity = data.length > 80 ? 0.8 : 0.96;
                 if (isHighlighted) {
@@ -1030,13 +1029,8 @@ export default function ScatterPlot({
                   opacity = 0.2;
                 }
 
-                const ringColor = isHoveredPoint
-                  ? '#0f172a'
-                  : isBrushed
-                    ? '#0f766e'
-                    : isSelected || isHoveredClub
-                      ? clubStyle.badgeBorder
-                      : null;
+                // Thin ring in the club's selection colour (same as chip, trail, radar)
+                const ringColor = isHighlighted || isHoveredPoint ? colorOf(d.clubId) : null;
 
                 return (
                   <SvgClubCrest
@@ -1048,7 +1042,8 @@ export default function ScatterPlot({
                     size={isHoveredPoint ? 23 : 20}
                     opacity={opacity}
                     ringColor={ringColor}
-                    ringWidth={isHoveredPoint || isBrushed ? 2.2 : 1.7}
+                    ringFill="none"
+                    ringWidth={isHoveredPoint ? 2.4 : 1.6}
                   />
                 );
               })}
