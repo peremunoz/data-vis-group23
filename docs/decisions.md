@@ -49,7 +49,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
 | Target user | Not discussed. Needed to justify every design choice | | |
-| Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for selected/hovered clubs (crests are hard to read at dot size and overlap more); maximum number of selected clubs. Trail colours: decided (see Decided) | | |
+| Chart 1: maximum number of selected clubs | No limit now; radar and over-time chart get crowded with many clubs | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
 | League scope | Data covers LaLiga only; README and topic say "leagues". Keep one league or add more? | | |
 | Data reproducibility | Raw files and the script producing `chart1_dataset.csv` are not in the repo. Up to 15 players per squad have no market value | Alvaro | |
@@ -74,3 +74,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-07: Reverted the window-height plot sizing and the larger type scale; page scrolls when needed.
 - 2026-12-07: Trend line and mean lines fitted to all clubs of the visible seasons, independent of Show only selected.
 - 2026-12-07: Club colours from a ColorBrewer palette, distinct per selection and close to the kit when possible; hover shows points vs expected instead of pts/M€; share of league explained in the header and tooltips. To-fix list from the final review added.
+- 2026-12-07: Kept crests for all club-seasons; grey-dot and hexbin alternatives (branch `feat/focus-context-marks`) not adopted.
