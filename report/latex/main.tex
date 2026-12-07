@@ -31,12 +31,13 @@
     ItalicFont=LibertinusSerif-Italic.otf, BoldItalicFont=LibertinusSerif-BoldItalic.otf]%
 }{}
 
-% Cover: move the slanted cut and the photo lower so the longer title, subtitle and four
-% authors stay on the blue field (class defaults: 0.58 / 0.76 / 0.44)
+% Cover: photo band and slanted cut lower than the class defaults (0.58 / 0.76 / 0.44) so the
+% title, subtitle and four authors stay on the blue field, and a flatter cut so it does not hide
+% the trails on the right of the photo
 \makeatletter
-\renewcommand{\aur@cutleft}{0.70}
-\renewcommand{\aur@cutright}{0.84}
-\renewcommand{\aur@imagetop}{0.66}
+\renewcommand{\aur@cutleft}{0.66}
+\renewcommand{\aur@cutright}{0.70}
+\renewcommand{\aur@imagetop}{0.64}
 \makeatother
 
 \category{Data Visualization --- Course Project Report}
@@ -47,7 +48,7 @@
 \affiliation{Group 23 · Aarhus University · Fall 2026}
 \date{An interactive comparison of club performance\\across 11 seasons}
 \logo{\includegraphics[width=3.4cm]{figures/auseal_white.png}}
-\coverimage{figures/fig2-scatter-2025-26.jpg}   % screenshot of the app; swap for another if preferred
+\coverimage{figures/cover-connected.png}   % app screenshot, Connected mode: Real Madrid, Barcelona, Atlético 2021/22-2023/24 (plot area only, cropped to the cover band)
 
 \begin{document}
 \makecover
