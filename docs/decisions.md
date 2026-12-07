@@ -40,7 +40,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Axes: squad continuity, value concentration (% of squad value in the 3 most valuable players), availability (100 − % of eligible player-matchdays missed through injury; shown this way so outward = fewer injuries, 2026-12-01), goals − xG per match, xGA − goals conceded per match. Each axis min (centre) to max (edge) over all seasons, straight grid lines, transparent fills (reading03).
   - Value concentration uses a squad valuation snapshot on 30 June, i.e. at the end of the season. Chart 1's squad value is very close to that snapshot (r = 0.997, median difference 5%), so both are end-of-season values: partly an outcome of the season (players who did well are revalued). Pau's earlier version used values on 1 August (season start); it differs (r = 0.48 with Alvaro's). To state as a limitation, or to switch.
   - Axis direction (2026-12-01): outward = higher on every axis. Injuries are shown as availability so that outward = fewer injuries; with goals − xG and xGA − goals conceded, outward is better on three axes. Continuity and value concentration have no better side (a style of squad, not a quality), so they are not forced into one; the footnote says so.
-  - Colour (group, 2026-12-01): **one colour per club**, the same in the chips, the trails and the radar (ColorBrewer Dark2 without grey, assigned in selection order; lecture02), with a semi-transparent fill so overlapping profiles stay readable. Above/below-expected colouring and counts were removed from the radar: over/under-performance is read in Chart 1 against the trend line. Hover highlights one club and fades the others.
+  - Colour (group, 2026-12-01): **one colour per club**, the same in the chips, the trails and the radar (updated 2026-12-07, see below), with a semi-transparent fill so overlapping profiles stay readable. Above/below-expected colouring and counts were removed from the radar: over/under-performance is read in Chart 1 against the trend line. Hover highlights one club and fades the others.
   - Exam risk to prepare: the lecturer says radars do not scale with the number of items (lecture08: "if you have more than three data points, this is the garbage you get"). Defence: with a few pinned clubs it is the overlay case he accepts; with a region the reading is the blue-vs-red tendency, with hover to follow one club.
   - Limitations to state: area and shape depend on axis order (lecture08); end-of-season values (above); associations, not causes.
   - Caveat for the two xG axes: they are measured during the season and built from goals, so they describe *how* points were made (finishing, goalkeeping/defending vs chances), not structural reasons. Continuity, concentration and injuries are the structural axes.
@@ -53,6 +53,8 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 
 - **Season selector without data bars** (group, 2026-12-07): the bars of mean squad value in M€ were removed. They did not match the share-of-league x axis, were hard to read, and a selector does not need to encode data. It is now one labelled cell per season (click = one season; Connected mode: drag = range).
 - **Layout and type** (group, 2026-12-07): controls stay in the scatterplot panel; the right panel stretches to the same height; the radar and the over-time chart are drawn at their real pixel size (no viewBox scaling). Tried and reverted the same day: a 12/13/17 px type scale (text too big, especially on Mac) and a plot height that followed the window height (the plot changed size with browser zoom). The scatterplot is sized from its width again, original font sizes are back, and the page scrolls if it does not fit.
+- **Club colours: distinct first, kit second** (group, 2026-12-07). The kit colours (`getClubStyle`) made many selections ambiguous: Atlético, Barcelona, Sevilla, Athletic, Girona and Granada are all red. Chips, trails, radar polygons and the points-vs-expected lines now use a ColorBrewer categorical palette (lecture02): Set1 without yellow and grey, plus teal and gold from Dark2 (9 colours). Each selected club, in selection order, gets the free colour closest to its kit colour (Real Madrid gold, Real Sociedad blue, Betis teal, Valencia orange); if that colour is taken, the next closest free one (Barcelona red, Atlético brown, Sevilla orange...). Two selected clubs never share a colour unless more than 9 are selected. A hovered club gets the colour it would get if selected, and a lasso preview uses the colours of the selection it will create. Crests keep the real club colours (they are identity, not an encoding). Caveat: a club's colour can change between selections; the chips are the legend.
+- **Hover detail: points vs expected instead of points per M€** (group, 2026-12-07). "Eff: x pts/M€" used absolute M€ while the x axis is the share of league value, and it rewards cheap squads by construction. The hover now shows "vs expected: ±x pts" (points minus the prediction of that season's trend line, all 20 clubs), the same number as the points-vs-expected chart. The share of league is explained in the header ("5% = average of the 20 clubs"), in a tooltip on the x-axis label and on the "% of league" value.
 - **Trend line and mean lines always use every club of the visible season(s)** (group, 2026-12-07). Before, "Show only selected" also restricted the fit to the selected clubs (e.g. Real Madrid, Barcelona and Atlético 2021/22-2023/24: slope 1.46, intercept 60, instead of the league's ~3.2 and ~36), which is not a benchmark. "Show only selected" now only hides crests.
   - In connected mode the line is one fit pooled over the visible seasons. Checked: per-season slopes 2.36-3.37 and intercepts 34.7-40.4 (2015/16-2025/26); pooled 2021/22-2023/24 slope 3.20, intercept 35.9; only 1 of 60 club-seasons is above one line and below the other. Pooling is sound because the x axis is the share of league value (no inflation) and every season has 38 matchdays. The over-time chart uses each season's own line; state this in the report.
 ## Open
@@ -60,13 +62,29 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 |---|---|---|---|
 | Target user | Not discussed. Needed to justify every design choice | | |
 | Chart 1: trend line on by default | Only justified if the trend matters for the task (lecture03). The Chart 2 task now refers to the trend line, which argues for keeping it on | | |
-| Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for pinned/hovered clubs (crests are hard to read at dot size and overlap more); colour of trails; maximum number of pinned clubs | | |
+| Chart 1: point marks and colour | 41 club colours are not distinguishable. A teammate is replacing dots with club crests. Open: crests for all points or only for selected/hovered clubs (crests are hard to read at dot size and overlap more); maximum number of selected clubs. Trail colours: decided (see Decided) | | |
 | Chart 1: extra features | Lasso, minimap, crests, counters: keep only what serves the task | | |
 | Chart 1: bubble view | Bubble view (season × points, area = value) is in the screenshots in `docs/` but not in `main`. Keep or drop? | | |
 | League scope | Data covers LaLiga only; README and topic say "leagues". Keep one league or add more? | | |
 | Squad value timing | Answered by the data: end of season (see Decided). Still ask Alvaro which date Transfermarkt uses on past-season squad pages, for the report | Alvaro | |
 | Data reproducibility | Raw files and the script producing `chart1_dataset.csv` are not in the repo. Up to 15 players per squad have no market value | Alvaro | |
 | Roles per person | Needed for the report's responsibility section | | |
+
+## To fix later (from the final review, 2026-12-07)
+Report (must):
+- AI declaration as an appendix (after the bibliography, outside the 6 pages).
+- Cover image is AI-generated and shows invented charts: add a note saying so, or replace it with a real screenshot of the app.
+- Report text must describe the final app: points-vs-expected chart, season selector, share-of-league axis, trend line on all clubs, club colours; cite our own repo/app.
+- Limitations section (~half a page): end-of-season squad value (partly a result of the season), the linear fit has a ceiling (top clubs cannot beat it by much), association is not cause, data licences and noise (unvalued players, injuries source, xG fill for two club-seasons).
+- Task table: why / what / how (Munzner) next to the Andrienko task type, or say why only one framework.
+
+Exam defence (prepare answers, change the app only if the group agrees):
+- Radar: shape and area depend on axis order; defence axes are "how", not "why"; the lasso has no limit, so many polygons can overlap.
+- Crests overlap in dense regions (mid-table clubs of similar value).
+- Club colours: distinct ColorBrewer colours, related to the kit only when free (see Decided).
+- Pattern or artefact: is "above the line" a real effect or the ceiling of the linear fit / end-of-season valuation?
+- Feature count: lasso, minimap, connected mode, two right-panel charts. Be ready to justify each one by the task, or drop it.
+- xG axes: goals − xG and xGA − goals conceded describe how a club got its points, not why; never phrase them as causes.
 
 ## Log
 - 2026-11-17: Repo created from the board "Brainstorming DataVis" and the course brief.
@@ -87,3 +105,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-07: Radar and points-vs-expected chart both always visible (the mode-dependent switch was reverted).
 - 2026-12-07: Reverted the window-height plot sizing and the larger type scale; page scrolls when needed.
 - 2026-12-07: Trend line and mean lines fitted to all clubs of the visible seasons, independent of Show only selected.
+- 2026-12-07: Club colours from a ColorBrewer palette, distinct per selection and close to the kit when possible; hover shows points vs expected instead of pts/M€; share of league explained in the header and tooltips. To-fix list from the final review added.

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import * as d3 from 'd3';
-import { computeRegressionStats, getClubColor } from '../utils/dataLoader';
+import { computeRegressionStats } from '../utils/dataLoader';
 import { residualOf } from '../utils/factors';
 import useElementWidth from '../utils/useElementWidth';
 
@@ -24,6 +24,7 @@ export default function ResidualTimeline({
   allData,
   getX,
   selectedClubIds,
+  colorOf,
   hoveredClubId,
   rangeStart,
   rangeEnd,
@@ -92,7 +93,7 @@ export default function ResidualTimeline({
           return {
             clubId,
             club: rows[0].club,
-            color: getClubColor(clubId),
+            color: colorOf(clubId),
             pts,
             solid,
             gaps,
@@ -100,7 +101,7 @@ export default function ResidualTimeline({
           };
         })
         .filter(Boolean),
-    [clubIds, allData, residualById]
+    [clubIds, allData, residualById, colorOf]
   );
 
   if (series.length === 0) {
