@@ -45,6 +45,10 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Limitations to state: area and shape depend on axis order (lecture08); end-of-season values (above); associations, not causes.
   - Caveat for the two xG axes: they are measured during the season and built from goals, so they describe *how* points were made (finishing, goalkeeping/defending vs chances), not structural reasons. Continuity, concentration and injuries are the structural axes.
   - Earlier versions (for the report's dead ends): radar of the selected club vs its 3 value peers; factors from Pau's `chart2_factors.csv` (2018/19+, kept in the repo with its script); Groups, Club × season heatmap, Scatter and Parallel-coordinates views (commit `384848c`).
+- **Points vs expected over time** (group, 2026-12-07; the lecturer suggested "residuals of the squad over time"). Line chart under the radar: x = season, y = points minus that season's trend-line prediction (share of league value), line at 0 = as expected; one line per selected or hovered club, same colour as in the radar; dashed segment over seasons outside LaLiga, as in connected mode. Branch `feat/residual-timeline`.
+  - Why: shows patterns the scatterplot hides, e.g. a club that stays above the line (Villarreal, mean +8.5 over 11 seasons) or one that changes (Sevilla above until 2021/22, below after). Time-oriented view of the same task (lecture09).
+  - Caveat to state: points have a ceiling (~100) and squad value does not, so a linear fit places the richest clubs below 0 (Real Madrid mean −5.3, below in 8 of 11 seasons). Partly an artefact of the linear model, not only under-performance.
+  - Also checked: R² of the per-season fit ranges 0.62 (2024/25) to 0.84 (2020/21) with no trend; the relation is strong every season.
 
 ## Open
 | Topic | Options / notes | Owner | Deadline |
@@ -72,3 +76,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-01: One club selection (click, search, lasso); rectangle tool removed. Sober UI pass: no panel eyebrow labels, no decorative dots in toggle buttons, no card/minimap shadows.
 - 2026-12-01: xG for Villarreal and Real Oviedo 2025/26 filled from the juanrules7 source (option A); to confirm with Alvaro.
 - 2026-12-01: x axis fixed to share of league (M€ toggle and Mean X removed); controls normalised (Connected mode = switch, Mean points and Trend line = checkboxes); radar coloured by club with transparent fills, no above/below information.
+- 2026-12-07: Points-vs-expected-over-time chart added under the radar (branch `feat/residual-timeline`).

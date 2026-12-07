@@ -390,6 +390,8 @@ export default function App() {
           selectedClubIds={selectedClubIds}
           hoveredClubId={hoveredClubId}
           brushedIds={visibleBrushedIds}
+          rangeStart={rangeStart}
+          rangeEnd={rangeEnd}
           onHoverClub={setHoveredClubId}
           onToggleClub={handleToggleClub}
         />

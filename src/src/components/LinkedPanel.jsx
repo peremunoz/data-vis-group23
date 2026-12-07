@@ -1,9 +1,11 @@
 import React from 'react';
 import FactorRadar from './FactorRadar';
+import ResidualTimeline from './ResidualTimeline';
 
 /**
- * Right panel: Chart 2 only (group decision 2026-12-01).
- * Radar of the clubs selected in Chart 1 (click, search or lasso) plus the hovered one.
+ * Right panel (group decisions 2026-12-01 and 2026-12-07):
+ * - radar of the clubs selected in the scatterplot (click, search or lasso) plus the hovered one;
+ * - below it, the same clubs' points vs expected season by season.
  */
 export default function LinkedPanel({
   filteredData,
@@ -12,6 +14,8 @@ export default function LinkedPanel({
   selectedClubIds,
   hoveredClubId,
   brushedIds,
+  rangeStart,
+  rangeEnd,
   onHoverClub,
   onToggleClub,
 }) {
@@ -36,6 +40,29 @@ export default function LinkedPanel({
           selectedClubIds={selectedClubIds}
           hoveredClubId={hoveredClubId}
           brushedIds={brushedIds}
+          onHoverClub={onHoverClub}
+          onToggleClub={onToggleClub}
+        />
+      </div>
+
+      <div className="panel-card">
+        <div className="panel-header">
+          <div>
+            <h2>Points vs expected over time</h2>
+          </div>
+        </div>
+
+        <p className="panel-description">
+          Does a club stay above or below the trend line season after season?
+        </p>
+
+        <ResidualTimeline
+          allData={allData}
+          getX={getX}
+          selectedClubIds={selectedClubIds}
+          hoveredClubId={hoveredClubId}
+          rangeStart={rangeStart}
+          rangeEnd={rangeEnd}
           onHoverClub={onHoverClub}
           onToggleClub={onToggleClub}
         />
