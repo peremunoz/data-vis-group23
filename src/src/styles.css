@@ -1106,13 +1106,14 @@ select {
   align-content: center;
   gap: 4px 10px;
   flex-wrap: wrap;
-  height: 44px;
+  height: auto;
   padding: 4px 12px;
   background: #f8fafc;
   border-top: 1px solid var(--border);
   font-size: 12px;
   color: var(--text-muted);
   overflow: hidden;
+  min-height: 34px;
 }
 
 .legend-inactive-hint {
@@ -1211,11 +1212,11 @@ select {
 /* Zero-occlusion Docked Hover Detail Strip (fixed height prevents timeline shift) */
 .hover-detail-strip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   align-content: center;
   gap: 3px 12px;
-  height: 48px;
+  height: 34px;
   padding: 4px 12px;
   background: #f8fafc;
   border-top: 1px solid var(--border);
@@ -1223,6 +1224,7 @@ select {
   color: var(--text);
   font-variant-numeric: tabular-nums;
   overflow: hidden;
+  white-space: nowrap;
 }
 
 .hover-strip-club {
