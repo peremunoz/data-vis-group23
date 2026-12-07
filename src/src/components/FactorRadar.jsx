@@ -38,7 +38,7 @@ export default function FactorRadar({
 }) {
   // Drawn at the container's real width (1 unit = 1 px), like the scatterplot
   const [containerRef, W] = useElementWidth(520);
-  const H = Math.round(Math.max(280, Math.min(380, W * 0.7)));
+  const H = Math.round(Math.max(320, Math.min(460, W * 0.78)));
   const CX = W / 2;
   const CY = H / 2 + 4;
   const R = Math.max(70, Math.min(W / 2 - LABEL_ROOM, H / 2 - 52));

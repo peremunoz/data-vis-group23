@@ -14,7 +14,7 @@ import useElementWidth from '../utils/useElementWidth';
  * (no value is imputed). Caveat: points have a ceiling (~100) and squad value does not, so a
  * linear fit tends to place the richest clubs below 0.
  */
-const H = 220;
+const H = 260;
 const M = { top: 14, right: 16, bottom: 30, left: 44 };
 const IH = H - M.top - M.bottom;
 
