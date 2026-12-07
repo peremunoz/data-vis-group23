@@ -40,7 +40,7 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Also checked: R² of the per-season fit ranges 0.62 (2024/25) to 0.84 (2020/21) with no trend; the relation is strong every season.
 
 - **Season selector without data bars** (group, 2026-12-07): the bars of mean squad value in M€ were removed. They did not match the share-of-league x axis, were hard to read, and a selector does not need to encode data. It is now one labelled cell per season (click = one season; Connected mode: drag = range).
-- **Layout and type** (group, 2026-12-07): controls stay in the scatterplot panel; the right panel stretches to the same height. Every chart is drawn at its real pixel size (no viewBox scaling), so text has the same size in all charts and grows with browser zoom. Type scale reduced from 13 sizes to 12 / 13 / 17 px (plus the page title).
+- **Layout and type** (group, 2026-12-07): controls stay in the scatterplot panel; the right panel stretches to the same height; the radar and the over-time chart are drawn at their real pixel size (no viewBox scaling). Tried and reverted the same day: a 12/13/17 px type scale (text too big, especially on Mac) and a plot height that followed the window height (the plot changed size with browser zoom). The scatterplot is sized from its width again, original font sizes are back, and the page scrolls if it does not fit.
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
@@ -67,3 +67,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-07: Right panel switches with Connected mode: radar (one season) or points vs expected over time (several seasons).
 - 2026-12-07: Season selector without bars; charts drawn at real size; type scale 12/13/17 px; panels aligned.
 - 2026-12-07: Radar and points-vs-expected chart both always visible (the mode-dependent switch was reverted).
+- 2026-12-07: Reverted the window-height plot sizing and the larger type scale; page scrolls when needed.

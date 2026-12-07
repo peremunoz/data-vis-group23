@@ -8,8 +8,6 @@ import { SvgClubCrest } from './ClubCrest';
 const MARGIN = { top: 24, right: 28, bottom: 52, left: 58 };
 const MINI_WIDTH = 144;
 const MINI_HEIGHT = 92;
-// Vertical space kept free under the plot: tool bar, detail strip, season selector, margins
-const BELOW_PLOT_RESERVE = 190;
 
 // True when two consecutive club-seasons are not adjacent seasons (club absent from the league in between)
 function isSeasonGap(prev, next) {
@@ -61,28 +59,20 @@ export default function ScatterPlot({
   const [isBrushing, setIsBrushing] = useState(false);
   const [lassoDataPoints, setLassoDataPoints] = useState([]);
 
-  // Plot size: width from the container; height from the space left in the window, so the
-  // scatterplot and the season selector fit on one screen (at 100% zoom on a laptop).
+  // Track container resize (height from width; the page scrolls if it does not fit)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return undefined;
 
-    const update = () => {
-      const w = Math.max(360, Math.floor(el.getBoundingClientRect().width));
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const available = window.innerHeight - top - BELOW_PLOT_RESERVE;
-      const h = Math.max(320, Math.min(640, Math.floor(w * 0.75), Math.floor(available)));
-      setDimensions((prev) => (prev.width === w && prev.height === h ? prev : { width: w, height: h }));
-    };
-
-    const observer = new ResizeObserver(update);
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = Math.max(360, Math.floor(entry.contentRect.width));
+        const h = Math.max(420, Math.min(640, Math.floor(w * 0.72)));
+        setDimensions({ width: w, height: h });
+      }
+    });
     observer.observe(el);
-    window.addEventListener('resize', update);
-    update();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', update);
-    };
+    return () => observer.disconnect();
   }, []);
 
   const innerWidth = Math.max(100, dimensions.width - MARGIN.left - MARGIN.right);
@@ -867,7 +857,7 @@ export default function ScatterPlot({
                   textAnchor={
                     xScale(meanSquadValue) > innerWidth - 115 ? 'end' : 'start'
                   }
-                  fontSize={12}
+                  fontSize={10.5}
                   fontWeight={650}
                   fill="#b45309"
                   className="trail-season-label"
@@ -898,7 +888,7 @@ export default function ScatterPlot({
                       : yScale(seasonAvgPoints) - 6
                   }
                   textAnchor="end"
-                  fontSize={12}
+                  fontSize={10.5}
                   fontWeight={650}
                   fill="#0e7490"
                   className="trail-season-label"
@@ -978,7 +968,7 @@ export default function ScatterPlot({
                             key={`lbl-${pt.id}`}
                             x={xScale(getX(pt)) + 8}
                             y={yScale(pt.points) - 7}
-                            fontSize={12}
+                            fontSize={10}
                             fontWeight={isLast ? 700 : 500}
                             fill={isFirst ? '#475569' : traj.color}
                             className="trail-season-label"
@@ -1104,7 +1094,7 @@ export default function ScatterPlot({
                     <text
                       x={lbl.x + 18}
                       y={lbl.y + lbl.boxH / 2 + 3.5}
-                      fontSize={12}
+                      fontSize={10.5}
                       fontWeight={lbl.isPrimary ? 700 : 550}
                       fill="#0f172a"
                     >
