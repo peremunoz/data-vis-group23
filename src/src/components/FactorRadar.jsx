@@ -19,7 +19,7 @@ import useElementWidth from '../utils/useElementWidth';
  * straight grid lines, transparent fills. Area and shape depend on axis order, and radars are
  * best suited for comparing a small number of items.
  */
-const LABEL_ROOM = 118; // px left/right of the radar for axis labels
+const LABEL_ROOM = 150; // px left/right of the radar for axis labels (longest: "xGA − goals conceded")
 const RINGS = [0.25, 0.5, 0.75, 1];
 const MANY = 8; // above this, lighter fills so overlaps stay readable
 
