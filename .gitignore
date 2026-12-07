@@ -18,3 +18,15 @@ report/*.blg
 # Third-party downloads without a formal licence, re-created by notebooks/build_chart2_factors.py
 data/raw/injuries/
 data/raw/xg/
+report/latex/*.aux
+report/latex/*.bbl
+report/latex/*.bcf
+report/latex/*.blg
+report/latex/*.fdb_latexmk
+report/latex/*.fls
+report/latex/*.log
+report/latex/*.out
+report/latex/*.run.xml
+report/latex/*.synctex.gz
+report/latex/*.xdv
+report/latex/*.toc
