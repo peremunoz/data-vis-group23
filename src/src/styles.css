@@ -1287,6 +1287,7 @@ select {
   width: 100%;
   height: auto;
   display: block;
+  overflow: visible; /* long axis labels may use the card padding instead of being cut */
 }
 
 .radar-axis-label {
