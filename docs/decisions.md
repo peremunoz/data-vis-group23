@@ -53,6 +53,8 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 
 - **Season selector without data bars** (group, 2026-12-07): the bars of mean squad value in M€ were removed. They did not match the share-of-league x axis, were hard to read, and a selector does not need to encode data. It is now one labelled cell per season (click = one season; Connected mode: drag = range).
 - **Layout and type** (group, 2026-12-07): controls stay in the scatterplot panel; the right panel stretches to the same height; the radar and the over-time chart are drawn at their real pixel size (no viewBox scaling). Tried and reverted the same day: a 12/13/17 px type scale (text too big, especially on Mac) and a plot height that followed the window height (the plot changed size with browser zoom). The scatterplot is sized from its width again, original font sizes are back, and the page scrolls if it does not fit.
+- **Trend line and mean lines always use every club of the visible season(s)** (group, 2026-12-07). Before, "Show only selected" also restricted the fit to the selected clubs (e.g. Real Madrid, Barcelona and Atlético 2021/22-2023/24: slope 1.46, intercept 60, instead of the league's ~3.2 and ~36), which is not a benchmark. "Show only selected" now only hides crests.
+  - In connected mode the line is one fit pooled over the visible seasons. Checked: per-season slopes 2.36-3.37 and intercepts 34.7-40.4 (2015/16-2025/26); pooled 2021/22-2023/24 slope 3.20, intercept 35.9; only 1 of 60 club-seasons is above one line and below the other. Pooling is sound because the x axis is the share of league value (no inflation) and every season has 38 matchdays. The over-time chart uses each season's own line; state this in the report.
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
@@ -84,3 +86,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-07: Season selector without bars; charts drawn at real size; type scale 12/13/17 px; panels aligned.
 - 2026-12-07: Radar and points-vs-expected chart both always visible (the mode-dependent switch was reverted).
 - 2026-12-07: Reverted the window-height plot sizing and the larger type scale; page scrolls when needed.
+- 2026-12-07: Trend line and mean lines fitted to all clubs of the visible seasons, independent of Show only selected.

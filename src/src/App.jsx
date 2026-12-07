@@ -78,19 +78,27 @@ export default function App() {
     return brushedIds.filter((id) => visibleSet.has(id));
   }, [brushedIds, filteredData]);
 
-  // Mean x and Pearson r use the active x measure (share of league or absolute M€)
+  // Reference data for the trend line and the mean lines: every club in the visible season(s),
+  // whatever "Show only selected" hides. That option only hides crests; it must not change the
+  // benchmark (a line fitted to 2-3 selected clubs is not the league-wide relation).
+  const benchmarkData = useMemo(
+    () => rows.filter((d) => d.seasonStart >= rangeStart && d.seasonStart <= rangeEnd),
+    [rows, rangeStart, rangeEnd]
+  );
+
+  // Mean x, mean points and Pearson r use the active x measure and the league-wide benchmark data
   const stats = useMemo(() => {
-    if (filteredData.length === 0) {
+    if (benchmarkData.length === 0) {
       return { avgValue: null, avgPoints: null, r: null };
     }
     const getX = VALUE_MODES[valueMode].get;
     const avgValue =
-      filteredData.reduce((acc, d) => acc + getX(d), 0) / filteredData.length;
+      benchmarkData.reduce((acc, d) => acc + getX(d), 0) / benchmarkData.length;
     const avgPoints =
-      filteredData.reduce((acc, d) => acc + d.points, 0) / filteredData.length;
-    const reg = computeRegressionStats(filteredData, getX);
+      benchmarkData.reduce((acc, d) => acc + d.points, 0) / benchmarkData.length;
+    const reg = computeRegressionStats(benchmarkData, getX);
     return { avgValue, avgPoints, r: reg ? reg.r : null };
-  }, [filteredData, valueMode]);
+  }, [benchmarkData, valueMode]);
 
   const handleToggleClub = useCallback((clubId) => {
     setSelectedClubIds((prev) =>
@@ -343,6 +351,7 @@ export default function App() {
           <ScatterPlot
             data={filteredData}
             allData={rows}
+            benchmarkData={benchmarkData}
             valueMode={valueMode}
             connectedMode={connectedMode}
             selectedClubIds={selectedClubIds}
