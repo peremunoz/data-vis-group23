@@ -13,6 +13,12 @@
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
 
+% Long URLs in the bibliography (GitHub links with commit hashes) may break after any
+% letter or digit instead of running into the margin ("Overfull \hbox" at \printbibliography)
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+
 % Fonts (fixes for the template on Prism):
 % 1) AUPassata_Bold.ttf renders some letters wrongly ("Franoisoo", "oontributions"), so the
 %    headings use the regular Passata file for bold too, emboldened with FakeBold.
