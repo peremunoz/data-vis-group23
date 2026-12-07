@@ -857,7 +857,7 @@ export default function ScatterPlot({
                   textAnchor={
                     xScale(meanSquadValue) > innerWidth - 115 ? 'end' : 'start'
                   }
-                  fontSize={10.5}
+                  fontSize={12}
                   fontWeight={650}
                   fill="#b45309"
                   className="trail-season-label"
@@ -888,7 +888,7 @@ export default function ScatterPlot({
                       : yScale(seasonAvgPoints) - 6
                   }
                   textAnchor="end"
-                  fontSize={10.5}
+                  fontSize={12}
                   fontWeight={650}
                   fill="#0e7490"
                   className="trail-season-label"
@@ -968,7 +968,7 @@ export default function ScatterPlot({
                             key={`lbl-${pt.id}`}
                             x={xScale(getX(pt)) + 8}
                             y={yScale(pt.points) - 7}
-                            fontSize={10}
+                            fontSize={12}
                             fontWeight={isLast ? 700 : 500}
                             fill={isFirst ? '#475569' : traj.color}
                             className="trail-season-label"
@@ -1094,7 +1094,7 @@ export default function ScatterPlot({
                     <text
                       x={lbl.x + 18}
                       y={lbl.y + lbl.boxH / 2 + 3.5}
-                      fontSize={10.5}
+                      fontSize={12}
                       fontWeight={lbl.isPrimary ? 700 : 550}
                       fill="#0f172a"
                     >
