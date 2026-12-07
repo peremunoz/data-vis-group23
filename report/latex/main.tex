@@ -1,3 +1,4 @@
+% !TEX program = xelatex
 % Data Visualization course project report — Group 23
 % ---------------------------------------------------------------------------
 % Version 1 (2026-12-07): the text of the ReportLab report (../v1-reportlab) moved
@@ -9,11 +10,23 @@
 \documentclass{aureport}
 \addbibresource{references.bib}
 
+% Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
+\usepackage{float}
+
+% Cover: move the slanted cut and the photo lower so the longer title, subtitle and four
+% authors stay on the blue field (class defaults: 0.58 / 0.76 / 0.44)
+\makeatletter
+\renewcommand{\aur@cutleft}{0.70}
+\renewcommand{\aur@cutright}{0.84}
+\renewcommand{\aur@imagetop}{0.66}
+\makeatother
+
 \category{Data Visualization --- Course Project Report}
-\title{Visualizing Squad Value, Results and Team Profiles in LaLiga}
+% AU Passata has very narrow spaces at 38 pt; widen them on the cover title only
+\title{\addfontfeature{WordSpace=1.8}Visualizing Squad Value, Results and Team Profiles in LaLiga}
 \author{Pau Viñas Francisco \and Álvaro González Gamella \and Pere Muñoz Figuerol \and Faysal Badaoui Mahdad}
 \affiliation{Group 23 · Aarhus University · Fall 2026}
-\date{An interactive comparison of club performance across 11 seasons}
+\date{An interactive comparison of club performance\\across 11 seasons}
 \logo{\includegraphics[width=3.4cm]{figures/auseal_white.png}}
 \coverimage{figures/fig2-scatter-2025-26.jpg}   % screenshot of the app; swap for another if preferred
 
@@ -59,7 +72,7 @@ The dataset covers 220 club-seasons from 2015/16 to 2025/26, with 20 teams per s
 
 \textbf{Radar variables.} The radar chart compares selected club-seasons across five measures of squad composition, availability, and attacking and defensive performance.
 
-\begin{table}[h]
+\begin{table}[H]
   \small
   \begin{tabularx}{\linewidth}{@{}L{3.6cm} Y@{}}
     \toprule
@@ -77,7 +90,7 @@ The dataset covers 220 club-seasons from 2015/16 to 2025/26, with 20 teams per s
 \subsection{Task abstraction}
 We draw on Andrienko and Andrienko's task framework from Lecture 05, slides 24-28 \parencite{schulz2026, andrienko2006}. In the scatterplot, \emph{relation-seeking} helps find clubs with unusually high or low points for their value share, and \emph{lookup} retrieves a club-season's values. The radar supports \emph{elementary comparison} between selected clubs. Tracing a club's trajectory across seasons is a \emph{synoptic lookup}. Shneiderman's overview-to-detail approach guides the interaction sequence \parencite{shneiderman1996}.
 
-\begin{table}[h]
+\begin{table}[H]
   \small
   \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
     \toprule
@@ -108,7 +121,7 @@ Readers can select clubs by clicking their crests, using the club search, or dra
 
 The radar uses a fixed linear scale for each spoke, derived from the full dataset and rounded for display. Comparing two profiles along a spoke gives a stable reference as the selection changes. Transparent fills and hover emphasis help distinguish overlapping outlines, and hovering a vertex reveals its value. This design makes a handful of five-variable profiles easy to scan, the setting in which the multivariate lecture treats radar overlays as useful \parencite{schulz2026}. Read each spoke in its own units. For example, two €150m squads can differ in concentration if their top three account for 50\% and 25\%, respectively.
 
-\begin{figure}[htb]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.85\linewidth]{figures/fig1-radar-celta-girona.jpg}
   \caption{Radar for Celta (blue) and Girona (red) in 2025/26. The legend links club, season, points and valuation to the profiles. The worked example gives the values used in the comparison.}
@@ -118,14 +131,14 @@ The radar uses a fixed linear scale for each spoke, derived from the full datase
 \subsection{Similar valuations, 13 points apart}
 Open the default 2025/26 view, leave the trend line on and keep \emph{Show only selected} off to retain the league-wide fit. Celta de Vigo and Girona FC have nearly the same horizontal position, at 3.50\% and 3.35\% of league squad value. Select both clubs by crest or search to bring their profiles into the radar. Celta lies above the fitted line and Girona below it.
 
-\begin{figure}[htb]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.79\linewidth]{figures/fig2-scatter-2025-26.jpg}
   \caption{The 2025/26 scatterplot with Celta (upper outlined crest) and Girona (lower outlined crest) selected. The other 18 clubs remain in the fit and are visually muted.}
   \label{fig:scatter}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[H]
   \small
   \begin{tabularx}{\linewidth}{@{}Y L{3.2cm} L{3.2cm}@{}}
     \toprule
@@ -148,7 +161,7 @@ Players who had also played for the club the previous season accounted for about
 \subsection{Following Girona across seasons}
 Keep Girona selected and turn on Connected mode to see how its share of squad value and league points moved together over time. Horizontal movement indicates a change in relative valuation. Vertical movement shows a change in points. The timeline below the scatterplot lets readers choose the range of seasons to display in Connected mode. Trails appear for selected or hovered clubs. Colour progression and an arrow show the direction from earlier to later seasons, making the final season easier to identify. Dashed segments bridge seasons outside LaLiga \parencite{group23, schulz2026, haroz2016}.
 
-\begin{figure}[htb]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.75\linewidth]{figures/fig3-girona-trajectory.jpg}
   \caption{Girona's zoomed trajectory, isolated to show the gap between 2018/19 and 2022/23. In 2023/24, Girona reached 81 points with 5.29\% of league value. In 2024/25, it fell to 41 points and 2.67\%. It stayed on 41 points in 2025/26 even as its share rose to 3.35\%.}
