@@ -87,6 +87,7 @@ export function SvgClubCrest({
   opacity = 1,
   ringColor = null,
   ringWidth = 2,
+  ringFill = 'rgba(255, 255, 255, 0.82)',
 }) {
   const { safeId, url, style, initials, textFill } = getCrestMeta(clubId, clubName);
   const [imgFailed, setImgFailed] = useState(() =>
@@ -103,7 +104,7 @@ export function SvgClubCrest({
           cx={0}
           cy={0}
           r={half + 2.8}
-          fill="rgba(255, 255, 255, 0.82)"
+          fill={ringFill}
           stroke={ringColor}
           strokeWidth={ringWidth}
         />
