@@ -8,6 +8,8 @@ import { SvgClubCrest } from './ClubCrest';
 const MARGIN = { top: 24, right: 28, bottom: 52, left: 58 };
 const MINI_WIDTH = 144;
 const MINI_HEIGHT = 92;
+// Vertical space kept free under the plot: tool bar, detail strip, season selector, margins
+const BELOW_PLOT_RESERVE = 190;
 
 // True when two consecutive club-seasons are not adjacent seasons (club absent from the league in between)
 function isSeasonGap(prev, next) {
@@ -59,20 +61,28 @@ export default function ScatterPlot({
   const [isBrushing, setIsBrushing] = useState(false);
   const [lassoDataPoints, setLassoDataPoints] = useState([]);
 
-  // Track container resize
+  // Plot size: width from the container; height from the space left in the window, so the
+  // scatterplot and the season selector fit on one screen (at 100% zoom on a laptop).
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return undefined;
 
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = Math.max(360, Math.floor(entry.contentRect.width));
-        const h = Math.max(420, Math.min(640, Math.floor(w * 0.72)));
-        setDimensions({ width: w, height: h });
-      }
-    });
+    const update = () => {
+      const w = Math.max(360, Math.floor(el.getBoundingClientRect().width));
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const available = window.innerHeight - top - BELOW_PLOT_RESERVE;
+      const h = Math.max(320, Math.min(640, Math.floor(w * 0.75), Math.floor(available)));
+      setDimensions((prev) => (prev.width === w && prev.height === h ? prev : { width: w, height: h }));
+    };
+
+    const observer = new ResizeObserver(update);
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('resize', update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   const innerWidth = Math.max(100, dimensions.width - MARGIN.left - MARGIN.right);
@@ -1258,8 +1268,8 @@ export default function ScatterPlot({
       </div>
       </div>
 
-      <div className="connected-legend-bar">
-        {connectedMode ? (
+      {connectedMode && (
+        <div className="connected-legend-bar">
           <>
             <span className="legend-tag">Trajectory direction:</span>
             <span className="legend-endpoint">
@@ -1286,12 +1296,8 @@ export default function ScatterPlot({
               Select or hover a club to show its trajectory.
             </span>
           </>
-        ) : (
-          <span className="legend-inactive-hint">
-            Single-season view — enable Connected mode above to trace multi-season club trajectories.
-          </span>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Zero-occlusion Docked Detail Strip for full metadata on hover */}
       <div className="hover-detail-strip" aria-live="polite">
@@ -1351,13 +1357,13 @@ export default function ScatterPlot({
             </span>
             <span className="hover-strip-action">
               {selectedSet.has(hoverInfo.point.clubId)
-                ? 'Click to unpin'
-                : 'Click to pin'}
+                ? 'Click to remove from selection'
+                : 'Click to select'}
             </span>
           </>
         ) : (
           <span className="hover-strip-placeholder">
-            Hover over points for non-overlapping excentric labels and full squad coverage details here.
+            Hover a club for its details.
           </span>
         )}
       </div>

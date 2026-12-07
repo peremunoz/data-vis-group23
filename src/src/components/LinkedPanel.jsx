@@ -38,9 +38,8 @@ export default function LinkedPanel({
         </div>
 
         <p className="panel-description">
-          Select clubs in the scatterplot by clicking or drawing around them with the lasso (a
-          vertical strip compares clubs of similar squad value). With several seasons, each
-          club-season is one polygon in the club&apos;s colour.
+          Click clubs or draw around them with the lasso. With several seasons, one polygon per
+          club-season.
         </p>
 
         <FactorRadar
