@@ -21,6 +21,7 @@ const GAP_DASH = '7 6';
 export default function ScatterPlot({
   data,
   allData,
+  benchmarkData, // every club in the visible season(s): the trend line is fitted to these
   valueMode = DEFAULT_VALUE_MODE,
   connectedMode,
   selectedClubIds,
@@ -290,11 +291,12 @@ export default function ScatterPlot({
       .sort((a, b) => Number(a.isActive) - Number(b.isActive));
   }, [connectedMode, clubTrajectories, hoveredClubId, selectedSet, xScale, yScale]);
 
-  // Linear regression trendline on filtered points
+  // Linear regression trend line on all clubs of the visible season(s) (league-wide benchmark),
+  // not only on the crests shown: "Show only selected" must not change the reference line
   const regression = useMemo(() => {
     if (!showTrendline) return null;
-    return computeRegressionStats(data, getX);
-  }, [data, showTrendline, getX]);
+    return computeRegressionStats(benchmarkData ?? data, getX);
+  }, [benchmarkData, data, showTrendline, getX]);
 
   // Delaunay index for fast, overlap-friendly nearest-point hover & click
   const delaunay = useMemo(() => {
