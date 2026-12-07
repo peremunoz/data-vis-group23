@@ -1,8 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+
+/**
+ * Season selector: one labelled cell per season. Click picks one season; with Connected mode,
+ * dragging picks a range. (The former bars of mean squad value in M€ were removed: they did not
+ * match the share-of-league x axis and the selector does not need data.)
+ */
 import * as d3 from 'd3';
 
-const MARGIN = { top: 8, right: 16, bottom: 22, left: 16 };
-const SVG_HEIGHT = 76;
+const MARGIN = { top: 4, right: 4, bottom: 4, left: 4 };
+const SVG_HEIGHT = 40;
 
 export default function SeasonTimeline({
   seasons,
@@ -19,7 +25,6 @@ export default function SeasonTimeline({
   const isDraggingRef = useRef(false);
 
   const [width, setWidth] = useState(680);
-  const [hoveredSeason, setHoveredSeason] = useState(null);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -36,24 +41,6 @@ export default function SeasonTimeline({
 
   const innerWidth = Math.max(120, width - MARGIN.left - MARGIN.right);
   const innerHeight = SVG_HEIGHT - MARGIN.top - MARGIN.bottom;
-
-  // Mean squad value per season for background context bars
-  const seasonStats = useMemo(() => {
-    const bySeason = d3.rollup(
-      allData,
-      (vals) => d3.mean(vals, (d) => d.squadValue) ?? 0,
-      (d) => d.seasonStart
-    );
-    return seasons.map((s) => ({
-      ...s,
-      avgValue: bySeason.get(s.seasonStart) ?? 0,
-    }));
-  }, [seasons, allData]);
-
-  const maxAvgVal = useMemo(
-    () => d3.max(seasonStats, (d) => d.avgValue) ?? 1,
-    [seasonStats]
-  );
 
   const n = seasons.length;
   const step = n > 0 ? innerWidth / n : innerWidth;
@@ -209,30 +196,25 @@ export default function SeasonTimeline({
   const selectedCount = endIdx - startIdx + 1;
   const isAllSelected = startIdx === 0 && endIdx === n - 1;
   const isLatestOnly = startIdx === n - 1 && endIdx === n - 1;
+  const short = (s) => `${String(s.seasonStart).slice(2)}/${String(s.seasonStart + 1).slice(2)}`;
 
-  const activeSeasonStat = seasonStats[startIdx];
   const activeLabel =
-    selectedCount === 1 && activeSeasonStat
-      ? `${activeSeasonStat.season} · Avg €${activeSeasonStat.avgValue.toFixed(1)}M`
+    selectedCount === 1
+      ? seasons[startIdx]?.season
       : `${seasons[startIdx]?.season} – ${seasons[endIdx]?.season} (${selectedCount} seasons)`;
 
   return (
     <div className="timeline-card">
       <div className="timeline-header">
         <div className="timeline-title-row">
-          <span className="timeline-title">Season Timeline</span>
-          <span className="timeline-badge">{activeLabel}</span>
-          <span className="timeline-metric-tag">
-            {hoveredSeason
-              ? `${hoveredSeason.season}: avg €${hoveredSeason.avgValue.toFixed(1)}M`
-              : 'Bars: mean squad value (M€)'}
-          </span>
+          <span className="timeline-title">Season</span>
+          <span className="timeline-selected">{activeLabel}</span>
         </div>
         <div className="timeline-actions">
           <span className="timeline-hint">
             {allowRange
-              ? 'Drag to select range · Drag box to slide · Click bar for 1 season'
-              : 'Click or drag slider to pick 1 season (enable Connected mode for range)'}
+              ? 'Drag across seasons to connect them'
+              : 'Click a season · turn on Connected mode to pick several'}
           </span>
           {allowRange && !isAllSelected && minSeason != null && maxSeason != null && (
             <button
@@ -240,7 +222,7 @@ export default function SeasonTimeline({
               className="timeline-link-btn"
               onClick={() => onRangeChange(minSeason, maxSeason)}
             >
-              All ({n})
+              All
             </button>
           )}
           {!isLatestOnly && maxSeason != null && (
@@ -261,77 +243,36 @@ export default function SeasonTimeline({
           height={SVG_HEIGHT}
           className="timeline-svg"
           role="region"
-          aria-label="Interactive season range timeline"
-          onMouseMove={(e) => {
-            if (n === 0) return;
-            const rect = e.currentTarget.getBoundingClientRect();
-            const mx = e.clientX - rect.left - MARGIN.left;
-            if (mx < 0 || mx > innerWidth) {
-              setHoveredSeason(null);
-              return;
-            }
-            const idx = Math.max(0, Math.min(n - 1, Math.floor(mx / step)));
-            setHoveredSeason(seasonStats[idx] ?? null);
-          }}
-          onMouseLeave={() => setHoveredSeason(null)}
+          aria-label="Season selector"
         >
           <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
-            {/* Season context bars (mean squad value) */}
-            {seasonStats.map((s, idx) => {
+            {/* One cell per season: the whole season row is the selector */}
+            {seasons.map((s, idx) => {
               const isSelected = idx >= startIdx && idx <= endIdx;
-              const barH = Math.max(4, (s.avgValue / maxAvgVal) * (innerHeight - 4));
-              const x = idx * step + Math.max(1, step * 0.12);
-              const w = Math.max(2, step * 0.76);
               return (
-                <rect
-                  key={s.seasonStart}
-                  x={x}
-                  y={innerHeight - barH}
-                  width={w}
-                  height={barH}
-                  rx={2}
-                  fill={isSelected ? '#3b82f6' : '#cbd5e1'}
-                  opacity={isSelected ? 0.85 : 0.55}
-                />
+                <g key={s.seasonStart}>
+                  <rect
+                    x={idx * step + 1}
+                    y={0}
+                    width={Math.max(2, step - 2)}
+                    height={innerHeight}
+                    rx={3}
+                    fill={isSelected ? '#cbd5e1' : '#f1f5f9'}
+                  />
+                  <text
+                    x={idx * step + step / 2}
+                    y={innerHeight / 2}
+                    dy="0.35em"
+                    textAnchor="middle"
+                    className={`timeline-tick ${isSelected ? 'active' : ''}`}
+                  >
+                    {short(s)}
+                  </text>
+                </g>
               );
             })}
 
-            {/* Baseline */}
-            <line
-              x1={0}
-              x2={innerWidth}
-              y1={innerHeight}
-              y2={innerHeight}
-              stroke="#cbd5e1"
-              strokeWidth={1}
-            />
-
-            {/* Season Tick Labels */}
-            {seasonStats.map((s, idx) => {
-              const showTick =
-                idx === 0 ||
-                idx === n - 1 ||
-                (n > 10 ? idx % 4 === 0 && n - 1 - idx >= 2 : idx % 2 === 0);
-              if (!showTick) return null;
-              const cx = idx * step + step / 2;
-              const anchor = idx === 0 ? 'start' : idx === n - 1 ? 'end' : 'middle';
-              const tx = idx === 0 ? 0 : idx === n - 1 ? innerWidth : cx;
-              return (
-                <text
-                  key={`tl-${s.seasonStart}`}
-                  x={tx}
-                  y={innerHeight + 14}
-                  textAnchor={anchor}
-                  className={`timeline-tick ${
-                    idx >= startIdx && idx <= endIdx ? 'active' : ''
-                  }`}
-                >
-                  {s.season}
-                </text>
-              );
-            })}
-
-            {/* D3 BrushX Overlay */}
+            {/* D3 BrushX overlay (click = one season; drag = range in Connected mode) */}
             <g
               ref={brushRef}
               className={`timeline-brush ${allowRange ? 'range-enabled' : 'single-only'}`}

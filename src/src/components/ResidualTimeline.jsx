@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import * as d3 from 'd3';
 import { computeRegressionStats, getClubColor } from '../utils/dataLoader';
 import { residualOf } from '../utils/factors';
+import useElementWidth from '../utils/useElementWidth';
 
 /**
  * Points vs expected over time (group decision 2026-12-07).
@@ -12,10 +13,8 @@ import { residualOf } from '../utils/factors';
  * (no value is imputed). Caveat: points have a ceiling (~100) and squad value does not, so a
  * linear fit tends to place the richest clubs below 0.
  */
-const W = 520;
-const H = 210;
-const M = { top: 12, right: 14, bottom: 26, left: 40 };
-const IW = W - M.left - M.right;
+const H = 260;
+const M = { top: 14, right: 16, bottom: 30, left: 44 };
 const IH = H - M.top - M.bottom;
 
 const fmtPts = (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
@@ -30,6 +29,10 @@ export default function ResidualTimeline({
   onHoverClub,
   onToggleClub,
 }) {
+  // Drawn at the container's real width (1 unit = 1 px), like the scatterplot
+  const [containerRef, W] = useElementWidth(520);
+  const IW = Math.max(200, W - M.left - M.right);
+
   // Residual of every club-season against its own season's fit
   const residualById = useMemo(() => {
     const map = new Map();
@@ -48,7 +51,7 @@ export default function ResidualTimeline({
 
   const x = useMemo(
     () => d3.scalePoint().domain(seasons).range([0, IW]).padding(0.3),
-    [seasons]
+    [seasons, IW]
   );
 
   // Fixed y scale over all clubs and seasons, so lines are comparable when the selection changes
@@ -101,8 +104,10 @@ export default function ResidualTimeline({
 
   if (series.length === 0) {
     return (
-      <div className="factor-empty">
-        Select clubs to see their points above or below expected, season by season.
+      <div className="residual-timeline" ref={containerRef}>
+        <div className="factor-empty">
+          Select clubs to see their points above or below expected, season by season.
+        </div>
       </div>
     );
   }
@@ -119,8 +124,8 @@ export default function ResidualTimeline({
   const step = x.step();
 
   return (
-    <div className="residual-timeline">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Points vs expected per season for the selected clubs" className="radar-svg">
+    <div className="residual-timeline" ref={containerRef}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Points vs expected per season for the selected clubs" className="radar-svg">
         <g transform={`translate(${M.left},${M.top})`}>
           {/* Season(s) shown in the scatterplot */}
           {bandStart != null && bandEnd != null && (
@@ -144,7 +149,7 @@ export default function ResidualTimeline({
             as expected
           </text>
           {seasons.map((s) => (
-            <text key={s} x={x(s)} y={IH + 16} textAnchor="middle" className="factor-tick">
+            <text key={s} x={x(s)} y={IH + 20} textAnchor="middle" className="factor-tick">
               {`${String(s).slice(2)}/${String(s + 1).slice(2)}`}
             </text>
           ))}

@@ -38,7 +38,7 @@ select {
 }
 
 .app-shell {
-  max-width: 1480px;
+  max-width: 1800px;
   margin: 0 auto;
   padding: 20px 24px 32px;
 }
@@ -62,7 +62,7 @@ select {
 
 .header-title-block p {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -71,7 +71,7 @@ select {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 1080px) {
@@ -125,7 +125,7 @@ select {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 550;
   padding: 5px 10px;
   border-radius: 6px;
@@ -134,7 +134,7 @@ select {
 }
 
 .segmented-control.compact button {
-  font-size: 12px;
+  font-size: 13px;
   padding: 4px 8px;
 }
 
@@ -149,7 +149,7 @@ select {
   align-items: baseline;
   gap: 6px;
   margin-left: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -187,7 +187,7 @@ select {
 }
 
 .control-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -211,7 +211,7 @@ select {
 
 .single-season-picker select,
 .range-season-picker select {
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 4px 8px;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
@@ -227,7 +227,7 @@ select {
   height: 27px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1;
 }
 
@@ -237,7 +237,7 @@ select {
 }
 
 .range-sep {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-subtle);
 }
 
@@ -248,7 +248,7 @@ select {
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 8px;
@@ -281,7 +281,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
@@ -293,7 +293,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text-muted);
   cursor: pointer;
@@ -367,7 +367,7 @@ select {
 
 .club-search-input {
   width: 100%;
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 5px 8px 5px 10px;
   border: none;
   background: transparent;
@@ -381,7 +381,7 @@ select {
   background: var(--surface-muted);
   color: var(--text-muted);
   padding: 5px 9px;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -409,7 +409,7 @@ select {
   padding: 6px 10px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-subtle);
 }
@@ -423,7 +423,7 @@ select {
   border: none;
   background: transparent;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   cursor: pointer;
   padding: 1px 4px;
@@ -447,7 +447,7 @@ select {
   gap: 8px;
   padding: 5px 8px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text);
   cursor: pointer;
   user-select: none;
@@ -486,13 +486,13 @@ select {
 
 .club-dropdown-empty {
   padding: 10px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-subtle);
   text-align: center;
 }
 
 .dropdown-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-subtle);
   font-variant-numeric: tabular-nums;
 }
@@ -510,13 +510,13 @@ select {
 }
 
 .pinned-empty-hint {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-subtle);
   white-space: nowrap;
 }
 
 .pinned-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-subtle);
   white-space: nowrap;
@@ -530,7 +530,7 @@ select {
   background: var(--surface);
   border-radius: 999px;
   padding: 3px 9px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
   cursor: pointer;
   color: var(--text);
@@ -557,7 +557,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   margin-left: 6px;
   cursor: pointer;
@@ -567,7 +567,7 @@ select {
   border: none;
   background: transparent;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   padding: 2px 6px;
@@ -661,7 +661,7 @@ select {
 }
 
 .icon-btn.reset-btn {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 550;
 }
 
@@ -671,7 +671,7 @@ select {
 }
 
 .interaction-hint {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-subtle);
 }
 
@@ -700,13 +700,13 @@ select {
 
 .axis text {
   fill: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .axis-label {
   fill: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -750,7 +750,7 @@ select {
   border-radius: 10px;
   padding: 11px 12px;
   box-shadow: var(--shadow-md);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .tooltip-header {
@@ -777,7 +777,7 @@ select {
 }
 
 .tooltip-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: #cbd5e1;
 }
 
@@ -793,7 +793,7 @@ select {
 }
 
 .stat-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #94a3b8;
@@ -802,13 +802,13 @@ select {
 .stat-value {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .stat-delta,
 .stat-muted {
   font-weight: 400;
-  font-size: 11px;
+  font-size: 12px;
   color: #cbd5e1;
 }
 
@@ -816,7 +816,7 @@ select {
   margin-top: 8px;
   padding-top: 6px;
   border-top: 1px solid rgba(148, 163, 184, 0.2);
-  font-size: 10.5px;
+  font-size: 12px;
   color: #94a3b8;
 }
 
@@ -828,7 +828,7 @@ select {
 }
 
 .status-badge {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--teal);
   background: var(--teal-soft);
@@ -863,7 +863,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .radar-placeholder-text span {
@@ -880,7 +880,7 @@ select {
   background: var(--surface);
   color: var(--text-muted);
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   padding: 4px 8px;
   cursor: pointer;
@@ -903,12 +903,12 @@ select {
 }
 
 .kpi-label {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text-subtle);
 }
 
 .kpi-value {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -923,7 +923,7 @@ select {
 .inspector-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .inspector-table th {
@@ -932,7 +932,7 @@ select {
   background: var(--surface-muted);
   text-align: left;
   padding: 7px 9px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
@@ -969,7 +969,7 @@ select {
 }
 
 .table-overflow-note {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-subtle);
   padding: 6px 10px;
   background: var(--bg);
@@ -1008,7 +1008,7 @@ select {
 }
 
 .timeline-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1016,7 +1016,7 @@ select {
 }
 
 .timeline-badge {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   color: var(--accent);
   background: var(--accent-soft);
@@ -1026,7 +1026,7 @@ select {
 }
 
 .timeline-metric-tag {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   background: var(--surface-muted);
   padding: 2px 7px;
@@ -1042,7 +1042,7 @@ select {
 }
 
 .timeline-hint {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-subtle);
 }
 
@@ -1050,7 +1050,7 @@ select {
   border: none;
   background: transparent;
   color: var(--accent);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   padding: 2px 4px;
@@ -1071,7 +1071,7 @@ select {
 }
 
 .timeline-tick {
-  font-size: 10.5px;
+  font-size: 12px;
   fill: var(--text-subtle);
   font-variant-numeric: tabular-nums;
 }
@@ -1110,13 +1110,13 @@ select {
   padding: 4px 12px;
   background: #f8fafc;
   border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
   overflow: hidden;
 }
 
 .legend-inactive-hint {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-subtle);
 }
 
@@ -1176,7 +1176,7 @@ select {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1219,7 +1219,7 @@ select {
   padding: 4px 12px;
   background: #f8fafc;
   border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   overflow: hidden;
@@ -1241,31 +1241,31 @@ select {
 
 .hover-strip-muted {
   color: var(--text-subtle);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .hover-strip-action {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent);
 }
 
 .hover-strip-placeholder {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-subtle);
 }
 
 /* Chart 2: radar */
 .factor-tick {
-  font-size: 9px;
+  font-size: 12px;
   fill: var(--text-muted);
 }
 
 .factor-footnote,
 .factor-empty {
   margin: 8px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -1288,7 +1288,7 @@ select {
 }
 
 .radar-axis-label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   fill: #0f172a;
 }
@@ -1297,7 +1297,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
   margin-top: 8px;
   margin-bottom: 4px;
@@ -1344,10 +1344,33 @@ select {
 
 .timeline-notice {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 13px;
   color: #92400e;
   background: #fffbeb;
   border: 1px solid #fde68a;
   border-radius: 8px;
   padding: 6px 12px;
+}
+
+/* Right panel fills the height of the scatterplot panel */
+.linked-panel > .panel-card {
+  flex: 1;
+}
+
+/* Season selector */
+.timeline-selected {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.timeline-brush .selection {
+  fill: rgba(15, 23, 42, 0.06);
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.timeline-brush .handle {
+  fill: var(--text-muted);
+  opacity: 0.7;
 }

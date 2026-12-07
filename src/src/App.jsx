@@ -375,11 +375,6 @@ export default function App() {
             onRangeChange={handleTimelineRangeChange}
           />
 
-          {connectedMode && rangeStart === rangeEnd && (
-            <div className="timeline-notice">
-              Drag the timeline handles above to connect multiple seasons.
-            </div>
-          )}
         </section>
 
         {/* RIGHT PANEL: Linked Inspector + Chart 2 Placeholder */}

@@ -38,6 +38,8 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
   - Caveat to state: points have a ceiling (~100) and squad value does not, so a linear fit places the richest clubs below 0 (Real Madrid mean −5.3, below in 8 of 11 seasons). Partly an artefact of the linear model, not only under-performance.
   - Also checked: R² of the per-season fit ranges 0.62 (2024/25) to 0.84 (2020/21) with no trend; the relation is strong every season.
 
+- **Season selector without data bars** (group, 2026-12-07): the bars of mean squad value in M€ were removed. They did not match the share-of-league x axis, were hard to read, and a selector does not need to encode data. It is now one labelled cell per season (click = one season; Connected mode: drag = range).
+- **Layout and type** (group, 2026-12-07): controls stay in the scatterplot panel; the right panel stretches to the same height. Every chart is drawn at its real pixel size (no viewBox scaling), so text has the same size in all charts and grows with browser zoom. Type scale reduced from 13 sizes to 12 / 13 / 17 px (plus the page title).
 ## Open
 | Topic | Options / notes | Owner | Deadline |
 |---|---|---|---|
@@ -62,3 +64,4 @@ Keep **decided** and **open** strictly separate. Add a date and who decided when
 - 2026-12-01: x axis fixed to share of league (M€ toggle and Mean X removed); controls normalised (Connected mode = switch, Mean points and Trend line = checkboxes); radar coloured by club with transparent fills, no above/below information.
 - 2026-12-07: Points-vs-expected-over-time chart added under the radar (branch `feat/residual-timeline`).
 - 2026-12-07: Right panel switches with Connected mode: radar (one season) or points vs expected over time (several seasons).
+- 2026-12-07: Season selector without bars; charts drawn at real size; type scale 12/13/17 px; panels aligned.

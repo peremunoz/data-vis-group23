@@ -4,6 +4,7 @@ import { RADAR_FACTORS as FACTORS } from '../utils/factors';
 import { formatMillions, formatPercent } from '../utils/valueModes';
 import { getClubColor } from '../utils/dataLoader';
 import ClubCrest from './ClubCrest';
+import useElementWidth from '../utils/useElementWidth';
 
 /**
  * Chart 2, radar (group decisions 2026-12-01). Axes = RADAR_FACTORS (utils/factors.js).
@@ -18,11 +19,7 @@ import ClubCrest from './ClubCrest';
  * straight grid lines, transparent fills. Area and shape depend on axis order, and radars are
  * best suited for comparing a small number of items.
  */
-const W = 520;
-const H = 390;
-const CX = W / 2;
-const CY = 200;
-const R = 125;
+const LABEL_ROOM = 118; // px left/right of the radar for axis labels
 const RINGS = [0.25, 0.5, 0.75, 1];
 const MANY = 8; // above this, lighter fills so overlaps stay readable
 
@@ -39,6 +36,13 @@ export default function FactorRadar({
   onHoverClub,
   onToggleClub,
 }) {
+  // Drawn at the container's real width (1 unit = 1 px), like the scatterplot
+  const [containerRef, W] = useElementWidth(520);
+  const H = Math.round(Math.max(320, Math.min(460, W * 0.78)));
+  const CX = W / 2;
+  const CY = H / 2 + 4;
+  const R = Math.max(70, Math.min(W / 2 - LABEL_ROOM, H / 2 - 52));
+
   const rScales = useMemo(() => {
     const scales = {};
     for (const f of FACTORS) {
@@ -46,7 +50,7 @@ export default function FactorRadar({
       scales[f.key] = d3.scaleLinear().domain(d3.extent(values)).range([0, R]).nice();
     }
     return scales;
-  }, [allData]);
+  }, [allData, R]);
 
   const view = useMemo(() => {
     let selected;
@@ -89,7 +93,11 @@ export default function FactorRadar({
         'Select clubs in the scatterplot (click, search or lasso) or hover one. Tip: a vertical strip compares clubs of similar squad value.',
       'no-factors': 'None of the selected club-seasons has all five factors.',
     };
-    return <div className="factor-empty">{messages[view.state]}</div>;
+    return (
+      <div className="radar-view" ref={containerRef}>
+        <div className="factor-empty">{messages[view.state]}</div>
+      </div>
+    );
   }
 
   const angle = (i) => (Math.PI * 2 * i) / FACTORS.length - Math.PI / 2;
@@ -104,8 +112,8 @@ export default function FactorRadar({
   const drawOrder = [...view.series].sort((a, b) => Number(isEmph(a)) - Number(isEmph(b)));
 
   return (
-    <div className="radar-view">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar of the selected clubs over five factors" className="radar-svg">
+    <div className="radar-view" ref={containerRef}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Radar of the selected clubs over five factors" className="radar-svg">
         {RINGS.map((t) => (
           <polygon
             key={t}
@@ -127,11 +135,11 @@ export default function FactorRadar({
                 {f.label}
               </text>
               {f.sublabel && (
-                <text x={lx} y={ly + 11} textAnchor={anchor} dy="0.32em" className="factor-tick">
+                <text x={lx} y={ly + 15} textAnchor={anchor} dy="0.32em" className="factor-tick">
                   {f.sublabel}
                 </text>
               )}
-              <text x={lx} y={ly + (f.sublabel ? 22 : 12)} textAnchor={anchor} dy="0.32em" className="factor-tick">
+              <text x={lx} y={ly + (f.sublabel ? 30 : 15)} textAnchor={anchor} dy="0.32em" className="factor-tick">
                 {`${f.format(min)} (centre) – ${f.format(max)}`}
               </text>
             </g>
