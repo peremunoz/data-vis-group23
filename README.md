@@ -12,14 +12,6 @@ Interactive visualization of how squad market value (M€) relates to league poi
 
 What is decided and what is still open: `docs/decisions.md`.
 
-## Team
-| Name | Role |
-|---|---|
-| | |
-| | |
-| | |
-| | |
-
 ## Structure
 ```
 docs/              brief, decisions, design, data
@@ -32,6 +24,3 @@ report/            LaTeX report
 
 ## Conventions
 - Everything in the repo in English.
-
-## Setup
-TBD once the tech stack is chosen.
