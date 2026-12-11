@@ -6,7 +6,8 @@
 % same numbers as v1 (style set in aureport.cls; order fixed by \nocite below) and clickable.
 % Version 2 (2026-12-11): text and figures describe the final app (points-vs-expected chart,
 % season selector, league-wide trend line, ColorBrewer club colours); Limitations rewritten.
-% The AI declaration is handed in as a separate PDF (appendix/GAI_declaration_group23.pdf).
+% The AI declaration is appended after the bibliography: replace appendix/GAI_declaration_group23.pdf
+% with the final version (same file name) and recompile.
 %
 % Compiler: XeLaTeX (Prism/Overleaf: Menu -> Compiler -> XeLaTeX). Bibliography: biber.
 % Locally: latexmk   (latexmkrc in this folder sets xelatex + biber).
@@ -15,6 +16,8 @@
 
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
+% Appends the AI declaration PDF after the bibliography
+\usepackage{pdfpages}
 % Centred figure with its caption below:
 % \bigfig[placement, default H]{image width as fraction of line}{file}{caption}{label}
 \newcommand{\bigfig}[5][H]{%
@@ -215,5 +218,8 @@ Transfermarkt records squad values at the end of each season, so a strong season
 We worked jointly throughout the project, including framing the problem and choosing the views and factors. Within that shared work, Álvaro González Gamella focused on preprocessing both datasets and documenting their provenance. Pere Muñoz Figuerol focused on the React/D3 application, club crests and radar annotations. Pau Viñas Francisco focused on the factor prototypes, the relative-value axis, trails and linked selection. Faysal Badaoui Mahdad helped shape the analytical questions and decide how the views would support them.
 
 \printbibliography[title=Bibliography]
+
+% Appendix: GAI declaration (does not count towards the page limit)
+\includepdf[pages=-]{appendix/GAI_declaration_group23.pdf}
 
 \end{document}
