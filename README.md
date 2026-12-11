@@ -1,26 +1,37 @@
 # Squad value vs league points
 
-Interactive visualization of how squad market value (M€) relates to league points in national football leagues. Data Visualization course project, Aarhus University, Fall 2026.
+Interactive visualization of how squad market value relates to league points in LaLiga (2015/16–2025/26; 220 club-seasons across 31 clubs).
 
-## Deliverables
-- Interactive visualization (static charts do not pass).
-- Report (PDF, max 6 pages) and video (max 5 min), due **11 Dec 2026**.
-
-## Charts
-- **Chart 1:** scatterplot, x = squad value, y = points. Season filter and optional connected mode joining a club's seasons.
-- **Chart 2:** radar charts with extra variables (TBD) as factors that may help explain Chart 1.
-
-What is decided and what is still open: `docs/decisions.md`.
+## Views
+- **Chart 1 (Scatterplot):** x = share of total LaLiga squad market value in that season (%), y = league points. Includes season selection, Connected mode for multi-season club trajectories, zoom/pan with minimap, excentric hover labels, optional league-wide trend line and mean-points reference line, and club selection via click, search, or lasso.
+- **Chart 2 (Factor Radar):** five-axis comparison of selected clubs on squad continuity, top-3 value concentration, player availability, goals minus xG per match, and xGA minus goals conceded per match.
+- **Points vs Expected Over Time:** residual line chart tracking each selected club's points above or below the season's trend-line prediction across all seasons from 2015/16 to 2025/26.
 
 ## Structure
 ```
-docs/              brief, decisions, design, data
-data/raw           original data (never edited)
-data/processed     cleaned data (produced by scripts)
-src/               the visualization
-notebooks/         exploration
-report/            LaTeX report
+data/
+  raw/               downloaded external inputs (gitignored; reproduced by scripts)
+  processed/         cleaned CSV datasets used by the application
+docs/                data provenance, design specification, and decisions log
+notebooks/           data preparation scripts
+report/              LaTeX report and figures
+src/                 React + D3 + Vite application
 ```
 
-## Conventions
-- Everything in the repo in English.
+## Running the application
+```bash
+cd src
+npm install
+npm run dev
+```
+
+To build for production:
+```bash
+cd src
+npm run build
+```
+
+## Documentation
+- Data sources and provenance: [`docs/data.md`](docs/data.md)
+- Design specification: [`docs/design.md`](docs/design.md)
+- Design decisions log: [`docs/decisions.md`](docs/decisions.md)

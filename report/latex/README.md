@@ -1,6 +1,6 @@
 # Report (LaTeX)
 
-The report on the course template (`aureport.cls`).
+The report on the AU course LaTeX template (`aureport.cls`).
 
 - `main.tex` — the report. Version 1 is the text of the ReportLab PDF in `../v1-reportlab/`, moved
   unchanged, with numbered, clickable citations `[1]`-`[12]` as in v1 (style set in `aureport.cls`,
