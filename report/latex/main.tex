@@ -5,8 +5,8 @@
 % unchanged onto the course template (aureport.cls). Citations are numbered [1]-[12] with the
 % same numbers as v1 (style set in aureport.cls; order fixed by \nocite below) and clickable.
 % Version 2 (2026-12-11): text and figures describe the final app (points-vs-expected chart,
-% season selector, league-wide trend line, ColorBrewer club colours); Limitations rewritten;
-% AI declaration appended after the bibliography (appendix/GAI_declaration_group23.pdf).
+% season selector, league-wide trend line, ColorBrewer club colours); Limitations rewritten.
+% The AI declaration is handed in as a separate PDF (appendix/GAI_declaration_group23.pdf).
 %
 % Compiler: XeLaTeX (Prism/Overleaf: Menu -> Compiler -> XeLaTeX). Bibliography: biber.
 % Locally: latexmk   (latexmkrc in this folder sets xelatex + biber).
@@ -15,8 +15,14 @@
 
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
-% AI declaration (AU form) appended as PDF pages after the bibliography
-\usepackage{pdfpages}
+% Centred figure with its caption below:
+% \bigfig[placement, default H]{image width as fraction of line}{file}{caption}{label}
+\newcommand{\bigfig}[5][H]{%
+  \begin{figure}[#1]
+    \centering
+    \includegraphics[width=#2\linewidth]{#3}
+    \caption{#4}\label{#5}
+  \end{figure}}
 
 % Clickable citations, cross-references and URLs, shown in AU blue (the class hides links)
 \hypersetup{colorlinks=true, citecolor=aublue, linkcolor=aublue, urlcolor=aublue}
@@ -75,7 +81,7 @@ The LaLiga table tells us how many points each club earned and where it finished
 
 The scatterplot compares each club-season's share of total LaLiga squad value with its league points. The fitted line gives a descriptive benchmark for spotting clubs that earned more or fewer points than the league-wide relationship suggests at their value share. In Connected mode, readers can follow a club across seasons and see how its relative squad value and points changed together. Expressing squad value as a share of the league total makes those changes easier to interpret over the years as valuations rise across LaLiga. A move to the right shows that a club accounts for a larger share of the league's total squad value.
 
-The radar chart lets readers investigate cases they find in the scatterplot, such as a modestly valued squad that earned many points or an expensive squad that earned relatively few. Readers can compare two or three clubs on squad continuity from the previous season, how often their players were available, and how much of each squad's value was concentrated in its three most valuable players. The two remaining axes show how each team performed in attack and defence by comparing the goals it scored and conceded with the expected goals from the chances it created and allowed. These comparisons suggest differences worth investigating; they do not show what caused a result. A line chart below the radar follows each selected club's points relative to the fitted line, season by season, so readers can see whether a club keeps beating or missing the benchmark or had one exceptional season.
+The radar chart lets readers investigate cases they find in the scatterplot, such as a modestly valued squad that earned many points or an expensive squad that earned relatively few. Readers can compare two or three clubs on squad continuity from the previous season, how often their players were available, and how much of each squad's value was concentrated in its three most valuable players. The two remaining axes show how each team performed in attack and defence by comparing the goals it scored and conceded with the expected goals from the chances it created and allowed. These comparisons point to differences worth investigating, but they do not show what caused a result. A line chart below the radar shows how far each selected club finished above or below the fitted line in every season. Readers can see whether a club regularly earned more points than expected or had a single exceptional season.
 
 % =====================================================================
 \section{Related work}
@@ -123,7 +129,7 @@ The dataset covers 220 club-seasons from 2015/16 to 2025/26, with 20 teams per s
 \end{table}
 
 \subsection{Task abstraction}
-We describe tasks with Andrienko and Andrienko's framework from Lecture 05, slides 24-28 \parencite{schulz2026, andrienko2006}, the task framework taught in the course; the table pairs each task type with the reader's question behind it and the interaction that supports it. In the scatterplot, \emph{relation-seeking} helps find clubs with unusually high or low points for their value share, and \emph{lookup} retrieves a club-season's values. The radar supports \emph{elementary comparison} between selected clubs. Tracing a club's trajectory across seasons is a \emph{synoptic lookup}. Shneiderman's overview-to-detail approach guides the interaction sequence \parencite{shneiderman1996}.
+We draw on Andrienko and Andrienko's task framework from Lecture 05, slides 24-28 \parencite{schulz2026, andrienko2006}. The table links each task type to a reader's question and to the interaction that supports it. In the scatterplot, \emph{relation-seeking} helps find clubs with unusually high or low points for their value share, and \emph{lookup} retrieves a club-season's values. The radar supports \emph{elementary comparison} between selected clubs. Tracing a club's trajectory across seasons is a \emph{synoptic lookup}. Shneiderman's overview-to-detail approach guides the interaction sequence \parencite{shneiderman1996}.
 
 \begin{table}[H]
   \small
@@ -135,7 +141,7 @@ We describe tasks with Andrienko and Andrienko's framework from Lecture 05, slid
     Which club is that, and what were its value share and points? & Lookup. Retrieve identity and values for a club-season. & Hover over the crest in Chart 1 to read its exact values. \\
     What differed between clubs with similar value shares and different points totals? & Comparison. Compare factors for two or three selected club-seasons. & Select the clubs in Chart 1 and compare their values along each spoke in Chart 2. \\
     How did a club's value share and points change across seasons? & Comparison over time. Compare pairs of values for the same club across seasons. & Select the club, enable Connected mode and choose a timeline range in Chart 1. \\
-    Does a club keep earning more or fewer points than its value share suggests? & Synoptic comparison. Compare a club's deviation from the benchmark over the whole period. & Select the club and read its line in the points-vs-expected chart below the radar. \\
+    Does a club earn more or fewer points than expected season after season? & Synoptic comparison. Compare a club's difference from the benchmark across all seasons. & Select the club and follow its line in the points-vs-expected chart in Chart 2. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -143,43 +149,30 @@ We describe tasks with Andrienko and Andrienko's framework from Lecture 05, slid
 % =====================================================================
 \section{The solution}
 % =====================================================================
-The dashboard is a web application built with React and JavaScript. We use D3 for the charts and interactions and Vite to run and build the application \parencite{group23}. The dashboard links three views through a shared club selection and season range: the scatterplot (Chart 1) and, in the right panel (Chart 2), the radar chart and the points-vs-expected chart. Readers identify interesting cases in the overview and then examine their profiles and their history.
+The dashboard is a web application built with React and JavaScript. We use D3 for the charts and interactions and Vite to run and build the application \parencite{group23}. The dashboard links three views through a shared club selection and season range. The scatterplot (Chart 1) gives the overview. The right panel (Chart 2) contains the radar chart and the points-vs-expected chart, where readers can examine the profiles and history of the clubs they select.
 
 \subsection{The season scatterplot}
 Each club-season is plotted by its share of total LaLiga squad value and the league points it earned. Both axes use linear scales, so readers can judge differences in value share horizontally and differences in points vertically \parencite{schulz2026, cleveland1984}. An early sketch represented squad value through bubble area, which made it harder to judge how close two clubs were in value \parencite{group23}. The default axis limits stay fixed when the season changes, giving readers a consistent reference.
 
 Club crests identify the teams. Zoom and pan help readers explore crowded areas, and the minimap shows where they are within the full plot. When readers hover over a cluster, excentric labels appear beside it, and thin lines connect each label to its club crest. The layout looks for open space to place the labels and reduce the chance of covering nearby clubs \parencite{group23}.
 
-A season selector below the plot shows the latest season by default; in Connected mode, readers drag across it to choose a range. A subtle dashed trend line shows the least-squares fit of points on value share. It is always fitted to all clubs of the visible seasons, also when \emph{Show only selected} hides the other crests, because a line through two or three selected clubs would not be a league-wide benchmark. Hovering a crest shows the club's points and how far they lie above or below the line (\emph{vs expected}). The optional mean-points line uses the same clubs.
+The season selector below the plot shows the latest season by default. In Connected mode, readers can drag across it to choose a range of seasons. A subtle dashed trend line shows the fitted points total for a given squad-value share. We fit it to all clubs in the visible seasons, even when \emph{Show only selected} hides the other crests, so that it remains a league-wide benchmark. Readers can use it to identify clubs that earned more or fewer points than the benchmark suggests. Hovering over a crest shows the club's points and their difference from the fitted line. The optional mean-points line shows the average points total for the same clubs.
 
 \subsection{The linked radar chart}
-Readers can select clubs by clicking their crests, using the club search, or drawing a lasso in the scatterplot. All three methods update the same selection, and the radar chart displays the selected clubs' profiles. Readers can then compare two or three clubs with similar squad-value shares but different points totals, or choose clubs from different parts of the scatterplot. Each selected club keeps one colour in every view: the ring around its crest, its trail, its radar outline and its line in the points-vs-expected chart. The colours come from a ColorBrewer qualitative palette \parencite{schulz2026}. Distinctness comes first: each club gets the free colour closest to its kit, so two clubs with red kits never share red. The radar legend adds club, season, points and value.
+Readers can select clubs by clicking their crests, using the club search, or drawing a lasso in the scatterplot. All three methods update the same selection, and the radar chart displays the selected clubs' profiles. Readers can then compare two or three clubs with similar squad-value shares but different points totals, or choose clubs from different parts of the scatterplot. Each selected club keeps the same colour in every view, from the ring around its crest and its trail to its radar outline and its line in the points-vs-expected chart. The colours come from a ColorBrewer qualitative palette \parencite{schulz2026}. We give each club the available colour closest to its kit, but two selected clubs never share a colour, even if both play in red. The radar legend helps readers match each profile to its club and season \parencite{group23, schulz2026}.
 
 The radar uses a fixed linear scale for each spoke, derived from the full dataset and rounded for display. Comparing two profiles along a spoke gives a stable reference as the selection changes. Transparent fills and hover emphasis help distinguish overlapping outlines, and hovering a vertex reveals its value. This design makes a handful of five-variable profiles easy to scan, the setting in which the multivariate lecture treats radar overlays as useful \parencite{schulz2026}. Read each spoke in its own units. For example, two €150m squads can differ in concentration if their top three account for 50\% and 25\%, respectively.
 
 \subsection{Points versus expected over time}
-Below the radar, a line chart shows each selected club's points minus the points that season's trend line predicts for its value share, for every season from 2015/16 to 2025/26. The zero line means ``as expected''. For one season, the scatterplot already shows this as the vertical distance to the line; the line chart puts the seasons side by side, so a club that stays above the benchmark can be told apart from one with a single exceptional season. It follows the lecturer's suggestion to look at residuals over time. The vertical scale is fixed over all clubs and seasons, so lines stay comparable when the selection changes. The seasons shown in the scatterplot are shaded, and seasons outside LaLiga are bridged with a dashed segment, as in Connected mode; no value is imputed.
+Below the radar, a line chart shows the difference between each selected club's points and the points predicted by the fitted line for that season. The chart covers every season from 2015/16 to 2025/26, and the zero line marks the expected total. The scatterplot shows this difference for one season as the vertical distance from the line. The line chart places the seasons side by side, so readers can tell whether a club stayed above the benchmark over several seasons or had one exceptional season. This view follows the lecturer's suggestion to examine residuals over time. The vertical scale stays fixed for all clubs and seasons, so the lines remain comparable as the selection changes. Shading marks the seasons shown in the scatterplot, and dashed segments bridge seasons outside LaLiga, as in Connected mode.
 
 \subsection{Similar valuations, 13 points apart}
 Open the default 2025/26 view, leave the trend line on and keep \emph{Show only selected} off to retain the league-wide fit. Celta de Vigo and Girona FC have nearly the same horizontal position, at 3.50\% and 3.35\% of league squad value. Select both clubs by crest or search to bring their profiles into the radar. Celta lies above the fitted line and Girona below it.
 
-\begin{figure}[H]
-  \centering
-  \begin{minipage}[t]{0.53\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig2-scatter-2025-26.jpg}
-    \caption{The 2025/26 scatterplot with Celta (blue ring, above the line) and Girona (red ring, below it) selected. The other 18 clubs remain in the fit and are muted.}
-    \label{fig:scatter}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.44\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig1-radar-celta-girona.jpg}
-    \caption{Radar for the same two club-seasons. The legend links club, season, points and value to each profile.}
-    \label{fig:radar}
-  \end{minipage}
-\end{figure}
+\bigfig{0.8}{figures/fig2-scatter-2025-26.jpg}{The 2025/26 scatterplot with Celta (upper crest, blue ring) and Girona (lower crest, red ring) selected. The other 18 clubs remain in the fit and are visually muted.}{fig:scatter}
+\bigfig{0.7}{figures/fig1-radar-celta-girona.jpg}{Radar for Celta (blue) and Girona (red) in 2025/26. The legend links club, season, points and valuation to the profiles. The worked example gives the values used in the comparison.}{fig:radar}
 
-\begin{table}[H]
+\begin{table}[tbp]
   \small
   \begin{tabularx}{\linewidth}{@{}Y L{3.2cm} L{3.2cm}@{}}
     \toprule
@@ -194,40 +187,27 @@ Open the default 2025/26 view, leave the trend line on and keep \emph{Show only 
     xGA minus goals conceded per match & +0.220 & +0.285 \\
     \bottomrule
   \end{tabularx}
+  \par\smallskip
+  {\footnotesize Values are calculated from the bundled data. Differences from fit are observed points minus fitted points from a least-squares fit over all 20 teams in 2025/26.\par}
 \end{table}
-{\footnotesize Values are calculated from the bundled data. Differences from fit are observed points minus fitted points from a least-squares fit over all 20 teams in 2025/26.\par}
 
 Players who had also played for the club the previous season accounted for about 71\% of Celta's league minutes, compared with 51\% for Girona. Celta's players missed 3.37\% of their eligible league matchdays through injury, compared with 15.75\% for Girona's players. Celta scored close to its xG, while Girona scored about 0.35 fewer goals per match than expected. Girona had a higher top-three value share and conceded fewer goals relative to xGA. For two clubs with nearly identical shares of LaLiga squad value, the radar chart helps make sense of the 13-point gap. Celta's greater continuity from the previous season, higher player availability, and scoring closer to its expected goals are three differences worth investigating.
 
 \subsection{Following Girona across seasons}
 Keep Girona selected and turn on Connected mode to see how its share of squad value and league points moved together over time. Horizontal movement indicates a change in relative valuation. Vertical movement shows a change in points. The timeline below the scatterplot lets readers choose the range of seasons to display in Connected mode. Trails appear for selected or hovered clubs. Colour progression and an arrow show the direction from earlier to later seasons, making the final season easier to identify. Dashed segments bridge seasons outside LaLiga \parencite{group23, schulz2026, haroz2016}.
 
-The points-vs-expected chart summarises the same history against the benchmark. Girona earned 6.7 points more than the fitted line predicted in 2017/18 and 28.4 more in 2023/24, the largest deviation among the 220 club-seasons, but 5.6 and 7.3 points fewer in the two seasons that followed. Its average of +3.2 points over six seasons hides that swing, which is why the chart shows every season rather than a single summary value.
+\bigfig{0.8}{figures/fig3-girona-trajectory.jpg}{Girona's zoomed trajectory, isolated to show the gap between 2018/19 and 2022/23. In 2023/24, Girona reached 81 points with 5.29\% of league value. In 2024/25, it fell to 41 points and 2.67\%. It stayed on 41 points in 2025/26 even as its share rose to 3.35\%.}{fig:girona}
 
-\begin{figure}[H]
-  \centering
-  \begin{minipage}[t]{0.49\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig3-girona-trajectory.jpg}
-    \caption{Girona's zoomed trajectory, isolated, with a dashed bridge over 2019/20--2021/22. 2023/24: 81 points with 5.29\% of league value. 2024/25: 41 points and 2.67\%. 2025/26: still 41 points with 3.35\%.}
-    \label{fig:girona}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.49\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig4-girona-points-vs-expected.jpg}
-    \caption{Girona's points minus the points expected from each season's trend line. The shaded column is the season shown in the scatterplot.}
-    \label{fig:residual}
-  \end{minipage}
-\end{figure}
+The points-vs-expected chart shows the same seasons relative to the fitted line. Girona earned 6.7 more points than expected in 2017/18 and 28.4 more in 2023/24, the largest difference among all 220 club-seasons. In the following two seasons, it earned 5.6 and 7.3 fewer points than expected. Across its six LaLiga seasons, Girona averaged 3.2 points above the line, a figure that does not reveal how much its results varied from one season to the next.
 
-\section{Limitations}
-\textbf{Data.} Transfermarkt values are recorded at the end of each season, so they partly reflect the season they are meant to explain: players who do well gain value. Some players have no recorded value (448 players over 128 of the 220 club-seasons), which understates those squads. The radar measures combine community datasets with different coverage; for 2025/26, the xG of Villarreal and Real Oviedo comes from a different source than the other clubs.
+\bigfig[tbp]{0.72}{figures/fig4-girona-points-vs-expected.jpg}{Girona's points minus its expected points in each season. The shaded column marks the season shown in the scatterplot.}{fig:residual}
 
-\textbf{The benchmark is a model.} The trend line is a straight line fitted per season. Points have a ceiling of about 100, but value share does not, so the richest clubs tend to fall below the line: Real Madrid is below it in 9 of 11 seasons. A fit on the logarithm of value share explains the points about as well (mean $R^2$ 0.74 for both), yet places Real Madrid and Barcelona above expectation on average and Athletic Club below it. Atlético de Madrid and Real Betis stay above the line under both fits, and Valladolid below. ``Above the line'' is therefore partly a property of the chosen model, and we read it as such.
+\subsection{Limitations}
+The radar chart is designed for comparisons between two or three clubs, such as teams with similar squad-value shares that earned different points totals. Once more than about four or five profiles are displayed, the lines and shaded areas overlap, making it harder to follow each club across the five axes. In the connected scatterplot, we recommend showing one or two clubs at a time to keep their trajectories easy to follow.
 
-\textbf{Association, not cause.} Neither view shows why a club earned its points. Squad value and points are correlated, and the radar axes describe how a team got its results, for example by scoring above its xG, not what caused them.
+The fitted line is a descriptive benchmark rather than a prediction. Points have an upper limit of about 100, but value share does not, so the most valuable squads tend to fall below a straight line. Real Madrid lies below it in 9 of 11 seasons. A fit on the logarithm of value share describes the points about as well, but it places Real Madrid and Barcelona above the line on average. Atlético de Madrid and Real Betis stay above the line with both fits, which makes them more reliable examples than clubs that only lie slightly above or below it.
 
-\textbf{Scale and clutter.} The radar is readable for two or three clubs; the lasso has no limit, and with more than four or five profiles the outlines overlap. A radar's shape and area also depend on the order of its axes, so we compare values along each spoke rather than areas. In dense parts of the scatterplot, crests overlap: 116 of the 220 club-seasons lie below 3\% of league value. Zoom, the minimap and excentric labels reduce the problem but do not remove it, and Connected mode works best with one or two clubs.
+Transfermarkt records squad values at the end of each season, so a strong season can raise the values used to explain it. Some players have no recorded value, and the radar measures combine sources with different coverage. Neither chart shows why a club earned its points. The scatterplot shows how squad value and points are related, and the radar axes describe how a team got its results rather than what caused them.
 
 % =====================================================================
 \section{Group contributions}
@@ -235,8 +215,5 @@ The points-vs-expected chart summarises the same history against the benchmark. 
 We worked jointly throughout the project, including framing the problem and choosing the views and factors. Within that shared work, Álvaro González Gamella focused on preprocessing both datasets and documenting their provenance. Pere Muñoz Figuerol focused on the React/D3 application, club crests and radar annotations. Pau Viñas Francisco focused on the factor prototypes, the relative-value axis, trails and linked selection. Faysal Badaoui Mahdad helped shape the analytical questions and decide how the views would support them.
 
 \printbibliography[title=Bibliography]
-
-% Appendix: AI declaration (AU form, filled in by the group)
-\includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{appendix/GAI_declaration_group23.pdf}
 
 \end{document}
