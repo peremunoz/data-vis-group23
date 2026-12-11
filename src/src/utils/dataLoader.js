@@ -1,5 +1,57 @@
 import { csvParse } from 'd3';
 import rawCsv from '../../../data/processed/chart1_dataset.csv?raw';
+import rawFactorsCsv from '../../../data/processed/radar_laliga_conjunto_2015-16_a_2025-26.csv?raw';
+import rawXgFallbackCsv from '../../../data/processed/chart2_factors.csv?raw';
+
+/** Parses a numeric CSV cell; empty cells (no reliable value in the source) become null. */
+function numOrNull(value) {
+  if (value == null || String(value).trim() === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * xG fallback (group decision 2026-12-01): Alvaro's file leaves goals - xG and xGA - goals
+ * conceded empty for Villarreal and Real Oviedo 2025/26 (one match between them flagged as
+ * unreliable in his 2025/26 xG source). For empty xG cells we use chart2_factors.csv, built from
+ * juanrules7/laliga-intelligence (also Understat); both sources give identical values for the
+ * other 158 club-seasons they share. See docs/data.md.
+ */
+function loadXgFallback() {
+  const map = new Map();
+  for (const row of csvParse(rawXgFallbackCsv)) {
+    map.set(`${String(row.club_id).trim()}-${Number(row.season_start)}`, {
+      goalsMinusXg: numOrNull(row.goals_minus_xg_pm),
+      xgaMinusGa: numOrNull(row.xga_minus_ga_pm),
+    });
+  }
+  return map;
+}
+
+/**
+ * Chart 2 radar factors per club-season from Alvaro's combined dataset
+ * (radar_laliga_conjunto_2015-16_a_2025-26.csv, LaLiga 2015/16-2025/26; sources in docs/data.md).
+ * Keyed by `${clubId}-${seasonStart}`.
+ */
+function loadFactors() {
+  const xgFallback = loadXgFallback();
+  const map = new Map();
+  for (const row of csvParse(rawFactorsCsv)) {
+    const key = `${String(row.club_id).trim()}-${Number(row.season_start)}`;
+    const fallback = xgFallback.get(key);
+    const goalsMinusXg = numOrNull(row.goals_minus_xg_per_match) ?? fallback?.goalsMinusXg ?? null;
+    const xgaMinusGa = numOrNull(row.xga_minus_goals_conceded_per_match) ?? fallback?.xgaMinusGa ?? null;
+    map.set(key, {
+      continuity: numOrNull(row.continuity_pct),
+      valueConcentration: numOrNull(row.top3_value_share_pct),
+      // 100 - % of player-matchdays missed through injury: outward on the radar = fewer injuries
+      availability: numOrNull(row.injury_missed_pct) == null ? null : 100 - numOrNull(row.injury_missed_pct),
+      goalsMinusXg,
+      xgaMinusGa,
+    });
+  }
+  return map;
+}
 
 /**
  * Validates that an external URL uses HTTPS before rendering it as a link.
@@ -15,10 +67,17 @@ export function sanitizeHttpsUrl(url) {
 }
 
 /**
- * Parses and validates rows from chart1_dataset.csv.
+ * First season shown in the app (group decision 2026-12-01): Alvaro's radar dataset, with all
+ * five factors, starts in 2015/16. chart1_dataset.csv still covers 2005/06-2025/26.
+ */
+export const FIRST_SEASON = 2015;
+
+/**
+ * Parses and validates rows from chart1_dataset.csv (from FIRST_SEASON on).
  */
 export function loadChart1Data() {
   const parsed = csvParse(rawCsv);
+  const factorsById = loadFactors();
   const rows = [];
 
   for (const row of parsed) {
@@ -38,7 +97,8 @@ export function loadChart1Data() {
       !season ||
       !Number.isFinite(seasonStart) ||
       !Number.isFinite(squadValue) ||
-      !Number.isFinite(points)
+      !Number.isFinite(points) ||
+      seasonStart < FIRST_SEASON
     ) {
       continue;
     }
@@ -57,6 +117,7 @@ export function loadChart1Data() {
       pointsPerMillion: squadValue > 0 ? points / squadValue : null,
       squadSourceUrl: sanitizeHttpsUrl(row.squad_source_url),
       pointsSourceUrl: sanitizeHttpsUrl(row.points_source_url),
+      factors: factorsById.get(`${clubId}-${seasonStart}`) ?? null,
     });
   }
 

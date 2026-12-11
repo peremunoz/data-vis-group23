@@ -6,6 +6,8 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 *.log
+# Large raw downloads, re-created by notebooks/build_chart2_factors.py
+data/raw/dcaribou/
 # LaTeX build files
 report/*.aux
 report/*.log
@@ -13,3 +15,6 @@ report/*.out
 report/*.synctex.gz
 report/*.bbl
 report/*.blg
+# Third-party downloads without a formal licence, re-created by notebooks/build_chart2_factors.py
+data/raw/injuries/
+data/raw/xg/

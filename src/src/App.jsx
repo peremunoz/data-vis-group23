@@ -5,10 +5,10 @@ import LinkedPanel from './components/LinkedPanel';
 import ClubCrest from './components/ClubCrest';
 import {
   computeRegressionStats,
-  getClubStyle,
   loadChart1Data,
 } from './utils/dataLoader';
 import { DEFAULT_VALUE_MODE, VALUE_MODES } from './utils/valueModes';
+import { selectionColorMap } from './utils/selectionColors';
 
 export default function App() {
   const { rows, seasons, clubs } = useMemo(() => loadChart1Data(), []);
@@ -19,16 +19,16 @@ export default function App() {
   const [rangeStart, setRangeStart] = useState(maxSeasonStart);
   const [rangeEnd, setRangeEnd] = useState(maxSeasonStart);
 
-  const [valueMode, setValueMode] = useState(DEFAULT_VALUE_MODE);
+  // x axis = share of league total squad value (group decision 2026-12-01: absolute M€ option removed)
+  const valueMode = DEFAULT_VALUE_MODE;
   const [connectedMode, setConnectedMode] = useState(false);
   const [onlySelectedClubs, setOnlySelectedClubs] = useState(false);
   const [selectedClubIds, setSelectedClubIds] = useState([]);
   const [hoveredClubId, setHoveredClubId] = useState(null);
   const [brushedIds, setBrushedIds] = useState([]);
 
-  const [interactionMode, setInteractionMode] = useState('pan'); // 'pan' | 'rectangle' | 'lasso'
+  const [interactionMode, setInteractionMode] = useState('pan'); // 'pan' | 'lasso'
   const [showTrendline, setShowTrendline] = useState(true);
-  const [showMeanX, setShowMeanX] = useState(false);
   const [showMeanY, setShowMeanY] = useState(false);
   const [clubSearch, setClubSearch] = useState('');
   const [clubDropdownOpen, setClubDropdownOpen] = useState(false);
@@ -78,19 +78,40 @@ export default function App() {
     return brushedIds.filter((id) => visibleSet.has(id));
   }, [brushedIds, filteredData]);
 
-  // Mean x and Pearson r use the active x measure (share of league or absolute M€)
+  // One colour per club, shared by chips, trails, radar and points-vs-expected chart
+  // (utils/selectionColors.js). While a lasso is drawn, the preview uses the colours the clubs
+  // will get once it is released (the lasso replaces the selection).
+  const colorOf = useMemo(() => {
+    let ids = selectedClubIds;
+    if (visibleBrushedIds.length > 0) {
+      const brushed = new Set(visibleBrushedIds);
+      ids = [...new Set(filteredData.filter((d) => brushed.has(d.id)).map((d) => d.clubId))];
+    }
+    const map = selectionColorMap(ids, hoveredClubId);
+    return (clubId) => map.get(clubId) ?? selectionColorMap([clubId]).get(clubId);
+  }, [selectedClubIds, hoveredClubId, visibleBrushedIds, filteredData]);
+
+  // Reference data for the trend line and the mean lines: every club in the visible season(s),
+  // whatever "Show only selected" hides. That option only hides crests; it must not change the
+  // benchmark (a line fitted to 2-3 selected clubs is not the league-wide relation).
+  const benchmarkData = useMemo(
+    () => rows.filter((d) => d.seasonStart >= rangeStart && d.seasonStart <= rangeEnd),
+    [rows, rangeStart, rangeEnd]
+  );
+
+  // Mean x, mean points and Pearson r use the active x measure and the league-wide benchmark data
   const stats = useMemo(() => {
-    if (filteredData.length === 0) {
+    if (benchmarkData.length === 0) {
       return { avgValue: null, avgPoints: null, r: null };
     }
     const getX = VALUE_MODES[valueMode].get;
     const avgValue =
-      filteredData.reduce((acc, d) => acc + getX(d), 0) / filteredData.length;
+      benchmarkData.reduce((acc, d) => acc + getX(d), 0) / benchmarkData.length;
     const avgPoints =
-      filteredData.reduce((acc, d) => acc + d.points, 0) / filteredData.length;
-    const reg = computeRegressionStats(filteredData, getX);
+      benchmarkData.reduce((acc, d) => acc + d.points, 0) / benchmarkData.length;
+    const reg = computeRegressionStats(benchmarkData, getX);
     return { avgValue, avgPoints, r: reg ? reg.r : null };
-  }, [filteredData, valueMode]);
+  }, [benchmarkData, valueMode]);
 
   const handleToggleClub = useCallback((clubId) => {
     setSelectedClubIds((prev) =>
@@ -144,112 +165,51 @@ export default function App() {
     <div className="app-shell">
       <header className="app-header">
         <div className="header-title-block">
-          <span className="course-tag">Data Visualization · Group 23</span>
           <h1>Squad Market Value vs. League Points</h1>
           <p>
-            Exploring how squad market value (M€) relates to domestic league performance
-            across {seasons.length} seasons ({seasons[0]?.season} –{' '}
-            {seasons[seasons.length - 1]?.season}).
+            Exploring how squad market value relates to domestic league performance across{' '}
+            {seasons.length} seasons ({seasons[0]?.season} – {seasons[seasons.length - 1]?.season}).
+            Value is shown as each club&apos;s share of the league&apos;s total squad value that
+            season (5% = average of the 20 clubs), so that seasons with different market levels can be
+            compared.
           </p>
-        </div>
-
-        <div className="header-metrics">
-          <div className="metric-pill">
-            <span className="metric-label">Visible Points</span>
-            <span className="metric-val">{filteredData.length}</span>
-          </div>
-          <div className="metric-pill">
-            <span className="metric-label">Pearson r</span>
-            <span className="metric-val">
-              {stats.r != null ? stats.r.toFixed(2) : '—'}
-            </span>
-          </div>
-          <div className="metric-pill">
-            <span className="metric-label">Brushed</span>
-            <span className="metric-val">{visibleBrushedIds.length}</span>
-          </div>
         </div>
       </header>
 
       <main className="dashboard-grid">
         {/* LEFT PANEL: Chart 1 (Scatterplot + Connected Mode + Season Timeline) */}
-        <section className="chart-panel" aria-label="Chart 1: Scatterplot">
+        <section className="chart-panel" aria-label="Scatterplot of squad value and league points">
           <div className="panel-header">
             <div>
-              <span className="panel-eyebrow">Chart 1 · Left Panel</span>
               <h2>Squad Value vs. League Points</h2>
             </div>
 
-            {visibleBrushedIds.length > 0 && (
-              <button
-                type="button"
-                className="clear-brush-btn"
-                onClick={() => setBrushedIds([])}
-              >
-                Clear selection ({visibleBrushedIds.length})
-              </button>
-            )}
           </div>
 
           {/* Plot Options & Club Highlight */}
           <div className="controls-bar">
             <div className="control-group">
-              <span className="control-label">X axis</span>
-              <div className="option-pills" role="group" aria-label="Squad value measure">
-                {Object.values(VALUE_MODES).map((mode) => (
-                  <button
-                    key={mode.key}
-                    type="button"
-                    className={`toggle-pill ${valueMode === mode.key ? 'active' : ''}`}
-                    onClick={() => setValueMode(mode.key)}
-                    aria-pressed={valueMode === mode.key}
-                    title={mode.axisLabel}
-                  >
-                    <span className="pill-dot" />
-                    {mode.buttonLabel}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="control-group">
               <span className="control-label">Plot Options</span>
               <div className="option-pills">
-                <button
-                  type="button"
-                  className={`toggle-pill ${connectedMode ? 'active' : ''}`}
-                  onClick={handleToggleConnected}
-                  aria-pressed={connectedMode}
-                  title="Join a club's seasons in chronological order"
-                >
-                  <span className="pill-dot" />
-                  Connected mode
-                </button>
+                <label className="switch-toggle" title="Join a club's seasons in chronological order">
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={connectedMode}
+                    onChange={handleToggleConnected}
+                  />
+                  <span className="switch-track" aria-hidden="true" />
+                  <span>Connected mode</span>
+                </label>
 
-                {/* Hidden for share of league: with 20 clubs the mean share is always 5% */}
-                {valueMode !== 'share' && (
-                  <button
-                    type="button"
-                    className={`toggle-pill mean-x ${showMeanX ? 'active' : ''}`}
-                    onClick={() => setShowMeanX((prev) => !prev)}
-                    aria-pressed={showMeanX}
-                    title="Show vertical reference line at mean squad value"
-                  >
-                    <span className="pill-dot" />
-                    Mean X (Value)
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  className={`toggle-pill mean-y ${showMeanY ? 'active' : ''}`}
-                  onClick={() => setShowMeanY((prev) => !prev)}
-                  aria-pressed={showMeanY}
-                  title="Show horizontal reference line at mean league points"
-                >
-                  <span className="pill-dot" />
-                  Mean Y (Points)
-                </button>
+                <label className="checkbox-pill" title="Horizontal line at the mean league points">
+                  <input
+                    type="checkbox"
+                    checked={showMeanY}
+                    onChange={(e) => setShowMeanY(e.target.checked)}
+                  />
+                  <span>Mean points</span>
+                </label>
 
                 <label className="checkbox-pill">
                   <input
@@ -263,7 +223,7 @@ export default function App() {
             </div>
 
             <div className="control-group club-search-group" ref={clubDropdownRef}>
-              <span className="control-label">Highlight Club</span>
+              <span className="control-label">Select clubs</span>
               <div className="club-search-wrap">
                 <div className="club-input-box">
                   <input
@@ -271,7 +231,7 @@ export default function App() {
                     className="club-search-input"
                     placeholder={
                       selectedClubIds.length > 0
-                        ? `${selectedClubIds.length} club(s) highlighted — filter...`
+                        ? `${selectedClubIds.length} club(s) selected — filter...`
                         : 'Select or search clubs...'
                     }
                     value={clubSearch}
@@ -358,78 +318,70 @@ export default function App() {
             </div>
           </div>
 
-          {connectedMode && rangeStart === rangeEnd && (
-            <div className="inline-notice">
-              Connected mode enabled — drag the handles or select a wider range on
-              the Season Timeline below from the active season to connect trajectories.
-            </div>
-          )}
+          {/* Selected clubs (always rendered to prevent vertical layout shift) */}
+          <div className="pinned-clubs-bar">
+            <span className="pinned-label">Selected:</span>
+            {selectedClubIds.length === 0 ? (
+              <span className="pinned-empty-hint">
+                None — click, search, or draw with lasso to select clubs
+              </span>
+            ) : (
+              <>
+                {selectedClubIds.map((clubId) => {
+                  const info = clubLookup.get(clubId);
+                  return (
+                    <button
+                      key={clubId}
+                      type="button"
+                      className="club-chip"
+                      onClick={() => handleToggleClub(clubId)}
+                      title="Remove from selection"
+                    >
+                      <span
+                        className="chip-dot"
+                        style={{ backgroundColor: colorOf(clubId) }}
+                      />
+                      <span>{info ? info.club : clubId}</span>
+                      <span className="chip-close">×</span>
+                    </button>
+                  );
+                })}
 
-          {/* Pinned Club Chips */}
-          {selectedClubIds.length > 0 && (
-            <div className="pinned-clubs-bar">
-              <span className="pinned-label">Pinned:</span>
-              {selectedClubIds.map((clubId) => {
-                const info = clubLookup.get(clubId);
-                return (
-                  <button
-                    key={clubId}
-                    type="button"
-                    className="club-chip"
-                    onClick={() => handleToggleClub(clubId)}
-                    title="Click to unpin"
-                  >
-                    <span
-                      className="chip-dot"
-                      style={{
-                        backgroundColor: getClubStyle(clubId).fill,
-                        border: `1.5px solid ${getClubStyle(clubId).badgeBorder}`,
-                      }}
-                    />
-                    <span>{info ? info.club : clubId}</span>
-                    <span className="chip-close">×</span>
-                  </button>
-                );
-              })}
-
-              <label className="isolate-toggle">
-                <input
-                  type="checkbox"
-                  checked={onlySelectedClubs}
-                  onChange={(e) => setOnlySelectedClubs(e.target.checked)}
-                />
-                <span>Isolate pinned</span>
-              </label>
-
-              <button
-                type="button"
-                className="clear-pins-link"
-                onClick={() => {
-                  setSelectedClubIds([]);
-                  setOnlySelectedClubs(false);
-                }}
-              >
-                Clear all
-              </button>
-            </div>
-          )}
+                <label className="isolate-toggle">
+                  <input
+                    type="checkbox"
+                    checked={onlySelectedClubs}
+                    onChange={(e) => setOnlySelectedClubs(e.target.checked)}
+                  />
+                  <span>Show only selected</span>
+                </label>
+              </>
+            )}
+          </div>
 
           {/* Main D3 Scatterplot */}
           <ScatterPlot
             data={filteredData}
             allData={rows}
+            benchmarkData={benchmarkData}
             valueMode={valueMode}
             connectedMode={connectedMode}
             selectedClubIds={selectedClubIds}
+            colorOf={colorOf}
             onToggleClub={handleToggleClub}
             hoveredClubId={hoveredClubId}
             onHoverClub={setHoveredClubId}
             brushedIds={visibleBrushedIds}
             onBrushChange={setBrushedIds}
+            onSelectClubs={(clubIds) => setSelectedClubIds(clubIds)}
+            onClearSelection={() => {
+              setSelectedClubIds([]);
+              setOnlySelectedClubs(false);
+            }}
             interactionMode={interactionMode}
             onInteractionModeChange={setInteractionMode}
             showTrendline={showTrendline}
-            showMeanX={showMeanX && valueMode !== 'share'}
+            showMeanX={false}
             showMeanY={showMeanY}
             meanSquadValue={stats.avgValue}
             seasonAvgPoints={stats.avgPoints}
@@ -444,20 +396,23 @@ export default function App() {
             allowRange={connectedMode}
             onRangeChange={handleTimelineRangeChange}
           />
+
         </section>
 
         {/* RIGHT PANEL: Linked Inspector + Chart 2 Placeholder */}
         <LinkedPanel
           filteredData={filteredData}
+          allData={rows}
+          getX={VALUE_MODES[valueMode].get}
           selectedClubIds={selectedClubIds}
-          brushedIds={visibleBrushedIds}
+          colorOf={colorOf}
           hoveredClubId={hoveredClubId}
+          brushedIds={visibleBrushedIds}
+          connectedMode={connectedMode}
+          rangeStart={rangeStart}
+          rangeEnd={rangeEnd}
+          onHoverClub={setHoveredClubId}
           onToggleClub={handleToggleClub}
-          onClearBrush={() => setBrushedIds([])}
-          onClearClubs={() => {
-            setSelectedClubIds([]);
-            setOnlySelectedClubs(false);
-          }}
         />
       </main>
     </div>
