@@ -15,11 +15,13 @@
 
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
-% Figure with its caption beside it: \sidefig{image width as fraction of line}{file}{caption}{label}
-\newcommand{\sidefig}[4]{%
-  \begin{figure}[H]
-    \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2}\end{minipage}\hfill
-    \begin{minipage}[c]{\dimexpr 0.97\linewidth-#1\linewidth\relax}\caption{#3}\label{#4}\end{minipage}
+% Centred figure with its caption below:
+% \bigfig[placement, default H]{image width as fraction of line}{file}{caption}{label}
+\newcommand{\bigfig}[5][H]{%
+  \begin{figure}[#1]
+    \centering
+    \includegraphics[width=#2\linewidth]{#3}
+    \caption{#4}\label{#5}
   \end{figure}}
 
 % Clickable citations, cross-references and URLs, shown in AU blue (the class hides links)
@@ -167,8 +169,8 @@ Below the radar, a line chart shows each selected club's points minus the points
 \subsection{Similar valuations, 13 points apart}
 Open the default 2025/26 view, leave the trend line on and keep \emph{Show only selected} off to retain the league-wide fit. Celta de Vigo and Girona FC have nearly the same horizontal position, at 3.50\% and 3.35\% of league squad value. Select both clubs by crest or search to bring their profiles into the radar. Celta lies above the fitted line and Girona below it.
 
-\sidefig{0.6}{figures/fig2-scatter-2025-26.jpg}{The 2025/26 scatterplot with Celta (blue ring, above the line) and Girona (red ring, below it) selected. The other 18 clubs remain in the fit and are muted.}{fig:scatter}
-\sidefig{0.6}{figures/fig1-radar-celta-girona.jpg}{Radar for the same two club-seasons. The legend links club, season, points and value to each profile.}{fig:radar}
+\bigfig{0.8}{figures/fig2-scatter-2025-26.jpg}{The 2025/26 scatterplot with Celta (blue ring, above the line) and Girona (red ring, below it) selected. The other 18 clubs remain in the fit and are muted.}{fig:scatter}
+\bigfig{0.7}{figures/fig1-radar-celta-girona.jpg}{Radar for the same two club-seasons. The legend links club, season, points and value to each profile.}{fig:radar}
 
 \begin{table}[H]
   \small
@@ -185,18 +187,20 @@ Open the default 2025/26 view, leave the trend line on and keep \emph{Show only 
     xGA minus goals conceded per match & +0.220 & +0.285 \\
     \bottomrule
   \end{tabularx}
+  \par\smallskip
+  {\footnotesize Values are calculated from the bundled data. Differences from fit are observed points minus fitted points from a least-squares fit over all 20 teams in 2025/26.\par}
 \end{table}
-{\footnotesize Values are calculated from the bundled data. Differences from fit are observed points minus fitted points from a least-squares fit over all 20 teams in 2025/26.\par}
 
 Players who had also played for the club the previous season accounted for about 71\% of Celta's league minutes, compared with 51\% for Girona. Celta's players missed 3.37\% of their eligible league matchdays through injury, compared with 15.75\% for Girona's players. Celta scored close to its xG, while Girona scored about 0.35 fewer goals per match than expected. Girona had a higher top-three value share and conceded fewer goals relative to xGA. For two clubs with nearly identical shares of LaLiga squad value, the radar chart helps make sense of the 13-point gap. Celta's greater continuity from the previous season, higher player availability, and scoring closer to its expected goals are three differences worth investigating.
 
 \subsection{Following Girona across seasons}
 Keep Girona selected and turn on Connected mode to see how its share of squad value and league points moved together over time. Horizontal movement indicates a change in relative valuation. Vertical movement shows a change in points. The timeline below the scatterplot lets readers choose the range of seasons to display in Connected mode. Trails appear for selected or hovered clubs. Colour progression and an arrow show the direction from earlier to later seasons, making the final season easier to identify. Dashed segments bridge seasons outside LaLiga \parencite{group23, schulz2026, haroz2016}.
 
+\bigfig{0.8}{figures/fig3-girona-trajectory.jpg}{Girona's zoomed trajectory, isolated, with a dashed bridge over 2019/20--2021/22. 2023/24: 81 points with 5.29\% of league value. 2024/25: 41 points and 2.67\%. 2025/26: still 41 points with 3.35\%.}{fig:girona}
+
 The points-vs-expected chart summarises the same history against the benchmark. Girona earned 6.7 points more than the fitted line predicted in 2017/18 and 28.4 more in 2023/24, the largest deviation among the 220 club-seasons, but 5.6 and 7.3 points fewer in the two seasons that followed. Its average of +3.2 points over six seasons hides that swing, which is why the chart shows every season rather than a single summary value.
 
-\sidefig{0.6}{figures/fig3-girona-trajectory.jpg}{Girona's zoomed trajectory, isolated, with a dashed bridge over 2019/20--2021/22. 2023/24: 81 points with 5.29\% of league value. 2024/25: 41 points and 2.67\%. 2025/26: still 41 points with 3.35\%.}{fig:girona}
-\sidefig{0.6}{figures/fig4-girona-points-vs-expected.jpg}{Girona's points minus the points expected from each season's trend line. The shaded column is the season shown in the scatterplot.}{fig:residual}
+\bigfig[tbp]{0.72}{figures/fig4-girona-points-vs-expected.jpg}{Girona's points minus the points expected from each season's trend line. The shaded column is the season shown in the scatterplot.}{fig:residual}
 
 \section{Limitations}
 \textbf{Data.} Transfermarkt values are recorded at the end of each season, so they partly reflect the season they are meant to explain: players who do well gain value. Some players have no recorded value (448 players over 128 of the 220 club-seasons), which understates those squads. The radar measures combine community datasets with different coverage; for 2025/26, the xG of Villarreal and Real Oviedo comes from a different source than the other clubs.
