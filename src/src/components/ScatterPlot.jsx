@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { computeRegressionStats, getClubColor, getClubStyle } from '../utils/dataLoader';
+import { computeRegressionStats, getClubStyle } from '../utils/dataLoader';
 import { computeExcentricLayout } from '../utils/excentricLabels';
 import { DEFAULT_VALUE_MODE, VALUE_MODES, formatMillions, formatPercent } from '../utils/valueModes';
 import { SvgClubCrest } from './ClubCrest';
@@ -21,14 +21,18 @@ const GAP_DASH = '7 6';
 export default function ScatterPlot({
   data,
   allData,
+  benchmarkData, // every club in the visible season(s): the trend line is fitted to these
   valueMode = DEFAULT_VALUE_MODE,
   connectedMode,
   selectedClubIds,
+  colorOf, // club -> colour of its trail (same as chip, radar, timeline)
   onToggleClub,
   hoveredClubId,
   onHoverClub,
   brushedIds,
   onBrushChange,
+  onSelectClubs,
+  onClearSelection,
   interactionMode,
   onInteractionModeChange,
   showTrendline,
@@ -42,9 +46,7 @@ export default function ScatterPlot({
   const plotZoomRef = useRef(null);
   const xAxisRef = useRef(null);
   const yAxisRef = useRef(null);
-  const brushLayerRef = useRef(null);
   const zoomBehaviorRef = useRef(null);
-  const brushBehaviorRef = useRef(null);
   const pointerDownPosRef = useRef(null);
   const minimapSvgRef = useRef(null);
   const isMinimapDraggingRef = useRef(false);
@@ -59,7 +61,7 @@ export default function ScatterPlot({
   const [isBrushing, setIsBrushing] = useState(false);
   const [lassoDataPoints, setLassoDataPoints] = useState([]);
 
-  // Track container resize
+  // Track container resize (height from width; the page scrolls if it does not fit)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return undefined;
@@ -131,6 +133,7 @@ export default function ScatterPlot({
     const zoom = d3
       .zoom()
       .scaleExtent([1, 24])
+      .clickDistance(5) // a click with a few px of jitter still reaches the click handler
       .extent([
         [0, 0],
         [innerWidth, innerHeight],
@@ -160,66 +163,11 @@ export default function ScatterPlot({
     };
   }, [innerWidth, innerHeight, interactionMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Configure D3 Brush (Rectangle selection mode)
-  useEffect(() => {
-    const brushEl = brushLayerRef.current;
-    if (!brushEl) return undefined;
-
-    const brushGroup = d3.select(brushEl);
-
-    if (interactionMode !== 'rectangle') {
-      brushGroup.on('.brush', null);
-      return undefined;
-    }
-
-    const brush = d3
-      .brush()
-      .extent([
-        [0, 0],
-        [innerWidth, innerHeight],
-      ])
-      .on('start', () => {
-        setIsBrushing(true);
-        setHoverInfo(null);
-        lassoDataPointsRef.current = [];
-        setLassoDataPoints([]);
-      })
-      .on('brush', (event) => {
-        if (!event.selection) return;
-        const [[x0, y0], [x1, y1]] = event.selection;
-        const matched = [];
-        for (const d of data) {
-          const px = xScale(getX(d));
-          const py = yScale(d.points);
-          if (px >= x0 && px <= x1 && py >= y0 && py <= y1) {
-            matched.push(d.id);
-          }
-        }
-        onBrushChange(matched);
-      })
-      .on('end', (event) => {
-        setIsBrushing(false);
-        if (!event.selection) {
-          onBrushChange([]);
-        }
-      });
-
-    brushBehaviorRef.current = brush;
-    brushGroup.call(brush);
-
-    return () => {
-      brushGroup.on('.brush', null);
-    };
-  }, [interactionMode, innerWidth, innerHeight, data, xScale, yScale, onBrushChange]);
-
-  // Clear visual rectangle / lasso when brushedIds is cleared externally
+  // Clear the lasso shape when brushedIds is cleared externally
   useEffect(() => {
     const prevLen = prevBrushedLenRef.current;
     prevBrushedLenRef.current = brushedIds.length;
     if (!isLassoDrawingRef.current && prevLen > 0 && brushedIds.length === 0) {
-      if (brushLayerRef.current && brushBehaviorRef.current) {
-        d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
-      }
       lassoDataPointsRef.current = [];
       setLassoDataPoints([]);
     }
@@ -249,7 +197,7 @@ export default function ScatterPlot({
   const hasBrush = brushedIds.length > 0;
 
   // Precompute wide chronological gradient segments (pale start -> vivid club color end)
-  // Only pinned or hovered clubs get a trail (Gapminder-style, lecture09): drawing every
+  // Only selected or hovered clubs get a trail (Gapminder-style, lecture09): drawing every
   // club's trail at once produces unreadable spaghetti. Other club-seasons stay as dots.
   const renderedTrajectories = useMemo(() => {
     if (!connectedMode) return [];
@@ -264,7 +212,7 @@ export default function ScatterPlot({
         const isSelected = selectedSet.has(traj.clubId);
         const isHovered = hoveredClubId === traj.clubId;
         const isActive = true;
-        const color = getClubColor(traj.clubId);
+        const color = colorOf(traj.clubId);
         const startTint = d3.interpolateRgb('#94a3b8', color)(0.12);
 
         const minOp = 0.78;
@@ -342,13 +290,26 @@ export default function ScatterPlot({
         };
       })
       .sort((a, b) => Number(a.isActive) - Number(b.isActive));
-  }, [connectedMode, clubTrajectories, hoveredClubId, selectedSet, xScale, yScale]);
+  }, [connectedMode, clubTrajectories, hoveredClubId, selectedSet, xScale, yScale, colorOf]);
 
-  // Linear regression trendline on filtered points
+  // Points predicted for each club-season by its own season's linear fit (all 20 clubs). Same
+  // reference as the "Points vs expected over time" chart, so the hover number matches it.
+  const expectedById = useMemo(() => {
+    const map = new Map();
+    for (const rows of d3.group(allData, (d) => d.seasonStart).values()) {
+      const reg = computeRegressionStats(rows, getX);
+      if (!reg) continue;
+      for (const d of rows) map.set(d.id, reg.slope * getX(d) + reg.intercept);
+    }
+    return map;
+  }, [allData, getX]);
+
+  // Linear regression trend line on all clubs of the visible season(s) (league-wide benchmark),
+  // not only on the crests shown: "Show only selected" must not change the reference line
   const regression = useMemo(() => {
     if (!showTrendline) return null;
-    return computeRegressionStats(data, getX);
-  }, [data, showTrendline, getX]);
+    return computeRegressionStats(benchmarkData ?? data, getX);
+  }, [benchmarkData, data, showTrendline, getX]);
 
   // Delaunay index for fast, overlap-friendly nearest-point hover & click
   const delaunay = useMemo(() => {
@@ -425,12 +386,13 @@ export default function ScatterPlot({
     onHoverClub(null);
   };
 
-  const handleMouseDown = (event) => {
+  // Recorded in the capture phase, before d3-zoom / d3-brush / the lasso stop propagation
+  const handlePointerDownCapture = (event) => {
     pointerDownPosRef.current = { x: event.clientX, y: event.clientY };
   };
 
+  // A click (no drag) on a crest pins/unpins its club in every interaction mode
   const handlePlotClick = (event) => {
-    if (interactionMode !== 'pan') return;
     if (pointerDownPosRef.current) {
       const moved = Math.hypot(
         event.clientX - pointerDownPosRef.current.x,
@@ -470,10 +432,6 @@ export default function ScatterPlot({
     event.stopPropagation();
     const coords = getPlotCoords(event.clientX, event.clientY);
     if (!coords) return;
-
-    if (brushLayerRef.current && brushBehaviorRef.current) {
-      d3.select(brushLayerRef.current).call(brushBehaviorRef.current.move, null);
-    }
 
     isLassoDrawingRef.current = true;
     setIsBrushing(true);
@@ -517,23 +475,22 @@ export default function ScatterPlot({
     lastLassoScreenPosRef.current = null;
 
     const poly = lassoDataPointsRef.current;
-    if (poly.length < 3) {
-      lassoDataPointsRef.current = [];
-      setLassoDataPoints([]);
-      onBrushChange([]);
-      return;
-    }
+    lassoDataPointsRef.current = [];
+    setLassoDataPoints([]);
+    onBrushChange([]);
+    // A plain click (no drawing) is handled by the click handler (toggles one club)
+    if (poly.length < 3) return;
     const xs = poly.map(([vx]) => xScale(vx));
     const ys = poly.map(([, vy]) => yScale(vy));
     const spanX = Math.max(...xs) - Math.min(...xs);
     const spanY = Math.max(...ys) - Math.min(...ys);
-    if (spanX < 8 && spanY < 8) {
-      lassoDataPointsRef.current = [];
-      setLassoDataPoints([]);
-      onBrushChange([]);
-      return;
+    if (spanX < 8 && spanY < 8) return;
+    // Lasso = select: the selection becomes the clubs inside the drawn shape
+    const clubs = new Set();
+    for (const d of data) {
+      if (d3.polygonContains(poly, [getX(d), d.points])) clubs.add(d.clubId);
     }
-    updateLassoMatches(poly);
+    onSelectClubs([...clubs]);
   };
 
   const handleZoomStep = (factor) => {
@@ -677,33 +634,11 @@ export default function ScatterPlot({
             </button>
             <button
               type="button"
-              className={`modebar-btn ${interactionMode === 'rectangle' ? 'active' : ''}`}
-              onClick={() => onInteractionModeChange('rectangle')}
-              aria-pressed={interactionMode === 'rectangle'}
-              aria-label="Rectangle select"
-              title="Box / Rectangle select"
-            >
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <rect
-                  x="2.2"
-                  y="3"
-                  width="11.6"
-                  height="10"
-                  rx="1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeDasharray="3 1.5"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
               className={`modebar-btn ${interactionMode === 'lasso' ? 'active' : ''}`}
               onClick={() => onInteractionModeChange('lasso')}
               aria-pressed={interactionMode === 'lasso'}
               aria-label="Lasso select"
-              title="Freehand Lasso select"
+              title="Lasso: draw around clubs to select them"
             >
               <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
                 <path
@@ -717,6 +652,14 @@ export default function ScatterPlot({
                 <circle cx="5.2" cy="12" r="1.6" fill="currentColor" />
               </svg>
             </button>
+            {selectedClubIds.length > 0 && (
+              <span className="selection-status">
+                {selectedClubIds.length} selected
+                <button type="button" className="selection-clear" onClick={onClearSelection}>
+                  Clear
+                </button>
+              </span>
+            )}
           </div>
 
           <div className="tool-divider" aria-hidden="true" />
@@ -782,41 +725,10 @@ export default function ScatterPlot({
 
         <span className="interaction-hint">
           {interactionMode === 'pan'
-            ? 'Drag to pan · Scroll to zoom · Click point to pin club'
-            : interactionMode === 'rectangle'
-              ? 'Drag a rectangle to select points · Scroll to zoom'
-              : 'Draw any freehand shape around points · Scroll to zoom'}
+            ? 'Drag to pan · Scroll to zoom · Click a club to select it'
+            : 'Draw around clubs to select them · Scroll to zoom'}
         </span>
       </div>
-
-      {connectedMode && (
-        <div className="connected-legend-bar">
-          <span className="legend-tag">Trajectory direction:</span>
-          <span className="legend-endpoint">
-            <span className="legend-ring-start" />
-            Oldest season (pale)
-          </span>
-          <span className="legend-gradient-bar" aria-hidden="true" />
-          <span className="legend-endpoint legend-endpoint-end">
-            <span className="legend-dot-end" />
-            Latest season (vivid) ▶
-          </span>
-          <span className="legend-endpoint">
-            <svg width="30" height="8" aria-hidden="true">
-              <line x1="0" y1="4" x2="30" y2="4" stroke="#64748b" strokeWidth="2" strokeDasharray={GAP_DASH} />
-            </svg>
-            Dashed: club not in LaLiga in between (relegated)
-          </span>
-          <span
-            className="legend-tag"
-            style={{
-              visibility: renderedTrajectories.length === 0 ? 'visible' : 'hidden',
-            }}
-          >
-            Pin or hover a club to show its trajectory.
-          </span>
-        </div>
-      )}
 
       <div className="scatterplot-canvas-wrap">
         <svg
@@ -824,7 +736,7 @@ export default function ScatterPlot({
         width={dimensions.width}
         height={dimensions.height}
         className={`scatter-svg ${interactionMode === 'pan' ? 'mode-pan' : 'mode-brush'}`}
-        onMouseDown={handleMouseDown}
+        onPointerDownCapture={handlePointerDownCapture}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={handlePlotClick}
@@ -910,6 +822,10 @@ export default function ScatterPlot({
             textAnchor="middle"
           >
             {xMode.axisLabel}
+            <title>
+              Club squad value ÷ sum of the 20 clubs&apos; squad values in that season × 100.
+              5% = league average. Removes market inflation between seasons.
+            </title>
           </text>
           <text
             className="axis-label"
@@ -1105,7 +1021,6 @@ export default function ScatterPlot({
 
                 const anyClubHighlighted = hasActiveClubFilter || hoveredClubId !== null;
                 const isHighlighted = isSelected || isHoveredClub || isBrushed;
-                const clubStyle = getClubStyle(d.clubId);
 
                 let opacity = data.length > 80 ? 0.8 : 0.96;
                 if (isHighlighted) {
@@ -1114,13 +1029,8 @@ export default function ScatterPlot({
                   opacity = 0.2;
                 }
 
-                const ringColor = isHoveredPoint
-                  ? '#0f172a'
-                  : isBrushed
-                    ? '#0f766e'
-                    : isSelected || isHoveredClub
-                      ? clubStyle.badgeBorder
-                      : null;
+                // Thin ring in the club's selection colour (same as chip, trail, radar)
+                const ringColor = isHighlighted || isHoveredPoint ? colorOf(d.clubId) : null;
 
                 return (
                   <SvgClubCrest
@@ -1132,7 +1042,8 @@ export default function ScatterPlot({
                     size={isHoveredPoint ? 23 : 20}
                     opacity={opacity}
                     ringColor={ringColor}
-                    ringWidth={isHoveredPoint || isBrushed ? 2.2 : 1.7}
+                    ringFill="none"
+                    ringWidth={isHoveredPoint ? 2.4 : 1.6}
                   />
                 );
               })}
@@ -1209,13 +1120,6 @@ export default function ScatterPlot({
             </g>
           )}
 
-          {/* Rectangle Brush Layer (only captures pointer events in 'rectangle' mode) */}
-          <g
-            ref={brushLayerRef}
-            className="brush-layer"
-            style={{ pointerEvents: interactionMode === 'rectangle' ? 'all' : 'none' }}
-          />
-
           {/* Freehand Lasso Capture Layer (only captures pointer events in 'lasso' mode) */}
           {interactionMode === 'lasso' && (
             <rect
@@ -1261,7 +1165,7 @@ export default function ScatterPlot({
           {connectedMode &&
             clubTrajectories.map((traj) => {
               const isActive = selectedSet.has(traj.clubId) || hoveredClubId === traj.clubId;
-              // Same rule as the main plot: trails only for pinned or hovered clubs
+              // Same rule as the main plot: trails only for selected or hovered clubs
               if (traj.points.length < 2 || !isActive) return null;
               // Solid path between adjacent seasons; separate dashed path across seasons outside the league
               const pt2str = (pt) =>
@@ -1280,7 +1184,7 @@ export default function ScatterPlot({
                 })
                 .filter(Boolean)
                 .join(' ');
-              const stroke = getClubColor(traj.clubId);
+              const stroke = colorOf(traj.clubId);
               return (
                 <g key={`mini-trail-${traj.clubId}`}>
                   <path
@@ -1368,6 +1272,37 @@ export default function ScatterPlot({
       </div>
       </div>
 
+      {connectedMode && (
+        <div className="connected-legend-bar">
+          <>
+            <span className="legend-tag">Trajectory direction:</span>
+            <span className="legend-endpoint">
+              <span className="legend-ring-start" />
+              Oldest season (pale)
+            </span>
+            <span className="legend-gradient-bar" aria-hidden="true" />
+            <span className="legend-endpoint legend-endpoint-end">
+              <span className="legend-dot-end" />
+              Latest season (vivid) ▶
+            </span>
+            <span className="legend-endpoint">
+              <svg width="30" height="8" aria-hidden="true">
+                <line x1="0" y1="4" x2="30" y2="4" stroke="#64748b" strokeWidth="2" strokeDasharray={GAP_DASH} />
+              </svg>
+              Dashed: club not in LaLiga in between (relegated)
+            </span>
+            <span
+              className="legend-tag"
+              style={{
+                visibility: renderedTrajectories.length === 0 ? 'visible' : 'hidden',
+              }}
+            >
+              Select or hover a club to show its trajectory.
+            </span>
+          </>
+        </div>
+      )}
+
       {/* Zero-occlusion Docked Detail Strip for full metadata on hover */}
       <div className="hover-detail-strip" aria-live="polite">
         {hoverInfo ? (
@@ -1375,10 +1310,7 @@ export default function ScatterPlot({
             <span className="hover-strip-club">
               <span
                 className="table-dot"
-                style={{
-                  backgroundColor: getClubStyle(hoverInfo.point.clubId).fill,
-                  border: `1.5px solid ${getClubStyle(hoverInfo.point.clubId).badgeBorder}`,
-                }}
+                style={{ backgroundColor: colorOf(hoverInfo.point.clubId) }}
               />
               <strong>{hoverInfo.point.club}</strong>
               <span className="hover-strip-muted">
@@ -1388,7 +1320,10 @@ export default function ScatterPlot({
             <span className="hover-strip-item">
               Value: <strong>{formatMillions(hoverInfo.point.squadValue)}</strong>
               {hoverInfo.point.valueShare != null && (
-                <span className="hover-strip-muted">
+                <span
+                  className="hover-strip-muted"
+                  title="Share of the sum of the 20 clubs' squad values that season (5% = average)"
+                >
                   {' '}({formatPercent(hoverInfo.point.valueShare)} of league)
                 </span>
               )}
@@ -1403,11 +1338,17 @@ export default function ScatterPlot({
                 </span>
               )}
             </span>
-            <span className="hover-strip-item">
-              Eff:{' '}
+            <span
+              className="hover-strip-item"
+              title="Points minus the points predicted for its share of league value by that season's trend line (all 20 clubs)"
+            >
+              vs expected:{' '}
               <strong>
-                {hoverInfo.point.pointsPerMillion != null
-                  ? `${hoverInfo.point.pointsPerMillion.toFixed(2)} pts/M€`
+                {expectedById.has(hoverInfo.point.id)
+                  ? (() => {
+                      const r = hoverInfo.point.points - expectedById.get(hoverInfo.point.id);
+                      return `${r >= 0 ? '+' : ''}${r.toFixed(1)} pts`;
+                    })()
                   : '—'}
               </strong>
             </span>
@@ -1426,13 +1367,13 @@ export default function ScatterPlot({
             </span>
             <span className="hover-strip-action">
               {selectedSet.has(hoverInfo.point.clubId)
-                ? 'Click to unpin'
-                : 'Click to pin'}
+                ? 'Click to remove from selection'
+                : 'Click to select'}
             </span>
           </>
         ) : (
           <span className="hover-strip-placeholder">
-            Hover over points for non-overlapping excentric labels and full squad coverage details here.
+            Hover a club for its details.
           </span>
         )}
       </div>
