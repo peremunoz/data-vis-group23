@@ -5,8 +5,8 @@
 % unchanged onto the course template (aureport.cls). Citations are numbered [1]-[12] with the
 % same numbers as v1 (style set in aureport.cls; order fixed by \nocite below) and clickable.
 % Version 2 (2026-12-11): text and figures describe the final app (points-vs-expected chart,
-% season selector, league-wide trend line, ColorBrewer club colours); Limitations rewritten;
-% AI declaration appended after the bibliography (appendix/GAI_declaration_group23.pdf).
+% season selector, league-wide trend line, ColorBrewer club colours); Limitations rewritten.
+% The AI declaration is handed in as a separate PDF (appendix/GAI_declaration_group23.pdf).
 %
 % Compiler: XeLaTeX (Prism/Overleaf: Menu -> Compiler -> XeLaTeX). Bibliography: biber.
 % Locally: latexmk   (latexmkrc in this folder sets xelatex + biber).
@@ -15,8 +15,12 @@
 
 % Figures and tables stay exactly where they are in the text ([H]), as in the v1 report
 \usepackage{float}
-% AI declaration (AU form) appended as PDF pages after the bibliography
-\usepackage{pdfpages}
+% Figure with its caption beside it: \sidefig{image width as fraction of line}{file}{caption}{label}
+\newcommand{\sidefig}[4]{%
+  \begin{figure}[H]
+    \begin{minipage}[c]{#1\linewidth}\includegraphics[width=\linewidth]{#2}\end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr 0.97\linewidth-#1\linewidth\relax}\caption{#3}\label{#4}\end{minipage}
+  \end{figure}}
 
 % Clickable citations, cross-references and URLs, shown in AU blue (the class hides links)
 \hypersetup{colorlinks=true, citecolor=aublue, linkcolor=aublue, urlcolor=aublue}
@@ -163,21 +167,8 @@ Below the radar, a line chart shows each selected club's points minus the points
 \subsection{Similar valuations, 13 points apart}
 Open the default 2025/26 view, leave the trend line on and keep \emph{Show only selected} off to retain the league-wide fit. Celta de Vigo and Girona FC have nearly the same horizontal position, at 3.50\% and 3.35\% of league squad value. Select both clubs by crest or search to bring their profiles into the radar. Celta lies above the fitted line and Girona below it.
 
-\begin{figure}[H]
-  \centering
-  \begin{minipage}[t]{0.53\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig2-scatter-2025-26.jpg}
-    \caption{The 2025/26 scatterplot with Celta (blue ring, above the line) and Girona (red ring, below it) selected. The other 18 clubs remain in the fit and are muted.}
-    \label{fig:scatter}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.44\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig1-radar-celta-girona.jpg}
-    \caption{Radar for the same two club-seasons. The legend links club, season, points and value to each profile.}
-    \label{fig:radar}
-  \end{minipage}
-\end{figure}
+\sidefig{0.6}{figures/fig2-scatter-2025-26.jpg}{The 2025/26 scatterplot with Celta (blue ring, above the line) and Girona (red ring, below it) selected. The other 18 clubs remain in the fit and are muted.}{fig:scatter}
+\sidefig{0.6}{figures/fig1-radar-celta-girona.jpg}{Radar for the same two club-seasons. The legend links club, season, points and value to each profile.}{fig:radar}
 
 \begin{table}[H]
   \small
@@ -204,21 +195,8 @@ Keep Girona selected and turn on Connected mode to see how its share of squad va
 
 The points-vs-expected chart summarises the same history against the benchmark. Girona earned 6.7 points more than the fitted line predicted in 2017/18 and 28.4 more in 2023/24, the largest deviation among the 220 club-seasons, but 5.6 and 7.3 points fewer in the two seasons that followed. Its average of +3.2 points over six seasons hides that swing, which is why the chart shows every season rather than a single summary value.
 
-\begin{figure}[H]
-  \centering
-  \begin{minipage}[t]{0.49\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig3-girona-trajectory.jpg}
-    \caption{Girona's zoomed trajectory, isolated, with a dashed bridge over 2019/20--2021/22. 2023/24: 81 points with 5.29\% of league value. 2024/25: 41 points and 2.67\%. 2025/26: still 41 points with 3.35\%.}
-    \label{fig:girona}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.49\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/fig4-girona-points-vs-expected.jpg}
-    \caption{Girona's points minus the points expected from each season's trend line. The shaded column is the season shown in the scatterplot.}
-    \label{fig:residual}
-  \end{minipage}
-\end{figure}
+\sidefig{0.6}{figures/fig3-girona-trajectory.jpg}{Girona's zoomed trajectory, isolated, with a dashed bridge over 2019/20--2021/22. 2023/24: 81 points with 5.29\% of league value. 2024/25: 41 points and 2.67\%. 2025/26: still 41 points with 3.35\%.}{fig:girona}
+\sidefig{0.6}{figures/fig4-girona-points-vs-expected.jpg}{Girona's points minus the points expected from each season's trend line. The shaded column is the season shown in the scatterplot.}{fig:residual}
 
 \section{Limitations}
 \textbf{Data.} Transfermarkt values are recorded at the end of each season, so they partly reflect the season they are meant to explain: players who do well gain value. Some players have no recorded value (448 players over 128 of the 220 club-seasons), which understates those squads. The radar measures combine community datasets with different coverage; for 2025/26, the xG of Villarreal and Real Oviedo comes from a different source than the other clubs.
@@ -235,8 +213,5 @@ The points-vs-expected chart summarises the same history against the benchmark. 
 We worked jointly throughout the project, including framing the problem and choosing the views and factors. Within that shared work, Álvaro González Gamella focused on preprocessing both datasets and documenting their provenance. Pere Muñoz Figuerol focused on the React/D3 application, club crests and radar annotations. Pau Viñas Francisco focused on the factor prototypes, the relative-value axis, trails and linked selection. Faysal Badaoui Mahdad helped shape the analytical questions and decide how the views would support them.
 
 \printbibliography[title=Bibliography]
-
-% Appendix: AI declaration (AU form, filled in by the group)
-\includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{appendix/GAI_declaration_group23.pdf}
 
 \end{document}
